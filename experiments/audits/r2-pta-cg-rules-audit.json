@@ -1,0 +1,29 @@
+{
+  "revision": "b947ac76f5ba493b14944165288cfa6bc124ee45",
+  "sources": {
+    "cpygraph/analysis/pta/andersen.cpp": "50039e4cd14491f112442f51d26430e297a7763b9ad2dab77257f5d60526c638",
+    "cpygraph/analysis/pta/semantic_pta.cpp": "80dd43a6af8c7747d8a0d1203a51baa5cb944845b3ffa4a7685c66e8f40f3e63",
+    "cpygraph/analysis/pta/interprocedural_pta.cpp": "0d7d754d33068c685ad214b1378f3a0d193f2a54579bf34d79f0f01b138e30e4",
+    "cpygraph/analysis/cg/on_the_fly.cpp": "c63fb7d927462f9339737a80220b8b0db9ebfafd841012ffffb04794b4330f7e",
+    "cpygraph/package/call_graph.cpp": "123b15dfc260ae708ee662913ef3752a67e88c14ad1b800be1858913630ef673",
+    "cpygraph/analysis/argument_binding.cpp": "c1902265f799c8ee3c63b7eed743415ecfbc0602f2e7a6dcc77c830c296de294",
+    "cpygraph/analysis/python/protocol.cpp": "38440b5b87ad9d2b489b9a2de0a9d9fe0b94c88adf23d976a2df245bedbcc472",
+    "cpygraph/analysis/python/language_features.cpp": "2f2b6fb9a1945d3dbcc079f02f999c67f7b64d13101a65a61b8e85f473a11e8e",
+    "tests/unit/pta/test_andersen.cpp": "7dd41793875e875b6e8c142d77fa46d638e3b6392fee1e512ae0ffd8671e7f6c",
+    "tests/unit/pta/test_semantic_constraints.cpp": "588b30df18fb70a73efc7d0c61fea2779a6ab4b02ba8edefca1a080cd9e1e98b",
+    "tests/unit/pta/test_python_model.cpp": "cd751917016e98b4b942f70761743893198456c0aed8faa0a9ecd45b0e408c73",
+    "tests/unit/cg/test_on_the_fly.cpp": "caf7e4af93b69dee728908f4852665e0056bad4cb9ed7886471383fe9ace18dd",
+    "tests/unit/python/test_protocols.cpp": "dbeb8e7e10da8414654c7528e847e5c0c3c618bef47da43ada73c42f2872dc1b"
+  },
+  "rule_correspondence": {
+    "allocation_and_copy": "AndersenPointerAnalysis::addAddressOf and addCopy; SemanticPTAConstraintBuilder uses per-instruction allocated_objects and observed copy edges.",
+    "local_global_field": "SemanticPTAConstraintBuilder handles LoadLocal/LoadGlobal, StoreLocal/StoreGlobal, LoadAttribute, StoreAttribute, LoadElement, StoreElement. Local/global location instances follow sensitivity and ordered-module state. Field rules describe direct storage access; descriptor/protocol modeling additionally runs through the package coordinator.",
+    "return": "SemanticPTAConstraintBuilder Return copies the consumed stack values to the current value and records it in return_values; implicit-constant returns seed their constant result separately.",
+    "cells": "ensure_cell, CellReference copying, CellValue field load/store; registerCreatedCallables stores cell bindings into closure capture slots; summarize loads them from the activated capture environment.",
+    "calls": "OnTheFlyCallGraphBuilder::build solves inclusions, enumerates callable objects, activates the selected body/context, connects captures and arguments/returns, and adds target edges. The manuscript retains Algorithm 2 notation q -> o for a resolved callable; the stored CG targets its function/code and deduplicates that target.",
+    "argument_binding": "bindArguments computes positional/keyword/variadic bindings; expanded or unavailable keyword layouts use conservative actual/formal bindings. InterproceduralPTAStitcher adds copies for selected bindings and return values.",
+    "protocols": "protocolDispatch and package protocol receiver processing create compatible method requests and targets using the implemented Python lookup/fallback rules; no claim that every compatible method is always called.",
+    "seeding_and_activation": "Package coordinator activates module roots, registers generated values/call sites, and instantiates semantic constraints in activate. Each newly activated body adds constraints and nested requests. The paper abstracts these steps through seedSemanticRequests/activateBody."
+  },
+  "scope": "Representative rules for supported semantic operations in activated bodies, with identities selected by policy S. No implementation or accuracy results changed; existing feature coverage boundaries and finite-domain fixed-point argument retained."
+}

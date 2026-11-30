@@ -1,0 +1,23 @@
+{
+  "status": "frozen before final scoring and repeated runs",
+  "upstream_commit": "8871b86494a1aec0095686ffa543994a7361af88",
+  "python": "3.10.21",
+  "projects": ["bpytop", "sshtunnel", "sqlparse", "furl", "rich-cli", "TextRank4ZH"],
+  "roots": "all source-declared synchronous named functions and application modules; identical explicit names for both tools",
+  "inputs": "application modules shipped with the pinned JARVIS artifact; no tests, setup scripts, or examples",
+  "scope": "module or named synchronous function callers to named synchronous functions defined in the application",
+  "canonicalization": "source-derived import aliases and statically resolvable inherited method declarations; explicit source-evidenced spelling corrections; no prediction-based mappings",
+  "excluded": "external targets, module/import targets, class-body endpoints, anonymous functions, and identities not unambiguously mapped to the source domain; retain every excluded edge and reason",
+  "oracle": "published EA.json, preserved byte-for-byte; separately recorded projection and identity corrections",
+  "prediction": "concrete qualified-name edges; CPyGraph unresolved summaries are not expanded into expected reference edges",
+  "jarvis": "unmodified source; --precision, explicit --entry_point, no --decy; setuptools 80.9.0",
+  "cpygraph": "default insensitive configuration with explicit common roots through public API",
+  "repetitions": 5,
+  "schedule": "serial runs; alternate which tool runs first by repetition",
+  "timing": "external process-tree elapsed time, including interpreter startup, input preparation performed by tool, analysis and graph serialization; CPyGraph source compilation included",
+  "runtime_summary": "median and sample standard deviation across five runs for each tool/project",
+  "limits": {"timeout_seconds": 120, "memory_gib": 2},
+  "failure_accounting": "retain every failure, timeout and invalid output; no synthetic empty graphs or perfect scores",
+  "accuracy_summary": "per-project TP, FP, FN, precision TP/(TP+FP), recall TP/(TP+FN); retain predictions and candidate differences",
+  "guardrails": "assert identical source/root hashes; verify deterministic normalized predictions across repetitions; no benchmark labels fitted to outputs"
+}

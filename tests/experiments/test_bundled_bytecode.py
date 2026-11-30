@@ -10,7 +10,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from experiments.run_bundled_bytecode import (
+from experiments.rq5.run import (
     CLASS_INVALID_HEADER,
     CLASS_SUPPORTED,
     CLASS_UNSUPPORTED_CPYTHON,
@@ -20,7 +20,7 @@ from experiments.run_bundled_bytecode import (
     package_identity,
     tagged_version,
 )
-from experiments.audit_bundled_bytecode import (
+from experiments.rq5.audit_bundled_bytecode import (
     SOURCE_ABSENT,
     SOURCE_HEADER_MATCHED,
     module_identity,

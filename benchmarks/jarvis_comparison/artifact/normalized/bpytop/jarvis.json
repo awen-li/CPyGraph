@@ -1,0 +1,7925 @@
+{
+  "audit": [
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop",
+        "<builtin>.SystemExit"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop",
+        "<builtin>.print"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop",
+        "<str>.join"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop",
+        "bpytop.Config.__init__"
+      ],
+      "raw": [
+        "bpytop",
+        "bpytop.Config.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop",
+        "bpytop.get_cpu_core_mapping"
+      ],
+      "raw": [
+        "bpytop",
+        "bpytop.get_cpu_core_mapping"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop",
+        "bpytop.get_cpu_name"
+      ],
+      "raw": [
+        "bpytop",
+        "bpytop.get_cpu_name"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop",
+        "bpytop.main"
+      ],
+      "raw": [
+        "bpytop",
+        "bpytop.main"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Banner",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Banner",
+        "<builtin>.enumerate"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Banner",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Banner",
+        "bpytop.Color.fg"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Banner",
+        "bpytop.Mv.right"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Banner.draw",
+        "<builtin>.enumerate"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Banner.draw",
+        "bpytop.Draw.out"
+      ],
+      "raw": [
+        "bpytop.Banner.draw",
+        "bpytop.Draw.out"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Banner.draw",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.Banner.draw",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Box",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Box",
+        "<builtin>.sorted"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.draw_bg",
+        "bpytop.Box.draw_clock"
+      ],
+      "raw": [
+        "bpytop.Box.draw_bg",
+        "bpytop.Box.draw_clock"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.draw_bg",
+        "bpytop.Box.draw_update_ms"
+      ],
+      "raw": [
+        "bpytop.Box.draw_bg",
+        "bpytop.Box.draw_update_ms"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.draw_bg",
+        "bpytop.Box.empty_bg"
+      ],
+      "raw": [
+        "bpytop.Box.draw_bg",
+        "bpytop.Box.empty_bg"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.draw_bg",
+        "bpytop.Draw.buffer"
+      ],
+      "raw": [
+        "bpytop.Box.draw_bg",
+        "bpytop.Draw.buffer"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Box.draw_clock",
+        "<builtin>.hasattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Box.draw_clock",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.draw_clock",
+        "bpytop.Draw.buffer"
+      ],
+      "raw": [
+        "bpytop.Box.draw_clock",
+        "bpytop.Draw.buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.draw_clock",
+        "bpytop.Draw.out"
+      ],
+      "raw": [
+        "bpytop.Box.draw_clock",
+        "bpytop.Draw.out"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.draw_clock",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.Box.draw_clock",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Box.draw_update_ms",
+        "<builtin>.hasattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Box.draw_update_ms",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Box.draw_update_ms",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.draw_update_ms",
+        "bpytop.Draw.buffer"
+      ],
+      "raw": [
+        "bpytop.Box.draw_update_ms",
+        "bpytop.Draw.buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.draw_update_ms",
+        "bpytop.Draw.clear"
+      ],
+      "raw": [
+        "bpytop.Box.draw_update_ms",
+        "bpytop.Draw.clear"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.draw_update_ms",
+        "bpytop.Draw.out"
+      ],
+      "raw": [
+        "bpytop.Box.draw_update_ms",
+        "bpytop.Draw.out"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.draw_update_ms",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.Box.draw_update_ms",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.empty_bg",
+        "bpytop.Banner.draw"
+      ],
+      "raw": [
+        "bpytop.Box.empty_bg",
+        "bpytop.Banner.draw"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.empty_bg",
+        "bpytop.Mv.down"
+      ],
+      "raw": [
+        "bpytop.Box.empty_bg",
+        "bpytop.Mv.down"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.empty_bg",
+        "bpytop.Mv.left"
+      ],
+      "raw": [
+        "bpytop.Box.empty_bg",
+        "bpytop.Mv.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Box.empty_bg",
+        "bpytop.Mv.right"
+      ],
+      "raw": [
+        "bpytop.Box.empty_bg",
+        "bpytop.Mv.right"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Collector",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Collector._runner",
+        "append"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Collector._runner",
+        "bpytop.Box.draw_clock"
+      ],
+      "raw": [
+        "bpytop.Collector._runner",
+        "bpytop.Box.draw_clock"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Collector._runner",
+        "bpytop.Draw.out"
+      ],
+      "raw": [
+        "bpytop.Collector._runner",
+        "bpytop.Draw.out"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Collector._runner",
+        "bpytop.TimeIt.start"
+      ],
+      "raw": [
+        "bpytop.Collector._runner",
+        "bpytop.TimeIt.start"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Collector._runner",
+        "bpytop.TimeIt.stop"
+      ],
+      "raw": [
+        "bpytop.Collector._runner",
+        "bpytop.TimeIt.stop"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Collector._runner",
+        "bpytop.clean_quit"
+      ],
+      "raw": [
+        "bpytop.Collector._runner",
+        "bpytop.clean_quit"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Collector._runner",
+        "pop"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Collector.collect",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Collector.collect",
+        "remove"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color",
+        "<builtin>.staticmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.__call__",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.__call__",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.__init__",
+        "<builtin>.ValueError"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.__init__",
+        "<builtin>.all"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.__init__",
+        "<builtin>.hex"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.__init__",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.__init__",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.__init__",
+        "<builtin>.map"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.__init__",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.__init__",
+        "<builtin>.tuple"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.__init__",
+        "<str>.split"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.__init__",
+        "<str>.startswith"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Color.__init__",
+        "bpytop.Color.truecolor_to_256"
+      ],
+      "raw": [
+        "bpytop.Color.__init__",
+        "bpytop.Color.truecolor_to_256"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.__repr__",
+        "<builtin>.repr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.bg",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Color.bg",
+        "bpytop.Color.escape_color"
+      ],
+      "raw": [
+        "bpytop.Color.bg",
+        "bpytop.Color.escape_color"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.escape_color",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.escape_color",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Color.escape_color",
+        "bpytop.Color.truecolor_to_256"
+      ],
+      "raw": [
+        "bpytop.Color.escape_color",
+        "bpytop.Color.truecolor_to_256"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.fg",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Color.fg",
+        "bpytop.Color.escape_color"
+      ],
+      "raw": [
+        "bpytop.Color.fg",
+        "bpytop.Color.escape_color"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Color.truecolor_to_256",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Colors",
+        "bpytop.Color.__init__"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Config",
+        "<builtin>.enumerate"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Config",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Config",
+        "<builtin>.hasattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Config.__init__",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Config.__init__",
+        "<builtin>.setattr"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Config.__init__",
+        "bpytop.Config.load_config"
+      ],
+      "raw": [
+        "bpytop.Config.__init__",
+        "bpytop.Config.load_config"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Config.load_config",
+        "<builtin>.bool"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Config.load_config",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Config.load_config",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Config.load_config",
+        "<builtin>.open"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Config.load_config",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Config.load_config",
+        "<builtin>.type"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Config.load_config",
+        "bpytop.strtobool"
+      ],
+      "raw": [
+        "bpytop.Config.load_config",
+        "bpytop.strtobool"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Config.save_config",
+        "<builtin>.open"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Config.save_config",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuBox",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuBox._calc_size",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuBox._draw_bg",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox._draw_bg",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.CpuBox._draw_bg",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox._draw_bg",
+        "bpytop.create_box"
+      ],
+      "raw": [
+        "bpytop.CpuBox._draw_bg",
+        "bpytop.create_box"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "<builtin>.float"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "<builtin>.hasattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "<builtin>.max"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.CpuBox.battery_activity"
+      ],
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.CpuBox.battery_activity"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Draw.buffer"
+      ],
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Draw.buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Draw.clear"
+      ],
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Draw.clear"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Fx.trans"
+      ],
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Fx.trans"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Graph.__init__"
+      ],
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Graph.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Meter.__init__"
+      ],
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Meter.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Mv.left"
+      ],
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Mv.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Mv.right"
+      ],
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Mv.right"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.min_max"
+      ],
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.min_max"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.temperature"
+      ],
+      "raw": [
+        "bpytop.CpuBox._draw_fg",
+        "bpytop.temperature"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuBox.battery_activity",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuBox.battery_activity",
+        "<builtin>.hasattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuBox.battery_activity",
+        "<builtin>.sorted"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuBox.battery_activity",
+        "bpytop.readfile"
+      ],
+      "raw": [
+        "bpytop.CpuBox.battery_activity",
+        "bpytop.readfile"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect",
+        "<builtin>.enumerate"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect",
+        "<builtin>.hasattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect",
+        "<builtin>.setattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuCollector._collect",
+        "bpytop.CpuCollector._collect_temps"
+      ],
+      "raw": [
+        "bpytop.CpuCollector._collect",
+        "bpytop.CpuCollector._collect_temps"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect_temps",
+        "<builtin>.enumerate"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect_temps",
+        "<builtin>.float"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect_temps",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect_temps",
+        "<builtin>.hasattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect_temps",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect_temps",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect_temps",
+        "<builtin>.max"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect_temps",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect_temps",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect_temps",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector._collect_temps",
+        "<builtin>.sum"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuCollector._collect_temps",
+        "bpytop.CpuBox._calc_size"
+      ],
+      "raw": [
+        "bpytop.CpuCollector._collect_temps",
+        "bpytop.CpuBox._calc_size"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.CpuCollector._draw",
+        "bpytop.CpuBox._draw_fg"
+      ],
+      "raw": [
+        "bpytop.CpuCollector._draw",
+        "bpytop.CpuBox._draw_fg"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector.get_sensors",
+        "<builtin>.bool"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.CpuCollector.get_sensors",
+        "<builtin>.hasattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Draw",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Draw.buffer",
+        "<str>.endswith"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Draw.buffer",
+        "<str>.lstrip"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Draw.buffer",
+        "<str>.rstrip"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Draw.buffer",
+        "<str>.startswith"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Draw.buffer",
+        "bpytop.Draw.out"
+      ],
+      "raw": [
+        "bpytop.Draw.buffer",
+        "bpytop.Draw.out"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Draw.now",
+        "<builtin>.print"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Draw.out",
+        "<builtin>.sorted"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Draw.out",
+        "bpytop.Draw.clear"
+      ],
+      "raw": [
+        "bpytop.Draw.out",
+        "bpytop.Draw.clear"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Draw.out",
+        "bpytop.Draw.now"
+      ],
+      "raw": [
+        "bpytop.Draw.out",
+        "bpytop.Draw.now"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Draw.saved_buffer",
+        "<builtin>.sorted"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Fx",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Fx",
+        "<builtin>.staticmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Fx.trans",
+        "<str>.replace"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph.__call__",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph.__call__",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Graph.__call__",
+        "bpytop.Graph._create"
+      ],
+      "raw": [
+        "bpytop.Graph.__call__",
+        "bpytop.Graph._create"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Graph.__call__",
+        "bpytop.min_max"
+      ],
+      "raw": [
+        "bpytop.Graph.__call__",
+        "bpytop.min_max"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph.__init__",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph.__init__",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph.__init__",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph.__init__",
+        "<builtin>.min"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph.__init__",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Graph.__init__",
+        "bpytop.Graph._create"
+      ],
+      "raw": [
+        "bpytop.Graph.__init__",
+        "bpytop.Graph._create"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Graph.__init__",
+        "bpytop.min_max"
+      ],
+      "raw": [
+        "bpytop.Graph.__init__",
+        "bpytop.min_max"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph.__init__",
+        "insert"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph.__init__",
+        "reverse"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph.__repr__",
+        "<builtin>.repr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph._create",
+        "<builtin>.bool"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph._create",
+        "<builtin>.float"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph._create",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph._create",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Graph._create",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Graph._create",
+        "bpytop.Mv.down"
+      ],
+      "raw": [
+        "bpytop.Graph._create",
+        "bpytop.Mv.down"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Graph._create",
+        "bpytop.Mv.left"
+      ],
+      "raw": [
+        "bpytop.Graph._create",
+        "bpytop.Mv.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Graph.add",
+        "bpytop.Graph.__call__"
+      ],
+      "raw": [
+        "bpytop.Graph.add",
+        "bpytop.Graph.__call__"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Init",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Init",
+        "<builtin>.staticmethod"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.done",
+        "bpytop.Draw.clear"
+      ],
+      "raw": [
+        "bpytop.Init.done",
+        "bpytop.Draw.clear"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.done",
+        "bpytop.Draw.now"
+      ],
+      "raw": [
+        "bpytop.Init.done",
+        "bpytop.Draw.now"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.done",
+        "bpytop.Init.draw_bg"
+      ],
+      "raw": [
+        "bpytop.Init.done",
+        "bpytop.Init.draw_bg"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Init.draw_bg",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.draw_bg",
+        "bpytop.Draw.buffer"
+      ],
+      "raw": [
+        "bpytop.Init.draw_bg",
+        "bpytop.Draw.buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.draw_bg",
+        "bpytop.Draw.out"
+      ],
+      "raw": [
+        "bpytop.Init.draw_bg",
+        "bpytop.Draw.out"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.draw_bg",
+        "bpytop.Graph.__init__"
+      ],
+      "raw": [
+        "bpytop.Init.draw_bg",
+        "bpytop.Graph.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.draw_bg",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.Init.draw_bg",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.fail",
+        "bpytop.Draw.buffer"
+      ],
+      "raw": [
+        "bpytop.Init.fail",
+        "bpytop.Draw.buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.fail",
+        "bpytop.clean_quit"
+      ],
+      "raw": [
+        "bpytop.Init.fail",
+        "bpytop.clean_quit"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Init.start",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Init.start",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Init.start",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.start",
+        "bpytop.Banner.draw"
+      ],
+      "raw": [
+        "bpytop.Init.start",
+        "bpytop.Banner.draw"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.start",
+        "bpytop.Color.fg"
+      ],
+      "raw": [
+        "bpytop.Init.start",
+        "bpytop.Color.fg"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.start",
+        "bpytop.Draw.buffer"
+      ],
+      "raw": [
+        "bpytop.Init.start",
+        "bpytop.Draw.buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.start",
+        "bpytop.Draw.out"
+      ],
+      "raw": [
+        "bpytop.Init.start",
+        "bpytop.Draw.out"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.start",
+        "bpytop.Fx.trans"
+      ],
+      "raw": [
+        "bpytop.Init.start",
+        "bpytop.Fx.trans"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.start",
+        "bpytop.Graph.__init__"
+      ],
+      "raw": [
+        "bpytop.Init.start",
+        "bpytop.Graph.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.start",
+        "bpytop.Mv.down"
+      ],
+      "raw": [
+        "bpytop.Init.start",
+        "bpytop.Mv.down"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.start",
+        "bpytop.Mv.left"
+      ],
+      "raw": [
+        "bpytop.Init.start",
+        "bpytop.Mv.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.start",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.Init.start",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.success",
+        "bpytop.Draw.buffer"
+      ],
+      "raw": [
+        "bpytop.Init.success",
+        "bpytop.Draw.buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.success",
+        "bpytop.Init.draw_bg"
+      ],
+      "raw": [
+        "bpytop.Init.success",
+        "bpytop.Init.draw_bg"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Init.success",
+        "bpytop.Mv.right"
+      ],
+      "raw": [
+        "bpytop.Init.success",
+        "bpytop.Mv.right"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Key",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Key._get_key",
+        "bpytop.Raw.__init__"
+      ],
+      "raw": [
+        "bpytop.Key._get_key",
+        "bpytop.Raw.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Key._get_key",
+        "bpytop.clean_quit"
+      ],
+      "raw": [
+        "bpytop.Key._get_key",
+        "bpytop.clean_quit"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Key.get",
+        "pop"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Key.has_key",
+        "<builtin>.bool"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Key.input_wait",
+        "bpytop.Draw.now"
+      ],
+      "raw": [
+        "bpytop.Key.input_wait",
+        "bpytop.Draw.now"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Key.last",
+        "pop"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemBox",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemBox._calc_size",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemBox._draw_bg",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.MemBox._draw_bg",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.MemBox._draw_bg",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.MemBox._draw_bg",
+        "bpytop.create_box"
+      ],
+      "raw": [
+        "bpytop.MemBox._draw_bg",
+        "bpytop.create_box"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "<builtin>.enumerate"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "<builtin>.max"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "<map>.get"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Draw.buffer"
+      ],
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Draw.buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Fx.trans"
+      ],
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Fx.trans"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Graph.__init__"
+      ],
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Graph.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.MemBox._calc_size"
+      ],
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.MemBox._calc_size"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.MemBox._draw_bg"
+      ],
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.MemBox._draw_bg"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Meter.__init__"
+      ],
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Meter.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Mv.left"
+      ],
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Mv.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Mv.up"
+      ],
+      "raw": [
+        "bpytop.MemBox._draw_fg",
+        "bpytop.Mv.up"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemCollector",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemCollector._collect",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemCollector._collect",
+        "<builtin>.hasattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemCollector._collect",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemCollector._collect",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemCollector._collect",
+        "<builtin>.open"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemCollector._collect",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemCollector._collect",
+        "<builtin>.tuple"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.MemCollector._collect",
+        "<map>.update"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.MemCollector._collect",
+        "bpytop.floating_humanizer"
+      ],
+      "raw": [
+        "bpytop.MemCollector._collect",
+        "bpytop.floating_humanizer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.MemCollector._draw",
+        "bpytop.MemBox._draw_fg"
+      ],
+      "raw": [
+        "bpytop.MemCollector._draw",
+        "bpytop.MemBox._draw_fg"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu",
+        "bpytop.Color.fg"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu",
+        "bpytop.Fx.trans"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu",
+        "bpytop.Mv.down"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu",
+        "bpytop.Mv.left"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.help",
+        "<builtin>.enumerate"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.help",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.help",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Banner.draw"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Banner.draw"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Collector.collect"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Collector.collect"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Draw.now"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Draw.now"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Draw.saved_buffer"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Draw.saved_buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Fx.uncolor"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Fx.uncolor"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Key.get"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Key.get"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Key.get_mouse"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Key.get_mouse"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Key.input_wait"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Key.input_wait"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Mv.down"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Mv.down"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Mv.left"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Mv.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Mv.right"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Mv.right"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Timer.left"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Timer.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Timer.not_zero"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Timer.not_zero"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.Timer.stamp"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.Timer.stamp"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.clean_quit"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.clean_quit"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.help",
+        "bpytop.create_box"
+      ],
+      "raw": [
+        "bpytop.Menu.help",
+        "bpytop.create_box"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.main",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.main",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Banner.draw"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Banner.draw"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Collector.collect"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Collector.collect"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Draw.now"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Draw.now"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Draw.saved_buffer"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Draw.saved_buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Fx.uncolor"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Fx.uncolor"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Key.get"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Key.get"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Key.get_mouse"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Key.get_mouse"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Key.input_wait"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Key.input_wait"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Key.mouse_moved"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Key.mouse_moved"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Menu.help"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Menu.help"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Menu.options"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Menu.options"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Mv.down"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Mv.down"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Mv.left"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Mv.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Mv.right"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Mv.right"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Timer.left"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Timer.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Timer.not_zero"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Timer.not_zero"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.Timer.stamp"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.Timer.stamp"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.main",
+        "bpytop.clean_quit"
+      ],
+      "raw": [
+        "bpytop.Menu.main",
+        "bpytop.clean_quit"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.enumerate"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.map"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.max"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.min"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.setattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<builtin>.type"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<str>.isdigit"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Menu.options",
+        "<str>.split"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Banner.draw"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Banner.draw"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Box.draw_update_ms"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Box.draw_update_ms"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Collector.collect"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Collector.collect"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.CpuCollector.get_sensors"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.CpuCollector.get_sensors"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Draw.clear"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Draw.clear"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Draw.now"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Draw.now"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Draw.saved_buffer"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Draw.saved_buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Fx.uncolor"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Fx.uncolor"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Key.get"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Key.get"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Key.get_mouse"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Key.get_mouse"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Key.input_wait"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Key.input_wait"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Mv.down"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Mv.down"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Mv.left"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Mv.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Mv.right"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Mv.right"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.ProcCollector.sorting"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.ProcCollector.sorting"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Term.refresh"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Term.refresh"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Theme.refresh"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Theme.refresh"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Timer.finish"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Timer.finish"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Timer.left"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Timer.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Timer.not_zero"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Timer.not_zero"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.Timer.stamp"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.Timer.stamp"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.clean_quit"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.clean_quit"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Menu.options",
+        "bpytop.create_box"
+      ],
+      "raw": [
+        "bpytop.Menu.options",
+        "bpytop.create_box"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Meter.__call__",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Meter.__call__",
+        "bpytop.Meter._create"
+      ],
+      "raw": [
+        "bpytop.Meter.__call__",
+        "bpytop.Meter._create"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Meter.__init__",
+        "bpytop.Meter._create"
+      ],
+      "raw": [
+        "bpytop.Meter.__init__",
+        "bpytop.Meter._create"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Meter.__repr__",
+        "<builtin>.repr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Meter._create",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Meter._create",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Mv",
+        "<builtin>.staticmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetBox",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetBox._calc_size",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.NetBox._draw_bg",
+        "bpytop.create_box"
+      ],
+      "raw": [
+        "bpytop.NetBox._draw_bg",
+        "bpytop.create_box"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetBox._draw_fg",
+        "<builtin>.bool"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetBox._draw_fg",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetBox._draw_fg",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetBox._draw_fg",
+        "<map>.get"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.NetBox._draw_fg",
+        "bpytop.Draw.buffer"
+      ],
+      "raw": [
+        "bpytop.NetBox._draw_fg",
+        "bpytop.Draw.buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.NetBox._draw_fg",
+        "bpytop.Graph.__init__"
+      ],
+      "raw": [
+        "bpytop.NetBox._draw_fg",
+        "bpytop.Graph.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.NetBox._draw_fg",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.NetBox._draw_fg",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.NetBox._draw_fg",
+        "bpytop.NetBox._draw_bg"
+      ],
+      "raw": [
+        "bpytop.NetBox._draw_fg",
+        "bpytop.NetBox._draw_bg"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetCollector",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetCollector._collect",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetCollector._collect",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetCollector._collect",
+        "<builtin>.max"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetCollector._collect",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetCollector._collect",
+        "<builtin>.sorted"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.NetCollector._collect",
+        "bpytop.NetCollector._get_nics"
+      ],
+      "raw": [
+        "bpytop.NetCollector._collect",
+        "bpytop.NetCollector._get_nics"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.NetCollector._collect",
+        "bpytop.floating_humanizer"
+      ],
+      "raw": [
+        "bpytop.NetCollector._collect",
+        "bpytop.floating_humanizer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.NetCollector._collect",
+        "bpytop.units_to_bytes"
+      ],
+      "raw": [
+        "bpytop.NetCollector._collect",
+        "bpytop.units_to_bytes"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetCollector._collect",
+        "index"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.NetCollector._draw",
+        "bpytop.NetBox._draw_fg"
+      ],
+      "raw": [
+        "bpytop.NetCollector._draw",
+        "bpytop.NetBox._draw_fg"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetCollector._get_nics",
+        "<builtin>.sorted"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetCollector._get_nics",
+        "append"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetCollector._get_nics",
+        "index"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.NetCollector.switch",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.NetCollector.switch",
+        "bpytop.Collector.collect"
+      ],
+      "raw": [
+        "bpytop.NetCollector.switch",
+        "bpytop.Collector.collect"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox._calc_size",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.ProcBox._draw_bg",
+        "bpytop.create_box"
+      ],
+      "raw": [
+        "bpytop.ProcBox._draw_bg",
+        "bpytop.create_box"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "<builtin>.enumerate"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "<map>.get"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "<str>.replace"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "<str>.split"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.ProcBox._draw_fg",
+        "bpytop.Draw.buffer"
+      ],
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "bpytop.Draw.buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.ProcBox._draw_fg",
+        "bpytop.Graph.__init__"
+      ],
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "bpytop.Graph.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.ProcBox._draw_fg",
+        "bpytop.Mv.left"
+      ],
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "bpytop.Mv.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.ProcBox._draw_fg",
+        "bpytop.Mv.right"
+      ],
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "bpytop.Mv.right"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.ProcBox._draw_fg",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.ProcBox._draw_fg",
+        "bpytop.floating_humanizer"
+      ],
+      "raw": [
+        "bpytop.ProcBox._draw_fg",
+        "bpytop.floating_humanizer"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox.selector",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.ProcBox.selector",
+        "bpytop.Collector.collect"
+      ],
+      "raw": [
+        "bpytop.ProcBox.selector",
+        "bpytop.Collector.collect"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcBox.selector",
+        "insert"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector",
+        "<builtin>.compile"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._collect",
+        "<builtin>.hasattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._collect",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._collect",
+        "<builtin>.sorted"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._collect",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._collect",
+        "<map>.get"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._collect",
+        "<str>.lower"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._collect",
+        "<str>.split"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.ProcCollector._collect",
+        "bpytop.ProcCollector._tree"
+      ],
+      "raw": [
+        "bpytop.ProcCollector._collect",
+        "bpytop.ProcCollector._tree"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.ProcCollector._draw",
+        "bpytop.ProcBox._draw_fg"
+      ],
+      "raw": [
+        "bpytop.ProcCollector._draw",
+        "bpytop.ProcBox._draw_fg"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._tree",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._tree",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._tree",
+        "<builtin>.min"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._tree",
+        "<builtin>.sorted"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.ProcCollector._tree",
+        "bpytop.ProcCollector._tree.create_tree"
+      ],
+      "raw": [
+        "bpytop.ProcCollector._tree",
+        "bpytop.ProcCollector._tree.create_tree"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._tree.create_tree",
+        "<builtin>.hasattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._tree.create_tree",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._tree.create_tree",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector._tree.create_tree",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.ProcCollector._tree.create_tree",
+        "bpytop.ProcCollector._tree.create_tree"
+      ],
+      "raw": [
+        "bpytop.ProcCollector._tree.create_tree",
+        "bpytop.ProcCollector._tree.create_tree"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.ProcCollector.sorting",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.ProcCollector.sorting",
+        "bpytop.Collector.collect"
+      ],
+      "raw": [
+        "bpytop.ProcCollector.sorting",
+        "bpytop.Collector.collect"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Symbol",
+        "bpytop.Color.fg"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Term",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Term",
+        "<builtin>.staticmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Term.refresh",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Term.refresh",
+        "<builtin>.min"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Term.refresh",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Term.refresh",
+        "bpytop.Box.calc_sizes"
+      ],
+      "raw": [
+        "bpytop.Term.refresh",
+        "bpytop.Box.calc_sizes"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Term.refresh",
+        "bpytop.Box.draw_bg"
+      ],
+      "raw": [
+        "bpytop.Term.refresh",
+        "bpytop.Box.draw_bg"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Term.refresh",
+        "bpytop.Draw.now"
+      ],
+      "raw": [
+        "bpytop.Term.refresh",
+        "bpytop.Draw.now"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Term.refresh",
+        "bpytop.Key.has_key"
+      ],
+      "raw": [
+        "bpytop.Term.refresh",
+        "bpytop.Key.has_key"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Term.refresh",
+        "bpytop.Key.last"
+      ],
+      "raw": [
+        "bpytop.Term.refresh",
+        "bpytop.Key.last"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Term.refresh",
+        "bpytop.Mv.down"
+      ],
+      "raw": [
+        "bpytop.Term.refresh",
+        "bpytop.Mv.down"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Term.refresh",
+        "bpytop.Mv.left"
+      ],
+      "raw": [
+        "bpytop.Term.refresh",
+        "bpytop.Mv.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Term.refresh",
+        "bpytop.Mv.right"
+      ],
+      "raw": [
+        "bpytop.Term.refresh",
+        "bpytop.Mv.right"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Term.refresh",
+        "bpytop.Timer.finish"
+      ],
+      "raw": [
+        "bpytop.Term.refresh",
+        "bpytop.Timer.finish"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Term.refresh",
+        "bpytop.clean_quit"
+      ],
+      "raw": [
+        "bpytop.Term.refresh",
+        "bpytop.clean_quit"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Term.refresh",
+        "bpytop.create_box"
+      ],
+      "raw": [
+        "bpytop.Term.refresh",
+        "bpytop.create_box"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Theme",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Theme",
+        "<builtin>.staticmethod"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Theme.__call__",
+        "bpytop.Theme._load_theme"
+      ],
+      "raw": [
+        "bpytop.Theme.__call__",
+        "bpytop.Theme._load_theme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Theme.__init__",
+        "bpytop.Theme._load_theme"
+      ],
+      "raw": [
+        "bpytop.Theme.__init__",
+        "bpytop.Theme._load_theme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Theme.__init__",
+        "bpytop.Theme.refresh"
+      ],
+      "raw": [
+        "bpytop.Theme.__init__",
+        "bpytop.Theme.refresh"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Theme._load_file",
+        "<builtin>.open"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Theme._load_file",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Theme._load_theme",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Theme._load_theme",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Theme._load_theme",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Theme._load_theme",
+        "<builtin>.setattr"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Theme._load_theme",
+        "bpytop.Color.__init__"
+      ],
+      "raw": [
+        "bpytop.Theme._load_theme",
+        "bpytop.Color.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Theme._load_theme",
+        "bpytop.Color.fg"
+      ],
+      "raw": [
+        "bpytop.Theme._load_theme",
+        "bpytop.Color.fg"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Theme._load_theme",
+        "bpytop.Draw.now"
+      ],
+      "raw": [
+        "bpytop.Theme._load_theme",
+        "bpytop.Draw.now"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Theme._load_theme",
+        "bpytop.Theme._load_file"
+      ],
+      "raw": [
+        "bpytop.Theme._load_theme",
+        "bpytop.Theme._load_file"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.Theme.refresh",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.TimeIt",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.Timer",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Timer.finish",
+        "bpytop.Key.break_wait"
+      ],
+      "raw": [
+        "bpytop.Timer.finish",
+        "bpytop.Key.break_wait"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.Timer.left",
+        "bpytop.Timer.stamp"
+      ],
+      "raw": [
+        "bpytop.Timer.left",
+        "bpytop.Timer.stamp"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "bpytop.UpdateChecker",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.clean_quit",
+        "<builtin>.SystemExit"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.clean_quit",
+        "<builtin>.print"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.clean_quit",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.clean_quit",
+        "bpytop.Collector.stop"
+      ],
+      "raw": [
+        "bpytop.clean_quit",
+        "bpytop.Collector.stop"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.clean_quit",
+        "bpytop.Draw.now"
+      ],
+      "raw": [
+        "bpytop.clean_quit",
+        "bpytop.Draw.now"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.clean_quit",
+        "bpytop.Key.stop"
+      ],
+      "raw": [
+        "bpytop.clean_quit",
+        "bpytop.Key.stop"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.clean_quit",
+        "bpytop.Term.echo"
+      ],
+      "raw": [
+        "bpytop.clean_quit",
+        "bpytop.Term.echo"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.clean_quit",
+        "bpytop.Term.title"
+      ],
+      "raw": [
+        "bpytop.clean_quit",
+        "bpytop.Term.title"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.create_box",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.create_box",
+        "bpytop.Mv.right"
+      ],
+      "raw": [
+        "bpytop.create_box",
+        "bpytop.Mv.right"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.create_box",
+        "bpytop.Mv.to"
+      ],
+      "raw": [
+        "bpytop.create_box",
+        "bpytop.Mv.to"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.floating_humanizer",
+        "<builtin>.float"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.floating_humanizer",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.floating_humanizer",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.floating_humanizer",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.floating_humanizer",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.get_cpu_core_mapping",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.get_cpu_core_mapping",
+        "<builtin>.open"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.get_cpu_core_mapping",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.get_cpu_core_mapping",
+        "extend"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.get_cpu_name",
+        "<str>.endswith"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.get_cpu_name",
+        "<str>.index"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.get_cpu_name",
+        "<str>.isdigit"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.get_cpu_name",
+        "<str>.replace"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.get_cpu_name",
+        "<str>.split"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.main",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Box.calc_sizes"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Box.calc_sizes"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Box.draw_bg"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Box.draw_bg"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Collector.collect"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Collector.collect"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Collector.start"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Collector.start"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.CpuCollector.get_sensors"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.CpuCollector.get_sensors"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Draw.buffer"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Draw.buffer"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Draw.now"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Draw.now"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Draw.out"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Draw.out"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Fx.trans"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Fx.trans"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Init.done"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Init.done"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Init.fail"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Init.fail"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Init.start"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Init.start"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Key.start"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Key.start"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Term.echo"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Term.echo"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Term.refresh"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Term.refresh"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Term.title"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Term.title"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.Theme.__init__"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.Theme.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.TimeIt.start"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.TimeIt.start"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.TimeIt.stop"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.TimeIt.stop"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.UpdateChecker.run"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.UpdateChecker.run"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.clean_quit"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.clean_quit"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main",
+        "bpytop.main.run"
+      ],
+      "raw": [
+        "bpytop.main",
+        "bpytop.main.run"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main.run",
+        "bpytop.Collector.collect"
+      ],
+      "raw": [
+        "bpytop.main.run",
+        "bpytop.Collector.collect"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main.run",
+        "bpytop.Key.input_wait"
+      ],
+      "raw": [
+        "bpytop.main.run",
+        "bpytop.Key.input_wait"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main.run",
+        "bpytop.Term.refresh"
+      ],
+      "raw": [
+        "bpytop.main.run",
+        "bpytop.Term.refresh"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main.run",
+        "bpytop.Timer.left"
+      ],
+      "raw": [
+        "bpytop.main.run",
+        "bpytop.Timer.left"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main.run",
+        "bpytop.Timer.not_zero"
+      ],
+      "raw": [
+        "bpytop.main.run",
+        "bpytop.Timer.not_zero"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main.run",
+        "bpytop.Timer.stamp"
+      ],
+      "raw": [
+        "bpytop.main.run",
+        "bpytop.Timer.stamp"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.main.run",
+        "bpytop.process_keys"
+      ],
+      "raw": [
+        "bpytop.main.run",
+        "bpytop.process_keys"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.min_max",
+        "<builtin>.max"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.min_max",
+        "<builtin>.min"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.now_awake",
+        "bpytop.Box.calc_sizes"
+      ],
+      "raw": [
+        "bpytop.now_awake",
+        "bpytop.Box.calc_sizes"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.now_awake",
+        "bpytop.Box.draw_bg"
+      ],
+      "raw": [
+        "bpytop.now_awake",
+        "bpytop.Box.draw_bg"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.now_awake",
+        "bpytop.Collector.start"
+      ],
+      "raw": [
+        "bpytop.now_awake",
+        "bpytop.Collector.start"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.now_awake",
+        "bpytop.Draw.now"
+      ],
+      "raw": [
+        "bpytop.now_awake",
+        "bpytop.Draw.now"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.now_awake",
+        "bpytop.Key.start"
+      ],
+      "raw": [
+        "bpytop.now_awake",
+        "bpytop.Key.start"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.now_awake",
+        "bpytop.Term.echo"
+      ],
+      "raw": [
+        "bpytop.now_awake",
+        "bpytop.Term.echo"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.now_awake",
+        "bpytop.Term.refresh"
+      ],
+      "raw": [
+        "bpytop.now_awake",
+        "bpytop.Term.refresh"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.now_awake",
+        "bpytop.Term.title"
+      ],
+      "raw": [
+        "bpytop.now_awake",
+        "bpytop.Term.title"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.now_sleeping",
+        "bpytop.Collector.stop"
+      ],
+      "raw": [
+        "bpytop.now_sleeping",
+        "bpytop.Collector.stop"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.now_sleeping",
+        "bpytop.Draw.now"
+      ],
+      "raw": [
+        "bpytop.now_sleeping",
+        "bpytop.Draw.now"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.now_sleeping",
+        "bpytop.Key.stop"
+      ],
+      "raw": [
+        "bpytop.now_sleeping",
+        "bpytop.Key.stop"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.now_sleeping",
+        "bpytop.Term.echo"
+      ],
+      "raw": [
+        "bpytop.now_sleeping",
+        "bpytop.Term.echo"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.now_sleeping",
+        "bpytop.Term.title"
+      ],
+      "raw": [
+        "bpytop.now_sleeping",
+        "bpytop.Term.title"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.process_keys",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.process_keys",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.Box.draw_update_ms"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.Box.draw_update_ms"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.Collector.collect"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.Collector.collect"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.Draw.clear"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.Draw.clear"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.Key.get"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.Key.get"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.Key.get_mouse"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.Key.get_mouse"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.Key.has_key"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.Key.has_key"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.Menu.help"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.Menu.help"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.Menu.main"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.Menu.main"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.Menu.options"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.Menu.options"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.NetCollector.switch"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.NetCollector.switch"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.ProcBox.selector"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.ProcBox.selector"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.ProcCollector.sorting"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.ProcCollector.sorting"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.Term.refresh"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.Term.refresh"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.process_keys",
+        "bpytop.clean_quit"
+      ],
+      "raw": [
+        "bpytop.process_keys",
+        "bpytop.clean_quit"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "bpytop.quit_sigint",
+        "bpytop.clean_quit"
+      ],
+      "raw": [
+        "bpytop.quit_sigint",
+        "bpytop.clean_quit"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.readfile",
+        "<builtin>.open"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.strtobool",
+        "<builtin>.ValueError"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.strtobool",
+        "<builtin>.type"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.temperature",
+        "<builtin>.round"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.units_to_bytes",
+        "<builtin>.float"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.units_to_bytes",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "bpytop.units_to_bytes",
+        "<builtin>.round"
+      ]
+    }
+  ],
+  "fn": [
+    [
+      "bpytop.Box.draw_clock",
+      "bpytop.Color.__call__"
+    ],
+    [
+      "bpytop.Box.draw_clock",
+      "bpytop.Color.__str__"
+    ],
+    [
+      "bpytop.Box.draw_update_ms",
+      "bpytop.Color.__call__"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.CpuCollector._collect"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.CpuCollector._draw"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.MemCollector._collect"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.MemCollector._draw"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.NetCollector._collect"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.NetCollector._draw"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.ProcCollector._collect"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.ProcCollector._draw"
+    ],
+    [
+      "bpytop.Config.__init__",
+      "bpytop.Config.__setattr__"
+    ],
+    [
+      "bpytop.CpuBox._draw_bg",
+      "bpytop.Color.__init__"
+    ],
+    [
+      "bpytop.Draw.now",
+      "bpytop.Color.__str__"
+    ],
+    [
+      "bpytop.Graph._create",
+      "bpytop.Color.__str__"
+    ],
+    [
+      "bpytop.Key._get_key",
+      "bpytop.Nonblocking.__init__"
+    ],
+    [
+      "bpytop.Key._get_key",
+      "bpytop.Raw.__enter__"
+    ],
+    [
+      "bpytop.Key._get_key",
+      "bpytop.Raw.__exit__"
+    ],
+    [
+      "bpytop.MemBox._draw_bg",
+      "bpytop.Color.__init__"
+    ],
+    [
+      "bpytop.Meter._create",
+      "bpytop.Color.__call__"
+    ],
+    [
+      "bpytop.Meter._create",
+      "bpytop.Color.__init__"
+    ],
+    [
+      "bpytop.ProcCollector._collect",
+      "bpytop.floating_humanizer"
+    ],
+    [
+      "bpytop.Theme._load_theme",
+      "bpytop.Color.__iter__"
+    ],
+    [
+      "bpytop.Theme._load_theme",
+      "bpytop.Color.__str__"
+    ],
+    [
+      "bpytop.clean_quit",
+      "bpytop.Config.save_config"
+    ],
+    [
+      "bpytop.create_box",
+      "bpytop.Color.__call__"
+    ],
+    [
+      "bpytop.create_box",
+      "bpytop.Color.__str__"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Init.success"
+    ]
+  ],
+  "fp": [],
+  "predictions": [
+    [
+      "bpytop",
+      "bpytop.Config.__init__"
+    ],
+    [
+      "bpytop",
+      "bpytop.get_cpu_core_mapping"
+    ],
+    [
+      "bpytop",
+      "bpytop.get_cpu_name"
+    ],
+    [
+      "bpytop",
+      "bpytop.main"
+    ],
+    [
+      "bpytop.Banner.draw",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Banner.draw",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Box.draw_bg",
+      "bpytop.Box.draw_clock"
+    ],
+    [
+      "bpytop.Box.draw_bg",
+      "bpytop.Box.draw_update_ms"
+    ],
+    [
+      "bpytop.Box.draw_bg",
+      "bpytop.Box.empty_bg"
+    ],
+    [
+      "bpytop.Box.draw_bg",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Box.draw_clock",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Box.draw_clock",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Box.draw_clock",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Box.draw_update_ms",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Box.draw_update_ms",
+      "bpytop.Draw.clear"
+    ],
+    [
+      "bpytop.Box.draw_update_ms",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Box.draw_update_ms",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Box.empty_bg",
+      "bpytop.Banner.draw"
+    ],
+    [
+      "bpytop.Box.empty_bg",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Box.empty_bg",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Box.empty_bg",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.Box.draw_clock"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.TimeIt.start"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.TimeIt.stop"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Color.__init__",
+      "bpytop.Color.truecolor_to_256"
+    ],
+    [
+      "bpytop.Color.bg",
+      "bpytop.Color.escape_color"
+    ],
+    [
+      "bpytop.Color.escape_color",
+      "bpytop.Color.truecolor_to_256"
+    ],
+    [
+      "bpytop.Color.fg",
+      "bpytop.Color.escape_color"
+    ],
+    [
+      "bpytop.Config.__init__",
+      "bpytop.Config.load_config"
+    ],
+    [
+      "bpytop.Config.load_config",
+      "bpytop.strtobool"
+    ],
+    [
+      "bpytop.CpuBox._draw_bg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.CpuBox._draw_bg",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.CpuBox.battery_activity"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Draw.clear"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Fx.trans"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Graph.__init__"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Meter.__init__"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.min_max"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.temperature"
+    ],
+    [
+      "bpytop.CpuBox.battery_activity",
+      "bpytop.readfile"
+    ],
+    [
+      "bpytop.CpuCollector._collect",
+      "bpytop.CpuCollector._collect_temps"
+    ],
+    [
+      "bpytop.CpuCollector._collect_temps",
+      "bpytop.CpuBox._calc_size"
+    ],
+    [
+      "bpytop.CpuCollector._draw",
+      "bpytop.CpuBox._draw_fg"
+    ],
+    [
+      "bpytop.Draw.buffer",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Draw.out",
+      "bpytop.Draw.clear"
+    ],
+    [
+      "bpytop.Draw.out",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Graph.__call__",
+      "bpytop.Graph._create"
+    ],
+    [
+      "bpytop.Graph.__call__",
+      "bpytop.min_max"
+    ],
+    [
+      "bpytop.Graph.__init__",
+      "bpytop.Graph._create"
+    ],
+    [
+      "bpytop.Graph.__init__",
+      "bpytop.min_max"
+    ],
+    [
+      "bpytop.Graph._create",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Graph._create",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Graph.add",
+      "bpytop.Graph.__call__"
+    ],
+    [
+      "bpytop.Init.done",
+      "bpytop.Draw.clear"
+    ],
+    [
+      "bpytop.Init.done",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Init.done",
+      "bpytop.Init.draw_bg"
+    ],
+    [
+      "bpytop.Init.draw_bg",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Init.draw_bg",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Init.draw_bg",
+      "bpytop.Graph.__init__"
+    ],
+    [
+      "bpytop.Init.draw_bg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Init.fail",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Init.fail",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Banner.draw"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Color.fg"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Fx.trans"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Graph.__init__"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Init.success",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Init.success",
+      "bpytop.Init.draw_bg"
+    ],
+    [
+      "bpytop.Init.success",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.Key._get_key",
+      "bpytop.Raw.__init__"
+    ],
+    [
+      "bpytop.Key._get_key",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Key.input_wait",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.MemBox._draw_bg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.MemBox._draw_bg",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Fx.trans"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Graph.__init__"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.MemBox._calc_size"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.MemBox._draw_bg"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Meter.__init__"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Mv.up"
+    ],
+    [
+      "bpytop.MemCollector._collect",
+      "bpytop.floating_humanizer"
+    ],
+    [
+      "bpytop.MemCollector._draw",
+      "bpytop.MemBox._draw_fg"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Banner.draw"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Draw.saved_buffer"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Fx.uncolor"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Key.get"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Key.get_mouse"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Key.input_wait"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Timer.left"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Timer.not_zero"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Timer.stamp"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Banner.draw"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Draw.saved_buffer"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Fx.uncolor"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Key.get"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Key.get_mouse"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Key.input_wait"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Key.mouse_moved"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Menu.help"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Menu.options"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Timer.left"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Timer.not_zero"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Timer.stamp"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Banner.draw"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Box.draw_update_ms"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.CpuCollector.get_sensors"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Draw.clear"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Draw.saved_buffer"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Fx.uncolor"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Key.get"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Key.get_mouse"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Key.input_wait"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.ProcCollector.sorting"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Term.refresh"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Theme.refresh"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Timer.finish"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Timer.left"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Timer.not_zero"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Timer.stamp"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.Meter.__call__",
+      "bpytop.Meter._create"
+    ],
+    [
+      "bpytop.Meter.__init__",
+      "bpytop.Meter._create"
+    ],
+    [
+      "bpytop.NetBox._draw_bg",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.NetBox._draw_fg",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.NetBox._draw_fg",
+      "bpytop.Graph.__init__"
+    ],
+    [
+      "bpytop.NetBox._draw_fg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.NetBox._draw_fg",
+      "bpytop.NetBox._draw_bg"
+    ],
+    [
+      "bpytop.NetCollector._collect",
+      "bpytop.NetCollector._get_nics"
+    ],
+    [
+      "bpytop.NetCollector._collect",
+      "bpytop.floating_humanizer"
+    ],
+    [
+      "bpytop.NetCollector._collect",
+      "bpytop.units_to_bytes"
+    ],
+    [
+      "bpytop.NetCollector._draw",
+      "bpytop.NetBox._draw_fg"
+    ],
+    [
+      "bpytop.NetCollector.switch",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.ProcBox._draw_bg",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.ProcBox._draw_fg",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.ProcBox._draw_fg",
+      "bpytop.Graph.__init__"
+    ],
+    [
+      "bpytop.ProcBox._draw_fg",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.ProcBox._draw_fg",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.ProcBox._draw_fg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.ProcBox._draw_fg",
+      "bpytop.floating_humanizer"
+    ],
+    [
+      "bpytop.ProcBox.selector",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.ProcCollector._collect",
+      "bpytop.ProcCollector._tree"
+    ],
+    [
+      "bpytop.ProcCollector._draw",
+      "bpytop.ProcBox._draw_fg"
+    ],
+    [
+      "bpytop.ProcCollector._tree",
+      "bpytop.ProcCollector._tree.create_tree"
+    ],
+    [
+      "bpytop.ProcCollector._tree.create_tree",
+      "bpytop.ProcCollector._tree.create_tree"
+    ],
+    [
+      "bpytop.ProcCollector.sorting",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Box.calc_sizes"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Box.draw_bg"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Key.has_key"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Key.last"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Timer.finish"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.Theme.__call__",
+      "bpytop.Theme._load_theme"
+    ],
+    [
+      "bpytop.Theme.__init__",
+      "bpytop.Theme._load_theme"
+    ],
+    [
+      "bpytop.Theme.__init__",
+      "bpytop.Theme.refresh"
+    ],
+    [
+      "bpytop.Theme._load_theme",
+      "bpytop.Color.__init__"
+    ],
+    [
+      "bpytop.Theme._load_theme",
+      "bpytop.Color.fg"
+    ],
+    [
+      "bpytop.Theme._load_theme",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Theme._load_theme",
+      "bpytop.Theme._load_file"
+    ],
+    [
+      "bpytop.Timer.finish",
+      "bpytop.Key.break_wait"
+    ],
+    [
+      "bpytop.Timer.left",
+      "bpytop.Timer.stamp"
+    ],
+    [
+      "bpytop.clean_quit",
+      "bpytop.Collector.stop"
+    ],
+    [
+      "bpytop.clean_quit",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.clean_quit",
+      "bpytop.Key.stop"
+    ],
+    [
+      "bpytop.clean_quit",
+      "bpytop.Term.echo"
+    ],
+    [
+      "bpytop.clean_quit",
+      "bpytop.Term.title"
+    ],
+    [
+      "bpytop.create_box",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.create_box",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Box.calc_sizes"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Box.draw_bg"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Collector.start"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.CpuCollector.get_sensors"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Fx.trans"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Init.done"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Init.fail"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Init.start"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Key.start"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Term.echo"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Term.refresh"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Term.title"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Theme.__init__"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.TimeIt.start"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.TimeIt.stop"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.UpdateChecker.run"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.main.run"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.Key.input_wait"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.Term.refresh"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.Timer.left"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.Timer.not_zero"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.Timer.stamp"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.process_keys"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Box.calc_sizes"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Box.draw_bg"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Collector.start"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Key.start"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Term.echo"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Term.refresh"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Term.title"
+    ],
+    [
+      "bpytop.now_sleeping",
+      "bpytop.Collector.stop"
+    ],
+    [
+      "bpytop.now_sleeping",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.now_sleeping",
+      "bpytop.Key.stop"
+    ],
+    [
+      "bpytop.now_sleeping",
+      "bpytop.Term.echo"
+    ],
+    [
+      "bpytop.now_sleeping",
+      "bpytop.Term.title"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Box.draw_update_ms"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Draw.clear"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Key.get"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Key.get_mouse"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Key.has_key"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Menu.help"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Menu.main"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Menu.options"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.NetCollector.switch"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.ProcBox.selector"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.ProcCollector.sorting"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Term.refresh"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.quit_sigint",
+      "bpytop.clean_quit"
+    ]
+  ],
+  "tp": [
+    [
+      "bpytop",
+      "bpytop.Config.__init__"
+    ],
+    [
+      "bpytop",
+      "bpytop.get_cpu_core_mapping"
+    ],
+    [
+      "bpytop",
+      "bpytop.get_cpu_name"
+    ],
+    [
+      "bpytop",
+      "bpytop.main"
+    ],
+    [
+      "bpytop.Banner.draw",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Banner.draw",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Box.draw_bg",
+      "bpytop.Box.draw_clock"
+    ],
+    [
+      "bpytop.Box.draw_bg",
+      "bpytop.Box.draw_update_ms"
+    ],
+    [
+      "bpytop.Box.draw_bg",
+      "bpytop.Box.empty_bg"
+    ],
+    [
+      "bpytop.Box.draw_bg",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Box.draw_clock",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Box.draw_clock",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Box.draw_clock",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Box.draw_update_ms",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Box.draw_update_ms",
+      "bpytop.Draw.clear"
+    ],
+    [
+      "bpytop.Box.draw_update_ms",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Box.draw_update_ms",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Box.empty_bg",
+      "bpytop.Banner.draw"
+    ],
+    [
+      "bpytop.Box.empty_bg",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Box.empty_bg",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Box.empty_bg",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.Box.draw_clock"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.TimeIt.start"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.TimeIt.stop"
+    ],
+    [
+      "bpytop.Collector._runner",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Color.__init__",
+      "bpytop.Color.truecolor_to_256"
+    ],
+    [
+      "bpytop.Color.bg",
+      "bpytop.Color.escape_color"
+    ],
+    [
+      "bpytop.Color.escape_color",
+      "bpytop.Color.truecolor_to_256"
+    ],
+    [
+      "bpytop.Color.fg",
+      "bpytop.Color.escape_color"
+    ],
+    [
+      "bpytop.Config.__init__",
+      "bpytop.Config.load_config"
+    ],
+    [
+      "bpytop.Config.load_config",
+      "bpytop.strtobool"
+    ],
+    [
+      "bpytop.CpuBox._draw_bg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.CpuBox._draw_bg",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.CpuBox.battery_activity"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Draw.clear"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Fx.trans"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Graph.__init__"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Meter.__init__"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.min_max"
+    ],
+    [
+      "bpytop.CpuBox._draw_fg",
+      "bpytop.temperature"
+    ],
+    [
+      "bpytop.CpuBox.battery_activity",
+      "bpytop.readfile"
+    ],
+    [
+      "bpytop.CpuCollector._collect",
+      "bpytop.CpuCollector._collect_temps"
+    ],
+    [
+      "bpytop.CpuCollector._collect_temps",
+      "bpytop.CpuBox._calc_size"
+    ],
+    [
+      "bpytop.CpuCollector._draw",
+      "bpytop.CpuBox._draw_fg"
+    ],
+    [
+      "bpytop.Draw.buffer",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Draw.out",
+      "bpytop.Draw.clear"
+    ],
+    [
+      "bpytop.Draw.out",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Graph.__call__",
+      "bpytop.Graph._create"
+    ],
+    [
+      "bpytop.Graph.__call__",
+      "bpytop.min_max"
+    ],
+    [
+      "bpytop.Graph.__init__",
+      "bpytop.Graph._create"
+    ],
+    [
+      "bpytop.Graph.__init__",
+      "bpytop.min_max"
+    ],
+    [
+      "bpytop.Graph._create",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Graph._create",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Graph.add",
+      "bpytop.Graph.__call__"
+    ],
+    [
+      "bpytop.Init.done",
+      "bpytop.Draw.clear"
+    ],
+    [
+      "bpytop.Init.done",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Init.done",
+      "bpytop.Init.draw_bg"
+    ],
+    [
+      "bpytop.Init.draw_bg",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Init.draw_bg",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Init.draw_bg",
+      "bpytop.Graph.__init__"
+    ],
+    [
+      "bpytop.Init.draw_bg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Init.fail",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Init.fail",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Banner.draw"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Color.fg"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Fx.trans"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Graph.__init__"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Init.start",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Init.success",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.Init.success",
+      "bpytop.Init.draw_bg"
+    ],
+    [
+      "bpytop.Init.success",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.Key._get_key",
+      "bpytop.Raw.__init__"
+    ],
+    [
+      "bpytop.Key._get_key",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Key.input_wait",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.MemBox._draw_bg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.MemBox._draw_bg",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Fx.trans"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Graph.__init__"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.MemBox._calc_size"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.MemBox._draw_bg"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Meter.__init__"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.MemBox._draw_fg",
+      "bpytop.Mv.up"
+    ],
+    [
+      "bpytop.MemCollector._collect",
+      "bpytop.floating_humanizer"
+    ],
+    [
+      "bpytop.MemCollector._draw",
+      "bpytop.MemBox._draw_fg"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Banner.draw"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Draw.saved_buffer"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Fx.uncolor"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Key.get"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Key.get_mouse"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Key.input_wait"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Timer.left"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Timer.not_zero"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.Timer.stamp"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Menu.help",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Banner.draw"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Draw.saved_buffer"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Fx.uncolor"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Key.get"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Key.get_mouse"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Key.input_wait"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Key.mouse_moved"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Menu.help"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Menu.options"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Timer.left"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Timer.not_zero"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.Timer.stamp"
+    ],
+    [
+      "bpytop.Menu.main",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Banner.draw"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Box.draw_update_ms"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.CpuCollector.get_sensors"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Draw.clear"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Draw.saved_buffer"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Fx.uncolor"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Key.get"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Key.get_mouse"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Key.input_wait"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.ProcCollector.sorting"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Term.refresh"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Theme.refresh"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Timer.finish"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Timer.left"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Timer.not_zero"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.Timer.stamp"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Menu.options",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.Meter.__call__",
+      "bpytop.Meter._create"
+    ],
+    [
+      "bpytop.Meter.__init__",
+      "bpytop.Meter._create"
+    ],
+    [
+      "bpytop.NetBox._draw_bg",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.NetBox._draw_fg",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.NetBox._draw_fg",
+      "bpytop.Graph.__init__"
+    ],
+    [
+      "bpytop.NetBox._draw_fg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.NetBox._draw_fg",
+      "bpytop.NetBox._draw_bg"
+    ],
+    [
+      "bpytop.NetCollector._collect",
+      "bpytop.NetCollector._get_nics"
+    ],
+    [
+      "bpytop.NetCollector._collect",
+      "bpytop.floating_humanizer"
+    ],
+    [
+      "bpytop.NetCollector._collect",
+      "bpytop.units_to_bytes"
+    ],
+    [
+      "bpytop.NetCollector._draw",
+      "bpytop.NetBox._draw_fg"
+    ],
+    [
+      "bpytop.NetCollector.switch",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.ProcBox._draw_bg",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.ProcBox._draw_fg",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.ProcBox._draw_fg",
+      "bpytop.Graph.__init__"
+    ],
+    [
+      "bpytop.ProcBox._draw_fg",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.ProcBox._draw_fg",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.ProcBox._draw_fg",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.ProcBox._draw_fg",
+      "bpytop.floating_humanizer"
+    ],
+    [
+      "bpytop.ProcBox.selector",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.ProcCollector._collect",
+      "bpytop.ProcCollector._tree"
+    ],
+    [
+      "bpytop.ProcCollector._draw",
+      "bpytop.ProcBox._draw_fg"
+    ],
+    [
+      "bpytop.ProcCollector._tree",
+      "bpytop.ProcCollector._tree.create_tree"
+    ],
+    [
+      "bpytop.ProcCollector._tree.create_tree",
+      "bpytop.ProcCollector._tree.create_tree"
+    ],
+    [
+      "bpytop.ProcCollector.sorting",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Box.calc_sizes"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Box.draw_bg"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Key.has_key"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Key.last"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Mv.down"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Mv.left"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.Timer.finish"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.Term.refresh",
+      "bpytop.create_box"
+    ],
+    [
+      "bpytop.Theme.__call__",
+      "bpytop.Theme._load_theme"
+    ],
+    [
+      "bpytop.Theme.__init__",
+      "bpytop.Theme._load_theme"
+    ],
+    [
+      "bpytop.Theme.__init__",
+      "bpytop.Theme.refresh"
+    ],
+    [
+      "bpytop.Theme._load_theme",
+      "bpytop.Color.__init__"
+    ],
+    [
+      "bpytop.Theme._load_theme",
+      "bpytop.Color.fg"
+    ],
+    [
+      "bpytop.Theme._load_theme",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.Theme._load_theme",
+      "bpytop.Theme._load_file"
+    ],
+    [
+      "bpytop.Timer.finish",
+      "bpytop.Key.break_wait"
+    ],
+    [
+      "bpytop.Timer.left",
+      "bpytop.Timer.stamp"
+    ],
+    [
+      "bpytop.clean_quit",
+      "bpytop.Collector.stop"
+    ],
+    [
+      "bpytop.clean_quit",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.clean_quit",
+      "bpytop.Key.stop"
+    ],
+    [
+      "bpytop.clean_quit",
+      "bpytop.Term.echo"
+    ],
+    [
+      "bpytop.clean_quit",
+      "bpytop.Term.title"
+    ],
+    [
+      "bpytop.create_box",
+      "bpytop.Mv.right"
+    ],
+    [
+      "bpytop.create_box",
+      "bpytop.Mv.to"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Box.calc_sizes"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Box.draw_bg"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Collector.start"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.CpuCollector.get_sensors"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Draw.buffer"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Draw.out"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Fx.trans"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Init.done"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Init.fail"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Init.start"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Key.start"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Term.echo"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Term.refresh"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Term.title"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.Theme.__init__"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.TimeIt.start"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.TimeIt.stop"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.UpdateChecker.run"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.main",
+      "bpytop.main.run"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.Key.input_wait"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.Term.refresh"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.Timer.left"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.Timer.not_zero"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.Timer.stamp"
+    ],
+    [
+      "bpytop.main.run",
+      "bpytop.process_keys"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Box.calc_sizes"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Box.draw_bg"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Collector.start"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Key.start"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Term.echo"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Term.refresh"
+    ],
+    [
+      "bpytop.now_awake",
+      "bpytop.Term.title"
+    ],
+    [
+      "bpytop.now_sleeping",
+      "bpytop.Collector.stop"
+    ],
+    [
+      "bpytop.now_sleeping",
+      "bpytop.Draw.now"
+    ],
+    [
+      "bpytop.now_sleeping",
+      "bpytop.Key.stop"
+    ],
+    [
+      "bpytop.now_sleeping",
+      "bpytop.Term.echo"
+    ],
+    [
+      "bpytop.now_sleeping",
+      "bpytop.Term.title"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Box.draw_update_ms"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Collector.collect"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Draw.clear"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Key.get"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Key.get_mouse"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Key.has_key"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Menu.help"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Menu.main"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Menu.options"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.NetCollector.switch"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.ProcBox.selector"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.ProcCollector.sorting"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.Term.refresh"
+    ],
+    [
+      "bpytop.process_keys",
+      "bpytop.clean_quit"
+    ],
+    [
+      "bpytop.quit_sigint",
+      "bpytop.clean_quit"
+    ]
+  ]
+}

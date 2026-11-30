@@ -425,7 +425,7 @@ directories additionally contain the exact
 not.
 
 The measured sparse policy uses
-`experiments/configurations/sparse-entry.json`: it assigns all three
+`experiments/rq3/configurations/sparse-entry.json`: it assigns all three
 attributes to each case's declared non-module entry functions. This rule
 selects 218 of 833 loaded function instances and is fixed independently of the
 candidate labels.

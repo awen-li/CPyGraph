@@ -267,12 +267,18 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
             allocation_objects[i] = analysis_.newObject();
         }
     }
-    for (std::size_t i = 0U; i < program.size(); ++i)
-        if (program[i].opcode == bytecode::SemanticOpcode::LoadConst &&
-            program[i].constant_integer && allocation_objects[i] != 0U)
+    for (std::size_t i = 0U; i < program.size(); ++i) {
+        if (allocation_objects[i] == 0U) continue;
+        if (program[i].slice_creation || program[i].constant_kind == bytecode::PythonConstantKind::Slice)
+            analysis_.bindFieldKey(allocation_objects[i], analysis_.internField(kPTASliceKeyFieldName));
+        else if (program[i].constant_integer)
             analysis_.bindFieldKey(
                 allocation_objects[i],
                 analysis_.internIndexField(*program[i].constant_integer));
+        else if (program[i].constant_string && !program[i].constant_string->empty())
+            analysis_.bindFieldKey(allocation_objects[i],
+                                   analysis_.internField(*program[i].constant_string));
+    }
     if (cfg.blocks().empty()) {
         result.allocated_objects = std::move(allocation_objects);
         return result;
@@ -403,8 +409,10 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                                   static_cast<std::int64_t>(position))
                             : FieldId{0U};
                         const auto& values = elements[popped];
-                        for (const auto value : values)
+                        for (const auto value : values) {
                             analysis_.addFieldStore(value, current, field);
+                            analysis_.addStore(value, current);
+                        }
                     }
                     state.stack.push_back({current});
                     break;
@@ -443,6 +451,14 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                 case O::Generic:
                 case O::Yield:
                 case O::Suspend: {
+                    // Data dependence on an operand does not imply that the
+                    // result aliases that operand. Operator results come from
+                    // their resolved protocol calls or unresolved result.
+                    const bool delegated_yield = instruction.opcode == O::Yield &&
+                        instruction.stack_input_count > 1U;
+                    const bool preserves_objects = !delegated_yield && (instruction.provenance_preserving ||
+                        instruction.opcode == O::Yield || instruction.opcode == O::Suspend ||
+                        instruction.protocol_operation == bytecode::PythonProtocolOperation::Iteration);
                     requireStack(state, instruction.stack_peek_count,
                                  instruction.offset, "generic peek");
                     requireStack(state, instruction.stack_input_count,
@@ -452,7 +468,7 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                          peeked < instruction.stack_peek_count; ++peeked) {
                         for (const auto source :
                              state.stack[state.stack.size() - 1U - peeked]) {
-                            add_observed_copy(source, current);
+                            if (preserves_objects) add_observed_copy(source, current);
                             peeked_values.insert(source);
                         }
                     }
@@ -460,8 +476,17 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                     for (std::uint32_t input = 0;
                          input < instruction.stack_input_count; ++input) {
                         consumed.push_back(pop(state, instruction.offset));
-                        for (const auto source : consumed.back())
-                            add_observed_copy(source, current);
+                        if (preserves_objects)
+                            for (const auto source : consumed.back())
+                                add_observed_copy(source, current);
+                    }
+                    if (delegated_yield && !consumed.empty())
+                        for (const auto iterator : consumed.back()) analysis_.addLoad(iterator, current);
+                    if (instruction.collection_copy && !consumed.empty()) {
+                        const auto elements = analysis_.newValue();
+                        for (const auto source : consumed.back()) analysis_.addLoad(source, elements);
+                        analysis_.addStore(elements, current);
+                        analysis_.addFieldStore(elements, current, FieldId{0});
                     }
                     if (instruction.protocol_operation ==
                             bytecode::PythonProtocolOperation::Import)
@@ -534,21 +559,39 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                                 state.stack.end() - 1, state.stack.end());
                     break;
                 case O::LoadElement: {
-                    const auto keys = pop(state, instruction.offset);
+                    auto keys = pop(state, instruction.offset);
+                    if (instruction.stack_input_count == 3U) {
+                        pop(state, instruction.offset); // start; stop was consumed above
+                        const auto key = analysis_.newValue();
+                        const auto slice = analysis_.newObject();
+                        analysis_.bindFieldKey(slice, analysis_.internField(kPTASliceKeyFieldName));
+                        analysis_.addAddressOf(key, slice);
+                        keys = {key};
+                    }
                     const auto bases = pop(state, instruction.offset);
                     auto& recorded_bases = result.element_load_bases[index];
                     auto& recorded_keys = result.element_load_keys[index];
                     recorded_bases.assign(bases.begin(), bases.end());
                     recorded_keys.assign(keys.begin(), keys.end());
-                    for (const auto base : bases)
+                    recordProtocolReceivers(result, index, bases);
+                    call_arguments[index] = {{keys.begin(), keys.end()}};
+                    if (!options_.defer_subscripts) for (const auto base : bases)
                         for (const auto key : keys)
-                            analysis_.addKeyedFieldLoad(base, key, current);
+                            analysis_.addKeyedElementLoad(base, key, current);
                     analysis_.addUnknown(current);
                     state.stack.push_back({current});
                     break;
                 }
                 case O::StoreElement: {
-                    const auto keys = pop(state, instruction.offset);
+                    auto keys = pop(state, instruction.offset);
+                    if (instruction.stack_input_count == 4U) {
+                        pop(state, instruction.offset); // start; stop consumed above
+                        const auto key = analysis_.newValue();
+                        const auto slice = analysis_.newObject();
+                        analysis_.bindFieldKey(slice, analysis_.internField(kPTASliceKeyFieldName));
+                        analysis_.addAddressOf(key, slice);
+                        keys = {key};
+                    }
                     const auto bases = pop(state, instruction.offset);
                     const auto values = pop(state, instruction.offset);
                     result.subscript_store_bases[index].assign(
@@ -557,9 +600,14 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                         keys.begin(), keys.end());
                     result.subscript_store_values[index].assign(
                         values.begin(), values.end());
-                    for (const auto base : bases)
-                        for (const auto value : values)
+                    recordProtocolReceivers(result, index, bases);
+                    call_arguments[index] = {{keys.begin(), keys.end()},
+                                             {values.begin(), values.end()}};
+                    if (!options_.defer_subscripts) for (const auto base : bases)
+                        for (const auto value : values) {
                             analysis_.addFieldStore(value, base, FieldId{0});
+                            analysis_.addStore(value, base);
+                        }
                     break;
                 }
                 case O::StoreCollectionElement: {
@@ -576,14 +624,19 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                         state.stack[state.stack.size() - instruction.operand];
                     for (const auto base : bases)
                         for (const auto& values : stored)
-                            for (const auto value : values)
+                            for (const auto value : values) {
                                 analysis_.addFieldStore(value, base, FieldId{0});
+                                analysis_.addStore(value, base);
+                            }
                     break;
                 }
-                case O::DeleteElement:
-                    pop(state, instruction.offset);
-                    pop(state, instruction.offset);
+                case O::DeleteElement: {
+                    const auto keys = pop(state, instruction.offset);
+                    const auto bases = pop(state, instruction.offset);
+                    recordProtocolReceivers(result, index, bases);
+                    call_arguments[index] = {{keys.begin(), keys.end()}};
                     break;
+                }
                 case O::ImportModule:
                     for (std::uint32_t i = 0; i < instruction.discarded_stack_values; ++i)
                         pop(state, instruction.offset);
@@ -638,6 +691,15 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                 case O::LoadLocal:
                 case O::LoadGlobal: {
                     const bool local = instruction.opcode == O::LoadLocal;
+                    // LOAD_FROM_DICT_OR_GLOBALS carries the candidate
+                    // namespace on the value stack.  It is normalized as a
+                    // LoadGlobal with one input; consume that input without
+                    // aliasing the resolved name to the namespace object.
+                    requireStack(state, instruction.stack_input_count,
+                                 instruction.offset, "name-load input");
+                    for (std::uint32_t input = 0;
+                         input < instruction.stack_input_count; ++input)
+                        pop(state, instruction.offset);
                     if (local && instruction.lexical_access !=
                                      bytecode::LexicalAccessKind::FastLocal) {
                         const auto cell = ensure_cell(state, instruction.symbol);
@@ -800,7 +862,7 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                             recorded_bases.push_back(base);
                     recordProtocolReceivers(result, index, bases);
                     const auto field = instruction.symbol.empty() ? FieldId{0} : analysis_.internField(instruction.symbol);
-                    if (!instruction.super_attribute)
+                    if (!instruction.super_attribute && !options_.defer_attribute_loads)
                         for (const auto base : bases)
                             analysis_.addFieldLoad(base, field, current);
                     analysis_.addUnknown(current);  // descriptors/dynamic attributes may synthesize a value
@@ -845,12 +907,17 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                                 attribute, current, attribute_field);
                     }
                     const auto codes = pop(state, instruction.offset);
-                    for (std::uint32_t i = 0;
-                         i < instruction.auxiliary_input_count; ++i) {
+                    for (std::uint32_t flag = 8U; flag != 0U; flag >>= 1U) {
+                        if ((instruction.function_attribute_flags & flag) == 0U)
+                            continue;
                         const auto attributes = pop(state, instruction.offset);
-                        for (const auto attribute : attributes)
-                            analysis_.addFieldStore(
-                                attribute, current, attribute_field);
+                        for (const auto attribute : attributes) {
+                            analysis_.addFieldStore(attribute, current, attribute_field);
+                            if (flag == 1U || flag == 2U)
+                                analysis_.addFieldStore(
+                                    attribute, current, analysis_.internField(
+                                        flag == 1U ? "__defaults__" : "__kwdefaults__"));
+                        }
                     }
                     const auto function = allocation_objects[index];
                     analysis_.addAddressOf(current, function);
@@ -868,8 +935,15 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                             (instruction.operand & 0x08U) != 0U
                                 ? "__closure__"
                                 : kPTAFunctionAttributeFieldName);
-                        for (const auto attribute : attributes)
+                        for (const auto attribute : attributes) {
                             analysis_.addFieldStore(attribute, function, field);
+                            if (instruction.function_attribute_flags == 1U ||
+                                instruction.function_attribute_flags == 2U)
+                                analysis_.addFieldStore(
+                                    attribute, function, analysis_.internField(
+                                        instruction.function_attribute_flags == 1U
+                                            ? "__defaults__" : "__kwdefaults__"));
+                        }
                     }
                     state.stack.push_back({current});
                     break;
@@ -896,7 +970,10 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                     } else {
                         const auto protocol_top = pop(state, instruction.offset);
                         const auto protocol_bottom = pop(state, instruction.offset);
-                        if (protocol_top.empty()) {
+                        if (!instruction.call_protocol_roles) {
+                            callees = protocol_bottom;
+                            callees.insert(protocol_top.begin(), protocol_top.end());
+                        } else if (protocol_top.empty()) {
                             callees = protocol_bottom;
                         } else if (protocol_bottom.empty()) {
                             callees = protocol_top;
@@ -914,7 +991,7 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                         add_observed_copy(callee, call_callees[index]);
                         if (!options_.allocation_sensitive) {
                             const auto class_instance_field =
-                                analysis_.internField(kPTAClassInstanceFieldName);
+                                analysis_.internInternalField(kPTAClassInstanceFieldName);
                             analysis_.addFieldLoad(callee, class_instance_field,
                                                    current);
                         }
@@ -974,19 +1051,24 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
                                                     bytecode::conditionalStackInputs(instruction, false),
                                                     bytecode::conditionalStackInputs(instruction, true)});
                     requireStack(state, required, instruction.offset, "conditional branch");
-                    if (!state.stack.empty())
-                        recordProtocolReceivers(
-                            result, index, state.stack.back());
+                    // SEND consumes the sent value above the delegated iterator;
+                    // FOR_ITER leaves its iterator at the top of the stack.
+                    const auto receiver_depth = instruction.protocol_operation ==
+                        bytecode::PythonProtocolOperation::Iteration && instruction.stack_input_count != 0U
+                        ? 2U : 1U;
+                    const Values receivers = state.stack.size() >= receiver_depth
+                        ? state.stack[state.stack.size() - receiver_depth] : Values{};
+                    if (!receivers.empty()) recordProtocolReceivers(result, index, receivers);
                     if (bytecode::conditionalStackOutputs(instruction, false) != 0 ||
                         bytecode::conditionalStackOutputs(instruction, true) != 0) {
                         analysis_.addUnknown(current);
                         if (instruction.protocol_operation ==
                                 bytecode::PythonProtocolOperation::Iteration &&
-                            !state.stack.empty())
-                            for (const auto iterator : state.stack.back()) {
-                                add_observed_copy(iterator, current);
-                                analysis_.addFieldLoad(
-                                    iterator, FieldId{0U}, current);
+                            !receivers.empty())
+                            for (const auto iterator : receivers) {
+                                // Iteration reads collection contents, not all
+                                // named attributes (including bound methods).
+                                analysis_.addLoad(iterator, current);
                             }
                     }
                     break;

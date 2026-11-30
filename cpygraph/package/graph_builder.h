@@ -69,6 +69,15 @@ struct PackageDataDependencyGraphResult {
     // fragment or parsing bytecode stack behavior.
     std::vector<ddg::DDGHeapAccess> heap_accesses;
     SoundnessCoverage coverage{SoundnessCoverage::ConservativeTop};
+    // Result nodes and all operand alternatives use package graph identities.
+    std::vector<ddg::DDGInstructionBoundary> instruction_boundaries;
+    struct BranchBoundary {
+        CodeObjectId code{};
+        ddg::DDGBranchBoundary branch;
+    };
+    // Predicate definitions use package graph IDs; outcomes retain CFG block IDs.
+    std::vector<BranchBoundary> branch_boundaries;
+    std::vector<ddg::DDGExceptionBoundary> exception_boundaries;
 };
 
 struct CodeControlDependencyGraph {

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/home/assl/git/CPyGraph/builds/stdlib-model-release/matched_cg",
+    "/home/assl/git/CPyGraph/benchmarks/jarvis_comparison/artifact/inputs/sqlparse",
+    "/home/assl/git/CPyGraph/benchmarks/jarvis_comparison/artifact/inputs/sqlparse/analysis-roots.txt"
+  ],
+  "exit_code": 0,
+  "resources": {
+    "cpu_seconds": 0.7730349999999995,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 50077696,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.7706062200013548
+  }
+}

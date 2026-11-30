@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/home/assl/git/CPyGraph/builds/jarvis-diagnosis/local-field-overwrite/integrated/all_named_roots",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-attribute-receiver-isolation/inputs/bpytop",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-attribute-receiver-isolation/inputs/bpytop/analysis-roots.txt",
+    "--flow"
+  ],
+  "exit_code": 0,
+  "graph_sha256": "7c262aad58687de48639c8423170d790497b8e60b075c75fa806dabe771c2d44",
+  "normalized_predictions_match_archived_run": true,
+  "project": "bpytop",
+  "resources": {
+    "cpu_seconds": 1.37686,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 100798464,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 1.3678507569711655
+  },
+  "tool": "cpygraph"
+}

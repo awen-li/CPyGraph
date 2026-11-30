@@ -1,0 +1,34 @@
+{
+  "command": [
+    "builds/baselines/jarvis-python310/bin/python",
+    "experiments/audits/audit_jarvis_reference.py"
+  ],
+  "comparison_driver_sha256": "6c8007f390244e03ee3584c2d73dd0c026db7c181bbb4eebb11a557a25293b05",
+  "files": {
+    "candidates.json": "15a5b4d08fc54cffd9808f71e5889aad92b6202bcdb8185e638298adf40b89e1",
+    "evidence/TextRank4ZH-excluded-events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "evidence/bpytop-excluded-events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "evidence/bpytop.json": "ff823e78de12243a54292802edf18e537542ea23c96a32d72493ea522da6a2d9",
+    "evidence/bpytop.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/furl-excluded-events.json": "4f7a88ad8eb34691643660da92af52810dad1938f7f8fe1e9c610f67a76812fe",
+    "evidence/furl.json": "ca9a1eb414f7a8aee193f0533b50d65209a199509554a930d04d9fa68fba2301",
+    "evidence/furl.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/rich-cli-excluded-events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "evidence/sqlparse-excluded-events.json": "c58c60e97973fdbaa14d3ac2f02d33414c53e8446c196824e9f626c92cc56373",
+    "evidence/sqlparse.json": "33c64e430c0d1aa063d02241f98134de6d498c9b3d6045a20ebdb5a68fe7250d",
+    "evidence/sqlparse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/sshtunnel-excluded-events.json": "b21e141e5e1104b5d3781ba6f7a8b9b84c82c365a9fd69cba6894089a730464c",
+    "evidence/sshtunnel.json": "933a66858a89391a713f3f2b1481c27f9cc10e4cc18014a4c792628ed0e99758",
+    "evidence/sshtunnel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inventory/TextRank4ZH.json": "f724b30a27e6b4597b2c38b2b70daeafede70b811934c3a4a8161f0af51413fe",
+    "inventory/bpytop.json": "729d32dac6e5714640f8c729d43804a4569091bdc0c15501cb58c18255217396",
+    "inventory/furl.json": "44eaa4d7cd8e1202eae405e0d7290baf6dc0bb53249db018c67208de146134b9",
+    "inventory/rich-cli.json": "37ee84578036fe6ec4f164a2a51b9f045e511f15377ce519818407aebc174d08",
+    "inventory/sqlparse.json": "532823af536e5a3bb75beeaed939d049f0ec5492a8a6877fc1fcc7a5e79c076e",
+    "inventory/sshtunnel.json": "39586e969e56d4c5953d503578d2e6296b965ad5f56824944759ddb3b948c2eb",
+    "report.json": "402d433e26f4498c111dfb7ef11410ff352ef80e65154b4318e2ef900283c875",
+    "review.html": "7ec24f35caf345c41a038ebec3ca9f78afb5e8248bef1c65da3ca43c40325b1f"
+  },
+  "python": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:42:31) [GCC 14.4.0]",
+  "script_sha256": "33220b6804aebc4f5f697c11277cc5f17c6bfb530ac3c9fa68d861819c7861a9"
+}

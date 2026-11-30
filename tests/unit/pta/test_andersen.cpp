@@ -192,6 +192,62 @@ int main() {
     require(unknown_reads.pointsTo(5).count(unknown_reads.unknownObject()),
             "field load through unknown receiver preserves a symbolic top result");
 
+    for (const bool internal_first : {false, true}) {
+        cpygraph::AndersenPointerAnalysis metadata;
+        const auto name = "$cpygraph.class.instance";
+        const auto first = internal_first ? metadata.internInternalField(name)
+                                          : metadata.internField(name);
+        const auto second = internal_first ? metadata.internField(name)
+                                           : metadata.internInternalField(name);
+        const auto internal = internal_first ? first : second;
+        const auto visible = internal_first ? second : first;
+        require(internal != visible,
+                "internal fields and same-named Python attributes have distinct identities");
+        require(metadata.findField(name) == visible &&
+                    metadata.debugField(visible) == name &&
+                    metadata.debugField(internal) == name,
+                "field lookup and diagnostics preserve Python attribute names");
+        metadata.addAddressOf(1, 100);
+        metadata.addFieldAddress(100, internal, 200);
+        metadata.addFieldAddress(100, visible, 300);
+        metadata.addFieldLoad(1, 0, 2);
+        metadata.addFieldLoad(1, internal, 3);
+        metadata.solve();
+        require(metadata.pointsTo(2) == cpygraph::PointsToSet{300} &&
+                    metadata.pointsTo(3) == cpygraph::PointsToSet{200},
+                "same-named Python attributes cannot expose internal metadata");
+    }
+
+    for (const bool loads_first : {false, true}) {
+        cpygraph::AndersenPointerAnalysis metadata;
+        const auto internal = metadata.internInternalField("$cpygraph.class.instance");
+        const auto visible = metadata.internField("visible");
+        metadata.addAddressOf(1, 100);
+        metadata.addAddressOf(2, 200);
+        metadata.addUnknown(3);
+        const auto reads = [&] {
+            metadata.addFieldLoad(1, internal, 4);
+            metadata.addFieldLoad(3, internal, 5);
+            metadata.addFieldLoad(1, visible, 6);
+            metadata.addFieldLoad(1, 0, 7);
+        };
+        if (loads_first) { reads(); metadata.solve(); }
+        metadata.addFieldAddress(100, internal, 300);
+        metadata.addFieldStore(2, 1, 0);
+        metadata.addFieldStore(2, 3, 0);
+        metadata.solve();
+        if (!loads_first) reads();
+        metadata.solve();
+        require(metadata.pointsTo(4) == cpygraph::PointsToSet{300} &&
+                    metadata.pointsTo(5).empty(),
+                "Python heap writes cannot alter internal analysis relations");
+        require(metadata.pointsTo(6).count(200) &&
+                    metadata.pointsTo(6).count(metadata.unknownObject()),
+                "visible fields retain conservative effects of unknown heap writes");
+        require(!metadata.pointsTo(7).count(300),
+                "wildcard Python field reads cannot expose internal analysis relations");
+    }
+
     cpygraph::AndersenPointerAnalysis widened(2U);
     widened.addUnknown(1);
     widened.addAddressOf(1, 101);
@@ -202,7 +258,46 @@ int main() {
                 widened.pointsTo(1).count(101) &&
                 widened.pointsTo(1).count(102) &&
                 !widened.pointsTo(1).count(103),
-            "symbolic top bounds redundant concrete alternatives");
+            "unknown-containing sets retain the configured concrete alternatives");
+
+    constexpr std::size_t kConcreteObjects = 64U;
+    cpygraph::AndersenPointerAnalysis uncapped(kConcreteObjects);
+    const auto many_sources = uncapped.newValue();
+    const auto many_targets = uncapped.newValue();
+    uncapped.addUnknown(many_sources);
+    uncapped.addCopy(many_sources, many_targets);
+    for (std::size_t i = 0; i < kConcreteObjects; ++i) {
+        const auto object = uncapped.newObject();
+        uncapped.addAddressOf(many_sources, object);
+        uncapped.solve();
+        require(uncapped.pointsTo(many_targets).count(object) != 0U,
+                "propagation preserves late concrete objects within the supplied budget");
+    }
+    require(uncapped.pointsTo(many_targets).size() == kConcreteObjects + 1U,
+            "inclusion preserves all concrete alternatives within the supplied budget");
+
+    for (const std::size_t budget : {1U, 2U, 32U, 128U}) {
+        cpygraph::AndersenPointerAnalysis lossless(budget);
+        const auto field = lossless.internField("callbacks");
+        lossless.addCopy(1, 2);
+        lossless.addAddressOf(3, 9000);
+        lossless.addStore(2, 3);
+        lossless.addLoad(3, 4);
+        lossless.addFieldStore(2, 3, field);
+        lossless.addFieldLoad(3, field, 5);
+        for (std::size_t i = 0; i < 160; ++i) {
+            lossless.addAddressOf(1, 100 + i);
+            if (i % 17 == 0) lossless.solve();
+        }
+        lossless.solve();
+        for (const auto value : {1U, 2U, 4U, 5U}) {
+            require(lossless.pointsTo(value).size() == 160,
+                    "sets without unknown retain all concrete alternatives regardless of budget");
+            for (std::size_t i = 0; i < 160; ++i)
+                require(lossless.pointsTo(value).count(100 + i),
+                        "all late facts reach copy, content, and field consumers");
+        }
+    }
 
     cpygraph::AndersenPointerAnalysis identifiers;
     identifiers.addAddressOf(1, 1);

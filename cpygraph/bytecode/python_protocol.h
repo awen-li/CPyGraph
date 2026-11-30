@@ -131,6 +131,7 @@ enum class PythonSpecialMethod : std::uint16_t {
     Hash,
     Next,
     Reversed,
+    Repr,
     Count,
 };
 

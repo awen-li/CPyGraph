@@ -1,0 +1,25 @@
+{
+  "revision": "b947ac76f5ba493b14944165288cfa6bc124ee45",
+  "source_sha256": {
+    "cpygraph/bytecode/semantic_ir.h": "e9b05edbbb31dda0a4aa7fcc35ebe8f915ae3e920244123ba52bf7ac26762f8b",
+    "cpygraph/bytecode/adapters/table_adapter.cpp": "e05984f4dbc446469935d19ebe3dfc78b0acf246947821c93e8d260f4b73acfb",
+    "cpygraph/bytecode/adapters/adapter.cpp": "fcb572528e1c78e340ac3f6235678af2730bcd87c8bb3684a24633b71ab8eb2f",
+    "cpygraph/bytecode/python_protocol.h": "6bb6cad7dd626fc7eb9c27899186769380c042e71189dd54e635cfe61e1c11ef",
+    "cpygraph/analysis/cfg/cfg_builder.cpp": "b814a74d6f431f7dea15c7c94faf29a4ce077f18877c72761161a2c9e145f448",
+    "cpygraph/analysis/pta/semantic_pta.cpp": "80dd43a6af8c7747d8a0d1203a51baa5cb944845b3ffa4a7685c66e8f40f3e63",
+    "cpygraph/analysis/ddg/ddg_builder.cpp": "6b0d76900c02117b5b416a9fc733c7c255657c4192bdbcd20357f650abc6c784",
+    "cpygraph/analysis/argument_binding.cpp": "c1902265f799c8ee3c63b7eed743415ecfbc0602f2e7a6dcc77c830c296de294",
+    "cpygraph/analysis/python/protocol.cpp": "38440b5b87ad9d2b489b9a2de0a9d9fe0b94c88adf23d976a2df245bedbcc472",
+    "tests/unit/adapters/test_adapters.cpp": "f0f7023e05277e80aeba880de264452f4b9d96bd9dfce5a71fec6d3f071abe70",
+    "tests/unit/adapters/test_shared_core.cpp": "c11bc9245bc52e4278d3d1aec8b0ed9220d3ddbba88a3179d102233c9af4767c"
+  },
+  "record_checks": {
+    "stack": "Counts are logical effects derived from the operation plus decoded operands, not a claim that every operation populates generic count fields. Conditional jump and fallthrough counts and pre-pop peeks are explicit; copy/swap retain the selected depth.",
+    "control": "Control kind derives from the shared operation; jump_target and jump_on_true give the absolute target and outcome. CFGBuilder derives normal/branch/resume edges and omits normal successors for return/raise.",
+    "call": "operand gives argument-slot count; call_protocol_input_count gives callable/marker/receiver slots; discarded_stack_values gives metadata count. keyword_arguments, keyword_names and expanded_arguments specify the remaining layout. Marker and receiver-producing instructions retain their roles. PTA/DDG consume slots and argument_binding computes actual/formal correspondence.",
+    "lexical": "lexical_access distinguishes FastLocal, CellValue, CellReference, CellCreation. symbol/secondary_symbol identify slots and clear_local_after_load handles clearing. Read/write kind derives from the operation.",
+    "protocol": "protocol_operation and protocol_methods give the implicit family and compatible method identities. Shared protocol rules and receiver facts determine concrete targets.",
+    "exception": "ExceptionRegion carries half-open bounds, handler, restored depth, item count and push_lasti. exception_stack_items includes lasti when present; outgoing depth is restored depth plus item count, not an additional item for lasti."
+  },
+  "scope": "Defines logical groups of decoded fields, not six new physical C++ types or an executable Python semantics. No analyzer behavior or benchmark results changed."
+}

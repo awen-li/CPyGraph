@@ -1,0 +1,14 @@
+{
+  "candidate_occurrences": 99747,
+  "expected_candidate_occurrences": 27824,
+  "fact_counts": {
+    "negative": 69324,
+    "positive": 25472
+  },
+  "function_entries": 594,
+  "generation_counts": {
+    "automatic": 94765,
+    "llm_assisted": 31
+  },
+  "queries": 21682
+}

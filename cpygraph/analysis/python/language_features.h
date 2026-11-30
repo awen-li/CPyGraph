@@ -37,10 +37,16 @@ ProtocolMethodSelection selectAttributeLoadMethods(
     bool member_exists,
     bool custom_getattribute_may_miss) noexcept;
 
+// Normal assignment invokes an override before descriptor dispatch. Explicit
+// object.__setattr__ delegation bypasses that override; a mixed callee set can
+// contain both entry paths.
+enum class AttributeStoreMode { Normal, Default, Either };
+
 ProtocolMethodSelection selectAttributeStoreMethods(
     bytecode::PythonMethodSet candidates,
     const ReceiverProtocolFacts& receiver,
-    bool member_exists) noexcept;
+    bool member_exists,
+    AttributeStoreMode mode = AttributeStoreMode::Normal) noexcept;
 
 // A primary arithmetic/comparison implementation can suppress reflected
 // fallback only when every return is proven not to produce NotImplemented.

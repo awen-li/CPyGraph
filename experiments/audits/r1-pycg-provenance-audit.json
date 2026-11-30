@@ -1,0 +1,331 @@
+{
+  "artifact": "experiments/results/pycg-micro.json",
+  "artifact_sha256": "456d296c782ff64b135b04fde78754d7bc660f556aac396d4d6a88ff853a22d8",
+  "benchmark_commit": "3b37b54f0ba86eb272c5fb70b0d0a3cfccc85986",
+  "cpygraph": {
+    "cases": 112,
+    "categories": [
+      {
+        "cases": 6,
+        "category": "args",
+        "complete_cases": 6,
+        "sound_cases": 6,
+        "successful_cases": 6
+      },
+      {
+        "cases": 4,
+        "category": "assignments",
+        "complete_cases": 4,
+        "sound_cases": 4,
+        "successful_cases": 4
+      },
+      {
+        "cases": 3,
+        "category": "builtins",
+        "complete_cases": 3,
+        "sound_cases": 2,
+        "successful_cases": 3
+      },
+      {
+        "cases": 22,
+        "category": "classes",
+        "complete_cases": 22,
+        "sound_cases": 21,
+        "successful_cases": 22
+      },
+      {
+        "cases": 7,
+        "category": "decorators",
+        "complete_cases": 7,
+        "sound_cases": 6,
+        "successful_cases": 7
+      },
+      {
+        "cases": 12,
+        "category": "dicts",
+        "complete_cases": 11,
+        "sound_cases": 11,
+        "successful_cases": 12
+      },
+      {
+        "cases": 4,
+        "category": "direct_calls",
+        "complete_cases": 4,
+        "sound_cases": 4,
+        "successful_cases": 4
+      },
+      {
+        "cases": 3,
+        "category": "exceptions",
+        "complete_cases": 3,
+        "sound_cases": 3,
+        "successful_cases": 3
+      },
+      {
+        "cases": 4,
+        "category": "functions",
+        "complete_cases": 4,
+        "sound_cases": 4,
+        "successful_cases": 4
+      },
+      {
+        "cases": 6,
+        "category": "generators",
+        "complete_cases": 6,
+        "sound_cases": 5,
+        "successful_cases": 6
+      },
+      {
+        "cases": 14,
+        "category": "imports",
+        "complete_cases": 14,
+        "sound_cases": 13,
+        "successful_cases": 14
+      },
+      {
+        "cases": 3,
+        "category": "kwargs",
+        "complete_cases": 3,
+        "sound_cases": 2,
+        "successful_cases": 3
+      },
+      {
+        "cases": 5,
+        "category": "lambdas",
+        "complete_cases": 5,
+        "sound_cases": 5,
+        "successful_cases": 5
+      },
+      {
+        "cases": 8,
+        "category": "lists",
+        "complete_cases": 8,
+        "sound_cases": 7,
+        "successful_cases": 8
+      },
+      {
+        "cases": 7,
+        "category": "mro",
+        "complete_cases": 7,
+        "sound_cases": 6,
+        "successful_cases": 7
+      },
+      {
+        "cases": 4,
+        "category": "returns",
+        "complete_cases": 4,
+        "sound_cases": 4,
+        "successful_cases": 4
+      }
+    ],
+    "complete_cases": 111,
+    "sound_cases": 103,
+    "successful_cases": 112
+  },
+  "cpygraph_failures": [
+    {
+      "case": "map",
+      "category": "builtins",
+      "complete": true,
+      "expected_edges": 6,
+      "false_negative_edges": [
+        [
+          "main",
+          "main.func"
+        ],
+        [
+          "main",
+          "main.func2"
+        ],
+        [
+          "main",
+          "main.func3"
+        ],
+        [
+          "main",
+          "main.func3.func"
+        ],
+        [
+          "main.func2",
+          "main.func"
+        ]
+      ],
+      "false_positive_edges": [],
+      "generated_edges": 1,
+      "sound": false,
+      "status": "SUCCESS"
+    },
+    {
+      "case": "base_class_calls_child",
+      "category": "classes",
+      "complete": true,
+      "expected_edges": 5,
+      "false_negative_edges": [
+        [
+          "main.A.func",
+          "main.B.func2"
+        ],
+        [
+          "main.A.func",
+          "main.C.func2"
+        ]
+      ],
+      "false_positive_edges": [],
+      "generated_edges": 3,
+      "sound": false,
+      "status": "SUCCESS"
+    },
+    {
+      "case": "nested_decorators",
+      "category": "decorators",
+      "complete": true,
+      "expected_edges": 6,
+      "false_negative_edges": [
+        [
+          "main",
+          "main.func"
+        ]
+      ],
+      "false_positive_edges": [],
+      "generated_edges": 5,
+      "sound": false,
+      "status": "SUCCESS"
+    },
+    {
+      "case": "type_coercion",
+      "category": "dicts",
+      "complete": false,
+      "expected_edges": 1,
+      "false_negative_edges": [],
+      "false_positive_edges": [
+        [
+          "main",
+          "main.func2"
+        ]
+      ],
+      "generated_edges": 2,
+      "sound": true,
+      "status": "SUCCESS"
+    },
+    {
+      "case": "update",
+      "category": "dicts",
+      "complete": true,
+      "expected_edges": 2,
+      "false_negative_edges": [
+        [
+          "main",
+          "main.func2"
+        ]
+      ],
+      "false_positive_edges": [],
+      "generated_edges": 1,
+      "sound": false,
+      "status": "SUCCESS"
+    },
+    {
+      "case": "iterable",
+      "category": "generators",
+      "complete": true,
+      "expected_edges": 4,
+      "false_negative_edges": [
+        [
+          "main.func.__next__",
+          "<builtin>.StopIteration"
+        ]
+      ],
+      "false_positive_edges": [],
+      "generated_edges": 3,
+      "sound": false,
+      "status": "SUCCESS"
+    },
+    {
+      "case": "relative_import_with_name",
+      "category": "imports",
+      "complete": true,
+      "expected_edges": 2,
+      "false_negative_edges": [
+        [
+          "main",
+          "nested.to_import.func1"
+        ],
+        [
+          "nested.to_import.func1",
+          "nested.relative.func2"
+        ]
+      ],
+      "false_positive_edges": [],
+      "generated_edges": 0,
+      "sound": false,
+      "status": "SUCCESS"
+    },
+    {
+      "case": "chained_call",
+      "category": "kwargs",
+      "complete": true,
+      "expected_edges": 4,
+      "false_negative_edges": [
+        [
+          "main.func2",
+          "main.func2"
+        ]
+      ],
+      "false_positive_edges": [],
+      "generated_edges": 3,
+      "sound": false,
+      "status": "SUCCESS"
+    },
+    {
+      "case": "slice",
+      "category": "lists",
+      "complete": true,
+      "expected_edges": 1,
+      "false_negative_edges": [
+        [
+          "main",
+          "main.func2"
+        ]
+      ],
+      "false_positive_edges": [],
+      "generated_edges": 0,
+      "sound": false,
+      "status": "SUCCESS"
+    },
+    {
+      "case": "self_assignment",
+      "category": "mro",
+      "complete": true,
+      "expected_edges": 4,
+      "false_negative_edges": [
+        [
+          "main",
+          "main.B.func"
+        ]
+      ],
+      "false_positive_edges": [],
+      "generated_edges": 3,
+      "sound": false,
+      "status": "SUCCESS"
+    }
+  ],
+  "provenance": "CPyGraph results are produced by the runner; the PyCG row is copied from published aggregate counts.",
+  "published_source": {
+    "counts": {
+      "cases": 112,
+      "complete_cases": 111,
+      "sound_cases": 103
+    },
+    "decorators_cases": 7,
+    "decorators_complete_cases": 6,
+    "doi": "10.1109/ICSE43902.2021.00146",
+    "table": "III",
+    "title": "PyCG: Practical Call Graph Generation in Python",
+    "url": "https://www.spinellis.gr/pubs/conf/2021-ICSE-pycg/html/journal.pdf"
+  },
+  "pycg_per_case_outputs_in_comparison_artifact": false,
+  "review_comment": "R1.C2",
+  "runner": "baselines/pycg_micro/run.py",
+  "runner_sha256": "5f23aaaed8dbf62e10f7d352b8d061776c0ac706e328da6f4b3071bda400cd72",
+  "separate_experiment": "experiments/results/pycg-pygbench/ contains PyCG results on PYGBench, not on the 112-program PyCG micro-benchmark.",
+  "verification": "Recomputed aggregates and checked per-case status against retained missing/extra edge lists; no analyzer rerun."
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/home/assl/git/CPyGraph/builds/stdlib-model-release/matched_cg",
+    "/home/assl/git/CPyGraph/benchmarks/jarvis_comparison/artifact/inputs/sshtunnel",
+    "/home/assl/git/CPyGraph/benchmarks/jarvis_comparison/artifact/inputs/sshtunnel/analysis-roots.txt"
+  ],
+  "exit_code": 0,
+  "resources": {
+    "cpu_seconds": 0.08703099999999936,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 23130112,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.0945972038898617
+  }
+}

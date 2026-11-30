@@ -77,15 +77,18 @@ PackageAnalysis PackageAnalyzer::analyze(const LoadedPackage& package) const {
                 &item.code->nested[constant.nested_code_index]);
         }
         auto program = adapter->lift(item.code->bytecode, item.code->metadata);
-        const auto exception_regions = [&] {
-#ifdef CPYGRAPH_ABLATE_EXCEPTION_FLOW
-            return std::vector<bytecode::ExceptionRegion>{};
-#else
-            return adapter->exceptionRegions(
-                item.code->bytecode, item.code->metadata);
-#endif
-        }();
+        const auto exception_regions = adapter->exceptionRegions(
+            item.code->bytecode, item.code->metadata);
         auto graph = cfg::CFGBuilder().build(std::move(program), exception_regions);
+#ifdef CPYGRAPH_ABLATE_EXCEPTION_FLOW
+        // Keep exception-derived block boundaries and all normal edges. Only
+        // exceptional successors (including handler stack transfers) are removed.
+        auto edges = graph.edges();
+        edges.erase(std::remove_if(edges.begin(), edges.end(), [](const cfg::Edge& edge) {
+            return edge.kind == cfg::EdgeKind::Exception;
+        }), edges.end());
+        graph = cfg::ControlFlowGraph(graph.program(), graph.blocks(), std::move(edges));
+#endif
         result.push_back({
             item.id,
             item.parent,

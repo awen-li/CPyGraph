@@ -1,0 +1,33 @@
+{
+  "accuracy_summary": "per-project TP, FP, FN, precision TP/(TP+FP), recall TP/(TP+FN); retain predictions and candidate differences",
+  "canonicalization": "source-derived import aliases and statically resolvable inherited method declarations; explicit source-evidenced spelling corrections; no prediction-based mappings",
+  "cpygraph": "default insensitive configuration; default concrete-alternative constructor argument 32; explicit common roots through public API",
+  "excluded": "external targets, module/import targets, class-body endpoints, anonymous functions, and identities not unambiguously mapped to the source domain; retain every excluded edge and reason",
+  "failure_accounting": "retain every failure, timeout and invalid output; no synthetic empty graphs or perfect scores",
+  "guardrails": "assert identical source/root hashes; verify deterministic normalized predictions across repetitions; no benchmark labels fitted to outputs",
+  "inputs": "application modules shipped with the pinned JARVIS artifact; no tests, setup scripts, or examples",
+  "jarvis": "unmodified source; --precision, explicit --entry_point, no --decy; setuptools 80.9.0",
+  "limits": {
+    "memory_gib": 32,
+    "timeout_seconds": 1800
+  },
+  "oracle": "published EA.json, preserved byte-for-byte; separately recorded projection and identity corrections",
+  "prediction": "concrete qualified-name edges; CPyGraph unresolved summaries are not expanded into expected reference edges",
+  "projects": [
+    "bpytop",
+    "sshtunnel",
+    "sqlparse",
+    "furl",
+    "rich-cli",
+    "TextRank4ZH"
+  ],
+  "python": "3.10.21",
+  "repetitions": 5,
+  "roots": "all source-declared synchronous named functions and application modules; identical explicit names for both tools",
+  "runtime_summary": "median and sample standard deviation across five runs for each tool/project",
+  "schedule": "serial runs; alternate which tool runs first by repetition",
+  "scope": "module or named synchronous function callers to named synchronous functions defined in the application",
+  "status": "default argument 32 requested by authors; frozen before repeated execution",
+  "timing": "external process-tree elapsed time, including interpreter startup, input preparation performed by tool, analysis and graph serialization; CPyGraph source compilation included",
+  "upstream_commit": "8871b86494a1aec0095686ffa543994a7361af88"
+}

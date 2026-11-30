@@ -171,16 +171,20 @@ ProtocolMethodSelection selectAttributeLoadMethods(
 
 ProtocolMethodSelection selectAttributeStoreMethods(
     bytecode::PythonMethodSet candidates,
-    const ReceiverProtocolFacts& receiver, bool member_exists) noexcept {
+    const ReceiverProtocolFacts& receiver, bool member_exists,
+    AttributeStoreMode mode) noexcept {
     ProtocolMethodSelection selected;
+    if (mode == AttributeStoreMode::Default)
+        candidates = bytecode::withoutPythonMethod(candidates, M::SetAttr);
     if (receiver.unknown) {
         selected.primary_methods = candidates;
         return selected;
     }
-    if (has(receiver.available_methods, M::SetAttr))
+    const bool overrides = has(receiver.available_methods, M::SetAttr);
+    if (has(candidates, M::SetAttr) && overrides)
         selected.primary_methods |= bytecode::pythonMethod(M::SetAttr);
     if (bytecode::containsPythonMethod(candidates, M::SetDescriptor) &&
-        member_exists)
+        member_exists && (!overrides || mode != AttributeStoreMode::Normal))
         selected.primary_methods |= bytecode::pythonMethod(M::SetDescriptor);
     return selected;
 }

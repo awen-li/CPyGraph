@@ -1,0 +1,530 @@
+{
+  "audit": [
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.Segmentation.Segmentation.__init__",
+        "textrank4zh.Segmentation.SentenceSegmentation.__init__"
+      ],
+      "raw": [
+        "textrank4zh.Segmentation.Segmentation.__init__",
+        "textrank4zh.Segmentation.SentenceSegmentation.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.Segmentation.Segmentation.__init__",
+        "textrank4zh.Segmentation.WordSegmentation.__init__"
+      ],
+      "raw": [
+        "textrank4zh.Segmentation.Segmentation.__init__",
+        "textrank4zh.Segmentation.WordSegmentation.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.Segmentation.Segmentation.segment",
+        "textrank4zh.Segmentation.SentenceSegmentation.segment"
+      ],
+      "raw": [
+        "textrank4zh.Segmentation.Segmentation.segment",
+        "textrank4zh.Segmentation.SentenceSegmentation.segment"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.Segmentation.Segmentation.segment",
+        "textrank4zh.Segmentation.WordSegmentation.segment_sentences"
+      ],
+      "raw": [
+        "textrank4zh.Segmentation.Segmentation.segment",
+        "textrank4zh.Segmentation.WordSegmentation.segment_sentences"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.Segmentation.Segmentation.segment",
+        "textrank4zh.util.AttrDict.__init__"
+      ],
+      "raw": [
+        "textrank4zh.Segmentation.Segmentation.segment",
+        "textrank4zh.util.AttrDict.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.Segmentation.Segmentation.segment",
+        "textrank4zh.util.as_text"
+      ],
+      "raw": [
+        "textrank4zh.Segmentation.Segmentation.segment",
+        "textrank4zh.util.as_text"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.Segmentation.SentenceSegmentation.__init__",
+        "textrank4zh.util.as_text"
+      ],
+      "raw": [
+        "textrank4zh.Segmentation.SentenceSegmentation.__init__",
+        "textrank4zh.util.as_text"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.Segmentation.SentenceSegmentation.segment",
+        "textrank4zh.util.as_text"
+      ],
+      "raw": [
+        "textrank4zh.Segmentation.SentenceSegmentation.segment",
+        "textrank4zh.util.as_text"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.Segmentation.SentenceSegmentation.segment",
+        "textrank4zh.util.debug"
+      ],
+      "raw": [
+        "textrank4zh.Segmentation.SentenceSegmentation.segment",
+        "textrank4zh.util.debug"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.Segmentation.WordSegmentation.__init__",
+        "textrank4zh.Segmentation.get_default_stop_words_file"
+      ],
+      "raw": [
+        "textrank4zh.Segmentation.WordSegmentation.__init__",
+        "textrank4zh.Segmentation.get_default_stop_words_file"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.Segmentation.WordSegmentation.__init__",
+        "textrank4zh.util.as_text"
+      ],
+      "raw": [
+        "textrank4zh.Segmentation.WordSegmentation.__init__",
+        "textrank4zh.util.as_text"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.Segmentation.WordSegmentation.segment",
+        "textrank4zh.util.as_text"
+      ],
+      "raw": [
+        "textrank4zh.Segmentation.WordSegmentation.segment",
+        "textrank4zh.util.as_text"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.Segmentation.WordSegmentation.segment_sentences",
+        "textrank4zh.Segmentation.WordSegmentation.segment"
+      ],
+      "raw": [
+        "textrank4zh.Segmentation.WordSegmentation.segment_sentences",
+        "textrank4zh.Segmentation.WordSegmentation.segment"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.TextRank4Keyword.TextRank4Keyword.__init__",
+        "textrank4zh.Segmentation.Segmentation.__init__"
+      ],
+      "raw": [
+        "textrank4zh.TextRank4Keyword.TextRank4Keyword.__init__",
+        "textrank4zh.Segmentation.Segmentation.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.TextRank4Keyword.TextRank4Keyword.analyze",
+        "textrank4zh.Segmentation.Segmentation.segment"
+      ],
+      "raw": [
+        "textrank4zh.TextRank4Keyword.TextRank4Keyword.analyze",
+        "textrank4zh.Segmentation.Segmentation.segment"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.TextRank4Keyword.TextRank4Keyword.analyze",
+        "textrank4zh.util.debug"
+      ],
+      "raw": [
+        "textrank4zh.TextRank4Keyword.TextRank4Keyword.analyze",
+        "textrank4zh.util.debug"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.TextRank4Keyword.TextRank4Keyword.analyze",
+        "textrank4zh.util.sort_words"
+      ],
+      "raw": [
+        "textrank4zh.TextRank4Keyword.TextRank4Keyword.analyze",
+        "textrank4zh.util.sort_words"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.TextRank4Keyword.TextRank4Keyword.get_keyphrases",
+        "textrank4zh.TextRank4Keyword.TextRank4Keyword.get_keywords"
+      ],
+      "raw": [
+        "textrank4zh.TextRank4Keyword.TextRank4Keyword.get_keyphrases",
+        "textrank4zh.TextRank4Keyword.TextRank4Keyword.get_keywords"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.TextRank4Sentence.TextRank4Sentence.__init__",
+        "textrank4zh.Segmentation.Segmentation.__init__"
+      ],
+      "raw": [
+        "textrank4zh.TextRank4Sentence.TextRank4Sentence.__init__",
+        "textrank4zh.Segmentation.Segmentation.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.TextRank4Sentence.TextRank4Sentence.analyze",
+        "textrank4zh.Segmentation.Segmentation.segment"
+      ],
+      "raw": [
+        "textrank4zh.TextRank4Sentence.TextRank4Sentence.analyze",
+        "textrank4zh.Segmentation.Segmentation.segment"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.TextRank4Sentence.TextRank4Sentence.analyze",
+        "textrank4zh.util.sort_sentences"
+      ],
+      "raw": [
+        "textrank4zh.TextRank4Sentence.TextRank4Sentence.analyze",
+        "textrank4zh.util.sort_sentences"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.util.sort_sentences",
+        "textrank4zh.util.AttrDict.__init__"
+      ],
+      "raw": [
+        "textrank4zh.util.sort_sentences",
+        "textrank4zh.util.AttrDict.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.util.sort_sentences",
+        "textrank4zh.util.get_similarity"
+      ],
+      "raw": [
+        "textrank4zh.util.sort_sentences",
+        "textrank4zh.util.get_similarity"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.util.sort_words",
+        "textrank4zh.util.AttrDict.__init__"
+      ],
+      "raw": [
+        "textrank4zh.util.sort_words",
+        "textrank4zh.util.AttrDict.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.util.sort_words",
+        "textrank4zh.util.combine"
+      ],
+      "raw": [
+        "textrank4zh.util.sort_words",
+        "textrank4zh.util.combine"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "textrank4zh.util.sort_words",
+        "textrank4zh.util.debug"
+      ],
+      "raw": [
+        "textrank4zh.util.sort_words",
+        "textrank4zh.util.debug"
+      ]
+    }
+  ],
+  "fn": [],
+  "fp": [],
+  "predictions": [
+    [
+      "textrank4zh.Segmentation.Segmentation.__init__",
+      "textrank4zh.Segmentation.SentenceSegmentation.__init__"
+    ],
+    [
+      "textrank4zh.Segmentation.Segmentation.__init__",
+      "textrank4zh.Segmentation.WordSegmentation.__init__"
+    ],
+    [
+      "textrank4zh.Segmentation.Segmentation.segment",
+      "textrank4zh.Segmentation.SentenceSegmentation.segment"
+    ],
+    [
+      "textrank4zh.Segmentation.Segmentation.segment",
+      "textrank4zh.Segmentation.WordSegmentation.segment_sentences"
+    ],
+    [
+      "textrank4zh.Segmentation.Segmentation.segment",
+      "textrank4zh.util.AttrDict.__init__"
+    ],
+    [
+      "textrank4zh.Segmentation.Segmentation.segment",
+      "textrank4zh.util.as_text"
+    ],
+    [
+      "textrank4zh.Segmentation.SentenceSegmentation.__init__",
+      "textrank4zh.util.as_text"
+    ],
+    [
+      "textrank4zh.Segmentation.SentenceSegmentation.segment",
+      "textrank4zh.util.as_text"
+    ],
+    [
+      "textrank4zh.Segmentation.SentenceSegmentation.segment",
+      "textrank4zh.util.debug"
+    ],
+    [
+      "textrank4zh.Segmentation.WordSegmentation.__init__",
+      "textrank4zh.Segmentation.get_default_stop_words_file"
+    ],
+    [
+      "textrank4zh.Segmentation.WordSegmentation.__init__",
+      "textrank4zh.util.as_text"
+    ],
+    [
+      "textrank4zh.Segmentation.WordSegmentation.segment",
+      "textrank4zh.util.as_text"
+    ],
+    [
+      "textrank4zh.Segmentation.WordSegmentation.segment_sentences",
+      "textrank4zh.Segmentation.WordSegmentation.segment"
+    ],
+    [
+      "textrank4zh.TextRank4Keyword.TextRank4Keyword.__init__",
+      "textrank4zh.Segmentation.Segmentation.__init__"
+    ],
+    [
+      "textrank4zh.TextRank4Keyword.TextRank4Keyword.analyze",
+      "textrank4zh.Segmentation.Segmentation.segment"
+    ],
+    [
+      "textrank4zh.TextRank4Keyword.TextRank4Keyword.analyze",
+      "textrank4zh.util.debug"
+    ],
+    [
+      "textrank4zh.TextRank4Keyword.TextRank4Keyword.analyze",
+      "textrank4zh.util.sort_words"
+    ],
+    [
+      "textrank4zh.TextRank4Keyword.TextRank4Keyword.get_keyphrases",
+      "textrank4zh.TextRank4Keyword.TextRank4Keyword.get_keywords"
+    ],
+    [
+      "textrank4zh.TextRank4Sentence.TextRank4Sentence.__init__",
+      "textrank4zh.Segmentation.Segmentation.__init__"
+    ],
+    [
+      "textrank4zh.TextRank4Sentence.TextRank4Sentence.analyze",
+      "textrank4zh.Segmentation.Segmentation.segment"
+    ],
+    [
+      "textrank4zh.TextRank4Sentence.TextRank4Sentence.analyze",
+      "textrank4zh.util.sort_sentences"
+    ],
+    [
+      "textrank4zh.util.sort_sentences",
+      "textrank4zh.util.AttrDict.__init__"
+    ],
+    [
+      "textrank4zh.util.sort_sentences",
+      "textrank4zh.util.get_similarity"
+    ],
+    [
+      "textrank4zh.util.sort_words",
+      "textrank4zh.util.AttrDict.__init__"
+    ],
+    [
+      "textrank4zh.util.sort_words",
+      "textrank4zh.util.combine"
+    ],
+    [
+      "textrank4zh.util.sort_words",
+      "textrank4zh.util.debug"
+    ]
+  ],
+  "tp": [
+    [
+      "textrank4zh.Segmentation.Segmentation.__init__",
+      "textrank4zh.Segmentation.SentenceSegmentation.__init__"
+    ],
+    [
+      "textrank4zh.Segmentation.Segmentation.__init__",
+      "textrank4zh.Segmentation.WordSegmentation.__init__"
+    ],
+    [
+      "textrank4zh.Segmentation.Segmentation.segment",
+      "textrank4zh.Segmentation.SentenceSegmentation.segment"
+    ],
+    [
+      "textrank4zh.Segmentation.Segmentation.segment",
+      "textrank4zh.Segmentation.WordSegmentation.segment_sentences"
+    ],
+    [
+      "textrank4zh.Segmentation.Segmentation.segment",
+      "textrank4zh.util.AttrDict.__init__"
+    ],
+    [
+      "textrank4zh.Segmentation.Segmentation.segment",
+      "textrank4zh.util.as_text"
+    ],
+    [
+      "textrank4zh.Segmentation.SentenceSegmentation.__init__",
+      "textrank4zh.util.as_text"
+    ],
+    [
+      "textrank4zh.Segmentation.SentenceSegmentation.segment",
+      "textrank4zh.util.as_text"
+    ],
+    [
+      "textrank4zh.Segmentation.SentenceSegmentation.segment",
+      "textrank4zh.util.debug"
+    ],
+    [
+      "textrank4zh.Segmentation.WordSegmentation.__init__",
+      "textrank4zh.Segmentation.get_default_stop_words_file"
+    ],
+    [
+      "textrank4zh.Segmentation.WordSegmentation.__init__",
+      "textrank4zh.util.as_text"
+    ],
+    [
+      "textrank4zh.Segmentation.WordSegmentation.segment",
+      "textrank4zh.util.as_text"
+    ],
+    [
+      "textrank4zh.Segmentation.WordSegmentation.segment_sentences",
+      "textrank4zh.Segmentation.WordSegmentation.segment"
+    ],
+    [
+      "textrank4zh.TextRank4Keyword.TextRank4Keyword.__init__",
+      "textrank4zh.Segmentation.Segmentation.__init__"
+    ],
+    [
+      "textrank4zh.TextRank4Keyword.TextRank4Keyword.analyze",
+      "textrank4zh.Segmentation.Segmentation.segment"
+    ],
+    [
+      "textrank4zh.TextRank4Keyword.TextRank4Keyword.analyze",
+      "textrank4zh.util.debug"
+    ],
+    [
+      "textrank4zh.TextRank4Keyword.TextRank4Keyword.analyze",
+      "textrank4zh.util.sort_words"
+    ],
+    [
+      "textrank4zh.TextRank4Keyword.TextRank4Keyword.get_keyphrases",
+      "textrank4zh.TextRank4Keyword.TextRank4Keyword.get_keywords"
+    ],
+    [
+      "textrank4zh.TextRank4Sentence.TextRank4Sentence.__init__",
+      "textrank4zh.Segmentation.Segmentation.__init__"
+    ],
+    [
+      "textrank4zh.TextRank4Sentence.TextRank4Sentence.analyze",
+      "textrank4zh.Segmentation.Segmentation.segment"
+    ],
+    [
+      "textrank4zh.TextRank4Sentence.TextRank4Sentence.analyze",
+      "textrank4zh.util.sort_sentences"
+    ],
+    [
+      "textrank4zh.util.sort_sentences",
+      "textrank4zh.util.AttrDict.__init__"
+    ],
+    [
+      "textrank4zh.util.sort_sentences",
+      "textrank4zh.util.get_similarity"
+    ],
+    [
+      "textrank4zh.util.sort_words",
+      "textrank4zh.util.AttrDict.__init__"
+    ],
+    [
+      "textrank4zh.util.sort_words",
+      "textrank4zh.util.combine"
+    ],
+    [
+      "textrank4zh.util.sort_words",
+      "textrank4zh.util.debug"
+    ]
+  ]
+}

@@ -57,6 +57,51 @@ int main() {
                                     cpygraph::ddg::EdgeKind::ReturnValue),
             "DDG preserves all dependencies through a normalized value transformation");
 
+    SemanticInstruction first_scoped_name{
+        4, SemanticOpcode::LoadGlobal, 0, "FirstType"};
+    first_scoped_name.stack_input_count = 1U;
+    SemanticInstruction second_scoped_name{
+        10, SemanticOpcode::LoadGlobal, 0, "SecondType"};
+    second_scoped_name.stack_input_count = 1U;
+    SemanticInstruction annotation_map{12, SemanticOpcode::BuildCollection};
+    annotation_map.stack_input_count = 4U;
+    annotation_map.stack_output_count = 1U;
+    const auto scoped_names = cpygraph::ddg::DDGBuilder().buildWithBoundaries(
+        cpygraph::cfg::CFGBuilder().build({
+            {0, SemanticOpcode::LoadConst, 0},
+            {2, SemanticOpcode::LoadConst, 1},
+            first_scoped_name,
+            {6, SemanticOpcode::LoadConst, 2},
+            {8, SemanticOpcode::LoadConst, 3},
+            second_scoped_name,
+            annotation_map,
+            {14, SemanticOpcode::Return},
+        }),
+        2U, {});
+    const auto& annotation_elements =
+        scoped_names.collection_boundaries.front().elements;
+    require(annotation_elements.size() == 4U &&
+                annotation_elements[0] ==
+                    std::vector<cpygraph::ddg::NodeId>{
+                        at(scoped_names.graph, 0)} &&
+                annotation_elements[1] ==
+                    std::vector<cpygraph::ddg::NodeId>{
+                        at(scoped_names.graph, 4)} &&
+                annotation_elements[2] ==
+                    std::vector<cpygraph::ddg::NodeId>{
+                        at(scoped_names.graph, 6)} &&
+                annotation_elements[3] ==
+                    std::vector<cpygraph::ddg::NodeId>{
+                        at(scoped_names.graph, 10)},
+            "DDG consumes scoped-name namespaces before recording a map boundary");
+    require(scoped_names.graph.hasEdge(
+                at(scoped_names.graph, 2), at(scoped_names.graph, 4),
+                cpygraph::ddg::EdgeKind::Operand) &&
+                scoped_names.graph.hasEdge(
+                    at(scoped_names.graph, 8), at(scoped_names.graph, 10),
+                    cpygraph::ddg::EdgeKind::Operand),
+            "DDG retains namespace dependencies for scoped name resolution");
+
     SemanticInstruction build_collection{0, SemanticOpcode::Generic};
     build_collection.stack_output_count = 1;
     build_collection.fresh_result = true;
@@ -71,6 +116,43 @@ int main() {
         {8, SemanticOpcode::LoadElement},
         {10, SemanticOpcode::Return},
     };
+    SemanticInstruction mapping_update{4, SemanticOpcode::Generic};
+    mapping_update.stack_input_count = 1U;
+    mapping_update.mapping_update_depth = 1U;
+    SemanticProgram merged_mapping{
+        build_collection,
+        {2, SemanticOpcode::LoadLocal, 0, "payload"},
+        mapping_update,
+        {6, SemanticOpcode::Return},
+    };
+    const auto merged_mapping_ddg = cpygraph::ddg::DDGBuilder().build(
+        cpygraph::cfg::CFGBuilder().build(merged_mapping));
+    require(merged_mapping_ddg.hasEdge(at(merged_mapping_ddg, 2),
+                                      at(merged_mapping_ddg, 4),
+                                      cpygraph::ddg::EdgeKind::Operand) &&
+                merged_mapping_ddg.hasEdge(at(merged_mapping_ddg, 4),
+                                          at(merged_mapping_ddg, 6),
+                                          cpygraph::ddg::EdgeKind::ReturnValue),
+            "mapping expansion retains input provenance in the updated mapping");
+    mapping_update.offset = 6;
+    mapping_update.mapping_update_depth = 2U;
+    SemanticProgram non_top_mapping{
+        build_collection,
+        {2, SemanticOpcode::LoadConst, 0},
+        {4, SemanticOpcode::LoadLocal, 0, "payload"},
+        mapping_update,
+        {8, SemanticOpcode::Pop},
+        {10, SemanticOpcode::Return},
+    };
+    const auto non_top_mapping_ddg = cpygraph::ddg::DDGBuilder().build(
+        cpygraph::cfg::CFGBuilder().build(non_top_mapping));
+    require(non_top_mapping_ddg.hasEdge(at(non_top_mapping_ddg, 6),
+                                       at(non_top_mapping_ddg, 10),
+                                       cpygraph::ddg::EdgeKind::ReturnValue) &&
+                !non_top_mapping_ddg.hasEdge(at(non_top_mapping_ddg, 6),
+                                            at(non_top_mapping_ddg, 8),
+                                            cpygraph::ddg::EdgeKind::Operand),
+            "mapping update depth does not taint the unrelated stack top");
     const auto comprehension_result =
         cpygraph::ddg::DDGBuilder().buildWithBoundaries(
             cpygraph::cfg::CFGBuilder().build(std::move(comprehension)), 1U,
@@ -533,4 +615,24 @@ int main() {
             unresolved_call, unresolved_formal,
             cpygraph::ddg::EdgeKind::DefUse),
         "interprocedural DDG preserves a call with an unresolved argument slot");
+    SemanticInstruction slice_load{6, SemanticOpcode::LoadElement};
+    slice_load.stack_input_count = 3;
+    slice_load.stack_output_count = 1;
+    SemanticProgram sliced{
+        {0, SemanticOpcode::LoadGlobal, 0, "items"},
+        {2, SemanticOpcode::LoadConst, 0},
+        {4, SemanticOpcode::LoadConst, 1},
+        slice_load,
+        {8, SemanticOpcode::Return},
+    };
+    const auto slice_ddg = cpygraph::ddg::DDGBuilder().build(
+        cpygraph::cfg::CFGBuilder().build(std::move(sliced)));
+    for (const auto offset : {0U, 2U, 4U})
+        require(slice_ddg.hasEdge(at(slice_ddg, offset), at(slice_ddg, 6),
+                                  cpygraph::ddg::EdgeKind::Address),
+                "native slice access depends on the sequence and both bounds");
+    require(slice_ddg.hasEdge(at(slice_ddg, 6), at(slice_ddg, 8),
+                              cpygraph::ddg::EdgeKind::ReturnValue),
+            "native slice access replaces three inputs with one result");
+
 }

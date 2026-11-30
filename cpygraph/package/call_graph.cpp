@@ -3,15 +3,22 @@
 #include "analysis/argument_binding.h"
 #include "analysis/cg/on_the_fly.h"
 #include "analysis/python/language_features.h"
+#include "analysis/python/attribute_access.h"
+#include "analysis/python/string_prefix.h"
 #include "analysis/python/protocol.h"
+#include "analysis/python/runtime_models.h"
 #include "analysis/pta/andersen.h"
 #include "analysis/pta/semantic_pta.h"
+#include "analysis/pta/return_alias.h"
+#include "analysis/pta/field_forwarding.h"
 
 #include <algorithm>
 #include <array>
 #include <deque>
 #include <iterator>
+#include <set>
 #include <limits>
+#include <map>
 #include <stdexcept>
 #include <string>
 #include <tuple>
@@ -36,6 +43,35 @@ constexpr std::string_view kPropertySetterMethodName = "setter";
 constexpr std::string_view kGetAttributeSpecialMethodName = "__getattribute__";
 constexpr std::string_view kMetaclassKeywordName = "metaclass";
 constexpr FieldId kSummaryFieldId = 0U;
+
+struct FieldFactRange {
+    using Iterator =
+        std::vector<AndersenPointerAnalysis::FieldFactView>::const_iterator;
+    Iterator first;
+    Iterator last;
+    Iterator begin() const { return first; }
+    Iterator end() const { return last; }
+};
+
+FieldFactRange fieldFactsFor(
+    const std::vector<AndersenPointerAnalysis::FieldFactView>& facts,
+    ObjectId object, FieldId field) {
+    // AndersenPointerAnalysis::fieldFacts() orders facts by base, field, object.
+    // Protocol dispatch queries exact fields repeatedly; retain that ordering
+    // instead of scanning the entire heap for every receiver/method pair.
+    const auto key = std::make_pair(object, field);
+    const auto first = std::lower_bound(
+        facts.begin(), facts.end(), key, [](const auto& fact, const auto& wanted) {
+            return std::tie(fact.base, fact.field) <
+                   std::tie(wanted.first, wanted.second);
+        });
+    const auto last = std::upper_bound(
+        first, facts.end(), key, [](const auto& wanted, const auto& fact) {
+            return std::tie(wanted.first, wanted.second) <
+                   std::tie(fact.base, fact.field);
+        });
+    return {first, last};
+}
 
 struct QualifiedSymbol {
     std::string module;
@@ -169,7 +205,9 @@ std::vector<std::vector<PTAPathDecision>> pathVariants(
                     producer.lexical_access ==
                         bytecode::LexicalAccessKind::FastLocal &&
                     assigned_locals.count(producer.symbol) == 0U)
-                    predicate = producer.symbol;
+                    predicate = (program[instruction_index].branch_predicate ==
+                        bytecode::BranchPredicate::IsNone
+                        ? "none:" : "truth:") + producer.symbol;
             }
             stable_local_predicates.push_back(std::move(predicate));
         }
@@ -258,7 +296,7 @@ std::size_t classConstructionCall(const CodeObjectAnalysis& code,
     return program.size();
 }
 
-class Coordinator {
+class Coordinator : private python::RuntimeModelHost {
 public:
     Coordinator(const PackageAnalysis& package,
                 const PTASensitivityConfiguration& sensitivity,
@@ -267,6 +305,12 @@ public:
           requested_external_targets_(
               external_calls.qualified_targets.begin(),
               external_calls.qualified_targets.end()) {
+        if (!external_calls.bytecode_summaries.empty()) {
+            external_summaries_ = std::make_unique<python::ExternalSummaryCache>(
+                std::string(package.pythonVersion()), external_calls.bytecode_summaries);
+            for (const auto& spec : external_calls.bytecode_summaries)
+                requested_external_targets_.insert(spec.qualified_target);
+        }
         initializeModules();
     }
 
@@ -274,6 +318,38 @@ public:
         const std::vector<CodeObjectId>& entry_points,
         PackageAnalysisObservations* observations) {
         collect_observations_ = observations != nullptr;
+        // Library entry points are activated before the package call graph
+        // reaches class construction. Give lexically defined methods the same
+        // receiver abstraction that class construction will later use.
+        std::unordered_multimap<CodeObjectId, const CodeObjectAnalysis*>
+            lexical_children;
+        const std::unordered_set<CodeObjectId> selected_entry_points(
+            entry_points.begin(), entry_points.end());
+        for (const auto& code : package_.codeObjects())
+            if (code.parent != 0U)
+                lexical_children.emplace(code.parent, &code);
+        for (const auto& code : package_.codeObjects()) {
+            if (!isClassBody(code)) continue;
+            const auto children = lexical_children.equal_range(code.id);
+            std::vector<CodeObjectId> receiver_methods;
+            for (auto child = children.first; child != children.second;
+                 ++child) {
+                const auto& method = *child->second;
+                if (selected_entry_points.count(method.id) == 0U) continue;
+                const auto names = parameterNames(method);
+                if (!names.empty() &&
+                    (names.front() == "self" || names.front() == "cls"))
+                    receiver_methods.push_back(method.id);
+            }
+            if (receiver_methods.empty()) continue;
+            const auto instance = pta_.newObject();
+            preseeded_class_instances_.emplace(code.id, instance);
+            modeled_receiver_objects_.insert(instance);
+            extra_object_origins_.push_back({
+                instance, PTAObjectOriginKind::ClassInstance, code.id, 0U});
+            for (const auto method : receiver_methods)
+                receiver_objects_by_code_.emplace(method, instance);
+        }
         for (const auto& code : package_.codeObjects()) {
             if (code.parent != 0U) continue;
             builder_.addCallSites(activate(code.id, 0U).call_sites);
@@ -334,7 +410,9 @@ public:
                  statistics.content_fact_count,
                  statistics.field_fact_count,
                  statistics.unknown_fact_count,
-                 statistics.solver_iteration_count}};
+                 statistics.solver_iteration_count},
+                external_summaries_ ? external_summaries_->statistics()
+                                    : python::ExternalSummaryStatistics{}};
     }
 
 private:
@@ -413,6 +491,48 @@ private:
         PTAConstraintResult generated;
     };
 
+    // Implicit special methods are looked up on the receiver's type. Ordinary
+    // LOAD_ATTR/getattr requests continue to use instance/descriptor lookup.
+    std::vector<ObjectId> protocolTargets(ObjectId receiver, FieldId field,
+        const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) const {
+        std::vector<ObjectId> result;
+        // Modules expose their missing-attribute hook in the module namespace.
+        if (module_name_by_object_.count(receiver) && pta_.debugField(field) == "__getattr__") {
+            for (const auto& fact : fieldFactsFor(facts, receiver, field)) result.push_back(fact.object);
+            return result;
+        }
+        const auto type = protocol_classes_.find(receiver);
+        if (type == protocol_classes_.end()) return result;
+        for (const auto owner : pta_.pointsTo(type->second))
+            for (const auto& fact : fieldFactsFor(facts, owner, field))
+                result.push_back(fact.object);
+        return result;
+    }
+
+    ObjectId builtinCallable(const std::string& name) {
+        const auto found = builtin_objects_.find(name);
+        if (found != builtin_objects_.end()) return found->second;
+        const auto model = python::builtinProtocolDispatch(name);
+        const bool runtime = name == "list" || name == "tuple" || name == "map" ||
+            name == "enumerate" || name == "print" || name == "str" || name == "iter" ||
+            name == "next" || name == "format" || name == "slice";
+        if (!model.candidate_methods && !runtime && name != "getattr" &&
+            name != "setattr" && name != "object") return 0U;
+        const auto object = pta_.newObject();
+        builtin_objects_.emplace(name, object);
+        if (runtime) runtime_builtins_.emplace(object, name);
+        else if (name == "object") {
+            const auto setter = pta_.newObject();
+            default_setattr_objects_.insert(setter);
+            setattr_callable_objects_.insert(setter);
+            pta_.addFieldAddress(object, pta_.internField("__setattr__"), setter);
+        }
+        else if (name == "getattr") getattr_callable_objects_.insert(object);
+        else if (name == "setattr") setattr_callable_objects_.insert(object);
+        else builtin_method_by_callable_object_.emplace(object, model);
+        return object;
+    }
+
     python::ReceiverProtocolFacts receiverProtocolFacts(
         ObjectId receiver, bytecode::PythonMethodSet candidates,
         const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) {
@@ -432,11 +552,10 @@ private:
                 bytecode::specialMethodName(method));
             bool available = false;
             bool non_deferred = true;
-            for (const auto& fact : facts) {
-                if (fact.base != receiver || fact.field != field) continue;
+            for (const auto object : protocolTargets(receiver, field, facts)) {
                 available = true;
                 const auto behavior =
-                    method_may_return_not_implemented_.find(fact.object);
+                    method_may_return_not_implemented_.find(object);
                 if (behavior == method_may_return_not_implemented_.end() ||
                     behavior->second)
                     non_deferred = false;
@@ -455,20 +574,419 @@ private:
     bool objectHasField(
         ObjectId object, FieldId field,
         const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) const {
-        return std::any_of(
-            facts.begin(), facts.end(), [&](const auto& fact) {
-                return fact.base == object && fact.field == field;
-            });
+        const auto range = fieldFactsFor(facts, object, field);
+        return range.begin() != range.end() || !protocolTargets(object, field, facts).empty() ||
+            (pta_.debugField(field) == "__class__" && protocol_classes_.count(object) != 0U);
+    }
+
+    python::AttributeNames attributeNames(const python::AttributeAccess& read) const {
+        python::AttributeNames names;
+        if (read.literal_name != 0U) names.fields.push_back(read.literal_name);
+        for (const auto value : read.name_values)
+            for (const auto object : pta_.pointsTo(value)) {
+                const auto field = pta_.fieldKey(object);
+                if (field == 0U) names.unresolved = true;
+                else if (std::find(names.fields.begin(), names.fields.end(), field) ==
+                         names.fields.end()) names.fields.push_back(field);
+            }
+        return names;
+    }
+
+    bool namePrefixMatches(const python::AttributeAccess& read, std::string_view name) const {
+        if (read.name_values.empty()) return true;
+        bool matches = false;
+        for (const auto value : read.name_values) {
+            const auto prefix = native_string_prefixes_.find(value);
+            if (prefix == native_string_prefixes_.end()) return true;
+            matches |= name.substr(0, prefix->second.size()) == prefix->second;
+        }
+        return matches;
+    }
+
+    bool attributeNameMatches(const python::AttributeAccess& access,
+                              const python::AttributeNames& names, FieldId field) const {
+        const auto name = pta_.debugField(field);
+        return field != kSummaryFieldId && name.substr(0, 9) != "$cpygraph" &&
+            (names.unresolved || std::find(names.fields.begin(), names.fields.end(), field) !=
+                                     names.fields.end()) && namePrefixMatches(access, name);
+    }
+
+    bool plainInstanceField(ObjectId receiver, FieldId field,
+        const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) const {
+        const auto type = protocol_classes_.find(receiver);
+        if (type == protocol_classes_.end() || class_body_by_object_.count(receiver)) return false;
+        bool known = false;
+        for (const auto cls : pta_.pointsTo(type->second)) {
+            const auto body = class_body_by_object_.find(cls);
+            if (body == class_body_by_object_.end()) return false;
+            const auto model = class_models_.find(body->second);
+            if (model == class_models_.end() || !model->second.base_candidate_values.empty() ||
+                model->second.metaclass_body || !model->second.base_class_bodies.empty()) return false;
+            for (const auto& fact : facts) {
+                if (fact.base != cls) continue;
+                const auto name = pta_.debugField(fact.field);
+                if (fact.field == field || name == "__getattribute__" || name == "__getattr__" ||
+                    name == "__setattr__" || name == "__slots__") return false;
+            }
+            known = true;
+        }
+        return known;
+    }
+
+    void registerAttributeAccesses() {
+        for (auto& instance : constraints_) {
+            auto& generated = instance.generated;
+            const auto& program = package_.codeObject(instance.code).cfg.program();
+            if (prefix_instances_.insert({instance.code, instance.context}).second)
+                for (const auto& [index, secondary, prefix] : python::nativeStringPrefixes(
+                         package_.codeObject(instance.code).cfg)) {
+                    const auto value = secondary ? generated.secondary_value_nodes.at(index)
+                                                 : generated.value_nodes.at(index);
+                    if (value) native_string_prefixes_.emplace(value, prefix);
+                }
+            for (std::size_t call = 0; call < generated.call_sites.size(); ++call) {
+                const auto site = generated.call_sites[call].id;
+                attribute_callees_.emplace(site, generated.call_sites[call].callee_value);
+                attribute_sites_by_callee_.emplace(generated.call_sites[call].callee_value, site);
+                if (attribute_reads_.count(site) != 0U || attribute_writes_.count(site) != 0U) continue;
+                const auto index = generated.call_instruction_indices[call];
+                const auto& instruction = program[index];
+                if (instruction.opcode == bytecode::SemanticOpcode::LoadAttribute &&
+                    !instruction.super_attribute && !instruction.symbol.empty()) {
+                    if (hasSensitivity(sensitivity_.attributes(instance.code), PTASensitivity::Flow))
+                        if (const auto write = precedingFieldStore(package_.codeObject(instance.code).cfg, index))
+                            local_field_values_.emplace(site, generated.attribute_store_values[*write]);
+                    attribute_reads_.emplace(site, python::AttributeAccess{
+                        site, generated.attribute_load_bases[index],
+                        pta_.internField(instruction.symbol), {},
+                        generated.value_nodes[index], {}, python::AttributeAccessKind::Read, {}});
+                    continue;
+                }
+                if (instruction.opcode == bytecode::SemanticOpcode::StoreAttribute &&
+                    !instruction.symbol.empty()) {
+                    attribute_writes_.emplace(site, python::AttributeAccess{
+                        site, generated.attribute_store_bases[index],
+                        pta_.internField(instruction.symbol), {}, 0U, {},
+                        python::AttributeAccessKind::Write, generated.attribute_store_values[index]});
+                    continue;
+                }
+                bool is_getattr = false;
+                bool is_setattr = false;
+                for (const auto object : pta_.pointsTo(generated.call_sites[call].callee_value)) {
+                    is_getattr |= getattr_callable_objects_.count(object) != 0U;
+                    is_setattr |= setattr_callable_objects_.count(object) != 0U;
+                }
+                const auto offset = generated.call_explicit_argument_offsets[call];
+                const auto& arguments = generated.call_arguments[call];
+                if ((!is_getattr && !is_setattr) || arguments.size() < offset + (is_setattr ? 3U : 2U)) continue;
+                if (is_setattr)
+                    attribute_writes_.emplace(site, python::AttributeAccess{
+                        site, arguments[offset], 0U, arguments[offset + 1U],
+                        generated.call_results[call], {}, python::AttributeAccessKind::Write,
+                        arguments[offset + 2U]});
+                else attribute_reads_.emplace(site, python::AttributeAccess{
+                    site, arguments[offset], 0U, arguments[offset + 1U],
+                    generated.call_results[call], arguments.size() > offset + 2U
+                        ? arguments[offset + 2U] : std::vector<NodeId>{},
+                    python::AttributeAccessKind::Read, {}});
+                using M = bytecode::PythonSpecialMethod;
+                auto& group = generated.call_sites[call].unresolved_group;
+                group.kind = cg::UnresolvedCalleeKind::PythonProtocol;
+                group.operation = is_setattr ? bytecode::PythonProtocolOperation::AttributeStore
+                    : bytecode::PythonProtocolOperation::AttributeLoad;
+                group.candidate_methods = is_setattr
+                    ? bytecode::pythonMethod(M::SetAttr) | bytecode::pythonMethod(M::SetDescriptor)
+                    : bytecode::pythonMethod(M::GetAttribute) | bytecode::pythonMethod(M::GetAttr) |
+                      bytecode::pythonMethod(M::GetDescriptor);
+                generated.protocol_receivers.push_back({index, arguments[offset], {}});
+                builder_.updateUnresolvedGroup(site, group);
+            }
+        }
+    }
+
+    python::ProtocolMethodSelection attributeStoreSelection(
+        const python::AttributeAccess& access, ObjectId receiver,
+        const std::vector<AndersenPointerAnalysis::FieldFactView>& facts,
+        bool member_exists) {
+        // Recheck native callees as their points-to set grows, including a
+        // possible mixture of setattr and object.__setattr__.
+        bool normal = access.literal_name != 0U;
+        bool delegated = false;
+        for (const auto object : pta_.pointsTo(attribute_callees_.at(access.site))) {
+            if (default_setattr_objects_.count(object)) delegated = true;
+            else if (setattr_callable_objects_.count(object)) normal = true;
+        }
+        using Mode = python::AttributeStoreMode;
+        const auto mode = delegated ? (normal ? Mode::Either : Mode::Default) : Mode::Normal;
+        using M = bytecode::PythonSpecialMethod;
+        const auto candidates = bytecode::pythonMethod(M::SetAttr) |
+                                bytecode::pythonMethod(M::SetDescriptor);
+        return python::selectAttributeStoreMethods(candidates,
+            receiverProtocolFacts(receiver, candidates, facts), member_exists, mode);
+    }
+
+    bool registerDescriptorCall(std::uint64_t site, ObjectId descriptor,
+        ObjectId receiver, FieldId method,
+        const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) {
+        bool changed = false;
+        for (const auto& function : fieldFactsFor(facts, descriptor, method)) {
+            const auto target = function_targets_.find(function.object);
+            if (target == function_targets_.end()) continue;
+            if (descriptor_calls_.insert({site, target->second.code, descriptor, receiver}).second) {
+                pta_.addAddressOf(attribute_callees_.at(site), function.object);
+                changed = true;
+            }
+        }
+        return changed;
+    }
+
+    bool materializeAttributeAccesses(
+        const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) {
+        bool changed = false;
+        // An unknown attribute name can match any named read of the same
+        // concrete receiver. Unknown receiver information does not establish
+        // a concrete alias to every object in the package.
+        std::unordered_map<ObjectId, std::vector<const python::AttributeAccess*>> unknown_name_writes;
+        for (const auto& [site, write] : attribute_writes_) {
+            static_cast<void>(site);
+            const auto names = attributeNames(write);
+            if (names.unresolved)
+                for (const auto base : write.receivers)
+                    for (const auto receiver : pta_.pointsTo(base)) {
+                        if (receiver == pta_.unknownObject()) continue;
+                        unknown_name_writes[receiver].push_back(&write);
+                    }
+            for (const auto field : names.fields)
+                for (const auto base : write.receivers)
+                    for (const auto value : write.stored_values)
+                        if (attribute_field_stores_.insert({value, base, field}).second) {
+                            pta_.addFieldStore(value, base, field);
+                            changed = true;
+                        }
+            for (const auto base : write.receivers)
+                for (const auto receiver : pta_.pointsTo(base)) {
+                    if (!bytecode::containsPythonMethod(
+                            attributeStoreSelection(write, receiver, facts, true).primary_methods,
+                            bytecode::PythonSpecialMethod::SetDescriptor)) continue;
+                    const auto begin = std::lower_bound(facts.begin(), facts.end(), receiver,
+                        [](const auto& fact, ObjectId wanted) { return fact.base < wanted; });
+                    for (auto fact = begin; fact != facts.end() && fact->base == receiver; ++fact) {
+                        if (!attributeNameMatches(write, names, fact->field)) continue;
+                        changed = registerDescriptorCall(site, fact->object, receiver,
+                            pta_.internField("__set__"), facts) || changed;
+                    }
+                }
+        }
+        for (const auto& [site, read] : attribute_reads_) {
+            const auto names = attributeNames(read);
+            if (names.fields.empty() && !names.unresolved) continue;
+            bool may_miss = names.unresolved;
+            for (const auto value : read.receivers)
+                for (const auto receiver : pta_.pointsTo(value)) {
+                    if (receiver == pta_.unknownObject()) {
+                        may_miss = true;
+                        continue;
+                    }
+                    const auto local = local_field_values_.find(site);
+                    if (local != local_field_values_.end() && plainInstanceField(receiver, read.literal_name, facts)) {
+                        for (const auto value : local->second)
+                            if (attribute_unknown_copies_.insert({value, read.result}).second) {
+                                pta_.addCopy(value, read.result);
+                                changed = true;
+                            }
+                        continue;
+                    }
+                    const auto writes = unknown_name_writes.find(receiver);
+                    if (writes != unknown_name_writes.end()) {
+                        for (const auto* write : writes->second) {
+                            // An unknown suffix does not erase a proven prefix
+                            // of the name passed to setattr.
+                            if (!names.unresolved && std::none_of(names.fields.begin(), names.fields.end(),
+                                    [&](auto field) { return namePrefixMatches(*write, pta_.debugField(field)); }))
+                                continue;
+                            for (const auto value : write->stored_values)
+                                if (attribute_unknown_copies_.insert({value, read.result}).second) {
+                                    pta_.addCopy(value, read.result);
+                                    changed = true;
+                                }
+                        }
+                    }
+                    for (const auto field : names.fields)
+                        may_miss |= !objectHasField(receiver, field, facts);
+                    // The native class relation is available even though
+                    // object.__class__ has no package-defined descriptor body.
+                    // An explicit class attribute/descriptor takes precedence.
+                    const auto class_field = pta_.internField("__class__");
+                    const auto type = protocol_classes_.find(receiver);
+                    if (type != protocol_classes_.end() &&
+                        std::find(names.fields.begin(), names.fields.end(),
+                            class_field) != names.fields.end() &&
+                        fieldFactsFor(facts, receiver, class_field).begin() ==
+                            fieldFactsFor(facts, receiver, class_field).end() &&
+                        protocolTargets(receiver, class_field, facts).empty())
+                        for (const auto object : pta_.pointsTo(type->second))
+                            if (attribute_read_values_.insert({read.result, object}).second) {
+                                pta_.addAddressOf(read.result, object);
+                                changed = true;
+                            }
+                    const auto begin = std::lower_bound(facts.begin(), facts.end(), receiver,
+                        [](const auto& fact, ObjectId wanted) { return fact.base < wanted; });
+                    for (auto fact = begin; fact != facts.end() && fact->base == receiver; ++fact) {
+                        // Container contents and indexed elements are not Python
+                        // attributes, even when the requested name is unknown.
+                        if (!attributeNameMatches(read, names, fact->field)) continue;
+                        if (property_models_.count(fact->object) != 0U) continue;
+                        bool descriptor = false;
+                        for (const auto& getter : fieldFactsFor(
+                                 facts, fact->object, pta_.internField("__get__"))) {
+                            const auto target = function_targets_.find(getter.object);
+                            if (target == function_targets_.end()) continue;
+                            descriptor = true;
+                        }
+                        if (descriptor) changed = registerDescriptorCall(site, fact->object,
+                            receiver, pta_.internField("__get__"), facts) || changed;
+                        if (descriptor) continue;
+                        ObjectId result = fact->object;
+                        const auto target = function_targets_.find(fact->object);
+                        const bool class_method = target != function_targets_.end() &&
+                            class_method_codes_.count(target->second.code) != 0U;
+                        ObjectId bound_receiver = receiver;
+                        if (class_method && class_body_by_object_.count(receiver) == 0U)
+                            for (const auto& [code, model] : class_models_) {
+                                static_cast<void>(code);
+                                if (model.instance_object == receiver || std::any_of(
+                                        model.allocated_instance_bindings.begin(),
+                                        model.allocated_instance_bindings.end(),
+                                        [&](const auto& entry) { return entry.first == receiver; })) {
+                                    bound_receiver = model.class_objects.front();
+                                    break;
+                                }
+                            }
+                        if (target != function_targets_.end() &&
+                            receiver_objects_by_code_.count(target->second.code) != 0U &&
+                            static_method_codes_.count(target->second.code) == 0U &&
+                            modeled_receiver_objects_.count(receiver) != 0U &&
+                            (class_method || class_body_by_object_.count(receiver) == 0U) &&
+                            module_name_by_object_.count(receiver) == 0U) {
+                            const auto key = std::make_pair(fact->object, bound_receiver);
+                            auto bound = bound_method_objects_.find(key);
+                            if (bound == bound_method_objects_.end()) {
+                                const auto object = pta_.newObject();
+                                bound = bound_method_objects_.emplace(key, object).first;
+                                bound_methods_.emplace(object, BoundMethod{
+                                    fact->object, bound_receiver, target->second});
+                                builder_.registerCallable(object, target->second);
+                                if (collect_observations_)
+                                    callable_objects_.push_back({object, target->second.function,
+                                        target->second.code, 0U, 0U, 0U});
+                            }
+                            result = bound->second;
+                        }
+                        if (attribute_read_values_.insert({read.result, result}).second) {
+                            pta_.addAddressOf(read.result, result);
+                            changed = true;
+                        }
+                    }
+                }
+            if (may_miss && attribute_defaults_.insert(site).second)
+                for (const auto value : read.defaults) {
+                    pta_.addCopy(value, read.result);
+                    changed = true;
+                }
+        }
+        for (const auto& [object, method] : bound_methods_) {
+            const auto begin = std::lower_bound(facts.begin(), facts.end(), method.function,
+                [](const auto& fact, ObjectId wanted) { return fact.base < wanted; });
+            for (auto fact = begin; fact != facts.end() && fact->base == method.function; ++fact)
+                if (bound_function_fields_.insert({object, fact->field, fact->object}).second) {
+                    pta_.addFieldAddress(object, fact->field, fact->object);
+                    changed = true;
+                }
+        }
+        for (const auto& call : descriptor_calls_) {
+            const auto [site, target, descriptor, receiver] = call;
+            const auto context = target_contexts_.find({site, target});
+            if (context == target_contexts_.end()) continue;
+            const auto activation = activations_.find({target, context->second});
+            if (activation == activations_.end() ||
+                !wired_descriptors_.insert(call).second) continue;
+            const auto& formals = activation->second.formal_parameters;
+            if (!formals.empty()) pta_.addAddressOf(formals[0], descriptor);
+            if (formals.size() > 1U) pta_.addAddressOf(formals[1], receiver);
+            const auto write = attribute_writes_.find(site);
+            if (formals.size() > 2U && write != attribute_writes_.end()) {
+                for (const auto value : write->second.stored_values)
+                    pta_.addCopy(value, formals[2]);
+            } else if (formals.size() > 2U)
+                for (const auto& [code, model] : class_models_) {
+                    static_cast<void>(code);
+                    if (model.instance_object == receiver || std::any_of(
+                            model.allocated_instance_bindings.begin(),
+                            model.allocated_instance_bindings.end(),
+                            [&](const auto& entry) { return entry.first == receiver; }))
+                        for (const auto object : model.class_objects)
+                            pta_.addAddressOf(formals[2], object);
+                }
+            changed = true;
+        }
+        for (const auto& call : attribute_receiver_calls_) {
+            const auto [site, target, receiver] = call;
+            const auto context = target_contexts_.find({site, target});
+            if (context == target_contexts_.end()) continue;
+            const auto activation = activations_.find({target, context->second});
+            if (activation == activations_.end() || activation->second.formal_parameters.empty() ||
+                !wired_attribute_receivers_.insert(call).second) continue;
+            pta_.addAddressOf(activation->second.formal_parameters.front(), receiver);
+            changed = true;
+        }
+        // A later receiver must reach an already activated method as well.
+        // CG edge deduplication does not imply that its call boundary is final.
+        std::vector<cg::CallSite> receiver_sites;
+        for (const auto& instance : constraints_)
+            for (const auto& site : instance.generated.call_sites) receiver_sites.push_back(site);
+        for (const auto& site : runtime_calls_) receiver_sites.push_back(site.site);
+        for (const auto& site : receiver_sites)
+                for (const auto object : pta_.pointsTo(site.callee_value)) {
+                    const auto method = bound_methods_.find(object);
+                    if (method == bound_methods_.end()) continue;
+                    const auto context = target_contexts_.find({site.id, method->second.target.code});
+                    if (context == target_contexts_.end()) continue;
+                    const auto activation = activations_.find({method->second.target.code, context->second});
+                    if (activation == activations_.end() || activation->second.formal_parameters.empty()) continue;
+                    if (!wired_bound_receivers_.insert({site.id, object, context->second}).second) continue;
+                    pta_.addAddressOf(activation->second.formal_parameters.front(), method->second.receiver);
+                    if (activation->second.capture_environment != 0U)
+                        pta_.addAddressOf(activation->second.capture_environment, method->second.function);
+                    changed = true;
+                }
+        return changed;
+    }
+
+    std::vector<python::ReceiverProtocolFacts> distinctReceiverProtocolFacts(
+        const std::vector<ObjectId>& objects,
+        bytecode::PythonMethodSet candidates,
+        const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) {
+        std::vector<python::ReceiverProtocolFacts> result;
+        for (const auto object : objects) {
+            const auto current = receiverProtocolFacts(object, candidates, facts);
+            const auto found = std::find_if(
+                result.begin(), result.end(), [&](const auto& previous) {
+                    return previous.unknown == current.unknown &&
+                        previous.available_methods == current.available_methods &&
+                        previous.non_deferred_methods == current.non_deferred_methods;
+                });
+            if (found == result.end()) result.push_back(current);
+        }
+        return result;
     }
 
     bool getattributeMayMissKnownMember(
         ObjectId receiver,
         const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) {
         const auto field = pta_.internField(kGetAttributeSpecialMethodName);
-        for (const auto& fact : facts) {
-            if (fact.base != receiver || fact.field != field) continue;
+        for (const auto object : protocolTargets(receiver, field, facts)) {
             const auto behavior = method_may_miss_known_attribute_.find(
-                fact.object);
+                object);
             if (behavior == method_may_miss_known_attribute_.end() ||
                 behavior->second)
                 return true;
@@ -476,9 +994,10 @@ private:
         return false;
     }
 
-    void addSelectedProtocolLoads(
-        const std::vector<NodeId>& receivers,
-        bytecode::PythonMethodSet methods, NodeId callee) {
+    bool addSelectedProtocolTargets(ObjectId receiver,
+        bytecode::PythonMethodSet methods, NodeId callee,
+        const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) {
+        bool changed = false;
         for (std::uint16_t method_index = 0U;
              method_index < static_cast<std::uint16_t>(
                  bytecode::PythonSpecialMethod::Count);
@@ -488,9 +1007,24 @@ private:
             if (!bytecode::containsPythonMethod(methods, method)) continue;
             const auto field = pta_.internField(
                 bytecode::specialMethodName(method));
-            for (const auto receiver : receivers)
-                pta_.addFieldLoad(receiver, field, callee);
+            for (const auto object : protocolTargets(receiver, field, facts)) {
+                const auto target = function_targets_.find(object);
+                const auto site = attribute_sites_by_callee_.find(callee);
+                if (target != function_targets_.end() && site != attribute_sites_by_callee_.end() &&
+                    module_name_by_object_.count(receiver))
+                    module_attribute_calls_.insert({site->second, target->second.code});
+                if (target != function_targets_.end() && site != attribute_sites_by_callee_.end() &&
+                    module_name_by_object_.count(receiver) == 0U &&
+                    static_method_codes_.count(target->second.code) == 0U)
+                    changed = attribute_receiver_calls_.insert({site->second,
+                        target->second.code, receiver}).second || changed;
+                if (attribute_read_values_.insert({callee, object}).second) {
+                    pta_.addAddressOf(callee, object);
+                    changed = true;
+                }
+            }
         }
+        return changed;
     }
 
     bool protocolMethodIsConcrete(
@@ -506,10 +1040,9 @@ private:
                 saw_object = true;
                 if (object == pta_.unknownObject()) return false;
                 bool saw_callable = false;
-                for (const auto& fact : facts) {
-                    if (fact.base != object || fact.field != field) continue;
+                for (const auto target : protocolTargets(object, field, facts)) {
                     if (method_may_return_not_implemented_.count(
-                            fact.object) == 0U)
+                            target) == 0U)
                         return false;
                     saw_callable = true;
                 }
@@ -529,6 +1062,7 @@ private:
         if (group.kind != cg::UnresolvedCalleeKind::PythonProtocol)
             return false;
         const auto site = generated.call_sites[call_index].id;
+        if (runtime_conversion_sites_.count(site)) return false;
         auto original = original_protocol_methods_.find(site);
         if (original == original_protocol_methods_.end()) {
             if (!group.candidate_methods) return false;
@@ -548,66 +1082,88 @@ private:
         if (primary_values.empty()) return false;
 
         std::vector<ObjectId> primary_objects;
+        std::unordered_set<ObjectId> seen_primary_objects;
         for (const auto value : primary_values)
             for (const auto object : pta_.pointsTo(value))
-                if (std::find(primary_objects.begin(), primary_objects.end(),
-                              object) == primary_objects.end())
+                if (seen_primary_objects.insert(object).second)
                     primary_objects.push_back(object);
         if (primary_objects.empty()) return false;
 
         std::vector<ObjectId> secondary_objects;
+        std::unordered_set<ObjectId> seen_secondary_objects;
         for (const auto value : secondary_values)
             for (const auto object : pta_.pointsTo(value))
-                if (std::find(secondary_objects.begin(), secondary_objects.end(),
-                              object) == secondary_objects.end())
+                if (seen_secondary_objects.insert(object).second)
                     secondary_objects.push_back(object);
         if (!secondary_values.empty() && secondary_objects.empty())
             return false;
         if (secondary_objects.empty())
             secondary_objects.push_back(pta_.unknownObject());
 
-        const auto& instruction = package_.codeObject(instance.code)
-                                      .cfg.program()[instruction_index];
         python::ProtocolMethodSelection selected;
-        if (instruction.opcode == bytecode::SemanticOpcode::LoadAttribute &&
-            !instruction.symbol.empty()) {
-            const auto member_field = pta_.internField(instruction.symbol);
+        bool targets_changed = false;
+        const auto callee = generated.call_sites[call_index].callee_value;
+        const auto attribute_read = attribute_reads_.find(site);
+        if (attribute_read != attribute_reads_.end()) {
+            const auto names = attributeNames(attribute_read->second);
             for (const auto receiver : primary_objects) {
                 const auto receiver_facts = receiverProtocolFacts(
                     receiver, candidates, facts);
+                bool all_present = !names.unresolved && !names.fields.empty();
+                for (const auto field : names.fields)
+                    all_present &= objectHasField(receiver, field, facts);
                 const auto selection =
                     python::selectAttributeLoadMethods(
                         candidates, receiver_facts,
-                        objectHasField(receiver, member_field, facts),
+                        all_present,
                         getattributeMayMissKnownMember(receiver, facts));
                 selected.primary_methods |= selection.primary_methods;
+                targets_changed = addSelectedProtocolTargets(receiver,
+                    selection.primary_methods, callee, facts) || targets_changed;
             }
-        } else if (instruction.opcode ==
-                       bytecode::SemanticOpcode::StoreAttribute &&
-                   !instruction.symbol.empty()) {
-            const auto member_field = pta_.internField(instruction.symbol);
+        } else if (const auto write = attribute_writes_.find(site);
+                   write != attribute_writes_.end()) {
+            const auto names = attributeNames(write->second);
             for (const auto receiver : primary_objects) {
-                const auto receiver_facts = receiverProtocolFacts(
-                    receiver, candidates, facts);
+                bool all_present = !names.unresolved && !names.fields.empty();
+                for (const auto field : names.fields)
+                    all_present &= objectHasField(receiver, field, facts);
                 const auto selection =
-                    python::selectAttributeStoreMethods(
-                        candidates, receiver_facts,
-                        objectHasField(receiver, member_field, facts));
+                    attributeStoreSelection(write->second, receiver, facts, all_present);
                 selected.primary_methods |= selection.primary_methods;
+                targets_changed = addSelectedProtocolTargets(receiver,
+                    selection.primary_methods, callee, facts) || targets_changed;
             }
         } else {
-            for (const auto primary_object : primary_objects) {
-                const auto primary = receiverProtocolFacts(
-                    primary_object, candidates, facts);
-                for (const auto secondary_object : secondary_objects) {
-                    const auto secondary = receiverProtocolFacts(
-                        secondary_object, candidates, facts);
+            // Selection depends on protocol facts, not object identities.
+            // Equal fact records therefore need only one pairwise selection;
+            // concrete receiver identities remain in the later field loads.
+            const auto primaries = distinctReceiverProtocolFacts(
+                primary_objects, candidates, facts);
+            const auto secondaries = distinctReceiverProtocolFacts(
+                secondary_objects, candidates, facts);
+            for (const auto receiver : primary_objects) {
+                const auto primary = receiverProtocolFacts(receiver, candidates, facts);
+                bytecode::PythonMethodSet methods;
+                for (const auto& secondary : secondaries) {
                     const auto selection = python::selectProtocolMethods(
                         group.operation, candidates,
                         primary, secondary);
                     selected.primary_methods |= selection.primary_methods;
                     selected.secondary_methods |= selection.secondary_methods;
+                    methods |= selection.primary_methods;
                 }
+                targets_changed = addSelectedProtocolTargets(receiver, methods,
+                    callee, facts) || targets_changed;
+            }
+            for (const auto receiver : secondary_objects) {
+                const auto secondary = receiverProtocolFacts(receiver, candidates, facts);
+                bytecode::PythonMethodSet methods;
+                for (const auto& primary : primaries)
+                    methods |= python::selectProtocolMethods(group.operation,
+                        candidates, primary, secondary).secondary_methods;
+                targets_changed = addSelectedProtocolTargets(receiver, methods,
+                    callee, facts) || targets_changed;
             }
         }
         auto unresolved_methods = selected.allMethods();
@@ -639,7 +1195,7 @@ private:
                 selected.secondary_methods;
         group.candidate_methods = unresolved_methods;
         if (!selection_changed) {
-            if (previous_methods == group.candidate_methods) return false;
+            if (previous_methods == group.candidate_methods) return targets_changed;
             builder_.updateUnresolvedGroup(
                 generated.call_sites[call_index].id, group);
             return true;
@@ -648,13 +1204,404 @@ private:
             generated.call_sites[call_index].id, selected);
         builder_.updateUnresolvedGroup(
             generated.call_sites[call_index].id, group);
-        addSelectedProtocolLoads(
-            primary_values, selected.primary_methods,
-            generated.call_sites[call_index].callee_value);
-        addSelectedProtocolLoads(
-            secondary_values, selected.secondary_methods,
-            generated.call_sites[call_index].callee_value);
         return true;
+    }
+
+    // Runtime callbacks retain the native caller/location, but have their own
+    // argument and result bindings (e.g. map's element, not its iterable).
+    bool runtimeCall(const cg::OnTheFlyCallSite& origin, const std::string& role,
+        ObjectId receiver, NodeId callee, std::vector<std::vector<NodeId>> arguments,
+        NodeId result) {
+        const auto key = std::make_tuple(origin.site.id, role, receiver);
+        if (runtime_call_keys_.count(key)) return false;
+        cg::OnTheFlyCallSite call{{pta_.newValue(), origin.site.caller, callee, {}},
+            std::move(arguments), result, origin.instruction_index, origin.caller_context};
+        runtime_call_keys_.emplace(key, runtime_calls_.size());
+        runtime_site_ids_.insert(call.site.id);
+        runtime_calls_.push_back(call);
+        builder_.addCallSite(std::move(call));
+        return true;
+    }
+
+    bool runtimeMethod(const cg::OnTheFlyCallSite& origin, NodeId input,
+        const std::string& method, NodeId result,
+        const std::vector<AndersenPointerAnalysis::FieldFactView>& facts,
+        const std::vector<NodeId>& extra = {}) {
+        bool changed = false;
+        const auto objects = pta_.pointsTo(input);
+        for (const auto receiver : objects) {
+            if (receiver == pta_.unknownObject()) continue;
+            const auto targets = protocolTargets(receiver, pta_.internField(method), facts);
+            if (targets.empty()) continue;
+            const auto key = std::make_tuple(origin.site.id, method + std::to_string(input), receiver);
+            auto found = runtime_call_keys_.find(key);
+            if (found == runtime_call_keys_.end()) {
+                const auto callee = pta_.newValue();
+                const auto self = pta_.newValue();
+                pta_.addAddressOf(self, receiver);
+                std::vector<std::vector<NodeId>> arguments{{self}};
+                if (!extra.empty()) arguments.push_back(extra);
+                runtimeCall(origin, std::get<1>(key), receiver, callee, std::move(arguments), result);
+                found = runtime_call_keys_.find(key);
+                changed = true;
+            }
+            const auto callee = runtime_calls_[found->second].site.callee_value;
+            for (const auto target : targets)
+                if (!pta_.pointsTo(callee).count(target)) {
+                    pta_.addAddressOf(callee, target);
+                    changed = true;
+                }
+        }
+        return changed;
+    }
+
+    NodeId runtimeElements(const cg::OnTheFlyCallSite& origin, const std::vector<NodeId>& inputs) {
+        const auto input = pta_.newValue();
+        const auto iterator = pta_.newValue();
+        const auto element = pta_.newValue();
+        for (const auto value : inputs) pta_.addCopy(value, input);
+        // Native containers and generator objects expose contents directly;
+        // package iterators expose them through __iter__ and __next__ calls.
+        pta_.addLoad(input, element);
+        pta_.addLoad(iterator, element);
+        runtime_iterations_.push_back({origin, input, iterator, element});
+        return element;
+    }
+
+    ObjectId runtimeAllocation(const cg::OnTheFlyCallSite& call) {
+        const auto found = call_result_allocations_.find(call.call_result);
+        if (found != call_result_allocations_.end()) return found->second;
+        const auto object = pta_.newObject();
+        extra_object_origins_.push_back({object, PTAObjectOriginKind::Instruction,
+            call.site.caller, call.instruction_index, call.caller_context});
+        return object;
+    }
+
+    bool materializeSubscriptLoads() {
+        bool changed = false;
+        for (const auto& instance : constraints_) {
+            const auto& g = instance.generated;
+            for (std::size_t i = 0; i < g.element_load_keys.size(); ++i) {
+                for (const auto base : g.element_load_bases[i])
+                    for (const auto receiver : pta_.pointsTo(base)) {
+                        bool may_slice = false;
+                        for (const auto key : g.element_load_keys[i])
+                            for (const auto object : pta_.pointsTo(key)) {
+                                const auto field = pta_.fieldKey(object);
+                                const bool slice = pta_.debugField(field) == kPTASliceKeyFieldName;
+                                const bool sequence = sequence_objects_.count(receiver) != 0U;
+                                may_slice |= sequence && slice;
+                                if (sequence && slice) continue;
+                                if (!runtime_subscript_loads_.insert({g.value_nodes[i], receiver, field}).second)
+                                    continue;
+                                const auto source = pta_.newValue();
+                                pta_.addAddressOf(source, receiver);
+                                if (field == 0U) pta_.addLoad(source, g.value_nodes[i]);
+                                else pta_.addFieldLoad(source, field, g.value_nodes[i]);
+                                changed = true;
+                            }
+                        if (!may_slice ||
+                            !runtime_slices_.insert({g.value_nodes[i], receiver}).second) continue;
+                        auto allocation = runtime_slice_objects_.find(g.value_nodes[i]);
+                        if (allocation == runtime_slice_objects_.end()) {
+                            allocation = runtime_slice_objects_.emplace(g.value_nodes[i], pta_.newObject()).first;
+                            extra_object_origins_.push_back({allocation->second, PTAObjectOriginKind::Instruction,
+                                instance.code, i, instance.context});
+                        }
+                        const auto result = allocation->second;
+                        const auto source = pta_.newValue();
+                        const auto values = pta_.newValue();
+                        pta_.addAddressOf(source, receiver);
+                        pta_.addLoad(source, values);
+                        pta_.addAddressOf(g.value_nodes[i], result);
+                        pta_.addStore(values, g.value_nodes[i]);
+                        pta_.addFieldStore(values, g.value_nodes[i], kSummaryFieldId);
+                        sequence_objects_.insert(result);
+                        if (list_objects_.count(receiver)) list_objects_.insert(result);
+                        changed = true;
+                    }
+            }
+        }
+        return changed;
+    }
+
+    bool materializeSubscriptStores() {
+        bool changed = false;
+        for (const auto& instance : constraints_) {
+            const auto& g = instance.generated;
+            for (std::size_t i = 0; i < g.call_sites.size(); ++i) {
+                const cg::OnTheFlyCallSite call{g.call_sites[i], g.call_arguments[i],
+                    g.call_results[i], g.call_instruction_indices[i], instance.context};
+                const auto& instruction = package_.codeObject(instance.code).cfg.program()[call.instruction_index];
+                if (instruction.opcode == bytecode::SemanticOpcode::StoreElement) {
+                    const auto index = call.instruction_index;
+                    bool may_slice = false, may_item = false;
+                    for (const auto key : g.subscript_store_keys[index])
+                        for (const auto object : pta_.pointsTo(key)) {
+                            const auto field = pta_.fieldKey(object);
+                            const bool slice = pta_.debugField(field) == kPTASliceKeyFieldName;
+                            may_slice |= slice;
+                            may_item |= !slice;
+                        }
+                    for (const auto base : g.subscript_store_bases[index])
+                        for (const auto receiver : pta_.pointsTo(base)) {
+                            const bool list = list_objects_.count(receiver) != 0U;
+                            for (const bool slice : {false, true}) {
+                                if (slice ? (!list || !may_slice) : (list && !may_item)) continue;
+                                if (!runtime_subscript_stores_.insert({call.site.id, receiver, slice}).second)
+                                    continue;
+                                const auto target = pta_.newValue();
+                                pta_.addAddressOf(target, receiver);
+                                auto values = g.subscript_store_values[index];
+                                if (slice) values = {runtimeElements(call, values)};
+                                for (const auto value : values) {
+                                    pta_.addStore(value, target);
+                                    pta_.addFieldStore(value, target, kSummaryFieldId);
+                                }
+                                changed = true;
+                            }
+                        }
+                }
+            }
+        }
+        return changed;
+    }
+
+    bool materializeRuntimeCalls(const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) {
+        bool changed = false;
+        std::vector<std::pair<cg::OnTheFlyCallSite, std::size_t>> calls;
+        for (const auto& instance : constraints_) {
+            const auto& g = instance.generated;
+            for (std::size_t i = 0; i < g.call_sites.size(); ++i) {
+                cg::OnTheFlyCallSite call{g.call_sites[i], g.call_arguments[i],
+                    g.call_results[i], g.call_instruction_indices[i], instance.context};
+                calls.push_back({call, g.call_explicit_argument_offsets[i]});
+                const auto& instruction = package_.codeObject(instance.code).cfg.program()[call.instruction_index];
+                using M = bytecode::PythonSpecialMethod;
+                const auto methods = instruction.protocol_methods;
+                const bool formatting = bytecode::containsPythonMethod(methods, M::Format);
+                const bool text = bytecode::containsPythonMethod(methods, M::Str);
+                const bool repr = bytecode::containsPythonMethod(methods, M::Repr);
+                if ((formatting || text || repr) &&
+                    runtime_initialized_.insert({call.site.id, 0U}).second) {
+                    runtime_conversion_sites_.insert(call.site.id);
+                    for (const auto& receiver : g.protocol_receivers)
+                        if (receiver.instruction_index == call.instruction_index)
+                            for (const auto input : receiver.primary) {
+                                auto spec = formatting ? receiver.secondary : std::vector<NodeId>{};
+                                if (formatting && spec.empty()) {
+                                    const auto empty = pta_.newValue();
+                                    pta_.addAddressOf(empty, pta_.newObject());
+                                    spec.push_back(empty);
+                                }
+                                runtime_conversions_.push_back({call, input, call.call_result,
+                                    formatting ? "__format__" : text ? "__str__" : "__repr__", std::move(spec)});
+                            }
+                    changed = true;
+                }
+            }
+            const auto& program = package_.codeObject(instance.code).cfg.program();
+            for (std::size_t i = 0; i < program.size(); ++i)
+                if (program[i].constant_string && !program[i].constant_string->empty() && g.allocated_objects[i])
+                    nonempty_string_objects_.insert(g.allocated_objects[i]);
+        }
+        for (const auto& call : runtime_calls_) calls.push_back({call, 0U});
+        for (const auto& [call, offset] : calls) {
+            const auto objects = pta_.pointsTo(call.site.callee_value);
+            for (const auto object : objects) {
+                const auto builtin = runtime_builtins_.find(object);
+                if (builtin == runtime_builtins_.end() ||
+                    !runtime_initialized_.insert({call.site.id, object}).second) continue;
+                const auto& name = builtin->second;
+                std::vector<std::vector<NodeId>> args(call.actual_arguments.begin() + offset,
+                    call.actual_arguments.end());
+                modeled_call_results_.insert(call.site.id);
+                changed = true;
+                if (name == "slice") {
+                    const auto result = runtimeAllocation(call);
+                    pta_.bindFieldKey(result, pta_.internField(kPTASliceKeyFieldName));
+                    pta_.addAddressOf(call.call_result, result);
+                    continue;
+                }
+                if (name == "print" || name == "str" || name == "format") {
+                    std::size_t count = args.size();
+                    if (name != "print") count = std::min(count, std::size_t{1});
+                    else if (!runtime_site_ids_.count(call.site.id)) {
+                        const auto& op = package_.codeObject(call.site.caller).cfg.program()[call.instruction_index];
+                        count -= std::min(count, op.keyword_names.size());
+                    }
+                    auto spec = name == "format" && args.size() > 1
+                        ? args[1] : std::vector<NodeId>{};
+                    if (name == "format" && spec.empty()) {
+                        const auto empty = pta_.newValue();
+                        pta_.addAddressOf(empty, pta_.newObject());
+                        spec.push_back(empty);
+                    }
+                    for (std::size_t i = 0; i < count; ++i)
+                        for (const auto input : args[i])
+                            runtime_conversions_.push_back({call, input, call.call_result,
+                                name == "format" ? "__format__" : "__str__", spec});
+                    pta_.addAddressOf(call.call_result, runtimeAllocation(call));
+                    continue;
+                }
+                if (name == "next") {
+                    if (!args.empty()) for (const auto input : args.front()) {
+                        pta_.addLoad(input, call.call_result);
+                        runtime_iterations_.push_back({call, 0U, input, call.call_result});
+                    }
+                    if (args.size() > 1) for (const auto value : args[1]) pta_.addCopy(value, call.call_result);
+                    continue;
+                }
+                const auto result_object = runtimeAllocation(call);
+                pta_.addAddressOf(call.call_result, result_object);
+                if (name == "list") list_objects_.insert(result_object);
+                if (name == "list" || name == "tuple") sequence_objects_.insert(result_object);
+                if (args.empty()) continue;
+                NodeId element = 0U;
+                if (name == "iter" && args.size() > 1) {
+                    const auto callable = pta_.newValue();
+                    for (const auto value : args[0]) pta_.addCopy(value, callable);
+                    element = pta_.newValue();
+                    runtimeCall(call, "sentinel iterator", object, callable, {}, element);
+                } else if (name == "map") {
+                    if (args.size() < 2) continue;
+                    const auto mapper = pta_.newValue();
+                    for (const auto value : args[0]) pta_.addCopy(value, mapper);
+                    std::vector<std::vector<NodeId>> mapped_args;
+                    for (std::size_t i = 1; i < args.size(); ++i)
+                        mapped_args.push_back({runtimeElements(call, args[i])});
+                    element = pta_.newValue();
+                    runtimeCall(call, "map", object, mapper, std::move(mapped_args), element);
+                } else {
+                    element = runtimeElements(call, args[0]);
+                    if (name == "iter")
+                        pta_.addCopy(runtime_iterations_.back().iterator, call.call_result);
+                }
+                if (name == "enumerate") {
+                    const auto pair = pta_.newValue();
+                    const auto ordinal = pta_.newValue();
+                    pta_.addAddressOf(pair, pta_.newObject());
+                    pta_.addAddressOf(ordinal, pta_.newObject());
+                    pta_.addFieldStore(ordinal, pair, pta_.internIndexField(0));
+                    pta_.addFieldStore(element, pair, pta_.internIndexField(1));
+                    pta_.addStore(ordinal, pair);
+                    pta_.addStore(element, pair);
+                    element = pair;
+                }
+                pta_.addStore(element, call.call_result);
+                if (name == "list" || name == "tuple")
+                    pta_.addFieldStore(element, call.call_result, kSummaryFieldId);
+            }
+        }
+        for (const auto& iteration : runtime_iterations_) {
+            if (iteration.input != 0U)
+                changed = runtimeMethod(iteration.origin, iteration.input, "__iter__", iteration.iterator, facts) || changed;
+            changed = runtimeMethod(iteration.origin, iteration.iterator, "__next__", iteration.element, facts) || changed;
+        }
+        for (const auto& conversion : runtime_conversions_) {
+            const auto receivers = pta_.pointsTo(conversion.input);
+            for (const auto receiver : receivers) {
+                if (receiver == pta_.unknownObject()) continue;
+                auto method = conversion.method;
+                if (method == "__format__" && protocolTargets(receiver, pta_.internField(method), facts).empty()) {
+                    bool may_be_empty = conversion.format_spec.empty();
+                    for (const auto spec : conversion.format_spec) {
+                        const auto& values = pta_.pointsTo(spec);
+                        may_be_empty |= values.empty();
+                        for (const auto value : values)
+                            may_be_empty |= nonempty_string_objects_.count(value) == 0U;
+                    }
+                    // object.__format__ rejects a known nonempty format spec.
+                    if (!may_be_empty) continue;
+                    method = "__str__";
+                }
+                if (method == "__str__" && protocolTargets(receiver, pta_.internField(method), facts).empty())
+                    method = "__repr__";
+                if (protocolTargets(receiver, pta_.internField(method), facts).empty()) continue;
+                const auto key = std::make_pair(conversion.input, receiver);
+                auto node = runtime_receiver_values_.find(key);
+                if (node == runtime_receiver_values_.end()) {
+                    const auto value = pta_.newValue();
+                    pta_.addAddressOf(value, receiver);
+                    node = runtime_receiver_values_.emplace(key, value).first;
+                    changed = true;
+                }
+                changed = runtimeMethod(conversion.origin, node->second, method, conversion.result, facts,
+                    method == "__format__" ? conversion.format_spec : std::vector<NodeId>{}) || changed;
+            }
+        }
+        return changed;
+    }
+
+    bool materializeExternalSummaries() {
+        if (!external_summaries_) return false;
+        bool changed = false;
+        for (const auto& instance : constraints_) {
+            const auto& g = instance.generated;
+            for (std::size_t i = 0; i < g.call_sites.size(); ++i) {
+                const auto& site = g.call_sites[i];
+                const auto objects = pta_.pointsTo(site.callee_value);
+                for (auto object : objects) {
+                    const auto found = qualified_target_by_callable_object_.find(object);
+                    if (found == qualified_target_by_callable_object_.end() ||
+                        !external_summary_sites_.insert({site.id, found->second}).second) continue;
+                    const auto& instruction = package_.codeObject(instance.code).cfg.program()
+                        .at(g.call_instruction_indices[i]);
+                    const auto offset = g.call_explicit_argument_offsets[i];
+                    std::vector<std::vector<NodeId>> args(g.call_arguments[i].begin() + offset,
+                        g.call_arguments[i].end());
+                    const auto callbacks = external_summaries_->instantiate(found->second, pta_,
+                        instruction, args, g.call_results[i]);
+                    cg::OnTheFlyCallSite origin{site, g.call_arguments[i], g.call_results[i],
+                        g.call_instruction_indices[i], instance.context};
+                    for (std::size_t j = 0; j < callbacks.size(); ++j) {
+                        const auto& callback = callbacks[j];
+                        const auto role = "external-summary:" + found->second + ":" + std::to_string(j);
+                        runtimeCall(origin, role, 0, callback.callee, callback.arguments, callback.result);
+                        const auto index = runtime_call_keys_.at({site.id, role, 0});
+                        external_callback_instructions_.emplace(runtime_calls_[index].site.id,
+                            callback.instruction);
+                    }
+                    // Original fallback and unresolved coverage remain active.
+                    changed = true;
+                }
+            }
+        }
+        return changed;
+    }
+
+    bool materializeRuntimeModels(const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) {
+        if (!has_runtime_models_) return false;
+        bool changed = false;
+        for (const auto& instance : constraints_) {
+            const auto& g = instance.generated;
+            for (std::size_t i = 0; i < g.call_sites.size(); ++i) {
+                const auto& site = g.call_sites[i];
+                for (const auto object : pta_.pointsTo(site.callee_value)) {
+                    const auto target = qualified_target_by_callable_object_.find(object);
+                    if (target == qualified_target_by_callable_object_.end()) continue;
+                    if (!python::RuntimeModels::supports(target->second)) continue;
+                    // Omit a module receiver introduced by LOAD_METHOD, but
+                    // retain a decorator argument carried in the same slot.
+                    std::size_t offset = 0U;
+                    if (g.call_explicit_argument_offsets[i] != 0U)
+                        for (const auto value : g.call_arguments[i].front())
+                            for (const auto receiver : pta_.pointsTo(value)) {
+                                const auto module = module_name_by_object_.find(receiver);
+                                if (module != module_name_by_object_.end() &&
+                                    target->second.substr(0, target->second.rfind('.')) == module->second)
+                                    offset = g.call_explicit_argument_offsets[i];
+                            }
+                    const auto& instruction = package_.codeObject(instance.code).cfg.program()
+                        .at(g.call_instruction_indices[i]);
+                    const cg::OnTheFlyCallSite origin{site, g.call_arguments[i], g.call_results[i],
+                        g.call_instruction_indices[i], instance.context};
+                    changed = runtime_models_.observeCall(target->second, object,
+                        instruction, origin, offset, pta_) || changed;
+                }
+            }
+        }
+        return runtime_models_.propagate(pta_, *this, facts) || changed;
     }
 
     bool materializeUnresolvedCallFallbacks(
@@ -662,7 +1609,16 @@ private:
         const std::unordered_set<std::uint64_t> unresolved(
             unresolved_sites.begin(), unresolved_sites.end());
         bool changed = materializeExternalModuleAttributes();
+        changed = materializeExternalSummaries() || changed;
+        changed = connectEntryDefaults() || changed;
+        changed = materializeListMethods() || changed;
         const auto field_facts = pta_.fieldFacts();
+        changed = materializeRuntimeModels(field_facts) || changed;
+        changed = materializeRuntimeCalls(field_facts) || changed;
+        changed = materializeSubscriptStores() || changed;
+        changed = materializeSubscriptLoads() || changed;
+        registerAttributeAccesses();
+        changed = materializeAttributeAccesses(field_facts) || changed;
 
         for (auto& instance : constraints_) {
             auto& generated = instance.generated;
@@ -701,8 +1657,67 @@ private:
                     changed = true;
                     continue;
                 }
-                if (!materialized_call_fallback_sites_.insert(site).second)
-                    continue;
+                // Runtime builtins use the same selector and type lookup as
+                // native protocol instructions. Only the receiver argument
+                // participates; defaults and formatting arguments do not.
+                const auto& runtime_callees = pta_.pointsTo(generated.call_sites[index].callee_value);
+                const std::vector<ObjectId> runtime_objects(runtime_callees.begin(), runtime_callees.end());
+                for (const auto object : runtime_objects) {
+                    const auto model = builtin_method_by_callable_object_.find(object);
+                    if (model == builtin_method_by_callable_object_.end()) continue;
+                    const auto offset = generated.call_explicit_argument_offsets[index];
+                    if (offset >= generated.call_arguments[index].size()) continue;
+                    for (const auto value : generated.call_arguments[index][offset])
+                        for (const auto receiver : pta_.pointsTo(value)) {
+                            const auto selection = python::selectProtocolMethods(
+                                model->second.operation, model->second.candidate_methods,
+                                receiverProtocolFacts(receiver, model->second.candidate_methods, field_facts),
+                                python::ReceiverProtocolFacts{});
+                            changed = addSelectedProtocolTargets(receiver, selection.primary_methods,
+                                generated.call_sites[index].callee_value, field_facts) || changed;
+                        }
+                }
+                for (const auto object : pta_.pointsTo(
+                         generated.call_sites[index].callee_value)) {
+                    const auto method = list_methods_.find(object);
+                    if (method == list_methods_.end() ||
+                        !applied_list_methods_.insert({site, object}).second)
+                        continue;
+                    const auto& arguments = generated.call_arguments[index];
+                    const auto explicit_offset =
+                        generated.call_explicit_argument_offsets[index];
+                    const auto argument_index = explicit_offset +
+                        (method->second.name == "insert" ? 1U : 0U);
+                    const auto receiver = pta_.newValue();
+                    pta_.addAddressOf(receiver, method->second.receiver);
+                    if (method->second.name == "pop") {
+                        pta_.addLoad(receiver, generated.call_results[index]);
+                        modeled_call_results_.insert(site);
+                        changed = true;
+                        continue;
+                    }
+                    if (argument_index >= arguments.size()) continue;
+                    for (const auto value : arguments[argument_index]) {
+                        if (method->second.name == "extend") {
+                            const cg::OnTheFlyCallSite origin{generated.call_sites[index],
+                                arguments, generated.call_results[index],
+                                generated.call_instruction_indices[index], instance.context};
+                            const auto element = runtimeElements(origin, {value});
+                            pta_.addFieldStore(element, receiver, kSummaryFieldId);
+                            pta_.addStore(element, receiver);
+                        } else {
+                            pta_.addFieldStore(value, receiver, kSummaryFieldId);
+                            pta_.addStore(value, receiver);
+                        }
+                    }
+                    changed = true;
+                }
+                const bool first_fallback = materialized_call_fallback_sites_.insert(site).second;
+                std::vector<ObjectId> pending_callees;
+                for (const auto object : pta_.pointsTo(generated.call_sites[index].callee_value))
+                    if (materialized_callee_objects_.insert({site, object}).second)
+                        pending_callees.push_back(object);
+                if (!first_fallback && pending_callees.empty()) continue;
                 const auto instruction = generated.call_instruction_indices[index];
                 if (instruction >= generated.allocated_objects.size())
                     throw std::logic_error(
@@ -710,14 +1725,16 @@ private:
                 const auto allocation = generated.allocated_objects[instruction];
                 const auto& semantic_instruction =
                     package_.codeObject(instance.code).cfg.program()[instruction];
-                bool modeled_result =
+                bool modeled_result = modeled_call_results_.count(site) != 0U ||
+                    semantic_instruction.slice_creation ||
+                    semantic_instruction.collection_copy ||
                     python::hasIntrinsicProtocolResult(
                         semantic_instruction.opcode);
                 bool has_unmodeled_callee = false;
                 const auto& callee_objects = pta_.pointsTo(
                     generated.call_sites[index].callee_value);
                 if (callee_objects.empty()) has_unmodeled_callee = true;
-                for (const auto object : callee_objects) {
+                for (const auto object : pending_callees) {
                     const auto class_body = class_body_by_object_.find(object);
                     if (class_body != class_body_by_object_.end()) {
                         const auto model = class_models_.find(class_body->second);
@@ -747,12 +1764,38 @@ private:
                         modeled_result = true;
                         continue;
                     }
+                    if (runtime_builtins_.count(object) != 0U || list_methods_.count(object) != 0U) {
+                        modeled_result = true;
+                        continue;
+                    }
+                    if (getattr_callable_objects_.count(object) != 0U) {
+                        // The shared attribute service supplies this result.
+                        modeled_result = true;
+                        continue;
+                    }
+                    if (setattr_callable_objects_.count(object) != 0U) {
+                        if (allocation != 0U)
+                            pta_.addAddressOf(generated.call_results[index], allocation);
+                        modeled_result = true;
+                        continue;
+                    }
                     if (identity_decorator_objects_.count(object) != 0U) {
                         for (const auto& argument :
                              generated.call_arguments[index])
-                            for (const auto value : argument)
+                            for (const auto value : argument) {
+                                if (static_decorator_objects_.count(object) != 0U ||
+                                    class_decorator_objects_.count(object) != 0U)
+                                    for (const auto function : pta_.pointsTo(value)) {
+                                        const auto target = function_targets_.find(function);
+                                        if (target != function_targets_.end()) {
+                                            if (static_decorator_objects_.count(object) != 0U)
+                                                static_method_codes_.insert(target->second.code);
+                                            else class_method_codes_.insert(target->second.code);
+                                        }
+                                    }
                                 pta_.addCopy(
                                     value, generated.call_results[index]);
+                            }
                         modeled_result = true;
                         continue;
                     }
@@ -785,43 +1828,154 @@ private:
                         builtin_method_by_callable_object_.end()) {
                         generated.call_sites[index].unresolved_group = {
                             cg::UnresolvedCalleeKind::PythonProtocol,
-                            bytecode::PythonProtocolOperation::DynamicProtocol,
-                            builtin_method->second,
+                            builtin_method->second.operation,
+                            builtin_method->second.candidate_methods,
                             generated.call_sites[index].unresolved_group
                                 .external_callee,
                         };
                         builder_.updateUnresolvedGroup(
                             generated.call_sites[index].id,
                             generated.call_sites[index].unresolved_group);
-                        for (std::uint16_t method_index = 0U;
-                             method_index < static_cast<std::uint16_t>(
-                                 bytecode::PythonSpecialMethod::Count);
-                             ++method_index) {
-                            const auto method = static_cast<
-                                bytecode::PythonSpecialMethod>(method_index);
-                            if (!bytecode::containsPythonMethod(
-                                    builtin_method->second, method))
-                                continue;
-                            for (const auto& argument :
-                                 generated.call_arguments[index])
-                                for (const auto value : argument)
-                                    pta_.addFieldLoad(
-                                        value,
-                                        pta_.internField(
-                                            bytecode::specialMethodName(method)),
-                                        generated.call_sites[index].callee_value);
-                        }
                         has_unmodeled_callee = true;
                         continue;
                     }
                     has_unmodeled_callee = true;
                 }
+                if (modeled_result) modeled_call_results_.insert(site);
                 if (!modeled_result && allocation != 0U)
                     pta_.addAddressOf(generated.call_results[index], allocation);
                 if (has_unmodeled_callee && !modeled_result)
                     pta_.addUnknown(generated.call_results[index]);
                 changed = true;
             }
+        }
+        if (changed) pta_.solve();
+        return changed;
+    }
+
+    bool connectEntryDefaults() {
+        bool changed = false;
+        for (const auto code_id : external_entry_points_) {
+            const auto activation = activations_.find({code_id, 0U});
+            const auto functions = function_values_.find(code_id);
+            if (activation == activations_.end() || functions == function_values_.end())
+                continue;
+            const auto& code = package_.codeObject(code_id);
+            const auto& formals = activation->second.formal_parameters;
+            const auto owner = class_models_.find(code.parent);
+            if (owner != class_models_.end() && !formals.empty() &&
+                entry_receiver_codes_.count(code_id) == 0U) {
+                NodeId receiver = 0U;
+                if (class_method_codes_.count(code_id) != 0U) {
+                    receiver = owner->second.class_binding;
+                } else if (static_method_codes_.count(code_id) == 0U) {
+                    // Wait for a decorated class member to resolve before
+                    // choosing an instance or class receiver. Solver facts
+                    // cannot be retracted after a decorator is discovered.
+                    const auto matches = [&](NodeId value) {
+                        for (const auto object : pta_.pointsTo(value)) {
+                            const auto target = function_targets_.find(object);
+                            if (target != function_targets_.end() && target->second.code == code_id)
+                                return true;
+                        }
+                        return false;
+                    };
+                    for (const auto& [field, value] : owner->second.instance_definitions) {
+                        static_cast<void>(field);
+                        if (matches(value)) receiver = owner->second.instance_binding;
+                        for (const auto object : pta_.pointsTo(value)) {
+                            const auto property = property_models_.find(object);
+                            if (property == property_models_.end()) continue;
+                            for (const auto getter : property->second.getters)
+                                if (matches(getter)) receiver = owner->second.instance_binding;
+                            for (const auto setter : property->second.setters)
+                                if (matches(setter)) receiver = owner->second.instance_binding;
+                        }
+                    }
+                }
+                if (receiver != 0U) {
+                    pta_.addCopy(receiver, formals.front());
+                    entry_receiver_codes_.insert(code_id);
+                    changed = true;
+                }
+            }
+            for (const auto function : functions->second) {
+                if (!entry_default_values_.insert({code_id, function}).second)
+                    continue;
+                const auto defaults = pta_.newValue();
+                pta_.addFieldLoad(function, pta_.internField("__defaults__"), defaults);
+                pending_entry_defaults_.push_back({code_id, defaults});
+                // Keyword defaults use the existing summary-field abstraction.
+                const auto keywords = pta_.newValue();
+                const auto values = pta_.newValue();
+                pta_.addFieldLoad(function, pta_.internField("__kwdefaults__"), keywords);
+                pta_.addFieldLoad(keywords, kSummaryFieldId, values);
+                for (std::size_t i = code.argument_count;
+                     i < code.argument_count + code.keyword_only_argument_count &&
+                     i < formals.size(); ++i)
+                    pta_.addCopy(values, formals[i]);
+                changed = true;
+            }
+        }
+        pta_.solve();
+        for (const auto& [code_id, defaults] : pending_entry_defaults_) {
+            const auto& code = package_.codeObject(code_id);
+            const auto& formals = activations_.at({code_id, 0U}).formal_parameters;
+            for (const auto object : pta_.pointsTo(defaults)) {
+                if (!wired_entry_default_objects_.insert({code_id, object}).second)
+                    continue;
+                const auto tuple = pta_.newValue();
+                pta_.addAddressOf(tuple, object);
+                const auto size = sequence_sizes_.find(object);
+                const auto count = size == sequence_sizes_.end()
+                    ? code.argument_count : std::min(code.argument_count, size->second);
+                for (std::size_t i = 0; i < count; ++i) {
+                    const auto formal = code.argument_count - count + i;
+                    if (formal >= formals.size()) break;
+                    pta_.addFieldLoad(tuple, size == sequence_sizes_.end()
+                        ? kSummaryFieldId : pta_.internIndexField(i), formals[formal]);
+                }
+                changed = true;
+            }
+        }
+        return changed;
+    }
+
+    bool materializeListMethods() {
+        bool changed = false;
+        const auto bind = [&](ObjectId receiver, const std::string& name, NodeId result) {
+            if (list_objects_.count(receiver) == 0U ||
+                (name != "append" && name != "extend" && name != "insert" && name != "pop")) return;
+            const auto field = pta_.internField(name);
+            const auto key = std::make_pair(receiver, field);
+            auto found = list_callable_objects_.find(key);
+            if (found == list_callable_objects_.end()) {
+                const auto callable = pta_.newObject();
+                found = list_callable_objects_.emplace(key, callable).first;
+                list_methods_.emplace(callable, ListMethod{receiver, name});
+                // Methods belong to the named namespace, not the element relation.
+                pta_.addFieldAddress(receiver, field, callable);
+            }
+            if (list_method_values_.insert({result, found->second}).second) {
+                pta_.addAddressOf(result, found->second);
+                changed = true;
+            }
+        };
+        for (const auto& instance : constraints_) {
+            const auto& generated = instance.generated;
+            const auto& program = package_.codeObject(instance.code).cfg.program();
+            for (std::size_t index = 0; index < program.size(); ++index)
+                for (const auto base : generated.attribute_load_bases[index])
+                    for (const auto receiver : pta_.pointsTo(base))
+                        bind(receiver, program[index].symbol, generated.value_nodes[index]);
+        }
+        // Literal getattr and ordinary attribute access resolve the same model.
+        for (const auto& [site, read] : attribute_reads_) {
+            static_cast<void>(site);
+            for (const auto field : attributeNames(read).fields)
+                for (const auto base : read.receivers)
+                    for (const auto receiver : pta_.pointsTo(base))
+                        bind(receiver, std::string(pta_.debugField(field)), read.result);
         }
         if (changed) pta_.solve();
         return changed;
@@ -847,12 +2001,21 @@ private:
                         if (module == module_name_by_object_.end()) continue;
                         if (analyzed_module_names_.count(module->second) != 0U)
                             continue;
+                        if (module->second == "builtins") {
+                            const auto builtin = builtinCallable(program[index].symbol);
+                            if (builtin != 0U && builtin_module_fields_.insert({object, field}).second) {
+                                pta_.addFieldAddress(object, field, builtin);
+                                changed = true;
+                            }
+                        }
                         const auto external = python::moduleAttributeCallee(
                             module->second, program[index].symbol);
                         const auto qualified_target =
                             module->second + "." + program[index].symbol;
+                        has_runtime_models_ |= python::RuntimeModels::supports(qualified_target);
                         if (external ==
                                 bytecode::PythonExternalCallee::None &&
+                            !python::RuntimeModels::supports(qualified_target) &&
                             requested_external_targets_.count(
                                 qualified_target) == 0U)
                             continue;
@@ -1020,6 +2183,10 @@ private:
                     request.relative_level,
                 });
         }
+        for (const auto& call : runtime_calls_)
+            observations.call_sites.push_back({call.site.id, call.site.caller,
+                call.instruction_index, call.caller_context, call.call_result,
+                call.actual_arguments, 0U, call.site.callee_value, {call.site.callee_value}});
         observations.object_origins.insert(observations.object_origins.end(),
                                            extra_object_origins_.begin(),
                                            extra_object_origins_.end());
@@ -1300,33 +2467,48 @@ private:
                                          AndersenPointerAnalysis::FieldFactView>&
                                          facts) {
         const auto& generated = instance.generated;
-        const auto instruction_index =
-            generated.call_instruction_indices[call_index];
-        const auto& instruction = package_.codeObject(instance.code)
-                                      .cfg.program()[instruction_index];
-        const std::vector<NodeId>* bases = nullptr;
-        const bool load = instruction.opcode ==
-            bytecode::SemanticOpcode::LoadAttribute;
-        if (load)
-            bases = &generated.attribute_load_bases[instruction_index];
-        else if (instruction.opcode ==
-                 bytecode::SemanticOpcode::StoreAttribute)
-            bases = &generated.attribute_store_bases[instruction_index];
-        if (bases == nullptr || instruction.symbol.empty()) return false;
+        const python::AttributeAccess* access = nullptr;
+        const auto read = attribute_reads_.find(generated.call_sites[call_index].id);
+        const bool load = read != attribute_reads_.end();
+        python::AttributeNames names;
+        if (load) {
+            access = &read->second;
+            names = attributeNames(read->second);
+        }
+        else if (const auto write = attribute_writes_.find(generated.call_sites[call_index].id);
+                 write != attribute_writes_.end()) {
+            access = &write->second;
+            names = attributeNames(write->second);
+        }
+        if (access == nullptr) return false;
 
-        const auto field = pta_.internField(instruction.symbol);
         bool changed = false;
-        for (const auto base : *bases)
-            for (const auto base_object : pta_.pointsTo(base))
-                for (const auto& fact : facts) {
-                    if (fact.base != base_object || fact.field != field)
-                        continue;
+        for (const auto base : access->receivers)
+            for (const auto base_object : pta_.pointsTo(base)) {
+                if (!load && !bytecode::containsPythonMethod(
+                        attributeStoreSelection(*access, base_object, facts, true).primary_methods,
+                        bytecode::PythonSpecialMethod::SetDescriptor)) continue;
+                const auto begin = std::lower_bound(facts.begin(), facts.end(), base_object,
+                    [](const auto& fact, ObjectId wanted) { return fact.base < wanted; });
+                for (auto current = begin; current != facts.end() && current->base == base_object; ++current) {
+                    const auto& fact = *current;
+                    if (!attributeNameMatches(*access, names, fact.field)) continue;
                     const auto property = property_models_.find(fact.object);
                     if (property == property_models_.end()) continue;
                     const auto& targets = load
                         ? property->second.getters
                         : property->second.setters;
                     for (const auto target : targets) {
+                        // Preserve the receiver that selected this accessor;
+                        // a polymorphic lookup does not pass all receivers to
+                        // every getter or setter.
+                        for (const auto object : pta_.pointsTo(target)) {
+                            const auto callable = function_targets_.find(object);
+                            if (callable != function_targets_.end())
+                                changed = attribute_receiver_calls_.insert({
+                                    generated.call_sites[call_index].id,
+                                    callable->second.code, base_object}).second || changed;
+                        }
                         const auto key = std::make_pair(
                             generated.call_sites[call_index].id, target);
                         if (std::find(materialized_property_dispatches_.begin(),
@@ -1341,6 +2523,7 @@ private:
                         changed = true;
                     }
                 }
+            }
         return changed;
     }
 
@@ -1400,6 +2583,7 @@ private:
     NodeId ensureAllocatedClassInstance(ClassModel& model,
                                         ObjectId instance_object) {
         modeled_receiver_objects_.insert(instance_object);
+        protocol_classes_.insert_or_assign(instance_object, model.class_binding);
         if (instance_object == model.instance_object)
             return model.instance_binding;
         const auto existing = std::find_if(
@@ -1421,6 +2605,70 @@ private:
             builder_.assignCallable(
                 instance_object, model.instance_call_target);
         return binding;
+    }
+
+    python::RuntimeObjectInfo objectInfo(ObjectId object) const override {
+        python::RuntimeObjectInfo info;
+        const auto function = function_targets_.find(object);
+        info.function = function != function_targets_.end();
+        info.class_object = class_body_by_object_.count(object) != 0U;
+        info.ordinary_method = info.function &&
+            !static_method_codes_.count(function->second.code) &&
+            !class_method_codes_.count(function->second.code);
+        info.list = list_objects_.count(object) != 0U;
+        const auto type = protocol_classes_.find(object);
+        if (type != protocol_classes_.end())
+            for (const auto cls : pta_.pointsTo(type->second))
+                info.instance |= class_body_by_object_.count(cls) != 0U;
+        return info;
+    }
+
+    std::vector<ObjectId> specialMethods(ObjectId receiver, FieldId field,
+                                        const python::RuntimeHeap& heap) override {
+        return protocolTargets(receiver, field, heap);
+    }
+
+    python::InstanceFields instanceFields() const override {
+        python::InstanceFields fields;
+        for (const auto& [site, write] : attribute_writes_) {
+            const auto names = attributeNames(write);
+            for (const auto base : write.receivers)
+                for (const auto receiver : pta_.pointsTo(base)) {
+                    fields[receiver].insert(names.fields.begin(), names.fields.end());
+                    if (names.unresolved) fields[receiver].insert(0U);
+                }
+        }
+        return fields;
+    }
+
+    void initializeObject(ObjectId object, ObjectId exemplar,
+                          const cg::OnTheFlyCallSite& origin) override {
+        ClassModel* model = nullptr;
+        const auto type = protocol_classes_.find(exemplar);
+        if (type != protocol_classes_.end())
+            for (const auto cls : pta_.pointsTo(type->second)) {
+                const auto body = class_body_by_object_.find(cls);
+                if (body != class_body_by_object_.end()) model = &class_models_.at(body->second);
+            }
+        if (model) ensureAllocatedClassInstance(*model, object);
+        else if (list_objects_.count(exemplar)) {
+            list_objects_.insert(object);
+            sequence_objects_.insert(object);
+        }
+        extra_object_origins_.push_back({object, PTAObjectOriginKind::Instruction,
+            origin.site.caller, origin.instruction_index, origin.caller_context});
+    }
+
+    bool invokeMethod(const cg::OnTheFlyCallSite& origin, NodeId receiver,
+        const std::string& method, NodeId result, const python::RuntimeHeap& heap,
+        const std::vector<NodeId>& extra) override {
+        return runtimeMethod(origin, receiver, method, result, heap, extra);
+    }
+
+    void invoke(const cg::OnTheFlyCallSite& origin, const std::string& role,
+        ObjectId receiver, NodeId callee, std::vector<std::vector<NodeId>> arguments,
+        NodeId result) override {
+        runtimeCall(origin, role, receiver, callee, std::move(arguments), result);
     }
 
     void addInstanceDefinition(ClassModel& model, FieldId field,
@@ -1606,7 +2854,9 @@ private:
         const auto& code = package_.codeObject(code_id);
         const auto contextual_receiver = receiver_objects_by_activation_.find(key);
         const auto receiver = receiver_objects_by_code_.find(code_id);
-        const auto receiver_object = contextual_receiver !=
+        const auto receiver_object = static_method_codes_.count(code_id) != 0U ||
+                external_entry_points_.count(code_id) != 0U
+            ? ObjectId{0U} : contextual_receiver !=
                 receiver_objects_by_activation_.end()
             ? contextual_receiver->second
             : (receiver == receiver_objects_by_code_.end()
@@ -1636,6 +2886,8 @@ private:
                 hasSensitivity(attributes, PTASensitivity::Context);
             options.defer_global_unknowns = true;
             options.defer_call_fallbacks = true;
+            options.defer_attribute_loads = true;
+            options.defer_subscripts = true;
             options.seed_external_parameters =
                 activation_context == 0U &&
                 external_entry_points_.count(code_id) != 0U;
@@ -1659,6 +2911,18 @@ private:
             constraints_.push_back(
                 {code_id, context, std::move(generated)});
             auto& stored = constraints_.back().generated;
+            for (std::size_t index = 0; index < code.cfg.program().size(); ++index) {
+                const auto& instruction = code.cfg.program()[index];
+                const auto object = stored.allocated_objects[index];
+                if (object == 0U) continue;
+                runtime_models_.observeLiteral(object, instruction);
+                if (instruction.mutable_sequence) list_objects_.insert(object);
+                if (instruction.collection_copy) sequence_objects_.insert(object);
+                if (instruction.positional_collection) {
+                    sequence_sizes_.emplace(object, instruction.stack_input_count);
+                    sequence_objects_.insert(object);
+                }
+            }
             connectNamespaces(code, stored);
             variants.push_back(summarize(stored, code, context));
             registerCreatedCallables(code, stored, context);
@@ -1756,8 +3020,25 @@ private:
                                   binding->second);
             }
         }
-        return {generated.formal_parameters, generated.return_values,
-                std::move(sites), environment};
+        auto returns = generated.return_values;
+        NodeId iterator = 0U;
+        for (std::size_t i = 0; i < code.cfg.program().size(); ++i) {
+            if (code.cfg.program()[i].opcode != bytecode::SemanticOpcode::Yield) continue;
+            if (iterator == 0U) {
+                iterator = pta_.newValue();
+                pta_.addAddressOf(iterator, pta_.newObject());
+            }
+            pta_.addStore(generated.value_nodes[i], iterator);
+        }
+        if (iterator != 0U) returns = {iterator};
+        // Variadic formals represent packed collections, not their individual
+        // actual arguments. Only ordinary parameters qualify for this rule.
+        auto parameters = parameterNames(code);
+        parameters.resize(std::min(parameters.size(), static_cast<std::size_t>(
+            code.argument_count) + code.keyword_only_argument_count));
+        return {generated.formal_parameters, std::move(returns),
+                std::move(sites), environment,
+                unchangedReturnParameter(code.cfg, parameters)};
     }
 
     PTAContextId newContext() {
@@ -1909,6 +3190,9 @@ private:
                 name == kStaticMethodBuiltinName) {
                 const auto callable_object = pta_.newObject();
                 identity_decorator_objects_.insert(callable_object);
+                if (name == kStaticMethodBuiltinName)
+                    static_decorator_objects_.insert(callable_object);
+                else class_decorator_objects_.insert(callable_object);
                 for (const auto input : values)
                     pta_.addAddressOf(input, callable_object);
                 continue;
@@ -1921,17 +3205,11 @@ private:
                 continue;
             }
             const QualifiedSymbol symbol{code.module_name, name};
-            const auto builtin_dispatch =
-                python::builtinProtocolDispatch(name);
-            if (builtin_dispatch.candidate_methods &&
-                global_definitions_.find(symbol) == global_definitions_.end()) {
-                const auto callable_object = pta_.newObject();
-                builtin_method_by_callable_object_.insert_or_assign(
-                    callable_object, builtin_dispatch.candidate_methods);
-                for (const auto input : values)
-                    pta_.addAddressOf(input, callable_object);
-                continue;
-            }
+            if (global_definitions_.find(symbol) == global_definitions_.end())
+                if (const auto builtin = builtinCallable(name); builtin != 0U) {
+                    for (const auto input : values) pta_.addAddressOf(input, builtin);
+                    continue;
+                }
             const auto definitions = global_definitions_.find(symbol);
             if (definitions != global_definitions_.end())
                 for (const auto definition : definitions->second)
@@ -2099,13 +3377,17 @@ private:
                 if (model == class_models_.end()) {
                     const auto class_binding = pta_.newValue();
                     pta_.addAddressOf(class_binding, class_object);
-                    const auto instance_object = pta_.newObject();
+                    const auto preseeded =
+                        preseeded_class_instances_.find(child);
+                    const auto instance_object = preseeded ==
+                            preseeded_class_instances_.end()
+                        ? pta_.newObject() : preseeded->second;
                     modeled_receiver_objects_.insert(instance_object);
                     const auto instance_binding = pta_.newValue();
                     pta_.addAddressOf(instance_binding, instance_object);
                     pta_.addFieldStore(
                         instance_binding, class_binding,
-                        pta_.internField(kPTAClassInstanceFieldName));
+                        pta_.internInternalField(kPTAClassInstanceFieldName));
                     model = class_models_.emplace(child, ClassModel{
                         {class_object},
                         class_binding,
@@ -2121,9 +3403,11 @@ private:
                         {},
                         {},
                     }).first;
-                    extra_object_origins_.push_back(
-                        {instance_object, PTAObjectOriginKind::ClassInstance,
-                         child, 0U});
+                    if (preseeded == preseeded_class_instances_.end())
+                        extra_object_origins_.push_back(
+                            {instance_object,
+                             PTAObjectOriginKind::ClassInstance,
+                             child, 0U});
                 } else {
                     model->second.class_objects.push_back(class_object);
                     pta_.addAddressOf(model->second.class_binding, class_object);
@@ -2135,10 +3419,15 @@ private:
                                                 constructor->second);
                 }
                 class_body_by_object_.insert_or_assign(class_object, child);
+                protocol_classes_.insert_or_assign(model->second.instance_object,
+                                                    model->second.class_binding);
                 discoverBaseClasses(
                     model->second, generated, call_index);
                 discoverMetaclass(
                     code, model->second, generated, call_index);
+                if (const auto meta = class_models_.find(model->second.metaclass_body);
+                    meta != class_models_.end())
+                    protocol_classes_.insert_or_assign(class_object, meta->second.class_binding);
                 if (model->second.metaclass_body != 0U) {
                     const auto metaclass_target =
                         call_targets_by_class_body_.find(
@@ -2165,6 +3454,8 @@ private:
             if (inserted) ++next_function_id_;
             const cg::CallableTarget target{function->second, child};
             builder_.registerCallable(object, target);
+            function_targets_.emplace(object, target);
+            function_values_[child].push_back(generated.value_nodes[instruction_index]);
             if (collect_observations_)
                 callable_objects_.push_back({
                     object, target.function, target.code, code.id,
@@ -2208,7 +3499,15 @@ private:
         const auto& callee = package_.codeObject(target.code);
         if (site.instruction_index >= caller.cfg.program().size())
             throw std::logic_error("PTA call-site instruction index is out of range");
-        const auto& call = caller.cfg.program()[site.instruction_index];
+        auto call = caller.cfg.program()[site.instruction_index];
+        if (runtime_site_ids_.count(site.site.id)) {
+            call = {};
+            call.opcode = bytecode::SemanticOpcode::Call;
+            call.operand = site.actual_arguments.size();
+        }
+        const auto external_callback = external_callback_instructions_.find(site.site.id);
+        if (external_callback != external_callback_instructions_.end())
+            call = external_callback->second;
         auto formal_names = parameterNames(callee);
         auto positional_count = static_cast<std::size_t>(callee.argument_count);
         auto positional_only_count =
@@ -2216,8 +3515,59 @@ private:
         std::size_t formal_offset = 0;
 
         const auto receiver = receiver_objects_by_code_.find(target.code);
+        const bool has_protocol_receiver =
+            call.opcode == bytecode::SemanticOpcode::Call &&
+            site.actual_arguments.size() > call.operand;
+        // A builtin such as str(obj) invokes obj.__str__ with obj as self.
+        // That receiver is already an explicit argument of the builtin call.
+        const bool builtin_receiver = std::any_of(
+            pta_.pointsTo(site.site.callee_value).begin(),
+            pta_.pointsTo(site.site.callee_value).end(), [&](ObjectId object) {
+                const auto builtin = builtin_method_by_callable_object_.find(object);
+                if (builtin == builtin_method_by_callable_object_.end()) return false;
+                for (std::uint16_t index = 0U; index < static_cast<std::uint16_t>(
+                         bytecode::PythonSpecialMethod::Count); ++index) {
+                    const auto method = static_cast<bytecode::PythonSpecialMethod>(index);
+                    if (bytecode::containsPythonMethod(builtin->second.candidate_methods, method) &&
+                        bytecode::specialMethodName(method) == callee.name)
+                        return true;
+                }
+                return false;
+            });
+        bool carries_receiver = has_protocol_receiver || builtin_receiver;
+        const bool is_static = static_method_codes_.count(target.code) != 0U;
+        bool has_bound_method = false;
+        for (const auto object : pta_.pointsTo(site.site.callee_value)) {
+            const auto method = bound_methods_.find(object);
+            has_bound_method |= method != bound_methods_.end() &&
+                method->second.target.code == target.code;
+        }
+        // LOAD_METHOD also loads attributes of modules. Its receiver slot
+        // belongs to the lookup, but a module function takes only the explicit
+        // arguments. Keep the native stack layout and omit that slot here.
+        std::size_t actual_offset =
+            has_protocol_receiver && (receiver == receiver_objects_by_code_.end() || is_static)
+                ? 1U : 0U;
+        if (builtin_receiver) {
+            actual_offset = (has_protocol_receiver ? 1U : 0U) + 1U;
+            carries_receiver = false;
+        }
+        if (has_bound_method && has_protocol_receiver) {
+            // The native receiver slot may contain instances of several
+            // classes. Bound-method objects retain the receiver for each
+            // resolved target; materializeAttributeAccesses connects those
+            // pairs, including receivers discovered after the call edge.
+            actual_offset = 1U;
+            carries_receiver = false;
+        }
+        if (has_protocol_receiver && !has_bound_method &&
+            class_method_codes_.count(target.code) == 0U)
+            for (const auto value : site.actual_arguments.front())
+                for (const auto object : pta_.pointsTo(value))
+                    if (class_body_by_object_.count(object) != 0U)
+                        actual_offset = 1U; // Class.f(obj, ...) is an unbound function call.
 #ifndef CPYGRAPH_ABLATE_BOUND_METHOD
-        if (receiver != receiver_objects_by_code_.end()) {
+        if (receiver != receiver_objects_by_code_.end() && !is_static) {
             const auto constructor = constructor_class_bodies_.find(target.code);
             const auto constructor_model = constructor ==
                     constructor_class_bodies_.end()
@@ -2241,12 +3591,13 @@ private:
                         ? allocation->second
                         : constructor_model->second.instance_object;
                 pta_.addAddressOf(site.call_result, instance_object);
+                carries_receiver = false;
+                if (has_protocol_receiver) actual_offset = 1U;
             }
 
-            const bool carries_receiver =
-                call.opcode == bytecode::SemanticOpcode::Call &&
-                site.actual_arguments.size() > call.operand;
-            if (!carries_receiver && !formal_names.empty()) {
+            if (!carries_receiver && !formal_names.empty() &&
+                (constructs_instance || has_bound_method || builtin_receiver ||
+                 call.opcode != bytecode::SemanticOpcode::Call)) {
                 formal_names.erase(formal_names.begin());
                 formal_offset = 1U;
                 if (positional_count != 0U) --positional_count;
@@ -2258,11 +3609,13 @@ private:
 #endif
 
         auto result = bindArguments(
-            call, site.actual_arguments.size(), formal_names, positional_count,
+            call, site.actual_arguments.size() - actual_offset, formal_names, positional_count,
             positional_only_count, callee.keyword_only_argument_count,
             callee.has_var_arguments, callee.has_var_keywords);
-        if (formal_offset != 0U)
-            for (auto& binding : result) binding.second += formal_offset;
+        for (auto& binding : result) {
+            binding.first += actual_offset;
+            binding.second += formal_offset;
+        }
 
         const auto target_context = target_contexts_.find(
             SiteTargetKey{site.site.id, target.code});
@@ -2274,6 +3627,38 @@ private:
         if (activation == activations_.end())
             throw std::logic_error(
                 "call target has no activated PTA body");
+        const auto attribute = attribute_reads_.find(site.site.id);
+        const auto attribute_write = attribute_writes_.find(site.site.id);
+        const python::AttributeAccess* access = attribute != attribute_reads_.end()
+            ? &attribute->second : attribute_write != attribute_writes_.end()
+            ? &attribute_write->second : nullptr;
+        if (access != nullptr) {
+            // Attribute hooks and property getters consume the same receiver
+            // request for both bytecode attribute reads and getattr calls.
+            // Do not bind getattr's optional default as a hook argument.
+            result.clear();
+            const auto& formals = activation->second.formal_parameters;
+            // Receiver/target pairs are wired by the shared attribute service,
+            // including newly discovered receivers after the edge exists.
+            const auto name_index = module_attribute_calls_.count({site.site.id, target.code}) ? 0U : 1U;
+            if (formals.size() > name_index &&
+                (callee.name == "__getattribute__" || callee.name == "__getattr__" ||
+                 callee.name == "__setattr__")) {
+                for (const auto value : access->name_values)
+                    pta_.addCopy(value, formals[name_index]);
+                if (access->literal_name != 0U) {
+                    const auto name = pta_.newObject();
+                    pta_.bindFieldKey(name, access->literal_name);
+                    pta_.addAddressOf(formals[name_index], name);
+                }
+            }
+            if (access->kind == python::AttributeAccessKind::Write && callee.name != "__set__") {
+                const auto value_index = callee.name == "__setattr__" ? 2U : 1U;
+                if (formals.size() > value_index)
+                    for (const auto value : access->stored_values)
+                        pta_.addCopy(value, formals[value_index]);
+            }
+        }
         const ActivationKey activation_key{target.code, target_context->second};
         const auto constructed =
             constructed_class_by_activation_.find(activation_key);
@@ -2289,7 +3674,7 @@ private:
         for (std::size_t formal = formal_offset;
              formal < positional_formals; ++formal)
             has_missing_positional |= bound_formals.count(formal) == 0U;
-        if (has_missing_positional) {
+        if (has_missing_positional && access == nullptr) {
             const auto attributes = pta_.newValue();
             const auto defaults = pta_.newValue();
             pta_.addFieldLoad(
@@ -2327,6 +3712,7 @@ private:
     }
 
     const PackageAnalysis& package_;
+    std::unordered_map<std::uint64_t, std::vector<NodeId>> local_field_values_;
     SensitivityPolicy sensitivity_;
     AndersenPointerAnalysis pta_;
     cg::OnTheFlyCallGraphBuilder builder_;
@@ -2339,6 +3725,10 @@ private:
     std::unordered_map<SiteTargetKey, PTAContextId, SiteTargetKeyHash>
         target_contexts_;
     std::unordered_set<std::uint64_t> materialized_call_fallback_sites_;
+    std::set<std::pair<std::uint64_t, ObjectId>> materialized_callee_objects_;
+    std::unordered_set<std::uint64_t> modeled_call_results_;
+    python::RuntimeModels runtime_models_;
+    bool has_runtime_models_{false};
     std::unordered_map<std::uint64_t, python::ProtocolMethodSelection>
         materialized_protocol_methods_;
     std::unordered_map<std::uint64_t, bytecode::PythonMethodSet>
@@ -2355,6 +3745,21 @@ private:
     ValuesBySymbol global_definitions_;
     ValuesBySymbol global_inputs_;
     std::vector<std::pair<std::string, NodeId>> pending_star_imports_;
+    struct ListMethod { ObjectId receiver; std::string name; };
+    std::unordered_set<ObjectId> list_objects_;
+    std::unordered_set<ObjectId> sequence_objects_;
+    std::set<std::tuple<NodeId, ObjectId, FieldId>> runtime_subscript_loads_;
+    std::set<std::tuple<std::uint64_t, ObjectId, bool>> runtime_subscript_stores_;
+    std::set<std::pair<NodeId, ObjectId>> runtime_slices_;
+    std::unordered_map<NodeId, ObjectId> runtime_slice_objects_;
+    std::unordered_map<ObjectId, std::uint32_t> sequence_sizes_;
+    std::unordered_map<ObjectId, ListMethod> list_methods_;
+    std::set<std::pair<NodeId, ObjectId>> list_method_values_;
+    std::set<std::pair<std::uint64_t, ObjectId>> applied_list_methods_;
+    std::unordered_map<CodeObjectId, std::vector<NodeId>> function_values_;
+    std::set<std::pair<CodeObjectId, NodeId>> entry_default_values_;
+    std::set<std::pair<CodeObjectId, ObjectId>> wired_entry_default_objects_;
+    std::vector<std::pair<CodeObjectId, NodeId>> pending_entry_defaults_;
     std::unordered_map<CodeObjectId, FunctionId> function_ids_;
     std::unordered_map<CodeObjectId, ClassModel> class_models_;
     std::unordered_map<ObjectId, CodeObjectId> class_body_by_object_;
@@ -2370,13 +3775,63 @@ private:
         metaclass_constructor_dispatch_objects_;
     std::unordered_set<ObjectId> materialized_super_proxies_;
     std::unordered_set<ObjectId> identity_decorator_objects_;
+    std::unordered_set<ObjectId> static_decorator_objects_;
+    std::unordered_set<ObjectId> class_decorator_objects_;
+    std::unordered_set<CodeObjectId> static_method_codes_;
+    std::unordered_set<CodeObjectId> class_method_codes_;
+    std::map<std::pair<NodeId, ObjectId>, NodeId> runtime_receiver_values_;
+    std::unordered_map<ObjectId, std::string> runtime_builtins_;
+    std::unordered_set<ObjectId> default_setattr_objects_;
+    std::deque<cg::OnTheFlyCallSite> runtime_calls_;
+    std::unordered_set<std::uint64_t> runtime_site_ids_;
+    std::map<std::tuple<std::uint64_t, std::string, ObjectId>, std::size_t> runtime_call_keys_;
+    std::set<std::pair<std::uint64_t, ObjectId>> runtime_initialized_;
+    struct RuntimeIteration { cg::OnTheFlyCallSite origin; NodeId input, iterator, element; };
+    struct RuntimeConversion {
+        cg::OnTheFlyCallSite origin;
+        NodeId input, result;
+        std::string method;
+        std::vector<NodeId> format_spec;
+    };
+    std::unordered_set<ObjectId> nonempty_string_objects_;
+    std::unordered_set<std::uint64_t> runtime_conversion_sites_;
+    std::deque<RuntimeIteration> runtime_iterations_;
+    std::deque<RuntimeConversion> runtime_conversions_;
+    std::unordered_set<ObjectId> getattr_callable_objects_;
+    std::unordered_set<ObjectId> setattr_callable_objects_;
+    std::unordered_map<ObjectId, cg::CallableTarget> function_targets_;
+    struct BoundMethod { ObjectId function; ObjectId receiver; cg::CallableTarget target; };
+    std::map<std::pair<ObjectId, ObjectId>, ObjectId> bound_method_objects_;
+    std::unordered_map<ObjectId, BoundMethod> bound_methods_;
+    std::set<std::tuple<std::uint64_t, ObjectId, PTAContextId>> wired_bound_receivers_;
+    std::unordered_map<NodeId, std::string> native_string_prefixes_;
+    std::set<std::pair<CodeObjectId, PTAContextId>> prefix_instances_;
+    std::unordered_map<std::uint64_t, python::AttributeAccess> attribute_reads_;
+    std::unordered_map<std::uint64_t, python::AttributeAccess> attribute_writes_;
+    std::set<std::tuple<NodeId, NodeId, FieldId>> attribute_field_stores_;
+    std::set<std::pair<NodeId, NodeId>> attribute_unknown_copies_;
+    std::unordered_map<std::uint64_t, NodeId> attribute_callees_;
+    std::unordered_map<NodeId, std::uint64_t> attribute_sites_by_callee_;
+    using AttributeReceiverCall = std::tuple<std::uint64_t, CodeObjectId, ObjectId>;
+    std::set<AttributeReceiverCall> attribute_receiver_calls_;
+    std::set<AttributeReceiverCall> wired_attribute_receivers_;
+    std::set<std::pair<std::uint64_t, CodeObjectId>> module_attribute_calls_;
+    std::set<std::pair<NodeId, ObjectId>> attribute_read_values_;
+    std::unordered_set<std::uint64_t> attribute_defaults_;
+    using DescriptorCall = std::tuple<std::uint64_t, CodeObjectId, ObjectId, ObjectId>;
+    std::set<DescriptorCall> descriptor_calls_;
+    std::set<DescriptorCall> wired_descriptors_;
+    std::set<std::tuple<ObjectId, FieldId, ObjectId>> bound_function_fields_;
     std::unordered_set<ObjectId> property_constructor_objects_;
     std::unordered_map<ObjectId, PropertyModel> property_models_;
     std::unordered_map<ObjectId, ObjectId> property_by_setter_callable_;
     std::vector<std::pair<std::uint64_t, NodeId>>
         materialized_property_dispatches_;
     std::unordered_set<std::uint64_t> deferred_property_setter_sites_;
-    std::unordered_map<ObjectId, bytecode::PythonMethodSet>
+    std::unordered_map<ObjectId, NodeId> protocol_classes_;
+    std::unordered_map<std::string, ObjectId> builtin_objects_;
+    std::set<std::pair<ObjectId, FieldId>> builtin_module_fields_;
+    std::unordered_map<ObjectId, python::ProtocolDispatch>
         builtin_method_by_callable_object_;
     struct ObjectFieldHash {
         std::size_t operator()(
@@ -2386,6 +3841,8 @@ private:
             return object ^ (field + (object << 6U) + (object >> 2U));
         }
     };
+    std::unordered_map<std::pair<ObjectId, FieldId>, ObjectId, ObjectFieldHash>
+        list_callable_objects_;
     std::unordered_map<std::pair<ObjectId, FieldId>, ObjectId,
                        ObjectFieldHash>
         external_callable_objects_;
@@ -2394,10 +3851,16 @@ private:
     std::unordered_map<ObjectId, std::string>
         qualified_target_by_callable_object_;
     std::unordered_set<std::string> requested_external_targets_;
+    std::unique_ptr<python::ExternalSummaryCache> external_summaries_;
+    std::set<std::pair<std::uint64_t, std::string>> external_summary_sites_;
+    std::unordered_map<std::uint64_t, bytecode::SemanticInstruction>
+        external_callback_instructions_;
     std::unordered_map<ObjectId, bool>
         method_may_return_not_implemented_;
     std::unordered_map<ObjectId, bool> method_may_miss_known_attribute_;
     std::unordered_set<ObjectId> modeled_receiver_objects_;
+    std::unordered_map<CodeObjectId, ObjectId>
+        preseeded_class_instances_;
     std::unordered_map<CodeObjectId, ObjectId> receiver_objects_by_code_;
     std::unordered_map<ActivationKey, ObjectId, ActivationKeyHash>
         receiver_objects_by_activation_;
@@ -2407,6 +3870,7 @@ private:
         constructor_targets_by_class_body_;
     std::unordered_set<CodeObjectId> eager_class_bodies_;
     std::unordered_set<CodeObjectId> external_entry_points_;
+    std::unordered_set<CodeObjectId> entry_receiver_codes_;
     std::vector<PTAObjectOrigin> extra_object_origins_;
     bool globals_finalized_{false};
     bool collect_observations_{false};

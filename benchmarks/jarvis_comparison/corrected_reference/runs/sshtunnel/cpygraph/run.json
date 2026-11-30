@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/home/assl/git/CPyGraph/builds/jarvis-diagnosis/local-field-overwrite/integrated/all_named_roots",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-attribute-receiver-isolation/inputs/sshtunnel",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-attribute-receiver-isolation/inputs/sshtunnel/analysis-roots.txt",
+    "--flow"
+  ],
+  "exit_code": 0,
+  "graph_sha256": "d1b66ef36c5439a7c56c06ea37c52deec29098650481f89dad0685ce58bb160c",
+  "normalized_predictions_match_archived_run": true,
+  "project": "sshtunnel",
+  "resources": {
+    "cpu_seconds": 0.0866299999999999,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 22360064,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.09425833099521697
+  },
+  "tool": "cpygraph"
+}

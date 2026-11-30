@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <stdexcept>
+#include <set>
 #include <system_error>
 #include <utility>
 
@@ -339,20 +340,34 @@ LoadedPackage::LoadedPackage(std::filesystem::path source_root,
     : source_root_(std::move(source_root)), modules_(std::move(modules)),
       python_version_(std::move(python_version)) {}
 
-LoadedPackage PackageLoader::load(const CompiledPackage& package) const {
+namespace {
+LoadedPackage loadModules(const std::filesystem::path& root,
+                          const std::vector<CompiledModule>& inputs,
+                          const std::string& version) {
     profile::Scope profile_scope(profile::Phase::PackageLoading);
     if (!Py_IsInitialized()) Py_Initialize();
-    auto loader = bytecode::CodeObjectLoaderFactory::forVersion(package.pythonVersion());
+    auto loader = bytecode::CodeObjectLoaderFactory::forVersion(version);
     std::vector<LoadedModule> modules;
-    modules.reserve(package.modules().size());
-    for (const auto& compiled : package.modules()) {
+    std::set<std::string> names;
+    for (const auto& compiled : inputs) {
+        if (compiled.name.empty() || !names.insert(compiled.name).second)
+            throw std::invalid_argument("empty or duplicate bytecode module identity");
         auto code = loader->load(compiled.bytecode_path);
         assignModuleName(code, compiled.name);
         modules.push_back({compiled.name, compiled.source_path, compiled.is_package,
                            std::move(code)});
     }
-    return LoadedPackage(package.sourceRoot(), std::move(modules),
-                         std::string(package.pythonVersion()));
+    return LoadedPackage(root, std::move(modules), version);
+}
+} // namespace
+
+LoadedPackage PackageLoader::load(const CompiledPackage& package) const {
+    return loadModules(package.sourceRoot(), package.modules(), std::string(package.pythonVersion()));
+}
+
+LoadedPackage PackageLoader::loadBytecode(const std::vector<CompiledModule>& modules,
+                                         const std::filesystem::path& source_root) const {
+    return loadModules(source_root, modules, runtimeVersion());
 }
 
 LoadedPackage PackageLoader::loadBytecode(
@@ -368,20 +383,14 @@ LoadedPackage PackageLoader::loadBytecode(
 
     const auto canonical_path = std::filesystem::canonical(bytecode_path);
     if (!Py_IsInitialized()) Py_Initialize();
-    auto loader = bytecode::CodeObjectLoaderFactory::forCurrentRuntime();
     const auto module_name = bytecodeModuleName(canonical_path);
-    auto code = loader->load(canonical_path);
-    assignModuleName(code, module_name);
     const auto is_package =
         bytecodeModuleStem(canonical_path) == kPackageInitializer;
     auto source_root = canonical_path.parent_path();
     constexpr char kBytecodeCacheDirectory[] = "__pycache__";
     if (source_root.filename() == kBytecodeCacheDirectory)
         source_root = source_root.parent_path();
-    std::vector<LoadedModule> modules;
-    modules.push_back({module_name, canonical_path, is_package, std::move(code)});
-    return LoadedPackage(std::move(source_root), std::move(modules),
-                         runtimeVersion());
+    return loadBytecode({{module_name, canonical_path, canonical_path, is_package}}, source_root);
 }
 
 }  // namespace cpygraph::package

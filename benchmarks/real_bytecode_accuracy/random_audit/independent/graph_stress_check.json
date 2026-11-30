@@ -1,0 +1,249 @@
+{
+  "purpose": "Coordinator stress-check of graph proof assumptions; supplements independent reviews, not a third blind review.",
+  "checks": [
+    {
+      "audit_id": "random-087",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 290,
+          "target": 208,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-097",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 78,
+          "target": 6,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-084",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 14,
+          "target": 58,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-090",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 58,
+          "target": 4,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-086",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 532,
+          "target": 154,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-081",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 154,
+          "target": 112,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-094",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 524,
+          "target": 90,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-088",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 48,
+          "target": 56,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-100",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 250,
+          "target": 74,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-093",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 48,
+          "target": 16,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-101",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 266,
+          "target": 258,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-089",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 464,
+          "target": 184,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-099",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 408,
+          "target": 406,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-098",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 354,
+          "target": 718,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-083",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 874,
+          "target": 422,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-092",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 174,
+          "target": 100,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-096",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 112,
+          "target": 940,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-095",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 340,
+          "target": 12,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-091",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 146,
+          "target": 456,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-102",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 712,
+          "target": 80,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-085",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 434,
+          "target": 90,
+          "reachable": false
+        }
+      ]
+    },
+    {
+      "audit_id": "random-082",
+      "negative_even_if_every_protected_instruction_may_raise": true,
+      "links": [
+        {
+          "source": 226,
+          "target": 76,
+          "reachable": false
+        }
+      ]
+    }
+  ],
+  "cdg_exit_check": "All nodes in selected CDG contexts can reach synthetic exit",
+  "failures": []
+}

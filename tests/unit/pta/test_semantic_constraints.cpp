@@ -130,7 +130,7 @@ int main() {
     const auto class_object = allocation_pta.newObject();
     const auto shared_instance = allocation_pta.newObject();
     allocation_pta.addFieldAddress(
-        class_object, allocation_pta.internField(
+        class_object, allocation_pta.internInternalField(
                           cpygraph::kPTAClassInstanceFieldName),
         shared_instance);
     cpygraph::SemanticPTAOptions allocation_options;
@@ -240,6 +240,45 @@ int main() {
             literal_pta.pointsTo(literal_result.value_nodes[4]).count(
                 literal_result.allocated_objects[1]) == 1U,
             "semantic PTA retains every initial collection element");
+
+    SemanticInstruction first_scoped_name{
+        4U, SemanticOpcode::LoadGlobal, 0U, "FirstType"};
+    first_scoped_name.stack_input_count = 1U;
+    SemanticInstruction second_scoped_name{
+        10U, SemanticOpcode::LoadGlobal, 0U, "SecondType"};
+    second_scoped_name.stack_input_count = 1U;
+    SemanticInstruction annotation_map{
+        12U, SemanticOpcode::BuildCollection};
+    annotation_map.stack_input_count = 4U;
+    annotation_map.stack_output_count = 1U;
+    annotation_map.fresh_result = true;
+    cpygraph::AndersenPointerAnalysis scoped_name_pta;
+    const auto scoped_name_result =
+        cpygraph::SemanticPTAConstraintBuilder(scoped_name_pta).build(
+            cpygraph::cfg::CFGBuilder().build({
+                {0U, SemanticOpcode::LoadConst, 0U},
+                {2U, SemanticOpcode::LoadConst, 1U},
+                first_scoped_name,
+                {6U, SemanticOpcode::LoadConst, 2U},
+                {8U, SemanticOpcode::LoadConst, 3U},
+                second_scoped_name,
+                annotation_map,
+                {14U, SemanticOpcode::LoadConst, 4U},
+                {16U, SemanticOpcode::LoadElement},
+                {18U, SemanticOpcode::Return},
+            }),
+            86U);
+    scoped_name_pta.solve();
+    require(scoped_name_pta.pointsTo(
+                scoped_name_result.value_nodes[8]).count(
+                    scoped_name_result.allocated_objects[0]) == 1U &&
+                scoped_name_pta.pointsTo(
+                    scoped_name_result.value_nodes[8]).count(
+                        scoped_name_result.allocated_objects[1]) == 0U &&
+                scoped_name_pta.pointsTo(
+                    scoped_name_result.value_nodes[8]).count(
+                        scoped_name_result.allocated_objects[4]) == 0U,
+            "semantic PTA consumes scoped-name namespace operands before map construction");
 
     SemanticInstruction positional_build{
         4U, SemanticOpcode::BuildCollection};
@@ -611,6 +650,15 @@ int main() {
             interprocedural.pointsTo(caller.call_results[explicit_call_index]).count(
                 caller.allocated_objects[5]) == 1,
             "interprocedural PTA propagates all callee return alternatives to the call result");
+    const auto unbound_formal = interprocedural.newValue();
+    const auto explicit_result = interprocedural.newValue();
+    cpygraph::InterproceduralPTAStitcher(interprocedural).stitch({{
+        caller.call_arguments[explicit_call_index], {unbound_formal},
+        callee.return_values, explicit_result, {}, true}});
+    interprocedural.solve();
+    require(interprocedural.pointsTo(unbound_formal).empty() &&
+                !interprocedural.pointsTo(explicit_result).empty(),
+            "an explicit empty binding preserves returns without inventing positional arguments");
 
     bool rejected_duplicate_parameters = false;
     try {

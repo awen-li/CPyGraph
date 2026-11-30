@@ -1,0 +1,767 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index f0699a7..a53ccf9 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -10,11 +10,11 @@ find_package(Threads REQUIRED)
+ 
+ option(CPYGRAPH_BUILD_TOOLS "Build CPyGraph diagnostic tools" OFF)
+ set(CPYGRAPH_ABLATION "none" CACHE STRING
+-    "Controlled evaluation ablation: none, field-model, bound-method, exception-flow, or interprocedural-ddg")
++    "Controlled evaluation ablation (see CPYGRAPH_VALID_ABLATIONS)")
+ set_property(CACHE CPYGRAPH_ABLATION PROPERTY STRINGS
+-    none field-model bound-method exception-flow interprocedural-ddg)
++    none field-model bound-method exception-flow interprocedural-ddg call-layout closure-attachment)
+ set(CPYGRAPH_VALID_ABLATIONS
+-    none field-model bound-method exception-flow interprocedural-ddg)
++    none field-model bound-method exception-flow interprocedural-ddg call-layout closure-attachment)
+ if(NOT CPYGRAPH_ABLATION IN_LIST CPYGRAPH_VALID_ABLATIONS)
+     message(FATAL_ERROR "Unsupported CPYGRAPH_ABLATION: ${CPYGRAPH_ABLATION}")
+ endif()
+@@ -118,6 +118,10 @@ elseif(CPYGRAPH_ABLATION STREQUAL "exception-flow")
+ elseif(CPYGRAPH_ABLATION STREQUAL "interprocedural-ddg")
+     target_compile_definitions(cpygraph_objects PRIVATE
+         CPYGRAPH_ABLATE_INTERPROCEDURAL_DDG)
++elseif(CPYGRAPH_ABLATION STREQUAL "call-layout")
++    target_compile_definitions(cpygraph_objects PRIVATE CPYGRAPH_ABLATE_CALL_LAYOUT)
++elseif(CPYGRAPH_ABLATION STREQUAL "closure-attachment")
++    target_compile_definitions(cpygraph_objects PRIVATE CPYGRAPH_ABLATE_CLOSURE_ATTACHMENT)
+ endif()
+ target_compile_options(cpygraph_objects PRIVATE -Wall -Wextra -Wpedantic)
+ set_target_properties(cpygraph_objects PROPERTIES POSITION_INDEPENDENT_CODE ON)
+@@ -175,6 +179,7 @@ if(BUILD_TESTING)
+     add_cpygraph_unit_test(unit_ddg ddg tests/unit/ddg/test_ddg.cpp)
+ 
+     add_cpygraph_unit_test(unit_package package tests/unit/package/test_package.cpp)
++    add_cpygraph_unit_test(unit_call_propagation package tests/unit/package/test_call_propagation.cpp)
+     target_compile_definitions(unit_package PRIVATE
+         CPYGRAPH_TEST_PACKAGE_PATH="${CMAKE_SOURCE_DIR}/tests/fixtures/sample_package"
+     )
+diff --git a/cpygraph/analysis/cdg/cdg_builder.cpp b/cpygraph/analysis/cdg/cdg_builder.cpp
+index 0045e89..4a13b52 100644
+--- a/cpygraph/analysis/cdg/cdg_builder.cpp
++++ b/cpygraph/analysis/cdg/cdg_builder.cpp
+@@ -33,7 +33,11 @@ ControlDependenceAnalysis CDGBuilder::build(
+ 
+         const auto stop = postdominators.immediatePostDominator(block.id);
+         for (const auto& edge : outgoing) {
+-            if (postdominators.postdominates(edge.target, block.id)) continue;
++            // A conditional edge back to the controller makes its next
++            // iteration control dependent on that outcome. Only strict
++            // postdominators can rule out dependence here.
++            if (edge.target != block.id &&
++                postdominators.postdominates(edge.target, block.id)) continue;
+             auto dependent = edge.target;
+             std::set<cfg::BlockId> visited;
+             while (dependent != 0U && dependent != stop &&
+diff --git a/cpygraph/analysis/ddg/ddg_builder.cpp b/cpygraph/analysis/ddg/ddg_builder.cpp
+index 1daa215..509d0b9 100644
+--- a/cpygraph/analysis/ddg/ddg_builder.cpp
++++ b/cpygraph/analysis/ddg/ddg_builder.cpp
+@@ -637,7 +637,10 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
+                         const auto protocol_top = pop(state, instruction.offset);
+                         const auto protocol_bottom = pop(
+                             state, instruction.offset);
+-                        if (protocol_top.empty()) {
++                        if (!instruction.call_protocol_roles) {
++                            connect(protocol_bottom, current, EdgeKind::Callee);
++                            connect(protocol_top, current, EdgeKind::Callee);
++                        } else if (protocol_top.empty()) {
+                             connect(protocol_bottom, current,
+                                     EdgeKind::Callee);
+                         } else if (protocol_bottom.empty()) {
+diff --git a/cpygraph/analysis/pta/andersen.h b/cpygraph/analysis/pta/andersen.h
+index 2b878ee..5b89fd6 100644
+--- a/cpygraph/analysis/pta/andersen.h
++++ b/cpygraph/analysis/pta/andersen.h
+@@ -12,7 +12,7 @@ namespace cpygraph {
+ // Flow-insensitive, context-insensitive inclusion-based points-to analysis.
+ class AndersenPointerAnalysis final : public PointerAnalysis {
+ public:
+-    static constexpr std::size_t kDefaultMaximumConcreteAlternatives = 16U;
++    static constexpr std::size_t kDefaultMaximumConcreteAlternatives = 32U;
+ 
+     explicit AndersenPointerAnalysis(
+         std::size_t maximum_concrete_alternatives =
+diff --git a/cpygraph/analysis/pta/semantic_pta.cpp b/cpygraph/analysis/pta/semantic_pta.cpp
+index 18759a8..9091666 100644
+--- a/cpygraph/analysis/pta/semantic_pta.cpp
++++ b/cpygraph/analysis/pta/semantic_pta.cpp
+@@ -845,12 +845,17 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
+                                 attribute, current, attribute_field);
+                     }
+                     const auto codes = pop(state, instruction.offset);
+-                    for (std::uint32_t i = 0;
+-                         i < instruction.auxiliary_input_count; ++i) {
++                    for (std::uint32_t flag = 8U; flag != 0U; flag >>= 1U) {
++                        if ((instruction.function_attribute_flags & flag) == 0U)
++                            continue;
+                         const auto attributes = pop(state, instruction.offset);
+-                        for (const auto attribute : attributes)
+-                            analysis_.addFieldStore(
+-                                attribute, current, attribute_field);
++                        for (const auto attribute : attributes) {
++                            analysis_.addFieldStore(attribute, current, attribute_field);
++                            if (flag == 1U || flag == 2U)
++                                analysis_.addFieldStore(
++                                    attribute, current, analysis_.internField(
++                                        flag == 1U ? "__defaults__" : "__kwdefaults__"));
++                        }
+                     }
+                     const auto function = allocation_objects[index];
+                     analysis_.addAddressOf(current, function);
+@@ -868,8 +873,15 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
+                             (instruction.operand & 0x08U) != 0U
+                                 ? "__closure__"
+                                 : kPTAFunctionAttributeFieldName);
+-                        for (const auto attribute : attributes)
++                        for (const auto attribute : attributes) {
+                             analysis_.addFieldStore(attribute, function, field);
++                            if (instruction.function_attribute_flags == 1U ||
++                                instruction.function_attribute_flags == 2U)
++                                analysis_.addFieldStore(
++                                    attribute, function, analysis_.internField(
++                                        instruction.function_attribute_flags == 1U
++                                            ? "__defaults__" : "__kwdefaults__"));
++                        }
+                     }
+                     state.stack.push_back({current});
+                     break;
+@@ -896,7 +908,10 @@ PTAConstraintResult SemanticPTAConstraintBuilder::build(const cfg::ControlFlowGr
+                     } else {
+                         const auto protocol_top = pop(state, instruction.offset);
+                         const auto protocol_bottom = pop(state, instruction.offset);
+-                        if (protocol_top.empty()) {
++                        if (!instruction.call_protocol_roles) {
++                            callees = protocol_bottom;
++                            callees.insert(protocol_top.begin(), protocol_top.end());
++                        } else if (protocol_top.empty()) {
+                             callees = protocol_bottom;
+                         } else if (protocol_bottom.empty()) {
+                             callees = protocol_top;
+diff --git a/cpygraph/bytecode/adapters/adapter.cpp b/cpygraph/bytecode/adapters/adapter.cpp
+index 072e2b0..d662fc3 100644
+--- a/cpygraph/bytecode/adapters/adapter.cpp
++++ b/cpygraph/bytecode/adapters/adapter.cpp
+@@ -42,6 +42,18 @@ SemanticProgram CPythonAdapter::lift(const std::vector<std::uint8_t>& bytes,
+                 semantic.import_fromlist = !semantic.import_from_names.empty();
+             }
+         }
++#ifdef CPYGRAPH_ABLATE_CALL_LAYOUT
++        if (semantic.opcode == SemanticOpcode::Call &&
++            semantic.call_protocol_input_count == 2U)
++            semantic.call_protocol_roles = false;
++#endif
++#ifdef CPYGRAPH_ABLATE_CLOSURE_ATTACHMENT
++        if (semantic.opcode == SemanticOpcode::SetFunctionAttribute &&
++            (semantic.function_attribute_flags & 0x08U) != 0U) {
++            semantic.function_attribute_flags &= ~0x08U;
++            semantic.operand &= ~0x08U;
++        }
++#endif
+         result.push_back(std::move(semantic));
+     }
+     return result;
+diff --git a/cpygraph/bytecode/adapters/python310/adapter.cpp b/cpygraph/bytecode/adapters/python310/adapter.cpp
+index 57f50e6..3153f99 100644
+--- a/cpygraph/bytecode/adapters/python310/adapter.cpp
++++ b/cpygraph/bytecode/adapters/python310/adapter.cpp
+@@ -237,7 +237,7 @@ Python310Adapter::Python310Adapter()
+           {CPYGRAPH_PY310_LOAD_CONST, {O::LoadConst, S::Constant}},
+           {CPYGRAPH_PY310_LOAD_NAME, {O::LoadGlobal, S::Name}},       // LOAD_NAME
+           {CPYGRAPH_PY310_BUILD_TUPLE, positionalCollectionResult(StackEffect::CountToOne)},
+-          {CPYGRAPH_PY310_BUILD_LIST, positionalCollectionResult(StackEffect::CountToOne)},
++          {CPYGRAPH_PY310_BUILD_LIST, listCollectionResult(StackEffect::CountToOne)},
+           {CPYGRAPH_PY310_BUILD_SET, collectionResult(StackEffect::CountToOne)},
+           {CPYGRAPH_PY310_BUILD_MAP, collectionResult(StackEffect::MapToOne)},
+           {CPYGRAPH_PY310_LOAD_ATTR, {O::LoadAttribute, S::Name}},
+diff --git a/cpygraph/bytecode/adapters/python311/adapter.cpp b/cpygraph/bytecode/adapters/python311/adapter.cpp
+index 72aee48..6ee1045 100644
+--- a/cpygraph/bytecode/adapters/python311/adapter.cpp
++++ b/cpygraph/bytecode/adapters/python311/adapter.cpp
+@@ -82,7 +82,7 @@ Python311Adapter::Python311Adapter()
+           {CPYGRAPH_PY311_LOAD_CONST, {O::LoadConst, S::Constant}},
+           {CPYGRAPH_PY311_LOAD_NAME, {O::LoadGlobal, S::Name}},
+           {CPYGRAPH_PY311_BUILD_TUPLE, positionalCollectionResult(StackEffect::CountToOne)},
+-          {CPYGRAPH_PY311_BUILD_LIST, positionalCollectionResult(StackEffect::CountToOne)},
++          {CPYGRAPH_PY311_BUILD_LIST, listCollectionResult(StackEffect::CountToOne)},
+           {CPYGRAPH_PY311_BUILD_SET, collectionResult(StackEffect::CountToOne)},
+           {CPYGRAPH_PY311_BUILD_MAP, collectionResult(StackEffect::MapToOne)},
+           {CPYGRAPH_PY311_LOAD_ATTR, {O::LoadAttribute, S::Name}},
+@@ -104,8 +104,8 @@ Python311Adapter::Python311Adapter()
+           {CPYGRAPH_PY311_LOAD_FAST, {O::LoadLocal, S::Local}},
+           {CPYGRAPH_PY311_STORE_FAST, {O::StoreLocal, S::Local}},
+           {CPYGRAPH_PY311_DELETE_FAST, {O::DeleteLocal, S::Local}},
+-          {CPYGRAPH_PY311_POP_JUMP_FORWARD_IF_NOT_NONE, {O::ConditionalBranch, S::None, J::RelativeForward, false}},
+-          {CPYGRAPH_PY311_POP_JUMP_FORWARD_IF_NONE, {O::ConditionalBranch, S::None, J::RelativeForward, false}},
++          {CPYGRAPH_PY311_POP_JUMP_FORWARD_IF_NOT_NONE, noneBranch(J::RelativeForward, false)},
++          {CPYGRAPH_PY311_POP_JUMP_FORWARD_IF_NONE, noneBranch(J::RelativeForward, true)},
+           {CPYGRAPH_PY311_RAISE_VARARGS, dynamicStack(O::Raise, StackEffect::RaiseArguments)},
+           {CPYGRAPH_PY311_GET_AWAITABLE, unaryProtocol(P::DynamicProtocol, M::Await)},
+           {CPYGRAPH_PY311_MAKE_FUNCTION, {O::CreateFunction, S::Count}},
+@@ -142,8 +142,8 @@ Python311Adapter::Python311Adapter()
+           {CPYGRAPH_PY311_PRECALL, {O::Nop}},                       // PRECALL
+           {CPYGRAPH_PY311_CALL, {O::Call, S::Count}},
+           {CPYGRAPH_PY311_KW_NAMES, {O::PrepareKeywordCall, S::Constant}}, // KW_NAMES
+-          {CPYGRAPH_PY311_POP_JUMP_BACKWARD_IF_NOT_NONE, {O::ConditionalBranch, S::None, J::RelativeBackward, false}},
+-          {CPYGRAPH_PY311_POP_JUMP_BACKWARD_IF_NONE, {O::ConditionalBranch, S::None, J::RelativeBackward, false}},
++          {CPYGRAPH_PY311_POP_JUMP_BACKWARD_IF_NOT_NONE, noneBranch(J::RelativeBackward, false)},
++          {CPYGRAPH_PY311_POP_JUMP_BACKWARD_IF_NONE, noneBranch(J::RelativeBackward, true)},
+           {CPYGRAPH_PY311_POP_JUMP_BACKWARD_IF_FALSE, {O::ConditionalBranch, S::None, J::RelativeBackward, false}},
+           {CPYGRAPH_PY311_POP_JUMP_BACKWARD_IF_TRUE, {O::ConditionalBranch, S::None, J::RelativeBackward, true}},
+       }, CPYGRAPH_PY311_EXTENDED_ARG, true, CPYGRAPH_PY311_CACHE,
+diff --git a/cpygraph/bytecode/adapters/python312/adapter.cpp b/cpygraph/bytecode/adapters/python312/adapter.cpp
+index 67f76b7..c6c685a 100644
+--- a/cpygraph/bytecode/adapters/python312/adapter.cpp
++++ b/cpygraph/bytecode/adapters/python312/adapter.cpp
+@@ -88,7 +88,7 @@ Python312Adapter::Python312Adapter()
+           {CPYGRAPH_PY312_LOAD_CONST, {O::LoadConst, S::Constant}},
+           {CPYGRAPH_PY312_LOAD_NAME, {O::LoadGlobal, S::Name}},
+           {CPYGRAPH_PY312_BUILD_TUPLE, positionalCollectionResult(StackEffect::CountToOne)},
+-          {CPYGRAPH_PY312_BUILD_LIST, positionalCollectionResult(StackEffect::CountToOne)},
++          {CPYGRAPH_PY312_BUILD_LIST, listCollectionResult(StackEffect::CountToOne)},
+           {CPYGRAPH_PY312_BUILD_SET, collectionResult(StackEffect::CountToOne)},
+           {CPYGRAPH_PY312_BUILD_MAP, collectionResult(StackEffect::MapToOne)},
+           {CPYGRAPH_PY312_LOAD_ATTR, {O::LoadAttribute, S::Name}},
+@@ -110,8 +110,8 @@ Python312Adapter::Python312Adapter()
+           {CPYGRAPH_PY312_STORE_FAST, {O::StoreLocal, S::Local}},
+           {CPYGRAPH_PY312_DELETE_FAST, {O::DeleteLocal, S::Local}},
+           {CPYGRAPH_PY312_LOAD_FAST_CHECK, {O::LoadLocal, S::Local}},
+-          {CPYGRAPH_PY312_POP_JUMP_IF_NOT_NONE, {O::ConditionalBranch, S::None, J::RelativeForward, false}},
+-          {CPYGRAPH_PY312_POP_JUMP_IF_NONE, {O::ConditionalBranch, S::None, J::RelativeForward, false}},
++          {CPYGRAPH_PY312_POP_JUMP_IF_NOT_NONE, noneBranch(J::RelativeForward, false)},
++          {CPYGRAPH_PY312_POP_JUMP_IF_NONE, noneBranch(J::RelativeForward, true)},
+           {CPYGRAPH_PY312_RAISE_VARARGS, dynamicStack(O::Raise, StackEffect::RaiseArguments)},
+           {CPYGRAPH_PY312_GET_AWAITABLE, unaryProtocol(P::DynamicProtocol, M::Await)},
+           {CPYGRAPH_PY312_MAKE_FUNCTION, {O::CreateFunction, S::Count}},
+diff --git a/cpygraph/bytecode/adapters/python313/adapter.cpp b/cpygraph/bytecode/adapters/python313/adapter.cpp
+index cb0e6b5..2d6ea54 100644
+--- a/cpygraph/bytecode/adapters/python313/adapter.cpp
++++ b/cpygraph/bytecode/adapters/python313/adapter.cpp
+@@ -91,7 +91,7 @@ Python313Adapter::Python313Adapter()
+           {CPYGRAPH_PY313_WITH_EXCEPT_START, fixedStack(O::Generic, 0, 1, 4)},
+           {CPYGRAPH_PY313_BINARY_OP, fixedStack(O::Generic, 2, 1)},
+           {CPYGRAPH_PY313_BUILD_CONST_KEY_MAP, collectionResult(StackEffect::ConstKeyMapToOne)},
+-          {CPYGRAPH_PY313_BUILD_LIST, positionalCollectionResult(StackEffect::CountToOne)},
++          {CPYGRAPH_PY313_BUILD_LIST, listCollectionResult(StackEffect::CountToOne)},
+           {CPYGRAPH_PY313_BUILD_MAP, collectionResult(StackEffect::MapToOne)},
+           {CPYGRAPH_PY313_BUILD_SET, collectionResult(StackEffect::CountToOne)},
+           {CPYGRAPH_PY313_BUILD_SLICE, dynamicStack(O::Generic, StackEffect::CountToOne, true)},
+@@ -144,8 +144,8 @@ Python313Adapter::Python313Adapter()
+           {CPYGRAPH_PY313_MAP_ADD, collectionStore(2)},              // MAP_ADD
+           {CPYGRAPH_PY313_MATCH_CLASS, fixedStack(O::Generic, 3, 1)},
+           {CPYGRAPH_PY313_POP_JUMP_IF_FALSE, {O::ConditionalBranch, S::None, J::RelativeForward, false}},
+-          {CPYGRAPH_PY313_POP_JUMP_IF_NONE, {O::ConditionalBranch, S::None, J::RelativeForward, false}},
+-          {CPYGRAPH_PY313_POP_JUMP_IF_NOT_NONE, {O::ConditionalBranch, S::None, J::RelativeForward, false}},
++          {CPYGRAPH_PY313_POP_JUMP_IF_NONE, noneBranch(J::RelativeForward, true)},
++          {CPYGRAPH_PY313_POP_JUMP_IF_NOT_NONE, noneBranch(J::RelativeForward, false)},
+           {CPYGRAPH_PY313_POP_JUMP_IF_TRUE, {O::ConditionalBranch, S::None, J::RelativeForward, true}},
+           {CPYGRAPH_PY313_RAISE_VARARGS, dynamicStack(O::Raise, StackEffect::RaiseArguments)},
+           {CPYGRAPH_PY313_RERAISE, fixedStack(O::Raise, 1, 0)},
+diff --git a/cpygraph/bytecode/adapters/python314/adapter.cpp b/cpygraph/bytecode/adapters/python314/adapter.cpp
+index c3633c9..c777ffc 100644
+--- a/cpygraph/bytecode/adapters/python314/adapter.cpp
++++ b/cpygraph/bytecode/adapters/python314/adapter.cpp
+@@ -92,7 +92,7 @@ Python314Adapter::Python314Adapter()
+           {CPYGRAPH_PY314_WITH_EXCEPT_START, fixedStack(O::Generic, 0, 1, 4)},
+           {CPYGRAPH_PY314_BINARY_OP, fixedStack(O::Generic, 2, 1)},
+           {CPYGRAPH_PY314_BUILD_INTERPOLATION, fixedStack(O::Generic, 2, 1)},    // BUILD_INTERPOLATION
+-          {CPYGRAPH_PY314_BUILD_LIST, positionalCollectionResult(StackEffect::CountToOne)},
++          {CPYGRAPH_PY314_BUILD_LIST, listCollectionResult(StackEffect::CountToOne)},
+           {CPYGRAPH_PY314_BUILD_MAP, collectionResult(StackEffect::MapToOne)},
+           {CPYGRAPH_PY314_BUILD_SET, collectionResult(StackEffect::CountToOne)},
+           {CPYGRAPH_PY314_BUILD_SLICE, dynamicStack(O::Generic, StackEffect::CountToOne, true)},
+@@ -151,8 +151,8 @@ Python314Adapter::Python314Adapter()
+           {CPYGRAPH_PY314_MAP_ADD, collectionStore(2)},              // MAP_ADD
+           {CPYGRAPH_PY314_MATCH_CLASS, fixedStack(O::Generic, 3, 1)},
+           {CPYGRAPH_PY314_POP_JUMP_IF_FALSE, {O::ConditionalBranch, S::None, J::RelativeForward, false}},
+-          {CPYGRAPH_PY314_POP_JUMP_IF_NONE, {O::ConditionalBranch, S::None, J::RelativeForward, false}},
+-          {CPYGRAPH_PY314_POP_JUMP_IF_NOT_NONE, {O::ConditionalBranch, S::None, J::RelativeForward, false}},
++          {CPYGRAPH_PY314_POP_JUMP_IF_NONE, noneBranch(J::RelativeForward, true)},
++          {CPYGRAPH_PY314_POP_JUMP_IF_NOT_NONE, noneBranch(J::RelativeForward, false)},
+           {CPYGRAPH_PY314_POP_JUMP_IF_TRUE, {O::ConditionalBranch, S::None, J::RelativeForward, true}},
+           {CPYGRAPH_PY314_RAISE_VARARGS, dynamicStack(O::Raise, StackEffect::RaiseArguments)},
+           {CPYGRAPH_PY314_RERAISE, fixedStack(O::Raise, 1, 0)},
+diff --git a/cpygraph/bytecode/adapters/table_adapter.cpp b/cpygraph/bytecode/adapters/table_adapter.cpp
+index e63267d..45269a5 100644
+--- a/cpygraph/bytecode/adapters/table_adapter.cpp
++++ b/cpygraph/bytecode/adapters/table_adapter.cpp
+@@ -181,8 +181,10 @@ SemanticInstruction TableDrivenCPythonAdapter::lift(const RawInstruction& instru
+     result.opcode = semantics.opcode;
+     result.lexical_access = semantics.lexical_access;
+     result.jump_on_true = semantics.jump_on_true;
++    result.none_check = semantics.none_check;
+     result.implicit_constant = semantics.implicit_constant;
+     result.positional_collection = semantics.positional_collection;
++    result.mutable_sequence = semantics.mutable_sequence;
+     result.setup_annotations = semantics.setup_annotations;
+     const auto position_index = instruction.offset / kCodeUnitSize;
+     if (position_index < metadata.source_positions.size())
+diff --git a/cpygraph/bytecode/adapters/table_adapter.h b/cpygraph/bytecode/adapters/table_adapter.h
+index 1ff80ff..0f47176 100644
+--- a/cpygraph/bytecode/adapters/table_adapter.h
++++ b/cpygraph/bytecode/adapters/table_adapter.h
+@@ -41,12 +41,23 @@ struct OpcodeSemantics {
+     bool fresh_result{false};
+     bool provenance_preserving{false};
+     bool positional_collection{false};
++    bool mutable_sequence{false};
+     PythonProtocolOperation protocol_operation{PythonProtocolOperation::None};
+     PythonMethodSet protocol_methods{};
+     LexicalAccessKind lexical_access{LexicalAccessKind::FastLocal};
+     bool setup_annotations{false};
++    bool none_check{false};
+ };
+ 
++inline OpcodeSemantics noneBranch(JumpKind jump_kind, bool jump_on_none) {
++    OpcodeSemantics result;
++    result.opcode = SemanticOpcode::ConditionalBranch;
++    result.jump_kind = jump_kind;
++    result.jump_on_true = jump_on_none;
++    result.none_check = true;
++    return result;
++}
++
+ inline OpcodeSemantics setupAnnotations() {
+     OpcodeSemantics result;
+     result.opcode = SemanticOpcode::Nop;
+@@ -175,6 +186,12 @@ inline OpcodeSemantics positionalCollectionResult(StackEffect effect) {
+     return result;
+ }
+ 
++inline OpcodeSemantics listCollectionResult(StackEffect effect) {
++    auto result = positionalCollectionResult(effect);
++    result.mutable_sequence = true;
++    return result;
++}
++
+ inline OpcodeSemantics collectionUnpack(StackEffect effect) {
+     return dynamicStack(SemanticOpcode::UnpackCollection, effect);
+ }
+diff --git a/cpygraph/bytecode/semantic_ir.h b/cpygraph/bytecode/semantic_ir.h
+index 315d1ae..ad6b16f 100644
+--- a/cpygraph/bytecode/semantic_ir.h
++++ b/cpygraph/bytecode/semantic_ir.h
+@@ -115,6 +115,9 @@ struct SemanticInstruction {
+     std::uint32_t operand{};
+     std::string symbol;
+     std::optional<std::uint32_t> jump_target;
++    // None-check branches use the predicate "operand is None": IF_NONE
++    // jumps on true and IF_NOT_NONE jumps on false. Other truth tests retain
++    // their decoded boolean polarity. CFG and CDG share these outcomes.
+     bool jump_on_true{false};
+     std::uint32_t discarded_stack_values{};
+     std::uint32_t auxiliary_input_count{};
+@@ -125,6 +128,7 @@ struct SemanticInstruction {
+     bool fresh_result{false};
+     bool provenance_preserving{false};
+     bool positional_collection{false};
++    bool mutable_sequence{false};
+     std::string secondary_symbol;
+     // Conditional branches can have distinct effects on the explicit jump
+     // and fallthrough edges.  The ordinary stack counts describe the
+@@ -136,6 +140,9 @@ struct SemanticInstruction {
+     bool push_call_receiver{false};
+     bool super_attribute{false};
+     std::uint32_t call_protocol_input_count{1};
++    // If roles are unavailable, retain both protocol inputs as possible
++    // callees without selecting an implicit receiver argument.
++    bool call_protocol_roles{true};
+     bool keyword_arguments{false};
+     bool expanded_arguments{false};
+     std::vector<std::string> keyword_names;
+@@ -170,6 +177,9 @@ struct SemanticInstruction {
+     // order; frozensets are normalized to lexical order by the loader.
+     std::vector<std::string> constant_string_tuple;
+     SourcePosition source_position;
++    // Distinguish identity with None from ordinary truth conversion when
++    // correlating branch predicates across multiple tests of the same local.
++    bool none_check{false};
+ };
+ 
+ inline std::uint32_t conditionalStackInputs(const SemanticInstruction& instruction,
+diff --git a/cpygraph/package/analysis.cpp b/cpygraph/package/analysis.cpp
+index d7afaa5..415c073 100644
+--- a/cpygraph/package/analysis.cpp
++++ b/cpygraph/package/analysis.cpp
+@@ -77,15 +77,18 @@ PackageAnalysis PackageAnalyzer::analyze(const LoadedPackage& package) const {
+                 &item.code->nested[constant.nested_code_index]);
+         }
+         auto program = adapter->lift(item.code->bytecode, item.code->metadata);
+-        const auto exception_regions = [&] {
++        const auto exception_regions = adapter->exceptionRegions(
++            item.code->bytecode, item.code->metadata);
++        auto graph = cfg::CFGBuilder().build(std::move(program), exception_regions);
+ #ifdef CPYGRAPH_ABLATE_EXCEPTION_FLOW
+-            return std::vector<bytecode::ExceptionRegion>{};
+-#else
+-            return adapter->exceptionRegions(
+-                item.code->bytecode, item.code->metadata);
++        // Keep exception-derived block boundaries and all normal edges. Only
++        // exceptional successors (including handler stack transfers) are removed.
++        auto edges = graph.edges();
++        edges.erase(std::remove_if(edges.begin(), edges.end(), [](const cfg::Edge& edge) {
++            return edge.kind == cfg::EdgeKind::Exception;
++        }), edges.end());
++        graph = cfg::ControlFlowGraph(graph.program(), graph.blocks(), std::move(edges));
+ #endif
+-        }();
+-        auto graph = cfg::CFGBuilder().build(std::move(program), exception_regions);
+         result.push_back({
+             item.id,
+             item.parent,
+diff --git a/cpygraph/package/call_graph.cpp b/cpygraph/package/call_graph.cpp
+index e412ec5..5cf5cfe 100644
+--- a/cpygraph/package/call_graph.cpp
++++ b/cpygraph/package/call_graph.cpp
+@@ -11,6 +11,7 @@
+ #include <array>
+ #include <deque>
+ #include <iterator>
++#include <set>
+ #include <limits>
+ #include <stdexcept>
+ #include <string>
+@@ -37,6 +38,35 @@ constexpr std::string_view kGetAttributeSpecialMethodName = "__getattribute__";
+ constexpr std::string_view kMetaclassKeywordName = "metaclass";
+ constexpr FieldId kSummaryFieldId = 0U;
+ 
++struct FieldFactRange {
++    using Iterator =
++        std::vector<AndersenPointerAnalysis::FieldFactView>::const_iterator;
++    Iterator first;
++    Iterator last;
++    Iterator begin() const { return first; }
++    Iterator end() const { return last; }
++};
++
++FieldFactRange fieldFactsFor(
++    const std::vector<AndersenPointerAnalysis::FieldFactView>& facts,
++    ObjectId object, FieldId field) {
++    // AndersenPointerAnalysis::fieldFacts() orders facts by base, field, object.
++    // Protocol dispatch queries exact fields repeatedly; retain that ordering
++    // instead of scanning the entire heap for every receiver/method pair.
++    const auto key = std::make_pair(object, field);
++    const auto first = std::lower_bound(
++        facts.begin(), facts.end(), key, [](const auto& fact, const auto& wanted) {
++            return std::tie(fact.base, fact.field) <
++                   std::tie(wanted.first, wanted.second);
++        });
++    const auto last = std::upper_bound(
++        first, facts.end(), key, [](const auto& wanted, const auto& fact) {
++            return std::tie(wanted.first, wanted.second) <
++                   std::tie(fact.base, fact.field);
++        });
++    return {first, last};
++}
++
+ struct QualifiedSymbol {
+     std::string module;
+     std::string name;
+@@ -169,7 +199,8 @@ std::vector<std::vector<PTAPathDecision>> pathVariants(
+                     producer.lexical_access ==
+                         bytecode::LexicalAccessKind::FastLocal &&
+                     assigned_locals.count(producer.symbol) == 0U)
+-                    predicate = producer.symbol;
++                    predicate = (program[instruction_index].none_check
++                        ? "none:" : "truth:") + producer.symbol;
+             }
+             stable_local_predicates.push_back(std::move(predicate));
+         }
+@@ -432,8 +463,7 @@ private:
+                 bytecode::specialMethodName(method));
+             bool available = false;
+             bool non_deferred = true;
+-            for (const auto& fact : facts) {
+-                if (fact.base != receiver || fact.field != field) continue;
++            for (const auto& fact : fieldFactsFor(facts, receiver, field)) {
+                 available = true;
+                 const auto behavior =
+                     method_may_return_not_implemented_.find(fact.object);
+@@ -455,18 +485,33 @@ private:
+     bool objectHasField(
+         ObjectId object, FieldId field,
+         const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) const {
+-        return std::any_of(
+-            facts.begin(), facts.end(), [&](const auto& fact) {
+-                return fact.base == object && fact.field == field;
+-            });
++        const auto range = fieldFactsFor(facts, object, field);
++        return range.begin() != range.end();
++    }
++
++    std::vector<python::ReceiverProtocolFacts> distinctReceiverProtocolFacts(
++        const std::vector<ObjectId>& objects,
++        bytecode::PythonMethodSet candidates,
++        const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) {
++        std::vector<python::ReceiverProtocolFacts> result;
++        for (const auto object : objects) {
++            const auto current = receiverProtocolFacts(object, candidates, facts);
++            const auto found = std::find_if(
++                result.begin(), result.end(), [&](const auto& previous) {
++                    return previous.unknown == current.unknown &&
++                        previous.available_methods == current.available_methods &&
++                        previous.non_deferred_methods == current.non_deferred_methods;
++                });
++            if (found == result.end()) result.push_back(current);
++        }
++        return result;
+     }
+ 
+     bool getattributeMayMissKnownMember(
+         ObjectId receiver,
+         const std::vector<AndersenPointerAnalysis::FieldFactView>& facts) {
+         const auto field = pta_.internField(kGetAttributeSpecialMethodName);
+-        for (const auto& fact : facts) {
+-            if (fact.base != receiver || fact.field != field) continue;
++        for (const auto& fact : fieldFactsFor(facts, receiver, field)) {
+             const auto behavior = method_may_miss_known_attribute_.find(
+                 fact.object);
+             if (behavior == method_may_miss_known_attribute_.end() ||
+@@ -506,8 +551,7 @@ private:
+                 saw_object = true;
+                 if (object == pta_.unknownObject()) return false;
+                 bool saw_callable = false;
+-                for (const auto& fact : facts) {
+-                    if (fact.base != object || fact.field != field) continue;
++                for (const auto& fact : fieldFactsFor(facts, object, field)) {
+                     if (method_may_return_not_implemented_.count(
+                             fact.object) == 0U)
+                         return false;
+@@ -548,18 +592,18 @@ private:
+         if (primary_values.empty()) return false;
+ 
+         std::vector<ObjectId> primary_objects;
++        std::unordered_set<ObjectId> seen_primary_objects;
+         for (const auto value : primary_values)
+             for (const auto object : pta_.pointsTo(value))
+-                if (std::find(primary_objects.begin(), primary_objects.end(),
+-                              object) == primary_objects.end())
++                if (seen_primary_objects.insert(object).second)
+                     primary_objects.push_back(object);
+         if (primary_objects.empty()) return false;
+ 
+         std::vector<ObjectId> secondary_objects;
++        std::unordered_set<ObjectId> seen_secondary_objects;
+         for (const auto value : secondary_values)
+             for (const auto object : pta_.pointsTo(value))
+-                if (std::find(secondary_objects.begin(), secondary_objects.end(),
+-                              object) == secondary_objects.end())
++                if (seen_secondary_objects.insert(object).second)
+                     secondary_objects.push_back(object);
+         if (!secondary_values.empty() && secondary_objects.empty())
+             return false;
+@@ -596,12 +640,15 @@ private:
+                 selected.primary_methods |= selection.primary_methods;
+             }
+         } else {
+-            for (const auto primary_object : primary_objects) {
+-                const auto primary = receiverProtocolFacts(
+-                    primary_object, candidates, facts);
+-                for (const auto secondary_object : secondary_objects) {
+-                    const auto secondary = receiverProtocolFacts(
+-                        secondary_object, candidates, facts);
++            // Selection depends on protocol facts, not object identities.
++            // Equal fact records therefore need only one pairwise selection;
++            // concrete receiver identities remain in the later field loads.
++            const auto primaries = distinctReceiverProtocolFacts(
++                primary_objects, candidates, facts);
++            const auto secondaries = distinctReceiverProtocolFacts(
++                secondary_objects, candidates, facts);
++            for (const auto& primary : primaries) {
++                for (const auto& secondary : secondaries) {
+                     const auto selection = python::selectProtocolMethods(
+                         group.operation, candidates,
+                         primary, secondary);
+@@ -662,6 +709,8 @@ private:
+         const std::unordered_set<std::uint64_t> unresolved(
+             unresolved_sites.begin(), unresolved_sites.end());
+         bool changed = materializeExternalModuleAttributes();
++        changed = connectEntryDefaults() || changed;
++        changed = materializeListMethods() || changed;
+         const auto field_facts = pta_.fieldFacts();
+ 
+         for (auto& instance : constraints_) {
+@@ -701,6 +750,31 @@ private:
+                     changed = true;
+                     continue;
+                 }
++                for (const auto object : pta_.pointsTo(
++                         generated.call_sites[index].callee_value)) {
++                    const auto method = list_methods_.find(object);
++                    if (method == list_methods_.end() ||
++                        !applied_list_methods_.insert({site, object}).second)
++                        continue;
++                    const auto& arguments = generated.call_arguments[index];
++                    const auto explicit_offset =
++                        generated.call_explicit_argument_offsets[index];
++                    const auto argument_index = explicit_offset +
++                        (method->second.name == "insert" ? 1U : 0U);
++                    if (argument_index >= arguments.size()) continue;
++                    const auto receiver = pta_.newValue();
++                    pta_.addAddressOf(receiver, method->second.receiver);
++                    for (const auto value : arguments[argument_index]) {
++                        if (method->second.name == "extend") {
++                            const auto element = pta_.newValue();
++                            pta_.addFieldLoad(value, kSummaryFieldId, element);
++                            pta_.addFieldStore(element, receiver, kSummaryFieldId);
++                        } else {
++                            pta_.addFieldStore(value, receiver, kSummaryFieldId);
++                        }
++                    }
++                    changed = true;
++                }
+                 if (!materialized_call_fallback_sites_.insert(site).second)
+                     continue;
+                 const auto instruction = generated.call_instruction_indices[index];
+@@ -827,6 +901,91 @@ private:
+         return changed;
+     }
+ 
++    bool connectEntryDefaults() {
++        bool changed = false;
++        for (const auto code_id : external_entry_points_) {
++            const auto activation = activations_.find({code_id, 0U});
++            const auto functions = function_values_.find(code_id);
++            if (activation == activations_.end() || functions == function_values_.end())
++                continue;
++            const auto& code = package_.codeObject(code_id);
++            const auto& formals = activation->second.formal_parameters;
++            for (const auto function : functions->second) {
++                if (!entry_default_values_.insert({code_id, function}).second)
++                    continue;
++                const auto defaults = pta_.newValue();
++                pta_.addFieldLoad(function, pta_.internField("__defaults__"), defaults);
++                pending_entry_defaults_.push_back({code_id, defaults});
++                // Keyword defaults use the existing summary-field abstraction.
++                const auto keywords = pta_.newValue();
++                const auto values = pta_.newValue();
++                pta_.addFieldLoad(function, pta_.internField("__kwdefaults__"), keywords);
++                pta_.addFieldLoad(keywords, kSummaryFieldId, values);
++                for (std::size_t i = code.argument_count;
++                     i < code.argument_count + code.keyword_only_argument_count &&
++                     i < formals.size(); ++i)
++                    pta_.addCopy(values, formals[i]);
++                changed = true;
++            }
++        }
++        pta_.solve();
++        for (const auto& [code_id, defaults] : pending_entry_defaults_) {
++            const auto& code = package_.codeObject(code_id);
++            const auto& formals = activations_.at({code_id, 0U}).formal_parameters;
++            for (const auto object : pta_.pointsTo(defaults)) {
++                if (!wired_entry_default_objects_.insert({code_id, object}).second)
++                    continue;
++                const auto tuple = pta_.newValue();
++                pta_.addAddressOf(tuple, object);
++                const auto size = sequence_sizes_.find(object);
++                const auto count = size == sequence_sizes_.end()
++                    ? code.argument_count : std::min(code.argument_count, size->second);
++                for (std::size_t i = 0; i < count; ++i) {
++                    const auto formal = code.argument_count - count + i;
++                    if (formal >= formals.size()) break;
++                    pta_.addFieldLoad(tuple, size == sequence_sizes_.end()
++                        ? kSummaryFieldId : pta_.internIndexField(i), formals[formal]);
++                }
++                changed = true;
++            }
++        }
++        return changed;
++    }
++
++    bool materializeListMethods() {
++        bool changed = false;
++        for (const auto& instance : constraints_) {
++            const auto& generated = instance.generated;
++            const auto& program = package_.codeObject(instance.code).cfg.program();
++            for (std::size_t index = 0; index < program.size(); ++index) {
++                const auto& name = program[index].symbol;
++                if (name != "append" && name != "extend" && name != "insert")
++                    continue;
++                for (const auto base : generated.attribute_load_bases[index])
++                    for (const auto receiver : pta_.pointsTo(base)) {
++                        if (list_objects_.count(receiver) == 0U) continue;
++                        const auto field = pta_.internField(name);
++                        const auto key = std::make_pair(receiver, field);
++                        auto found = list_callable_objects_.find(key);
++                        if (found == list_callable_objects_.end()) {
++                            const auto callable = pta_.newObject();
++                            found = list_callable_objects_.emplace(key, callable).first;
++                            list_methods_.emplace(callable, ListMethod{receiver, name});
++                        }
++                        const auto result = generated.value_nodes[index];
++                        if (list_method_values_.insert({result, found->second}).second) {
++                            // A list method is not an element of the list. Keep
++                            // it out of the heap's summary element relation.
++                            pta_.addAddressOf(result, found->second);
++                            changed = true;
++                        }
++                    }
++            }
++        }
++        if (changed) pta_.solve();
++        return changed;
++    }
++
+     bool materializeExternalModuleAttributes() {
+         bool changed = false;
+         for (const auto& instance : constraints_) {
+@@ -1318,9 +1477,7 @@ private:
+         bool changed = false;
+         for (const auto base : *bases)
+             for (const auto base_object : pta_.pointsTo(base))
+-                for (const auto& fact : facts) {
+-                    if (fact.base != base_object || fact.field != field)
+-                        continue;
++                for (const auto& fact : fieldFactsFor(facts, base_object, field)) {
+                     const auto property = property_models_.find(fact.object);
+                     if (property == property_models_.end()) continue;
+                     const auto& targets = load
+@@ -1659,6 +1816,14 @@ private:
+             constraints_.push_back(
+                 {code_id, context, std::move(generated)});
+             auto& stored = constraints_.back().generated;
++            for (std::size_t index = 0; index < code.cfg.program().size(); ++index) {
++                const auto& instruction = code.cfg.program()[index];
++                const auto object = stored.allocated_objects[index];
++                if (object == 0U) continue;
++                if (instruction.mutable_sequence) list_objects_.insert(object);
++                if (instruction.positional_collection)
++                    sequence_sizes_.emplace(object, instruction.stack_input_count);
++            }
+             connectNamespaces(code, stored);
+             variants.push_back(summarize(stored, code, context));
+             registerCreatedCallables(code, stored, context);
+@@ -2165,6 +2330,7 @@ private:
+             if (inserted) ++next_function_id_;
+             const cg::CallableTarget target{function->second, child};
+             builder_.registerCallable(object, target);
++            function_values_[child].push_back(generated.value_nodes[instruction_index]);
+             if (collect_observations_)
+                 callable_objects_.push_back({
+                     object, target.function, target.code, code.id,
+@@ -2355,6 +2521,16 @@ private:
+     ValuesBySymbol global_definitions_;
+     ValuesBySymbol global_inputs_;
+     std::vector<std::pair<std::string, NodeId>> pending_star_imports_;
++    struct ListMethod { ObjectId receiver; std::string name; };
++    std::unordered_set<ObjectId> list_objects_;
++    std::unordered_map<ObjectId, std::uint32_t> sequence_sizes_;
++    std::unordered_map<ObjectId, ListMethod> list_methods_;
++    std::set<std::pair<NodeId, ObjectId>> list_method_values_;
++    std::set<std::pair<std::uint64_t, ObjectId>> applied_list_methods_;
++    std::unordered_map<CodeObjectId, std::vector<NodeId>> function_values_;
++    std::set<std::pair<CodeObjectId, NodeId>> entry_default_values_;
++    std::set<std::pair<CodeObjectId, ObjectId>> wired_entry_default_objects_;
++    std::vector<std::pair<CodeObjectId, NodeId>> pending_entry_defaults_;
+     std::unordered_map<CodeObjectId, FunctionId> function_ids_;
+     std::unordered_map<CodeObjectId, ClassModel> class_models_;
+     std::unordered_map<ObjectId, CodeObjectId> class_body_by_object_;
+@@ -2386,6 +2562,8 @@ private:
+             return object ^ (field + (object << 6U) + (object >> 2U));
+         }
+     };
++    std::unordered_map<std::pair<ObjectId, FieldId>, ObjectId, ObjectFieldHash>
++        list_callable_objects_;
+     std::unordered_map<std::pair<ObjectId, FieldId>, ObjectId,
+                        ObjectFieldHash>
+         external_callable_objects_;

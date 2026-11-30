@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/home/assl/git/CPyGraph/builds/stdlib-model-release/matched_cg",
+    "/home/assl/git/CPyGraph/benchmarks/jarvis_comparison/artifact/inputs/TextRank4ZH",
+    "/home/assl/git/CPyGraph/benchmarks/jarvis_comparison/artifact/inputs/TextRank4ZH/analysis-roots.txt"
+  ],
+  "exit_code": 0,
+  "resources": {
+    "cpu_seconds": 0.11081499999999922,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 17100800,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.11445153900422156
+  }
+}

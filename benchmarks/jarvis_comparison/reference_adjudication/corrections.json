@@ -1,0 +1,2787 @@
+[
+  {
+    "caller": "bpytop.CpuBox._draw_bg",
+    "evidence": [
+      {
+        "file": "evidence/bpytop-color-dispatch.json"
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "bpytop",
+    "rationale": "The original body invokes a theme Color instance. The native Color.__call__ body is entered at the recorded call site.",
+    "reviewer": "Codex technical adjudication",
+    "target": "bpytop.Color.__call__",
+    "upstream_present": false
+  },
+  {
+    "caller": "bpytop.CpuBox._draw_bg",
+    "evidence": [
+      {
+        "file": "evidence/bpytop-color-dispatch.json"
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "absent",
+    "project": "bpytop",
+    "rationale": "Theme fields hold Color instances; this call invokes the instance, not its class constructor. Source inspection and execution of the original bodies agree.",
+    "reviewer": "Codex technical adjudication",
+    "target": "bpytop.Color.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "bpytop.Init.draw_bg",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/bpytop.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "bpytop.py",
+            "caller_line": 5092,
+            "caller_offset": 60,
+            "target_file": "bpytop.py",
+            "target_first_line": 1563
+          },
+          {
+            "caller_file": "bpytop.py",
+            "caller_line": 5092,
+            "caller_offset": 88,
+            "target_file": "bpytop.py",
+            "target_first_line": 1563
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "bpytop",
+    "rationale": "Init.start stores Graph instances in initbg_up and initbg_down. draw_bg calls those instances at line 5092, which dispatches to Graph.__call__. Terminal stubs do not change these fields or methods.",
+    "reviewer": "Codex technical adjudication",
+    "target": "bpytop.Graph.__call__",
+    "upstream_present": false
+  },
+  {
+    "caller": "bpytop.Init.draw_bg",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/bpytop.json"
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "absent",
+    "project": "bpytop",
+    "rationale": "The only package assignments to initbg_up/down construct Graph instances in Init.start; draw_bg invokes those instances, not the Graph class. The corresponding target is Graph.__call__. Reject the constructor edge under package-defined state transitions, excluding arbitrary external monkey-patching.",
+    "reviewer": "Codex technical adjudication",
+    "target": "bpytop.Graph.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "bpytop.MemBox._draw_bg",
+    "evidence": [
+      {
+        "file": "evidence/bpytop-color-dispatch.json"
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "bpytop",
+    "rationale": "The original body invokes a theme Color instance. The native Color.__call__ body is entered at the recorded call site.",
+    "reviewer": "Codex technical adjudication",
+    "target": "bpytop.Color.__call__",
+    "upstream_present": false
+  },
+  {
+    "caller": "bpytop.MemBox._draw_bg",
+    "evidence": [
+      {
+        "file": "evidence/bpytop-color-dispatch.json"
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "absent",
+    "project": "bpytop",
+    "rationale": "Theme fields hold Color instances; this call invokes the instance, not its class constructor. Source inspection and execution of the original bodies agree.",
+    "reviewer": "Codex technical adjudication",
+    "target": "bpytop.Color.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "bpytop.Meter._create",
+    "evidence": [
+      {
+        "file": "evidence/bpytop-color-dispatch.json"
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "absent",
+    "project": "bpytop",
+    "rationale": "Theme fields hold Color instances; this call invokes the instance, not its class constructor. Source inspection and execution of the original bodies agree.",
+    "reviewer": "Codex technical adjudication",
+    "target": "bpytop.Color.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 797,
+            "caller_offset": 46,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 408
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 805,
+            "caller_offset": 124,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 408
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 807,
+            "caller_offset": 160,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 408
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "TCP and Unix server receivers are both produced by _make_ssh_forward_server. The body reads the recorded properties; _StreamForwardServer.local_host returns None. Socket stubs affect connection outcome, not these property dispatches.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.local_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 797,
+            "caller_offset": 46,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 452
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 805,
+            "caller_offset": 124,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 452
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 807,
+            "caller_offset": 160,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 452
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "TCP and Unix server receivers are both produced by _make_ssh_forward_server. The body reads the recorded properties; _StreamForwardServer.local_host returns None. Socket stubs affect connection outcome, not these property dispatches.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 805,
+            "caller_offset": 104,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 456
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "TCP and Unix server receivers are both produced by _make_ssh_forward_server. The body reads the recorded properties; _StreamForwardServer.local_host returns None. Socket stubs affect connection outcome, not these property dispatches.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_host",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 796,
+            "caller_offset": 34,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 464
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 811,
+            "caller_offset": 176,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 464
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "TCP and Unix server receivers are both produced by _make_ssh_forward_server. The body reads the recorded properties; _StreamForwardServer.local_host returns None. Socket stubs affect connection outcome, not these property dispatches.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.remote_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 853,
+            "caller_offset": 38,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 840
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "A string local_bind_address selects the stream factory. With _threaded=False it returns _StreamForwardServer, whose constructor is then invoked. Entry to the package constructor precedes its external superclass initialization.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._make_stream_ssh_forward_server_class",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 854,
+            "caller_offset": 54,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 447
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "A string local_bind_address selects the stream factory. With _threaded=False it returns _StreamForwardServer, whose constructor is then invoked. Entry to the package constructor precedes its external superclass initialization.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.__init__",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1460,
+            "caller_offset": 124,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 452
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1462,
+            "caller_offset": 152,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 452
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1471,
+            "caller_offset": 206,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 452
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "The package appends constructed Unix servers to _server_list. The loop reads local_address and remote_address before shutting each server down. Stubbing shutdown and transport operations does not create these attribute accesses.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1463,
+            "caller_offset": 160,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 464
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "The package appends constructed Unix servers to _server_list. The loop reads local_address and remote_address before shutting each server down. Stubbing shutdown and transport operations does not create these attribute accesses.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.remote_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_address",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1510,
+            "caller_offset": 32,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 1530
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "With one started tunnel, the original property directly reads self.local_bind_addresses. The receiver class defines that property.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_host",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1500,
+            "caller_offset": 32,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 1521
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "With one started tunnel, the original property directly reads self.local_bind_hosts. The receiver class defines that property.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_port",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1490,
+            "caller_offset": 32,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 1512
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "With one started tunnel, the original property directly reads self.local_bind_ports. The receiver class defines that property.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.start",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1340,
+            "caller_offset": 80,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 460
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "After successful _create_tunnels, _server_list can contain a Unix server. The thread-name expression reads its local_port property. The fixture replaces tunnel creation and thread startup, but the string-address branch of _make_ssh_forward_server supplies this receiver state.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_port",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel._ForwardServer.handle_error",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 396,
+            "caller_offset": 24,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 420
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "A constructed TCP server retains RequestHandlerClass with remote_address. The original error handler reads self.remote_address, invoking the package property before logging.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.remote_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.filter_stack.FilterStack.run",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/filter_stack.py",
+            "caller_line": 42,
+            "caller_offset": 110,
+            "target_file": "sqlparse/filters/others.py",
+            "target_first_line": 133
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.filters.others.SerializerUnicode.process",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 12,
+            "caller_offset": 48,
+            "target_file": "sqlparse/tokens.py",
+            "target_first_line": 21
+          },
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 12,
+            "caller_offset": 54,
+            "target_file": "sqlparse/tokens.py",
+            "target_first_line": 21
+          },
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 13,
+            "caller_offset": 74,
+            "target_file": "sqlparse/tokens.py",
+            "target_first_line": 21
+          },
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 14,
+            "caller_offset": 88,
+            "target_file": "sqlparse/tokens.py",
+            "target_first_line": 21
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.tokens._TokenType.__getattr__",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 233
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_arrays",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 165
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_as",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 182
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_assignment",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 72
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_begin",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 52
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_brackets",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 60
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_case",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 199
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_comparison",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 68
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_for",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 276
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_identifier_list",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 64
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_if",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 253
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_operator",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 363
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_order",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 56
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_parenthesis",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 140
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_period",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 76
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_typecasts",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 110
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_typed_literal",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 90
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_tzcasts",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/engine/grouping.py",
+            "target_first_line": 385
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.engine.grouping.group_values",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 428,
+            "caller_offset": 60,
+            "target_file": "sqlparse/utils.py",
+            "target_first_line": 70
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.utils.recurse.wrap.wrapped_f",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group_operator.post",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 268,
+            "caller_offset": 8,
+            "target_file": "sqlparse/sql.py",
+            "target_first_line": 174
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.sql.TokenList.__getitem__",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group_where",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 317,
+            "caller_offset": 56,
+            "target_file": "sqlparse/sql.py",
+            "target_first_line": 498
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.sql.Parenthesis._groupable_tokens",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.grouping.group_where",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/grouping.py",
+            "caller_line": 317,
+            "caller_offset": 56,
+            "target_file": "sqlparse/sql.py",
+            "target_first_line": 223
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.sql.TokenList._groupable_tokens",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/engine/statement_splitter.py",
+            "caller_line": 35,
+            "caller_offset": 50,
+            "target_file": "sqlparse/tokens.py",
+            "target_first_line": 18
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.tokens._TokenType.__contains__",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/filters/aligned_indent.py",
+            "caller_line": 83,
+            "caller_offset": 154,
+            "target_file": "sqlparse/sql.py",
+            "target_first_line": 60
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.sql.Token.__str__",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/filters/aligned_indent.py",
+            "caller_line": 53,
+            "caller_offset": 48,
+            "target_file": "sqlparse/sql.py",
+            "target_first_line": 174
+          },
+          {
+            "caller_file": "sqlparse/filters/aligned_indent.py",
+            "caller_line": 58,
+            "caller_offset": 110,
+            "target_file": "sqlparse/sql.py",
+            "target_first_line": 174
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.sql.TokenList.__getitem__",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/filters/aligned_indent.py",
+            "caller_line": 110,
+            "caller_offset": 78,
+            "target_file": "sqlparse/sql.py",
+            "target_first_line": 60
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.sql.Token.__str__",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.filters.others.StripWhitespaceFilter._stripws",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/filters/others.py",
+            "caller_line": 63,
+            "caller_offset": 40,
+            "target_file": "sqlparse/filters/others.py",
+            "target_first_line": 65
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.filters.others.StripWhitespaceFilter._stripws_default",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.filters.reindent.ReindentFilter._get_offset",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/filters/reindent.py",
+            "caller_line": 46,
+            "caller_offset": 52,
+            "target_file": "sqlparse/filters/reindent.py",
+            "target_first_line": 38
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.filters.reindent.ReindentFilter.leading_ws",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.filters.reindent.ReindentFilter.nl",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/filters/reindent.py",
+            "caller_line": 51,
+            "caller_offset": 22,
+            "target_file": "sqlparse/filters/reindent.py",
+            "target_first_line": 38
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.filters.reindent.ReindentFilter.leading_ws",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.filters.tokens._CaseFilter.process",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/filters/tokens.py",
+            "caller_line": 20,
+            "caller_offset": 20,
+            "target_file": "sqlparse/tokens.py",
+            "target_first_line": 18
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.tokens._TokenType.__contains__",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.formatter.build_filter_stack",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/formatter.py",
+            "caller_line": 142,
+            "caller_offset": 26,
+            "target_file": "sqlparse/filters/tokens.py",
+            "target_first_line": 14
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.filters.tokens._CaseFilter.__init__",
+    "upstream_present": false
+  },
+  {
+    "caller": "sqlparse.lexer.Lexer.get_tokens",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sqlparse.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "sqlparse/lexer.py",
+            "caller_line": 68,
+            "caller_offset": 212,
+            "target_file": "sqlparse/keywords.py",
+            "target_first_line": 13
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sqlparse",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sqlparse.keywords.is_keyword",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Fragment.__eq__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1269,
+            "caller_offset": 4,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1283
+          },
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1269,
+            "caller_offset": 10,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1283
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Fragment.__str__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Fragment.__init__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1196,
+            "caller_offset": 32,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1274
+          },
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1197,
+            "caller_offset": 38,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1274
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Fragment.__setattr__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Fragment.__ne__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1272,
+            "caller_offset": 4,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1268
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Fragment.__eq__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Fragment.__repr__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1298,
+            "caller_offset": 12,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1283
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Fragment.__str__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Fragment.set",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1246,
+            "caller_offset": 60,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1274
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Fragment.__setattr__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Fragment.set",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1242,
+            "caller_offset": 16,
+            "target_file": "furl/furl.py",
+            "target_first_line": 500
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Path.load",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Fragment.set",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1242,
+            "caller_offset": 10,
+            "target_file": "furl/furl.py",
+            "target_first_line": 720
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.PathCompositionInterface.path",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Fragment.set",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1244,
+            "caller_offset": 36,
+            "target_file": "furl/furl.py",
+            "target_first_line": 910
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.load",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Fragment.set",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1244,
+            "caller_offset": 30,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1143
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.QueryCompositionInterface.query",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.FragmentCompositionInterface.__init__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1310,
+            "caller_offset": 10,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1325
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.FragmentCompositionInterface.__setattr__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.FragmentCompositionInterface.__init__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1310,
+            "caller_offset": 10,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1884
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.furl.__setattr__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.FragmentCompositionInterface.__setattr__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1331,
+            "caller_offset": 16,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1201
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Fragment.load",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.FragmentCompositionInterface.__setattr__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1331,
+            "caller_offset": 10,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1312
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.FragmentCompositionInterface.fragment",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.FragmentCompositionInterface.fragmentstr",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1323,
+            "caller_offset": 22,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1283
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Fragment.__str__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Path.__eq__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 636,
+            "caller_offset": 4,
+            "target_file": "furl/furl.py",
+            "target_first_line": 645
+          },
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 636,
+            "caller_offset": 10,
+            "target_file": "furl/furl.py",
+            "target_first_line": 645
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Path.__str__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Path.__ne__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 639,
+            "caller_offset": 4,
+            "target_file": "furl/furl.py",
+            "target_first_line": 635
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Path.__eq__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Path.__repr__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 655,
+            "caller_offset": 12,
+            "target_file": "furl/furl.py",
+            "target_first_line": 645
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Path.__str__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Path.load",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 507,
+            "caller_offset": 2,
+            "target_file": "furl/furl.py",
+            "target_first_line": 641
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Path.__bool__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.PathCompositionInterface.__init__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 718,
+            "caller_offset": 14,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1274
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Fragment.__setattr__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.PathCompositionInterface.__init__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 718,
+            "caller_offset": 14,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1884
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.furl.__setattr__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.PathCompositionInterface.pathstr",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 731,
+            "caller_offset": 22,
+            "target_file": "furl/furl.py",
+            "target_first_line": 645
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Path.__str__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Query.__bool__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1047,
+            "caller_offset": 4,
+            "target_file": "furl/furl.py",
+            "target_first_line": 963
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.params",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Query.__eq__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1041,
+            "caller_offset": 4,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1050
+          },
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1041,
+            "caller_offset": 10,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1050
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.__str__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Query.__ne__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1044,
+            "caller_offset": 4,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1040
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.__eq__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Query.__repr__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1054,
+            "caller_offset": 12,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1050
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.__str__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Query._items",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1081,
+            "caller_offset": 2,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1046
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.__bool__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Query.add",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 917,
+            "caller_offset": 20,
+            "target_file": "furl/furl.py",
+            "target_first_line": 963
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.params",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Query.asdict",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1037,
+            "caller_offset": 8,
+            "target_file": "furl/furl.py",
+            "target_first_line": 963
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.params",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Query.encode",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1013,
+            "caller_offset": 42,
+            "target_file": "furl/furl.py",
+            "target_first_line": 963
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.params",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Query.load",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 912,
+            "caller_offset": 12,
+            "target_file": "furl/furl.py",
+            "target_first_line": 963
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.params",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Query.remove",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 959,
+            "caller_offset": 122,
+            "target_file": "furl/furl.py",
+            "target_first_line": 963
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.params",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.Query.set",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 936,
+            "caller_offset": 2,
+            "target_file": "furl/furl.py",
+            "target_first_line": 963
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.params",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.QueryCompositionInterface.__init__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1141,
+            "caller_offset": 10,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1274
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Fragment.__setattr__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.QueryCompositionInterface.__init__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1141,
+            "caller_offset": 10,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1163
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.QueryCompositionInterface.__setattr__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.QueryCompositionInterface.__init__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1141,
+            "caller_offset": 10,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1884
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.furl.__setattr__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.QueryCompositionInterface.args",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1161,
+            "caller_offset": 4,
+            "target_file": "furl/furl.py",
+            "target_first_line": 963
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.params",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.QueryCompositionInterface.querystr",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1154,
+            "caller_offset": 22,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1050
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.Query.__str__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.__eq__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1877,
+            "caller_offset": 4,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1565
+          },
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1877,
+            "caller_offset": 8,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1565
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.furl.url",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.__init__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1378,
+            "caller_offset": 46,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1884
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.furl.__setattr__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.__ne__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1882,
+            "caller_offset": 4,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1875
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.furl.__eq__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.__repr__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1894,
+            "caller_offset": 12,
+            "target_file": "furl/compat.py",
+            "target_first_line": 33
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.compat.UnicodeMixin.__str__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.__setattr__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1888,
+            "caller_offset": 52,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1549
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.furl.origin",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.__setattr__",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1888,
+            "caller_offset": 52,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1569
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.furl.url",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.load",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1413,
+            "caller_offset": 136,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1312
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.FragmentCompositionInterface.fragment",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.load",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1411,
+            "caller_offset": 108,
+            "target_file": "furl/furl.py",
+            "target_first_line": 720
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.PathCompositionInterface.path",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.load",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1412,
+            "caller_offset": 122,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1143
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.QueryCompositionInterface.query",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.origin",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1558,
+            "caller_offset": 60,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1884
+          },
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1561,
+            "caller_offset": 86,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1884
+          },
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1561,
+            "caller_offset": 90,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1884
+          },
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1563,
+            "caller_offset": 100,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1884
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.furl.__setattr__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.remove",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1813,
+            "caller_offset": 188,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1312
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.FragmentCompositionInterface.fragment",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.remove",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1808,
+            "caller_offset": 148,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1143
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.QueryCompositionInterface.query",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.scheme",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1425,
+            "caller_offset": 22,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1884
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.furl.__setattr__",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.tostr",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1830,
+            "caller_offset": 48,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1312
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.FragmentCompositionInterface.fragment",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.tostr",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1828,
+            "caller_offset": 38,
+            "target_file": "furl/furl.py",
+            "target_first_line": 720
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.PathCompositionInterface.path",
+    "upstream_present": false
+  },
+  {
+    "caller": "furl.furl.furl.tostr",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/furl.json",
+        "scope": "direct_entry_in_package_workload",
+        "sites": [
+          {
+            "caller_file": "furl/furl.py",
+            "caller_line": 1823,
+            "caller_offset": 2,
+            "target_file": "furl/furl.py",
+            "target_first_line": 1143
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "furl",
+    "rationale": "Recorded entry into the target native code object from the caller in unchanged-package execution. Caller offset and source statement agree. The edge is feasible regardless of whether the call is explicit, a property access, or an implicit Python protocol operation.",
+    "reviewer": "Codex technical adjudication",
+    "target": "furl.furl.QueryCompositionInterface.query",
+    "upstream_present": false
+  },
+  {
+    "caller": "rich_cli.__main__",
+    "evidence": [
+      {
+        "file": "evidence/static-negative-checks.json"
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "absent",
+    "project": "rich-cli",
+    "rationale": "The module defines and stores the ForceWidth class but does not instantiate it. The constructor invocation is inside main at line 688. Class-body execution is not instance initialization, and a module-to-run-to-callback path is not a direct module-to-constructor edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.ForceWidth.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.run",
+    "evidence": [
+      {
+        "file": "evidence/rich-wrapper.json"
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "absent",
+    "project": "rich-cli",
+    "rationale": "The original click.command decorator binds main to a RichCommand instance. run invokes external Click Command.__call__; Click later calls the original callback. No direct run-to-original-main edge exists under the direct-call contract. This rejects the direct edge, not callback reachability.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.main",
+    "upstream_present": true
+  }
+]

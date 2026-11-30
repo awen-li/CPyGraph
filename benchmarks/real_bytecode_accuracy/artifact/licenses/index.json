@@ -1,0 +1,65 @@
+{
+  "input_provenance": "samples/manifest.json",
+  "notices_found": [
+    {
+      "included_as": "licenses/cpython-3.10/httpx-socks/0.13.1/source/LICENSE.txt",
+      "package": "cpython-3.10/httpx-socks/0.13.1",
+      "source": "benchmarks/packages/cpython-3.10/httpx-socks/0.13.1/source/LICENSE.txt"
+    },
+    {
+      "included_as": "licenses/cpython-3.10/pgl-utils/0.4.0/source/LICENSE",
+      "package": "cpython-3.10/pgl-utils/0.4.0",
+      "source": "benchmarks/packages/cpython-3.10/pgl-utils/0.4.0/source/LICENSE"
+    },
+    {
+      "included_as": "licenses/cpython-3.11/agt-agent/0.25.0/source/LICENSE",
+      "package": "cpython-3.11/agt-agent/0.25.0",
+      "source": "benchmarks/packages/cpython-3.11/agt-agent/0.25.0/source/LICENSE"
+    },
+    {
+      "included_as": "licenses/cpython-3.11/airo-planner/0.0.6/source/LICENSE",
+      "package": "cpython-3.11/airo-planner/0.0.6",
+      "source": "benchmarks/packages/cpython-3.11/airo-planner/0.0.6/source/LICENSE"
+    },
+    {
+      "included_as": "licenses/cpython-3.11/ulwazi/0.6/source/LICENSE",
+      "package": "cpython-3.11/ulwazi/0.6",
+      "source": "benchmarks/packages/cpython-3.11/ulwazi/0.6/source/LICENSE"
+    },
+    {
+      "included_as": "licenses/cpython-3.12/pyyaml/6.0.3/source/LICENSE",
+      "package": "cpython-3.12/pyyaml/6.0.3",
+      "source": "benchmarks/packages/cpython-3.12/pyyaml/6.0.3/source/LICENSE"
+    },
+    {
+      "included_as": "licenses/cpython-3.12/zxbasic/1.18.7/source/LICENSE.txt",
+      "package": "cpython-3.12/zxbasic/1.18.7",
+      "source": "benchmarks/packages/cpython-3.12/zxbasic/1.18.7/source/LICENSE.txt"
+    },
+    {
+      "included_as": "licenses/cpython-3.13/airo-models/0.0.12/source/LICENSE",
+      "package": "cpython-3.13/airo-models/0.0.12",
+      "source": "benchmarks/packages/cpython-3.13/airo-models/0.0.12/source/LICENSE"
+    },
+    {
+      "included_as": "licenses/cpython-3.13/distribution-shift-perception/0.1.7/source/LICENSE",
+      "package": "cpython-3.13/distribution-shift-perception/0.1.7",
+      "source": "benchmarks/packages/cpython-3.13/distribution-shift-perception/0.1.7/source/LICENSE"
+    },
+    {
+      "included_as": "licenses/cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/license.txt",
+      "package": "cpython-3.13/distribution-shift-perception/0.1.7",
+      "source": "benchmarks/packages/cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/license.txt"
+    },
+    {
+      "included_as": "licenses/cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/.eggs/pytest_runner-6.0.1-py3.10.egg/EGG-INFO/LICENSE",
+      "package": "cpython-3.13/distribution-shift-perception/0.1.7",
+      "source": "benchmarks/packages/cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/.eggs/pytest_runner-6.0.1-py3.10.egg/EGG-INFO/LICENSE"
+    },
+    {
+      "included_as": "licenses/cpython-3.13/metaloci/1.3.6/source/LICENSE",
+      "package": "cpython-3.13/metaloci/1.3.6",
+      "source": "benchmarks/packages/cpython-3.13/metaloci/1.3.6/source/LICENSE"
+    }
+  ]
+}

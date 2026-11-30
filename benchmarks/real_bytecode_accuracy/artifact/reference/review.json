@@ -1,0 +1,9 @@
+{
+  "agreement": "reached",
+  "authors": 2,
+  "confirmation_basis": "The authors confirmed that two authors completed reference review and reached agreement.",
+  "confirmation_date": "2026-11-25",
+  "scope": "Final scored reference fact set, including supplemental facts",
+  "source_oracle_sha256": "69a1aac85f4cf89dcc49d4cd7857d74ef4670ec3fbda69789778f2f3e6889752",
+  "status": "complete"
+}

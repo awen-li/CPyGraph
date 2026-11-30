@@ -12,7 +12,7 @@ namespace cpygraph {
 // Flow-insensitive, context-insensitive inclusion-based points-to analysis.
 class AndersenPointerAnalysis final : public PointerAnalysis {
 public:
-    static constexpr std::size_t kDefaultMaximumConcreteAlternatives = 16U;
+    static constexpr std::size_t kDefaultMaximumConcreteAlternatives = 32U;
 
     explicit AndersenPointerAnalysis(
         std::size_t maximum_concrete_alternatives =
@@ -45,13 +45,17 @@ public:
     void addLoad(NodeId pointer, NodeId target) override;
     void addStore(NodeId source, NodeId pointer) override;
     FieldId internField(std::string_view field) override;
+    FieldId internInternalField(std::string_view field) override;
     FieldId internIndexField(std::int64_t index) override;
     void bindFieldKey(ObjectId object, FieldId field) override;
     std::string_view debugField(FieldId field) const noexcept override;
     FieldId findField(std::string_view field) const;
+    // Returns zero when this object has no concrete key identity.
+    FieldId fieldKey(ObjectId object) const noexcept;
     void addFieldAddress(ObjectId base, FieldId field, ObjectId object) override;
     void addFieldLoad(NodeId base, FieldId field, NodeId target) override;
     void addKeyedFieldLoad(NodeId base, NodeId key, NodeId target) override;
+    void addKeyedElementLoad(NodeId base, NodeId key, NodeId target) override;
     void addFieldStore(NodeId source, NodeId base, FieldId field) override;
     void addUnknown(NodeId value) override;
     ObjectId unknownObject() const noexcept override;
@@ -100,6 +104,7 @@ private:
         NodeId base;
         NodeId key;
         NodeId target;
+        bool element_only{false};
     };
     using TargetSet = std::unordered_set<NodeId>;
     using ValueFact = std::pair<NodeId, ObjectId>;
@@ -162,6 +167,7 @@ private:
     std::deque<ContentFact> content_worklist_;
     std::deque<FieldFact> field_worklist_;
     std::size_t maximum_concrete_alternatives_;
+    std::unordered_set<FieldId> internal_fields_;
     std::size_t address_constraint_count_{};
     std::size_t field_address_constraint_count_{};
     std::size_t solver_iteration_count_{};

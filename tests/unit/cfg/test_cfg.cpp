@@ -20,7 +20,61 @@ cpygraph::ddg::NodeId nodeAt(const cpygraph::ddg::DataDependencyGraph& graph,
 }
 }
 
+// Binding facts must distinguish normal writes from possibly partial writes
+// on exceptional edges, and ignore unreachable incoming blocks.
+static void bindingFacts() {
+    using namespace cpygraph;
+    using O = bytecode::SemanticOpcode;
+    using A = bytecode::LexicalAccessKind;
+    using K = cfg::EdgeKind;
+    bytecode::SemanticInstruction packed;
+    packed.opcode = O::StoreLoadLocal;
+    packed.symbol = "item";
+    packed.secondary_symbol = "missing";
+    bytecode::SemanticInstruction read;
+    read.offset = 2;
+    read.opcode = O::LoadLocal;
+    read.symbol = "item";
+    cfg::ControlFlowGraph partial({packed, read}, {{1, 0, {0}}, {2, 2, {1}}},
+                                  {{1, 2, K::Exception, 0, 1, false}});
+    require(cfg::BindingAnalysis().mayFail(partial) == std::vector<bool>({true, true}),
+            "a failing packed store does not prove handler initialization");
+    auto edges = partial.edges();
+    edges[0] = {1, 2, K::Fallthrough};
+    cfg::ControlFlowGraph normal(partial.program(), partial.blocks(), edges);
+    require(cfg::BindingAnalysis().mayFail(normal) == std::vector<bool>({true, false}),
+            "the successful store establishes the following binding");
+    require(cfg::BindingAnalysis().mayFail(partial, {"item"}) == std::vector<bool>({true, false}),
+            "an existing parameter survives the partial write");
+    auto pair = read;
+    pair.offset = 0;
+    pair.opcode = O::LoadLocalPair;
+    pair.secondary_symbol = "second";
+    const auto pair_graph = cfg::CFGBuilder().build({pair});
+    require(cfg::BindingAnalysis().mayFail(pair_graph, {"item"})[0], "both packed inputs are required");
+    require(!cfg::BindingAnalysis().mayFail(pair_graph, {"item", "second"})[0], "both packed inputs exist");
+    read.offset = 0;
+    read.lexical_access = A::CellValue;
+    require(cfg::BindingAnalysis().mayFail(cfg::CFGBuilder().build({read}), {"item"})[0],
+            "a bound cell reference does not prove its contents survive external mutation");
+    read.lexical_access = A::FastLocal;
+    read.clear_local_after_load = true;
+    auto later = read;
+    later.offset = 2;
+    later.clear_local_after_load = false;
+    require(cfg::BindingAnalysis().mayFail(cfg::CFGBuilder().build({read, later}), {"item"}) ==
+            std::vector<bool>({false, true}), "clearing a binding affects its next read");
+    auto unreachable = packed;
+    unreachable.offset = 4;
+    cfg::ControlFlowGraph with_dead({packed, later, unreachable},
+        {{1, 0, {0}}, {2, 2, {1}}, {3, 4, {2}}},
+        {{1, 2, K::Fallthrough}, {3, 2, K::Exception, 0, 1, false}});
+    require(!cfg::BindingAnalysis().mayFail(with_dead)[1], "unreachable predecessors cannot erase guarantees");
+    require(cfg::BindingAnalysis().mayFail(cfg::CFGBuilder().build({})).empty(), "empty CFG has no facts");
+}
+
 int main() {
+    bindingFacts();
     using namespace cpygraph::bytecode;
     SemanticProgram program{
         {0, SemanticOpcode::LoadGlobal, 0, "condition"},

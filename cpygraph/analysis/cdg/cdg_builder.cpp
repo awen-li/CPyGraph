@@ -33,7 +33,11 @@ ControlDependenceAnalysis CDGBuilder::build(
 
         const auto stop = postdominators.immediatePostDominator(block.id);
         for (const auto& edge : outgoing) {
-            if (postdominators.postdominates(edge.target, block.id)) continue;
+            // A conditional edge back to the controller makes its next
+            // iteration control dependent on that outcome. Only strict
+            // postdominators can rule out dependence here.
+            if (edge.target != block.id &&
+                postdominators.postdominates(edge.target, block.id)) continue;
             auto dependent = edge.target;
             std::set<cfg::BlockId> visited;
             while (dependent != 0U && dependent != stop &&

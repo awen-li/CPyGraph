@@ -1,0 +1,2071 @@
+{
+  "addition_removal_denominator": "Union of names in adjacent releases",
+  "archived_evaluation_revision": "cc8e9c074892324db4e65a6a54217dfc88045dc8",
+  "archived_summary": "experiments/results/rq2-cc8e9c0/summary.json",
+  "archived_summary_sha256": "a2a940a7afe49b9c99e2fdb8088c994c4d84a92b7b636061c1dada2d0012baa0",
+  "code_revision": "b947ac76f5ba493b14944165288cfa6bc124ee45",
+  "population": "Names in opcode.opmap with numeric codes 0 through 255",
+  "renumbering_denominator": "Intersection of names in adjacent releases",
+  "transitions": [
+    {
+      "added": [
+        "ASYNC_GEN_WRAP",
+        "BEFORE_WITH",
+        "BINARY_OP",
+        "CACHE",
+        "CALL",
+        "CHECK_EG_MATCH",
+        "CHECK_EXC_MATCH",
+        "COPY",
+        "COPY_FREE_VARS",
+        "JUMP_BACKWARD",
+        "JUMP_BACKWARD_NO_INTERRUPT",
+        "KW_NAMES",
+        "MAKE_CELL",
+        "POP_JUMP_BACKWARD_IF_FALSE",
+        "POP_JUMP_BACKWARD_IF_NONE",
+        "POP_JUMP_BACKWARD_IF_NOT_NONE",
+        "POP_JUMP_BACKWARD_IF_TRUE",
+        "POP_JUMP_FORWARD_IF_FALSE",
+        "POP_JUMP_FORWARD_IF_NONE",
+        "POP_JUMP_FORWARD_IF_NOT_NONE",
+        "POP_JUMP_FORWARD_IF_TRUE",
+        "PRECALL",
+        "PREP_RERAISE_STAR",
+        "PUSH_EXC_INFO",
+        "PUSH_NULL",
+        "RESUME",
+        "RETURN_GENERATOR",
+        "SEND",
+        "SWAP"
+      ],
+      "added_removed_count": 75,
+      "added_removed_percent": 48.07692307692308,
+      "from": "3.10",
+      "removed": [
+        "BINARY_ADD",
+        "BINARY_AND",
+        "BINARY_FLOOR_DIVIDE",
+        "BINARY_LSHIFT",
+        "BINARY_MATRIX_MULTIPLY",
+        "BINARY_MODULO",
+        "BINARY_MULTIPLY",
+        "BINARY_OR",
+        "BINARY_POWER",
+        "BINARY_RSHIFT",
+        "BINARY_SUBTRACT",
+        "BINARY_TRUE_DIVIDE",
+        "BINARY_XOR",
+        "CALL_FUNCTION",
+        "CALL_FUNCTION_KW",
+        "CALL_METHOD",
+        "COPY_DICT_WITHOUT_KEYS",
+        "DUP_TOP",
+        "DUP_TOP_TWO",
+        "GEN_START",
+        "INPLACE_ADD",
+        "INPLACE_AND",
+        "INPLACE_FLOOR_DIVIDE",
+        "INPLACE_LSHIFT",
+        "INPLACE_MATRIX_MULTIPLY",
+        "INPLACE_MODULO",
+        "INPLACE_MULTIPLY",
+        "INPLACE_OR",
+        "INPLACE_POWER",
+        "INPLACE_RSHIFT",
+        "INPLACE_SUBTRACT",
+        "INPLACE_TRUE_DIVIDE",
+        "INPLACE_XOR",
+        "JUMP_ABSOLUTE",
+        "JUMP_IF_NOT_EXC_MATCH",
+        "POP_BLOCK",
+        "POP_JUMP_IF_FALSE",
+        "POP_JUMP_IF_TRUE",
+        "ROT_FOUR",
+        "ROT_N",
+        "ROT_THREE",
+        "ROT_TWO",
+        "SETUP_ASYNC_WITH",
+        "SETUP_FINALLY",
+        "SETUP_WITH",
+        "YIELD_FROM"
+      ],
+      "renumbered": {
+        "DELETE_DEREF": [
+          138,
+          139
+        ],
+        "GET_AWAITABLE": [
+          73,
+          131
+        ],
+        "LOAD_CLOSURE": [
+          135,
+          136
+        ],
+        "LOAD_DEREF": [
+          136,
+          137
+        ],
+        "STORE_DEREF": [
+          137,
+          138
+        ]
+      },
+      "renumbered_percent": 6.172839506172839,
+      "retained_count": 81,
+      "to": "3.11",
+      "union_count": 156
+    },
+    {
+      "added": [
+        "BINARY_SLICE",
+        "CALL_INTRINSIC_1",
+        "CALL_INTRINSIC_2",
+        "CLEANUP_THROW",
+        "END_FOR",
+        "END_SEND",
+        "INSTRUMENTED_CALL",
+        "INSTRUMENTED_CALL_FUNCTION_EX",
+        "INSTRUMENTED_END_FOR",
+        "INSTRUMENTED_END_SEND",
+        "INSTRUMENTED_FOR_ITER",
+        "INSTRUMENTED_INSTRUCTION",
+        "INSTRUMENTED_JUMP_BACKWARD",
+        "INSTRUMENTED_JUMP_FORWARD",
+        "INSTRUMENTED_LINE",
+        "INSTRUMENTED_LOAD_SUPER_ATTR",
+        "INSTRUMENTED_POP_JUMP_IF_FALSE",
+        "INSTRUMENTED_POP_JUMP_IF_NONE",
+        "INSTRUMENTED_POP_JUMP_IF_NOT_NONE",
+        "INSTRUMENTED_POP_JUMP_IF_TRUE",
+        "INSTRUMENTED_RESUME",
+        "INSTRUMENTED_RETURN_CONST",
+        "INSTRUMENTED_RETURN_VALUE",
+        "INSTRUMENTED_YIELD_VALUE",
+        "INTERPRETER_EXIT",
+        "LOAD_FAST_AND_CLEAR",
+        "LOAD_FAST_CHECK",
+        "LOAD_FROM_DICT_OR_DEREF",
+        "LOAD_FROM_DICT_OR_GLOBALS",
+        "LOAD_LOCALS",
+        "LOAD_SUPER_ATTR",
+        "POP_JUMP_IF_FALSE",
+        "POP_JUMP_IF_NONE",
+        "POP_JUMP_IF_NOT_NONE",
+        "POP_JUMP_IF_TRUE",
+        "RESERVED",
+        "RETURN_CONST",
+        "STORE_SLICE"
+      ],
+      "added_removed_count": 57,
+      "added_removed_percent": 38.513513513513516,
+      "from": "3.11",
+      "removed": [
+        "ASYNC_GEN_WRAP",
+        "IMPORT_STAR",
+        "JUMP_IF_FALSE_OR_POP",
+        "JUMP_IF_TRUE_OR_POP",
+        "LIST_TO_TUPLE",
+        "LOAD_CLASSDEREF",
+        "LOAD_METHOD",
+        "POP_JUMP_BACKWARD_IF_FALSE",
+        "POP_JUMP_BACKWARD_IF_NONE",
+        "POP_JUMP_BACKWARD_IF_NOT_NONE",
+        "POP_JUMP_BACKWARD_IF_TRUE",
+        "POP_JUMP_FORWARD_IF_FALSE",
+        "POP_JUMP_FORWARD_IF_NONE",
+        "POP_JUMP_FORWARD_IF_NOT_NONE",
+        "POP_JUMP_FORWARD_IF_TRUE",
+        "PRECALL",
+        "PREP_RERAISE_STAR",
+        "PRINT_EXPR",
+        "UNARY_POSITIVE"
+      ],
+      "renumbered": {
+        "YIELD_VALUE": [
+          86,
+          150
+        ]
+      },
+      "renumbered_percent": 1.098901098901099,
+      "retained_count": 91,
+      "to": "3.12",
+      "union_count": 148
+    },
+    {
+      "added": [
+        "CALL_KW",
+        "CONVERT_VALUE",
+        "ENTER_EXECUTOR",
+        "EXIT_INIT_CHECK",
+        "FORMAT_SIMPLE",
+        "FORMAT_WITH_SPEC",
+        "INSTRUMENTED_CALL_KW",
+        "LOAD_FAST_LOAD_FAST",
+        "SET_FUNCTION_ATTRIBUTE",
+        "STORE_FAST_LOAD_FAST",
+        "STORE_FAST_STORE_FAST",
+        "TO_BOOL"
+      ],
+      "added_removed_count": 15,
+      "added_removed_percent": 10.638297872340425,
+      "from": "3.12",
+      "removed": [
+        "FORMAT_VALUE",
+        "KW_NAMES",
+        "LOAD_CLOSURE"
+      ],
+      "renumbered": {
+        "BEFORE_ASYNC_WITH": [
+          52,
+          1
+        ],
+        "BEFORE_WITH": [
+          53,
+          2
+        ],
+        "BINARY_OP": [
+          122,
+          45
+        ],
+        "BINARY_SLICE": [
+          26,
+          4
+        ],
+        "BINARY_SUBSCR": [
+          25,
+          5
+        ],
+        "BUILD_CONST_KEY_MAP": [
+          156,
+          46
+        ],
+        "BUILD_LIST": [
+          103,
+          47
+        ],
+        "BUILD_MAP": [
+          105,
+          48
+        ],
+        "BUILD_SET": [
+          104,
+          49
+        ],
+        "BUILD_SLICE": [
+          133,
+          50
+        ],
+        "BUILD_STRING": [
+          157,
+          51
+        ],
+        "BUILD_TUPLE": [
+          102,
+          52
+        ],
+        "CALL": [
+          171,
+          53
+        ],
+        "CALL_FUNCTION_EX": [
+          142,
+          54
+        ],
+        "CALL_INTRINSIC_1": [
+          173,
+          55
+        ],
+        "CALL_INTRINSIC_2": [
+          174,
+          56
+        ],
+        "CHECK_EG_MATCH": [
+          37,
+          6
+        ],
+        "CHECK_EXC_MATCH": [
+          36,
+          7
+        ],
+        "CLEANUP_THROW": [
+          55,
+          8
+        ],
+        "COMPARE_OP": [
+          107,
+          58
+        ],
+        "CONTAINS_OP": [
+          118,
+          59
+        ],
+        "COPY": [
+          120,
+          61
+        ],
+        "COPY_FREE_VARS": [
+          149,
+          62
+        ],
+        "DELETE_ATTR": [
+          96,
+          63
+        ],
+        "DELETE_DEREF": [
+          139,
+          64
+        ],
+        "DELETE_FAST": [
+          126,
+          65
+        ],
+        "DELETE_GLOBAL": [
+          98,
+          66
+        ],
+        "DELETE_NAME": [
+          91,
+          67
+        ],
+        "DELETE_SUBSCR": [
+          61,
+          9
+        ],
+        "DICT_MERGE": [
+          164,
+          68
+        ],
+        "DICT_UPDATE": [
+          165,
+          69
+        ],
+        "END_ASYNC_FOR": [
+          54,
+          10
+        ],
+        "END_FOR": [
+          4,
+          11
+        ],
+        "END_SEND": [
+          5,
+          12
+        ],
+        "EXTENDED_ARG": [
+          144,
+          71
+        ],
+        "FOR_ITER": [
+          93,
+          72
+        ],
+        "GET_AITER": [
+          50,
+          16
+        ],
+        "GET_ANEXT": [
+          51,
+          18
+        ],
+        "GET_AWAITABLE": [
+          131,
+          73
+        ],
+        "GET_ITER": [
+          68,
+          19
+        ],
+        "GET_LEN": [
+          30,
+          20
+        ],
+        "GET_YIELD_FROM_ITER": [
+          69,
+          21
+        ],
+        "IMPORT_FROM": [
+          109,
+          74
+        ],
+        "IMPORT_NAME": [
+          108,
+          75
+        ],
+        "INSTRUMENTED_CALL": [
+          241,
+          244
+        ],
+        "INSTRUMENTED_CALL_FUNCTION_EX": [
+          244,
+          246
+        ],
+        "INSTRUMENTED_END_FOR": [
+          251,
+          237
+        ],
+        "INSTRUMENTED_END_SEND": [
+          252,
+          238
+        ],
+        "INSTRUMENTED_FOR_ITER": [
+          248,
+          243
+        ],
+        "INSTRUMENTED_INSTRUCTION": [
+          253,
+          247
+        ],
+        "INSTRUMENTED_JUMP_BACKWARD": [
+          246,
+          249
+        ],
+        "INSTRUMENTED_JUMP_FORWARD": [
+          245,
+          248
+        ],
+        "INSTRUMENTED_LOAD_SUPER_ATTR": [
+          237,
+          242
+        ],
+        "INSTRUMENTED_POP_JUMP_IF_FALSE": [
+          249,
+          251
+        ],
+        "INSTRUMENTED_POP_JUMP_IF_NONE": [
+          238,
+          252
+        ],
+        "INSTRUMENTED_POP_JUMP_IF_NOT_NONE": [
+          239,
+          253
+        ],
+        "INSTRUMENTED_RESUME": [
+          240,
+          236
+        ],
+        "INSTRUMENTED_RETURN_CONST": [
+          247,
+          240
+        ],
+        "INSTRUMENTED_RETURN_VALUE": [
+          242,
+          239
+        ],
+        "INSTRUMENTED_YIELD_VALUE": [
+          243,
+          241
+        ],
+        "INTERPRETER_EXIT": [
+          3,
+          22
+        ],
+        "IS_OP": [
+          117,
+          76
+        ],
+        "JUMP_BACKWARD": [
+          140,
+          77
+        ],
+        "JUMP_BACKWARD_NO_INTERRUPT": [
+          134,
+          78
+        ],
+        "JUMP_FORWARD": [
+          110,
+          79
+        ],
+        "LIST_APPEND": [
+          145,
+          80
+        ],
+        "LIST_EXTEND": [
+          162,
+          81
+        ],
+        "LOAD_ASSERTION_ERROR": [
+          74,
+          23
+        ],
+        "LOAD_ATTR": [
+          106,
+          82
+        ],
+        "LOAD_BUILD_CLASS": [
+          71,
+          24
+        ],
+        "LOAD_CONST": [
+          100,
+          83
+        ],
+        "LOAD_DEREF": [
+          137,
+          84
+        ],
+        "LOAD_FAST": [
+          124,
+          85
+        ],
+        "LOAD_FAST_AND_CLEAR": [
+          143,
+          86
+        ],
+        "LOAD_FAST_CHECK": [
+          127,
+          87
+        ],
+        "LOAD_FROM_DICT_OR_DEREF": [
+          176,
+          89
+        ],
+        "LOAD_FROM_DICT_OR_GLOBALS": [
+          175,
+          90
+        ],
+        "LOAD_GLOBAL": [
+          116,
+          91
+        ],
+        "LOAD_LOCALS": [
+          87,
+          25
+        ],
+        "LOAD_NAME": [
+          101,
+          92
+        ],
+        "LOAD_SUPER_ATTR": [
+          141,
+          93
+        ],
+        "MAKE_CELL": [
+          135,
+          94
+        ],
+        "MAKE_FUNCTION": [
+          132,
+          26
+        ],
+        "MAP_ADD": [
+          147,
+          95
+        ],
+        "MATCH_CLASS": [
+          152,
+          96
+        ],
+        "MATCH_KEYS": [
+          33,
+          27
+        ],
+        "MATCH_MAPPING": [
+          31,
+          28
+        ],
+        "MATCH_SEQUENCE": [
+          32,
+          29
+        ],
+        "NOP": [
+          9,
+          30
+        ],
+        "POP_EXCEPT": [
+          89,
+          31
+        ],
+        "POP_JUMP_IF_FALSE": [
+          114,
+          97
+        ],
+        "POP_JUMP_IF_NONE": [
+          129,
+          98
+        ],
+        "POP_JUMP_IF_NOT_NONE": [
+          128,
+          99
+        ],
+        "POP_JUMP_IF_TRUE": [
+          115,
+          100
+        ],
+        "POP_TOP": [
+          1,
+          32
+        ],
+        "PUSH_EXC_INFO": [
+          35,
+          33
+        ],
+        "PUSH_NULL": [
+          2,
+          34
+        ],
+        "RAISE_VARARGS": [
+          130,
+          101
+        ],
+        "RERAISE": [
+          119,
+          102
+        ],
+        "RESUME": [
+          151,
+          149
+        ],
+        "RETURN_CONST": [
+          121,
+          103
+        ],
+        "RETURN_GENERATOR": [
+          75,
+          35
+        ],
+        "RETURN_VALUE": [
+          83,
+          36
+        ],
+        "SEND": [
+          123,
+          104
+        ],
+        "SETUP_ANNOTATIONS": [
+          85,
+          37
+        ],
+        "SET_ADD": [
+          146,
+          105
+        ],
+        "SET_UPDATE": [
+          163,
+          107
+        ],
+        "STORE_ATTR": [
+          95,
+          108
+        ],
+        "STORE_DEREF": [
+          138,
+          109
+        ],
+        "STORE_FAST": [
+          125,
+          110
+        ],
+        "STORE_GLOBAL": [
+          97,
+          113
+        ],
+        "STORE_NAME": [
+          90,
+          114
+        ],
+        "STORE_SLICE": [
+          27,
+          38
+        ],
+        "STORE_SUBSCR": [
+          60,
+          39
+        ],
+        "SWAP": [
+          99,
+          115
+        ],
+        "UNARY_INVERT": [
+          15,
+          41
+        ],
+        "UNARY_NEGATIVE": [
+          11,
+          42
+        ],
+        "UNARY_NOT": [
+          12,
+          43
+        ],
+        "UNPACK_EX": [
+          94,
+          116
+        ],
+        "UNPACK_SEQUENCE": [
+          92,
+          117
+        ],
+        "WITH_EXCEPT_START": [
+          49,
+          44
+        ],
+        "YIELD_VALUE": [
+          150,
+          118
+        ]
+      },
+      "renumbered_percent": 96.82539682539682,
+      "retained_count": 126,
+      "to": "3.13",
+      "union_count": 141
+    },
+    {
+      "added": [
+        "BUILD_INTERPOLATION",
+        "BUILD_TEMPLATE",
+        "INSTRUMENTED_END_ASYNC_FOR",
+        "INSTRUMENTED_NOT_TAKEN",
+        "INSTRUMENTED_POP_ITER",
+        "LOAD_COMMON_CONSTANT",
+        "LOAD_FAST_BORROW",
+        "LOAD_FAST_BORROW_LOAD_FAST_BORROW",
+        "LOAD_SMALL_INT",
+        "LOAD_SPECIAL",
+        "NOT_TAKEN",
+        "POP_ITER"
+      ],
+      "added_removed_count": 19,
+      "added_removed_percent": 12.666666666666666,
+      "from": "3.13",
+      "removed": [
+        "BEFORE_ASYNC_WITH",
+        "BEFORE_WITH",
+        "BINARY_SUBSCR",
+        "BUILD_CONST_KEY_MAP",
+        "INSTRUMENTED_RETURN_CONST",
+        "LOAD_ASSERTION_ERROR",
+        "RETURN_CONST"
+      ],
+      "renumbered": {
+        "BINARY_OP": [
+          45,
+          44
+        ],
+        "BINARY_SLICE": [
+          4,
+          1
+        ],
+        "BUILD_LIST": [
+          47,
+          46
+        ],
+        "BUILD_MAP": [
+          48,
+          47
+        ],
+        "BUILD_SET": [
+          49,
+          48
+        ],
+        "BUILD_SLICE": [
+          50,
+          49
+        ],
+        "BUILD_STRING": [
+          51,
+          50
+        ],
+        "BUILD_TUPLE": [
+          52,
+          51
+        ],
+        "CALL": [
+          53,
+          52
+        ],
+        "CALL_FUNCTION_EX": [
+          54,
+          4
+        ],
+        "CALL_INTRINSIC_1": [
+          55,
+          53
+        ],
+        "CALL_INTRINSIC_2": [
+          56,
+          54
+        ],
+        "CALL_KW": [
+          57,
+          55
+        ],
+        "CHECK_EG_MATCH": [
+          6,
+          5
+        ],
+        "CHECK_EXC_MATCH": [
+          7,
+          6
+        ],
+        "CLEANUP_THROW": [
+          8,
+          7
+        ],
+        "COMPARE_OP": [
+          58,
+          56
+        ],
+        "CONTAINS_OP": [
+          59,
+          57
+        ],
+        "CONVERT_VALUE": [
+          60,
+          58
+        ],
+        "COPY": [
+          61,
+          59
+        ],
+        "COPY_FREE_VARS": [
+          62,
+          60
+        ],
+        "DELETE_ATTR": [
+          63,
+          61
+        ],
+        "DELETE_DEREF": [
+          64,
+          62
+        ],
+        "DELETE_FAST": [
+          65,
+          63
+        ],
+        "DELETE_GLOBAL": [
+          66,
+          64
+        ],
+        "DELETE_NAME": [
+          67,
+          65
+        ],
+        "DELETE_SUBSCR": [
+          9,
+          8
+        ],
+        "DICT_MERGE": [
+          68,
+          66
+        ],
+        "DICT_UPDATE": [
+          69,
+          67
+        ],
+        "END_ASYNC_FOR": [
+          10,
+          68
+        ],
+        "END_FOR": [
+          11,
+          9
+        ],
+        "END_SEND": [
+          12,
+          10
+        ],
+        "ENTER_EXECUTOR": [
+          70,
+          255
+        ],
+        "EXIT_INIT_CHECK": [
+          13,
+          11
+        ],
+        "EXTENDED_ARG": [
+          71,
+          69
+        ],
+        "FORMAT_SIMPLE": [
+          14,
+          12
+        ],
+        "FORMAT_WITH_SPEC": [
+          15,
+          13
+        ],
+        "FOR_ITER": [
+          72,
+          70
+        ],
+        "GET_AITER": [
+          16,
+          14
+        ],
+        "GET_ANEXT": [
+          18,
+          15
+        ],
+        "GET_AWAITABLE": [
+          73,
+          71
+        ],
+        "GET_ITER": [
+          19,
+          16
+        ],
+        "GET_LEN": [
+          20,
+          18
+        ],
+        "GET_YIELD_FROM_ITER": [
+          21,
+          19
+        ],
+        "IMPORT_FROM": [
+          74,
+          72
+        ],
+        "IMPORT_NAME": [
+          75,
+          73
+        ],
+        "INSTRUMENTED_CALL": [
+          244,
+          250
+        ],
+        "INSTRUMENTED_CALL_FUNCTION_EX": [
+          246,
+          252
+        ],
+        "INSTRUMENTED_CALL_KW": [
+          245,
+          251
+        ],
+        "INSTRUMENTED_END_FOR": [
+          237,
+          234
+        ],
+        "INSTRUMENTED_END_SEND": [
+          238,
+          236
+        ],
+        "INSTRUMENTED_FOR_ITER": [
+          243,
+          237
+        ],
+        "INSTRUMENTED_INSTRUCTION": [
+          247,
+          238
+        ],
+        "INSTRUMENTED_JUMP_BACKWARD": [
+          249,
+          253
+        ],
+        "INSTRUMENTED_JUMP_FORWARD": [
+          248,
+          239
+        ],
+        "INSTRUMENTED_LOAD_SUPER_ATTR": [
+          242,
+          249
+        ],
+        "INSTRUMENTED_POP_JUMP_IF_FALSE": [
+          251,
+          242
+        ],
+        "INSTRUMENTED_POP_JUMP_IF_NONE": [
+          252,
+          243
+        ],
+        "INSTRUMENTED_POP_JUMP_IF_NOT_NONE": [
+          253,
+          244
+        ],
+        "INSTRUMENTED_POP_JUMP_IF_TRUE": [
+          250,
+          241
+        ],
+        "INSTRUMENTED_RESUME": [
+          236,
+          245
+        ],
+        "INSTRUMENTED_RETURN_VALUE": [
+          239,
+          246
+        ],
+        "INSTRUMENTED_YIELD_VALUE": [
+          241,
+          247
+        ],
+        "INTERPRETER_EXIT": [
+          22,
+          20
+        ],
+        "IS_OP": [
+          76,
+          74
+        ],
+        "JUMP_BACKWARD": [
+          77,
+          75
+        ],
+        "JUMP_BACKWARD_NO_INTERRUPT": [
+          78,
+          76
+        ],
+        "JUMP_FORWARD": [
+          79,
+          77
+        ],
+        "LIST_APPEND": [
+          80,
+          78
+        ],
+        "LIST_EXTEND": [
+          81,
+          79
+        ],
+        "LOAD_ATTR": [
+          82,
+          80
+        ],
+        "LOAD_BUILD_CLASS": [
+          24,
+          21
+        ],
+        "LOAD_CONST": [
+          83,
+          82
+        ],
+        "LOAD_DEREF": [
+          84,
+          83
+        ],
+        "LOAD_FAST": [
+          85,
+          84
+        ],
+        "LOAD_FAST_AND_CLEAR": [
+          86,
+          85
+        ],
+        "LOAD_FAST_CHECK": [
+          87,
+          88
+        ],
+        "LOAD_FAST_LOAD_FAST": [
+          88,
+          89
+        ],
+        "LOAD_FROM_DICT_OR_DEREF": [
+          89,
+          90
+        ],
+        "LOAD_FROM_DICT_OR_GLOBALS": [
+          90,
+          91
+        ],
+        "LOAD_GLOBAL": [
+          91,
+          92
+        ],
+        "LOAD_LOCALS": [
+          25,
+          22
+        ],
+        "LOAD_NAME": [
+          92,
+          93
+        ],
+        "LOAD_SUPER_ATTR": [
+          93,
+          96
+        ],
+        "MAKE_CELL": [
+          94,
+          97
+        ],
+        "MAKE_FUNCTION": [
+          26,
+          23
+        ],
+        "MAP_ADD": [
+          95,
+          98
+        ],
+        "MATCH_CLASS": [
+          96,
+          99
+        ],
+        "MATCH_KEYS": [
+          27,
+          24
+        ],
+        "MATCH_MAPPING": [
+          28,
+          25
+        ],
+        "MATCH_SEQUENCE": [
+          29,
+          26
+        ],
+        "NOP": [
+          30,
+          27
+        ],
+        "POP_EXCEPT": [
+          31,
+          29
+        ],
+        "POP_JUMP_IF_FALSE": [
+          97,
+          100
+        ],
+        "POP_JUMP_IF_NONE": [
+          98,
+          101
+        ],
+        "POP_JUMP_IF_NOT_NONE": [
+          99,
+          102
+        ],
+        "POP_JUMP_IF_TRUE": [
+          100,
+          103
+        ],
+        "POP_TOP": [
+          32,
+          31
+        ],
+        "PUSH_EXC_INFO": [
+          33,
+          32
+        ],
+        "PUSH_NULL": [
+          34,
+          33
+        ],
+        "RAISE_VARARGS": [
+          101,
+          104
+        ],
+        "RERAISE": [
+          102,
+          105
+        ],
+        "RESUME": [
+          149,
+          128
+        ],
+        "RETURN_GENERATOR": [
+          35,
+          34
+        ],
+        "RETURN_VALUE": [
+          36,
+          35
+        ],
+        "SEND": [
+          104,
+          106
+        ],
+        "SETUP_ANNOTATIONS": [
+          37,
+          36
+        ],
+        "SET_ADD": [
+          105,
+          107
+        ],
+        "SET_FUNCTION_ATTRIBUTE": [
+          106,
+          108
+        ],
+        "SET_UPDATE": [
+          107,
+          109
+        ],
+        "STORE_ATTR": [
+          108,
+          110
+        ],
+        "STORE_DEREF": [
+          109,
+          111
+        ],
+        "STORE_FAST": [
+          110,
+          112
+        ],
+        "STORE_FAST_LOAD_FAST": [
+          111,
+          113
+        ],
+        "STORE_FAST_STORE_FAST": [
+          112,
+          114
+        ],
+        "STORE_GLOBAL": [
+          113,
+          115
+        ],
+        "STORE_NAME": [
+          114,
+          116
+        ],
+        "STORE_SLICE": [
+          38,
+          37
+        ],
+        "STORE_SUBSCR": [
+          39,
+          38
+        ],
+        "SWAP": [
+          115,
+          117
+        ],
+        "TO_BOOL": [
+          40,
+          39
+        ],
+        "UNARY_INVERT": [
+          41,
+          40
+        ],
+        "UNARY_NEGATIVE": [
+          42,
+          41
+        ],
+        "UNARY_NOT": [
+          43,
+          42
+        ],
+        "UNPACK_EX": [
+          116,
+          118
+        ],
+        "UNPACK_SEQUENCE": [
+          117,
+          119
+        ],
+        "WITH_EXCEPT_START": [
+          44,
+          43
+        ],
+        "YIELD_VALUE": [
+          118,
+          120
+        ]
+      },
+      "renumbered_percent": 97.70992366412214,
+      "retained_count": 131,
+      "to": "3.14",
+      "union_count": 150
+    }
+  ],
+  "versions": [
+    {
+      "archived_header": "cpygraph/bytecode/adapters/python310/opcodes.h",
+      "archived_header_matches_official_opmap": true,
+      "archived_header_sha256": "7defbc747b27db098b88322434e6ceb33de00b016245c9415dae64e2d6fc630f",
+      "cpython": "3.10",
+      "excluded_opmap_entries": {},
+      "header_only_definitions": {},
+      "interpreter": "/home/assl/cpython-venvs/cpython-3.10/bin/python",
+      "interpreter_sha256": "9145ca072b7aedad604058ed5cb9d69401594e007a26446a5516b5cd40515e7f",
+      "interpreter_version": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:42:31) [GCC 14.4.0]",
+      "native_opcode_count": 127,
+      "opmap": {
+        "BEFORE_ASYNC_WITH": 52,
+        "BINARY_ADD": 23,
+        "BINARY_AND": 64,
+        "BINARY_FLOOR_DIVIDE": 26,
+        "BINARY_LSHIFT": 62,
+        "BINARY_MATRIX_MULTIPLY": 16,
+        "BINARY_MODULO": 22,
+        "BINARY_MULTIPLY": 20,
+        "BINARY_OR": 66,
+        "BINARY_POWER": 19,
+        "BINARY_RSHIFT": 63,
+        "BINARY_SUBSCR": 25,
+        "BINARY_SUBTRACT": 24,
+        "BINARY_TRUE_DIVIDE": 27,
+        "BINARY_XOR": 65,
+        "BUILD_CONST_KEY_MAP": 156,
+        "BUILD_LIST": 103,
+        "BUILD_MAP": 105,
+        "BUILD_SET": 104,
+        "BUILD_SLICE": 133,
+        "BUILD_STRING": 157,
+        "BUILD_TUPLE": 102,
+        "CALL_FUNCTION": 131,
+        "CALL_FUNCTION_EX": 142,
+        "CALL_FUNCTION_KW": 141,
+        "CALL_METHOD": 161,
+        "COMPARE_OP": 107,
+        "CONTAINS_OP": 118,
+        "COPY_DICT_WITHOUT_KEYS": 34,
+        "DELETE_ATTR": 96,
+        "DELETE_DEREF": 138,
+        "DELETE_FAST": 126,
+        "DELETE_GLOBAL": 98,
+        "DELETE_NAME": 91,
+        "DELETE_SUBSCR": 61,
+        "DICT_MERGE": 164,
+        "DICT_UPDATE": 165,
+        "DUP_TOP": 4,
+        "DUP_TOP_TWO": 5,
+        "END_ASYNC_FOR": 54,
+        "EXTENDED_ARG": 144,
+        "FORMAT_VALUE": 155,
+        "FOR_ITER": 93,
+        "GEN_START": 129,
+        "GET_AITER": 50,
+        "GET_ANEXT": 51,
+        "GET_AWAITABLE": 73,
+        "GET_ITER": 68,
+        "GET_LEN": 30,
+        "GET_YIELD_FROM_ITER": 69,
+        "IMPORT_FROM": 109,
+        "IMPORT_NAME": 108,
+        "IMPORT_STAR": 84,
+        "INPLACE_ADD": 55,
+        "INPLACE_AND": 77,
+        "INPLACE_FLOOR_DIVIDE": 28,
+        "INPLACE_LSHIFT": 75,
+        "INPLACE_MATRIX_MULTIPLY": 17,
+        "INPLACE_MODULO": 59,
+        "INPLACE_MULTIPLY": 57,
+        "INPLACE_OR": 79,
+        "INPLACE_POWER": 67,
+        "INPLACE_RSHIFT": 76,
+        "INPLACE_SUBTRACT": 56,
+        "INPLACE_TRUE_DIVIDE": 29,
+        "INPLACE_XOR": 78,
+        "IS_OP": 117,
+        "JUMP_ABSOLUTE": 113,
+        "JUMP_FORWARD": 110,
+        "JUMP_IF_FALSE_OR_POP": 111,
+        "JUMP_IF_NOT_EXC_MATCH": 121,
+        "JUMP_IF_TRUE_OR_POP": 112,
+        "LIST_APPEND": 145,
+        "LIST_EXTEND": 162,
+        "LIST_TO_TUPLE": 82,
+        "LOAD_ASSERTION_ERROR": 74,
+        "LOAD_ATTR": 106,
+        "LOAD_BUILD_CLASS": 71,
+        "LOAD_CLASSDEREF": 148,
+        "LOAD_CLOSURE": 135,
+        "LOAD_CONST": 100,
+        "LOAD_DEREF": 136,
+        "LOAD_FAST": 124,
+        "LOAD_GLOBAL": 116,
+        "LOAD_METHOD": 160,
+        "LOAD_NAME": 101,
+        "MAKE_FUNCTION": 132,
+        "MAP_ADD": 147,
+        "MATCH_CLASS": 152,
+        "MATCH_KEYS": 33,
+        "MATCH_MAPPING": 31,
+        "MATCH_SEQUENCE": 32,
+        "NOP": 9,
+        "POP_BLOCK": 87,
+        "POP_EXCEPT": 89,
+        "POP_JUMP_IF_FALSE": 114,
+        "POP_JUMP_IF_TRUE": 115,
+        "POP_TOP": 1,
+        "PRINT_EXPR": 70,
+        "RAISE_VARARGS": 130,
+        "RERAISE": 119,
+        "RETURN_VALUE": 83,
+        "ROT_FOUR": 6,
+        "ROT_N": 99,
+        "ROT_THREE": 3,
+        "ROT_TWO": 2,
+        "SETUP_ANNOTATIONS": 85,
+        "SETUP_ASYNC_WITH": 154,
+        "SETUP_FINALLY": 122,
+        "SETUP_WITH": 143,
+        "SET_ADD": 146,
+        "SET_UPDATE": 163,
+        "STORE_ATTR": 95,
+        "STORE_DEREF": 137,
+        "STORE_FAST": 125,
+        "STORE_GLOBAL": 97,
+        "STORE_NAME": 90,
+        "STORE_SUBSCR": 60,
+        "UNARY_INVERT": 15,
+        "UNARY_NEGATIVE": 11,
+        "UNARY_NOT": 12,
+        "UNARY_POSITIVE": 10,
+        "UNPACK_EX": 94,
+        "UNPACK_SEQUENCE": 92,
+        "WITH_EXCEPT_START": 49,
+        "YIELD_FROM": 72,
+        "YIELD_VALUE": 86
+      }
+    },
+    {
+      "archived_header": "cpygraph/bytecode/adapters/python311/opcodes.h",
+      "archived_header_matches_official_opmap": true,
+      "archived_header_sha256": "8de357b83f475be1de7428933120f93f691f2038c4972d00af78d6dc773686f3",
+      "cpython": "3.11",
+      "excluded_opmap_entries": {},
+      "header_only_definitions": {},
+      "interpreter": "/home/assl/cpython-venvs/cpython-3.11/bin/python",
+      "interpreter_sha256": "27d91491e797f3a3cb986076df22d5c04ef53a4e866d137d41bbcd956444c457",
+      "interpreter_version": "3.11.16 (main, Sep  2 2026, 23:39:52) [GCC 15.3.0]",
+      "native_opcode_count": 110,
+      "opmap": {
+        "ASYNC_GEN_WRAP": 87,
+        "BEFORE_ASYNC_WITH": 52,
+        "BEFORE_WITH": 53,
+        "BINARY_OP": 122,
+        "BINARY_SUBSCR": 25,
+        "BUILD_CONST_KEY_MAP": 156,
+        "BUILD_LIST": 103,
+        "BUILD_MAP": 105,
+        "BUILD_SET": 104,
+        "BUILD_SLICE": 133,
+        "BUILD_STRING": 157,
+        "BUILD_TUPLE": 102,
+        "CACHE": 0,
+        "CALL": 171,
+        "CALL_FUNCTION_EX": 142,
+        "CHECK_EG_MATCH": 37,
+        "CHECK_EXC_MATCH": 36,
+        "COMPARE_OP": 107,
+        "CONTAINS_OP": 118,
+        "COPY": 120,
+        "COPY_FREE_VARS": 149,
+        "DELETE_ATTR": 96,
+        "DELETE_DEREF": 139,
+        "DELETE_FAST": 126,
+        "DELETE_GLOBAL": 98,
+        "DELETE_NAME": 91,
+        "DELETE_SUBSCR": 61,
+        "DICT_MERGE": 164,
+        "DICT_UPDATE": 165,
+        "END_ASYNC_FOR": 54,
+        "EXTENDED_ARG": 144,
+        "FORMAT_VALUE": 155,
+        "FOR_ITER": 93,
+        "GET_AITER": 50,
+        "GET_ANEXT": 51,
+        "GET_AWAITABLE": 131,
+        "GET_ITER": 68,
+        "GET_LEN": 30,
+        "GET_YIELD_FROM_ITER": 69,
+        "IMPORT_FROM": 109,
+        "IMPORT_NAME": 108,
+        "IMPORT_STAR": 84,
+        "IS_OP": 117,
+        "JUMP_BACKWARD": 140,
+        "JUMP_BACKWARD_NO_INTERRUPT": 134,
+        "JUMP_FORWARD": 110,
+        "JUMP_IF_FALSE_OR_POP": 111,
+        "JUMP_IF_TRUE_OR_POP": 112,
+        "KW_NAMES": 172,
+        "LIST_APPEND": 145,
+        "LIST_EXTEND": 162,
+        "LIST_TO_TUPLE": 82,
+        "LOAD_ASSERTION_ERROR": 74,
+        "LOAD_ATTR": 106,
+        "LOAD_BUILD_CLASS": 71,
+        "LOAD_CLASSDEREF": 148,
+        "LOAD_CLOSURE": 136,
+        "LOAD_CONST": 100,
+        "LOAD_DEREF": 137,
+        "LOAD_FAST": 124,
+        "LOAD_GLOBAL": 116,
+        "LOAD_METHOD": 160,
+        "LOAD_NAME": 101,
+        "MAKE_CELL": 135,
+        "MAKE_FUNCTION": 132,
+        "MAP_ADD": 147,
+        "MATCH_CLASS": 152,
+        "MATCH_KEYS": 33,
+        "MATCH_MAPPING": 31,
+        "MATCH_SEQUENCE": 32,
+        "NOP": 9,
+        "POP_EXCEPT": 89,
+        "POP_JUMP_BACKWARD_IF_FALSE": 175,
+        "POP_JUMP_BACKWARD_IF_NONE": 174,
+        "POP_JUMP_BACKWARD_IF_NOT_NONE": 173,
+        "POP_JUMP_BACKWARD_IF_TRUE": 176,
+        "POP_JUMP_FORWARD_IF_FALSE": 114,
+        "POP_JUMP_FORWARD_IF_NONE": 129,
+        "POP_JUMP_FORWARD_IF_NOT_NONE": 128,
+        "POP_JUMP_FORWARD_IF_TRUE": 115,
+        "POP_TOP": 1,
+        "PRECALL": 166,
+        "PREP_RERAISE_STAR": 88,
+        "PRINT_EXPR": 70,
+        "PUSH_EXC_INFO": 35,
+        "PUSH_NULL": 2,
+        "RAISE_VARARGS": 130,
+        "RERAISE": 119,
+        "RESUME": 151,
+        "RETURN_GENERATOR": 75,
+        "RETURN_VALUE": 83,
+        "SEND": 123,
+        "SETUP_ANNOTATIONS": 85,
+        "SET_ADD": 146,
+        "SET_UPDATE": 163,
+        "STORE_ATTR": 95,
+        "STORE_DEREF": 138,
+        "STORE_FAST": 125,
+        "STORE_GLOBAL": 97,
+        "STORE_NAME": 90,
+        "STORE_SUBSCR": 60,
+        "SWAP": 99,
+        "UNARY_INVERT": 15,
+        "UNARY_NEGATIVE": 11,
+        "UNARY_NOT": 12,
+        "UNARY_POSITIVE": 10,
+        "UNPACK_EX": 94,
+        "UNPACK_SEQUENCE": 92,
+        "WITH_EXCEPT_START": 49,
+        "YIELD_VALUE": 86
+      }
+    },
+    {
+      "archived_header": "cpygraph/bytecode/adapters/python312/opcodes.h",
+      "archived_header_matches_official_opmap": true,
+      "archived_header_sha256": "010b4cc07379e768b9d875556c9928d995df8d48a14c8c56b84611fb1112cd4a",
+      "cpython": "3.12",
+      "excluded_opmap_entries": {
+        "JUMP": 260,
+        "JUMP_NO_INTERRUPT": 261,
+        "LOAD_METHOD": 262,
+        "LOAD_SUPER_METHOD": 263,
+        "LOAD_ZERO_SUPER_ATTR": 265,
+        "LOAD_ZERO_SUPER_METHOD": 264,
+        "POP_BLOCK": 259,
+        "SETUP_CLEANUP": 257,
+        "SETUP_FINALLY": 256,
+        "SETUP_WITH": 258,
+        "STORE_FAST_MAYBE_NULL": 266
+      },
+      "header_only_definitions": {
+        "COMPARE_ARGUMENT_SHIFT": 4,
+        "INTRINSIC_IMPORT_STAR": 2,
+        "PRECALL_COMPAT": 166,
+        "SUPER_ATTRIBUTE_METHOD_FLAG": 1,
+        "SUPER_ATTRIBUTE_NAME_SHIFT": 2
+      },
+      "interpreter": "/home/assl/cpython-venvs/cpython-3.12/bin/python",
+      "interpreter_sha256": "7c09790325f5879cc52a56773a881cd374969b54ca1be8d1aef443ecdc73f0b6",
+      "interpreter_version": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]",
+      "native_opcode_count": 129,
+      "opmap": {
+        "BEFORE_ASYNC_WITH": 52,
+        "BEFORE_WITH": 53,
+        "BINARY_OP": 122,
+        "BINARY_SLICE": 26,
+        "BINARY_SUBSCR": 25,
+        "BUILD_CONST_KEY_MAP": 156,
+        "BUILD_LIST": 103,
+        "BUILD_MAP": 105,
+        "BUILD_SET": 104,
+        "BUILD_SLICE": 133,
+        "BUILD_STRING": 157,
+        "BUILD_TUPLE": 102,
+        "CACHE": 0,
+        "CALL": 171,
+        "CALL_FUNCTION_EX": 142,
+        "CALL_INTRINSIC_1": 173,
+        "CALL_INTRINSIC_2": 174,
+        "CHECK_EG_MATCH": 37,
+        "CHECK_EXC_MATCH": 36,
+        "CLEANUP_THROW": 55,
+        "COMPARE_OP": 107,
+        "CONTAINS_OP": 118,
+        "COPY": 120,
+        "COPY_FREE_VARS": 149,
+        "DELETE_ATTR": 96,
+        "DELETE_DEREF": 139,
+        "DELETE_FAST": 126,
+        "DELETE_GLOBAL": 98,
+        "DELETE_NAME": 91,
+        "DELETE_SUBSCR": 61,
+        "DICT_MERGE": 164,
+        "DICT_UPDATE": 165,
+        "END_ASYNC_FOR": 54,
+        "END_FOR": 4,
+        "END_SEND": 5,
+        "EXTENDED_ARG": 144,
+        "FORMAT_VALUE": 155,
+        "FOR_ITER": 93,
+        "GET_AITER": 50,
+        "GET_ANEXT": 51,
+        "GET_AWAITABLE": 131,
+        "GET_ITER": 68,
+        "GET_LEN": 30,
+        "GET_YIELD_FROM_ITER": 69,
+        "IMPORT_FROM": 109,
+        "IMPORT_NAME": 108,
+        "INSTRUMENTED_CALL": 241,
+        "INSTRUMENTED_CALL_FUNCTION_EX": 244,
+        "INSTRUMENTED_END_FOR": 251,
+        "INSTRUMENTED_END_SEND": 252,
+        "INSTRUMENTED_FOR_ITER": 248,
+        "INSTRUMENTED_INSTRUCTION": 253,
+        "INSTRUMENTED_JUMP_BACKWARD": 246,
+        "INSTRUMENTED_JUMP_FORWARD": 245,
+        "INSTRUMENTED_LINE": 254,
+        "INSTRUMENTED_LOAD_SUPER_ATTR": 237,
+        "INSTRUMENTED_POP_JUMP_IF_FALSE": 249,
+        "INSTRUMENTED_POP_JUMP_IF_NONE": 238,
+        "INSTRUMENTED_POP_JUMP_IF_NOT_NONE": 239,
+        "INSTRUMENTED_POP_JUMP_IF_TRUE": 250,
+        "INSTRUMENTED_RESUME": 240,
+        "INSTRUMENTED_RETURN_CONST": 247,
+        "INSTRUMENTED_RETURN_VALUE": 242,
+        "INSTRUMENTED_YIELD_VALUE": 243,
+        "INTERPRETER_EXIT": 3,
+        "IS_OP": 117,
+        "JUMP": 260,
+        "JUMP_BACKWARD": 140,
+        "JUMP_BACKWARD_NO_INTERRUPT": 134,
+        "JUMP_FORWARD": 110,
+        "JUMP_NO_INTERRUPT": 261,
+        "KW_NAMES": 172,
+        "LIST_APPEND": 145,
+        "LIST_EXTEND": 162,
+        "LOAD_ASSERTION_ERROR": 74,
+        "LOAD_ATTR": 106,
+        "LOAD_BUILD_CLASS": 71,
+        "LOAD_CLOSURE": 136,
+        "LOAD_CONST": 100,
+        "LOAD_DEREF": 137,
+        "LOAD_FAST": 124,
+        "LOAD_FAST_AND_CLEAR": 143,
+        "LOAD_FAST_CHECK": 127,
+        "LOAD_FROM_DICT_OR_DEREF": 176,
+        "LOAD_FROM_DICT_OR_GLOBALS": 175,
+        "LOAD_GLOBAL": 116,
+        "LOAD_LOCALS": 87,
+        "LOAD_METHOD": 262,
+        "LOAD_NAME": 101,
+        "LOAD_SUPER_ATTR": 141,
+        "LOAD_SUPER_METHOD": 263,
+        "LOAD_ZERO_SUPER_ATTR": 265,
+        "LOAD_ZERO_SUPER_METHOD": 264,
+        "MAKE_CELL": 135,
+        "MAKE_FUNCTION": 132,
+        "MAP_ADD": 147,
+        "MATCH_CLASS": 152,
+        "MATCH_KEYS": 33,
+        "MATCH_MAPPING": 31,
+        "MATCH_SEQUENCE": 32,
+        "NOP": 9,
+        "POP_BLOCK": 259,
+        "POP_EXCEPT": 89,
+        "POP_JUMP_IF_FALSE": 114,
+        "POP_JUMP_IF_NONE": 129,
+        "POP_JUMP_IF_NOT_NONE": 128,
+        "POP_JUMP_IF_TRUE": 115,
+        "POP_TOP": 1,
+        "PUSH_EXC_INFO": 35,
+        "PUSH_NULL": 2,
+        "RAISE_VARARGS": 130,
+        "RERAISE": 119,
+        "RESERVED": 17,
+        "RESUME": 151,
+        "RETURN_CONST": 121,
+        "RETURN_GENERATOR": 75,
+        "RETURN_VALUE": 83,
+        "SEND": 123,
+        "SETUP_ANNOTATIONS": 85,
+        "SETUP_CLEANUP": 257,
+        "SETUP_FINALLY": 256,
+        "SETUP_WITH": 258,
+        "SET_ADD": 146,
+        "SET_UPDATE": 163,
+        "STORE_ATTR": 95,
+        "STORE_DEREF": 138,
+        "STORE_FAST": 125,
+        "STORE_FAST_MAYBE_NULL": 266,
+        "STORE_GLOBAL": 97,
+        "STORE_NAME": 90,
+        "STORE_SLICE": 27,
+        "STORE_SUBSCR": 60,
+        "SWAP": 99,
+        "UNARY_INVERT": 15,
+        "UNARY_NEGATIVE": 11,
+        "UNARY_NOT": 12,
+        "UNPACK_EX": 94,
+        "UNPACK_SEQUENCE": 92,
+        "WITH_EXCEPT_START": 49,
+        "YIELD_VALUE": 150
+      }
+    },
+    {
+      "archived_header": "cpygraph/bytecode/adapters/python313/opcodes.h",
+      "archived_header_matches_official_opmap": true,
+      "archived_header_sha256": "b90261e5b31d0bbd957d378ef796fe28119897ede28d0c966837b04633aca206",
+      "cpython": "3.13",
+      "excluded_opmap_entries": {
+        "JUMP": 256,
+        "JUMP_NO_INTERRUPT": 257,
+        "LOAD_CLOSURE": 258,
+        "LOAD_METHOD": 259,
+        "LOAD_SUPER_METHOD": 260,
+        "LOAD_ZERO_SUPER_ATTR": 261,
+        "LOAD_ZERO_SUPER_METHOD": 262,
+        "POP_BLOCK": 263,
+        "SETUP_CLEANUP": 264,
+        "SETUP_FINALLY": 265,
+        "SETUP_WITH": 266,
+        "STORE_FAST_MAYBE_NULL": 267
+      },
+      "header_only_definitions": {
+        "COMPARE_ARGUMENT_SHIFT": 5,
+        "INTRINSIC_IMPORT_STAR": 2,
+        "SUPER_ATTRIBUTE_METHOD_FLAG": 1,
+        "SUPER_ATTRIBUTE_NAME_SHIFT": 2
+      },
+      "interpreter": "/home/assl/cpython-venvs/cpython-3.13/bin/python",
+      "interpreter_sha256": "83f0bb0040413268f297bcd02c9dd4bd97341700b022d7b09d62b1c2f9e773fc",
+      "interpreter_version": "3.13.15 | packaged by conda-forge | (main, Sep  2 2026, 22:01:58) [GCC 15.3.0]",
+      "native_opcode_count": 138,
+      "opmap": {
+        "BEFORE_ASYNC_WITH": 1,
+        "BEFORE_WITH": 2,
+        "BINARY_OP": 45,
+        "BINARY_SLICE": 4,
+        "BINARY_SUBSCR": 5,
+        "BUILD_CONST_KEY_MAP": 46,
+        "BUILD_LIST": 47,
+        "BUILD_MAP": 48,
+        "BUILD_SET": 49,
+        "BUILD_SLICE": 50,
+        "BUILD_STRING": 51,
+        "BUILD_TUPLE": 52,
+        "CACHE": 0,
+        "CALL": 53,
+        "CALL_FUNCTION_EX": 54,
+        "CALL_INTRINSIC_1": 55,
+        "CALL_INTRINSIC_2": 56,
+        "CALL_KW": 57,
+        "CHECK_EG_MATCH": 6,
+        "CHECK_EXC_MATCH": 7,
+        "CLEANUP_THROW": 8,
+        "COMPARE_OP": 58,
+        "CONTAINS_OP": 59,
+        "CONVERT_VALUE": 60,
+        "COPY": 61,
+        "COPY_FREE_VARS": 62,
+        "DELETE_ATTR": 63,
+        "DELETE_DEREF": 64,
+        "DELETE_FAST": 65,
+        "DELETE_GLOBAL": 66,
+        "DELETE_NAME": 67,
+        "DELETE_SUBSCR": 9,
+        "DICT_MERGE": 68,
+        "DICT_UPDATE": 69,
+        "END_ASYNC_FOR": 10,
+        "END_FOR": 11,
+        "END_SEND": 12,
+        "ENTER_EXECUTOR": 70,
+        "EXIT_INIT_CHECK": 13,
+        "EXTENDED_ARG": 71,
+        "FORMAT_SIMPLE": 14,
+        "FORMAT_WITH_SPEC": 15,
+        "FOR_ITER": 72,
+        "GET_AITER": 16,
+        "GET_ANEXT": 18,
+        "GET_AWAITABLE": 73,
+        "GET_ITER": 19,
+        "GET_LEN": 20,
+        "GET_YIELD_FROM_ITER": 21,
+        "IMPORT_FROM": 74,
+        "IMPORT_NAME": 75,
+        "INSTRUMENTED_CALL": 244,
+        "INSTRUMENTED_CALL_FUNCTION_EX": 246,
+        "INSTRUMENTED_CALL_KW": 245,
+        "INSTRUMENTED_END_FOR": 237,
+        "INSTRUMENTED_END_SEND": 238,
+        "INSTRUMENTED_FOR_ITER": 243,
+        "INSTRUMENTED_INSTRUCTION": 247,
+        "INSTRUMENTED_JUMP_BACKWARD": 249,
+        "INSTRUMENTED_JUMP_FORWARD": 248,
+        "INSTRUMENTED_LINE": 254,
+        "INSTRUMENTED_LOAD_SUPER_ATTR": 242,
+        "INSTRUMENTED_POP_JUMP_IF_FALSE": 251,
+        "INSTRUMENTED_POP_JUMP_IF_NONE": 252,
+        "INSTRUMENTED_POP_JUMP_IF_NOT_NONE": 253,
+        "INSTRUMENTED_POP_JUMP_IF_TRUE": 250,
+        "INSTRUMENTED_RESUME": 236,
+        "INSTRUMENTED_RETURN_CONST": 240,
+        "INSTRUMENTED_RETURN_VALUE": 239,
+        "INSTRUMENTED_YIELD_VALUE": 241,
+        "INTERPRETER_EXIT": 22,
+        "IS_OP": 76,
+        "JUMP": 256,
+        "JUMP_BACKWARD": 77,
+        "JUMP_BACKWARD_NO_INTERRUPT": 78,
+        "JUMP_FORWARD": 79,
+        "JUMP_NO_INTERRUPT": 257,
+        "LIST_APPEND": 80,
+        "LIST_EXTEND": 81,
+        "LOAD_ASSERTION_ERROR": 23,
+        "LOAD_ATTR": 82,
+        "LOAD_BUILD_CLASS": 24,
+        "LOAD_CLOSURE": 258,
+        "LOAD_CONST": 83,
+        "LOAD_DEREF": 84,
+        "LOAD_FAST": 85,
+        "LOAD_FAST_AND_CLEAR": 86,
+        "LOAD_FAST_CHECK": 87,
+        "LOAD_FAST_LOAD_FAST": 88,
+        "LOAD_FROM_DICT_OR_DEREF": 89,
+        "LOAD_FROM_DICT_OR_GLOBALS": 90,
+        "LOAD_GLOBAL": 91,
+        "LOAD_LOCALS": 25,
+        "LOAD_METHOD": 259,
+        "LOAD_NAME": 92,
+        "LOAD_SUPER_ATTR": 93,
+        "LOAD_SUPER_METHOD": 260,
+        "LOAD_ZERO_SUPER_ATTR": 261,
+        "LOAD_ZERO_SUPER_METHOD": 262,
+        "MAKE_CELL": 94,
+        "MAKE_FUNCTION": 26,
+        "MAP_ADD": 95,
+        "MATCH_CLASS": 96,
+        "MATCH_KEYS": 27,
+        "MATCH_MAPPING": 28,
+        "MATCH_SEQUENCE": 29,
+        "NOP": 30,
+        "POP_BLOCK": 263,
+        "POP_EXCEPT": 31,
+        "POP_JUMP_IF_FALSE": 97,
+        "POP_JUMP_IF_NONE": 98,
+        "POP_JUMP_IF_NOT_NONE": 99,
+        "POP_JUMP_IF_TRUE": 100,
+        "POP_TOP": 32,
+        "PUSH_EXC_INFO": 33,
+        "PUSH_NULL": 34,
+        "RAISE_VARARGS": 101,
+        "RERAISE": 102,
+        "RESERVED": 17,
+        "RESUME": 149,
+        "RETURN_CONST": 103,
+        "RETURN_GENERATOR": 35,
+        "RETURN_VALUE": 36,
+        "SEND": 104,
+        "SETUP_ANNOTATIONS": 37,
+        "SETUP_CLEANUP": 264,
+        "SETUP_FINALLY": 265,
+        "SETUP_WITH": 266,
+        "SET_ADD": 105,
+        "SET_FUNCTION_ATTRIBUTE": 106,
+        "SET_UPDATE": 107,
+        "STORE_ATTR": 108,
+        "STORE_DEREF": 109,
+        "STORE_FAST": 110,
+        "STORE_FAST_LOAD_FAST": 111,
+        "STORE_FAST_MAYBE_NULL": 267,
+        "STORE_FAST_STORE_FAST": 112,
+        "STORE_GLOBAL": 113,
+        "STORE_NAME": 114,
+        "STORE_SLICE": 38,
+        "STORE_SUBSCR": 39,
+        "SWAP": 115,
+        "TO_BOOL": 40,
+        "UNARY_INVERT": 41,
+        "UNARY_NEGATIVE": 42,
+        "UNARY_NOT": 43,
+        "UNPACK_EX": 116,
+        "UNPACK_SEQUENCE": 117,
+        "WITH_EXCEPT_START": 44,
+        "YIELD_VALUE": 118
+      }
+    },
+    {
+      "archived_header": "cpygraph/bytecode/adapters/python314/opcodes.h",
+      "archived_header_matches_official_opmap": true,
+      "archived_header_sha256": "18cf8f47dcc26ca4687b3a99f10286c702d5cd64e5ce5624088fde8f53687fe5",
+      "cpython": "3.14",
+      "excluded_opmap_entries": {
+        "ANNOTATIONS_PLACEHOLDER": 256,
+        "JUMP": 257,
+        "JUMP_IF_FALSE": 258,
+        "JUMP_IF_TRUE": 259,
+        "JUMP_NO_INTERRUPT": 260,
+        "LOAD_CLOSURE": 261,
+        "POP_BLOCK": 262,
+        "SETUP_CLEANUP": 263,
+        "SETUP_FINALLY": 264,
+        "SETUP_WITH": 265,
+        "STORE_FAST_MAYBE_NULL": 266
+      },
+      "header_only_definitions": {
+        "COMPARE_ARGUMENT_SHIFT": 5,
+        "INTRINSIC_IMPORT_STAR": 2,
+        "SPECIAL_ASYNC_ENTER": 2,
+        "SPECIAL_ASYNC_EXIT": 3,
+        "SPECIAL_ENTER": 0,
+        "SPECIAL_EXIT": 1,
+        "SUPER_ATTRIBUTE_METHOD_FLAG": 1,
+        "SUPER_ATTRIBUTE_NAME_SHIFT": 2
+      },
+      "interpreter": "/home/assl/cpython-venvs/cpython-3.14/bin/python",
+      "interpreter_sha256": "05ae9305ae1a95eb8e17fe853223b03f81350a989c86b86797f53c0cc3c4f42b",
+      "interpreter_version": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+      "native_opcode_count": 143,
+      "opmap": {
+        "ANNOTATIONS_PLACEHOLDER": 256,
+        "BINARY_OP": 44,
+        "BINARY_SLICE": 1,
+        "BUILD_INTERPOLATION": 45,
+        "BUILD_LIST": 46,
+        "BUILD_MAP": 47,
+        "BUILD_SET": 48,
+        "BUILD_SLICE": 49,
+        "BUILD_STRING": 50,
+        "BUILD_TEMPLATE": 2,
+        "BUILD_TUPLE": 51,
+        "CACHE": 0,
+        "CALL": 52,
+        "CALL_FUNCTION_EX": 4,
+        "CALL_INTRINSIC_1": 53,
+        "CALL_INTRINSIC_2": 54,
+        "CALL_KW": 55,
+        "CHECK_EG_MATCH": 5,
+        "CHECK_EXC_MATCH": 6,
+        "CLEANUP_THROW": 7,
+        "COMPARE_OP": 56,
+        "CONTAINS_OP": 57,
+        "CONVERT_VALUE": 58,
+        "COPY": 59,
+        "COPY_FREE_VARS": 60,
+        "DELETE_ATTR": 61,
+        "DELETE_DEREF": 62,
+        "DELETE_FAST": 63,
+        "DELETE_GLOBAL": 64,
+        "DELETE_NAME": 65,
+        "DELETE_SUBSCR": 8,
+        "DICT_MERGE": 66,
+        "DICT_UPDATE": 67,
+        "END_ASYNC_FOR": 68,
+        "END_FOR": 9,
+        "END_SEND": 10,
+        "ENTER_EXECUTOR": 255,
+        "EXIT_INIT_CHECK": 11,
+        "EXTENDED_ARG": 69,
+        "FORMAT_SIMPLE": 12,
+        "FORMAT_WITH_SPEC": 13,
+        "FOR_ITER": 70,
+        "GET_AITER": 14,
+        "GET_ANEXT": 15,
+        "GET_AWAITABLE": 71,
+        "GET_ITER": 16,
+        "GET_LEN": 18,
+        "GET_YIELD_FROM_ITER": 19,
+        "IMPORT_FROM": 72,
+        "IMPORT_NAME": 73,
+        "INSTRUMENTED_CALL": 250,
+        "INSTRUMENTED_CALL_FUNCTION_EX": 252,
+        "INSTRUMENTED_CALL_KW": 251,
+        "INSTRUMENTED_END_ASYNC_FOR": 248,
+        "INSTRUMENTED_END_FOR": 234,
+        "INSTRUMENTED_END_SEND": 236,
+        "INSTRUMENTED_FOR_ITER": 237,
+        "INSTRUMENTED_INSTRUCTION": 238,
+        "INSTRUMENTED_JUMP_BACKWARD": 253,
+        "INSTRUMENTED_JUMP_FORWARD": 239,
+        "INSTRUMENTED_LINE": 254,
+        "INSTRUMENTED_LOAD_SUPER_ATTR": 249,
+        "INSTRUMENTED_NOT_TAKEN": 240,
+        "INSTRUMENTED_POP_ITER": 235,
+        "INSTRUMENTED_POP_JUMP_IF_FALSE": 242,
+        "INSTRUMENTED_POP_JUMP_IF_NONE": 243,
+        "INSTRUMENTED_POP_JUMP_IF_NOT_NONE": 244,
+        "INSTRUMENTED_POP_JUMP_IF_TRUE": 241,
+        "INSTRUMENTED_RESUME": 245,
+        "INSTRUMENTED_RETURN_VALUE": 246,
+        "INSTRUMENTED_YIELD_VALUE": 247,
+        "INTERPRETER_EXIT": 20,
+        "IS_OP": 74,
+        "JUMP": 257,
+        "JUMP_BACKWARD": 75,
+        "JUMP_BACKWARD_NO_INTERRUPT": 76,
+        "JUMP_FORWARD": 77,
+        "JUMP_IF_FALSE": 258,
+        "JUMP_IF_TRUE": 259,
+        "JUMP_NO_INTERRUPT": 260,
+        "LIST_APPEND": 78,
+        "LIST_EXTEND": 79,
+        "LOAD_ATTR": 80,
+        "LOAD_BUILD_CLASS": 21,
+        "LOAD_CLOSURE": 261,
+        "LOAD_COMMON_CONSTANT": 81,
+        "LOAD_CONST": 82,
+        "LOAD_DEREF": 83,
+        "LOAD_FAST": 84,
+        "LOAD_FAST_AND_CLEAR": 85,
+        "LOAD_FAST_BORROW": 86,
+        "LOAD_FAST_BORROW_LOAD_FAST_BORROW": 87,
+        "LOAD_FAST_CHECK": 88,
+        "LOAD_FAST_LOAD_FAST": 89,
+        "LOAD_FROM_DICT_OR_DEREF": 90,
+        "LOAD_FROM_DICT_OR_GLOBALS": 91,
+        "LOAD_GLOBAL": 92,
+        "LOAD_LOCALS": 22,
+        "LOAD_NAME": 93,
+        "LOAD_SMALL_INT": 94,
+        "LOAD_SPECIAL": 95,
+        "LOAD_SUPER_ATTR": 96,
+        "MAKE_CELL": 97,
+        "MAKE_FUNCTION": 23,
+        "MAP_ADD": 98,
+        "MATCH_CLASS": 99,
+        "MATCH_KEYS": 24,
+        "MATCH_MAPPING": 25,
+        "MATCH_SEQUENCE": 26,
+        "NOP": 27,
+        "NOT_TAKEN": 28,
+        "POP_BLOCK": 262,
+        "POP_EXCEPT": 29,
+        "POP_ITER": 30,
+        "POP_JUMP_IF_FALSE": 100,
+        "POP_JUMP_IF_NONE": 101,
+        "POP_JUMP_IF_NOT_NONE": 102,
+        "POP_JUMP_IF_TRUE": 103,
+        "POP_TOP": 31,
+        "PUSH_EXC_INFO": 32,
+        "PUSH_NULL": 33,
+        "RAISE_VARARGS": 104,
+        "RERAISE": 105,
+        "RESERVED": 17,
+        "RESUME": 128,
+        "RETURN_GENERATOR": 34,
+        "RETURN_VALUE": 35,
+        "SEND": 106,
+        "SETUP_ANNOTATIONS": 36,
+        "SETUP_CLEANUP": 263,
+        "SETUP_FINALLY": 264,
+        "SETUP_WITH": 265,
+        "SET_ADD": 107,
+        "SET_FUNCTION_ATTRIBUTE": 108,
+        "SET_UPDATE": 109,
+        "STORE_ATTR": 110,
+        "STORE_DEREF": 111,
+        "STORE_FAST": 112,
+        "STORE_FAST_LOAD_FAST": 113,
+        "STORE_FAST_MAYBE_NULL": 266,
+        "STORE_FAST_STORE_FAST": 114,
+        "STORE_GLOBAL": 115,
+        "STORE_NAME": 116,
+        "STORE_SLICE": 37,
+        "STORE_SUBSCR": 38,
+        "SWAP": 117,
+        "TO_BOOL": 39,
+        "UNARY_INVERT": 40,
+        "UNARY_NEGATIVE": 41,
+        "UNARY_NOT": 42,
+        "UNPACK_EX": 118,
+        "UNPACK_SEQUENCE": 119,
+        "WITH_EXCEPT_START": 43,
+        "YIELD_VALUE": 120
+      }
+    }
+  ]
+}

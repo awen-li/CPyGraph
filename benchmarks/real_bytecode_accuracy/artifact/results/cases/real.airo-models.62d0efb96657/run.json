@@ -1,0 +1,26 @@
+{
+  "binary_sha256": "308ef6561307fce69c0431c215976945b4993e8e29cbde502023730c83124c6a",
+  "case": "real.airo-models.62d0efb96657",
+  "command": [
+    "/home/assl/git/CPyGraph/builds/cpython-3.10/pygbench_case_analysis",
+    "--dump-observations",
+    "--sensitivity",
+    "insensitive",
+    "/home/assl/git/CPyGraph/benchmarks/packages/cpython-3.13/airo-models/0.0.12/source/airo_models/__pycache__/files.cpython-310.pyc",
+    "code:5"
+  ],
+  "input_sha256": "62d0efb966578fd74d8c76c7c24789e95c723362039ceda8c0d6a75ac9a7a8c1",
+  "label_swap_checks": 74,
+  "outcome": "completed",
+  "resources": {
+    "cpu_seconds": 0.018145000000000043,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 11689984,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.024575151968747377
+  },
+  "returncode": 0,
+  "sample": "sample-03",
+  "unmapped_candidates": 0
+}

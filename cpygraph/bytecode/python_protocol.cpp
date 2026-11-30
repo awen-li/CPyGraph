@@ -135,6 +135,7 @@ std::string_view specialMethodName(PythonSpecialMethod method) noexcept {
         case M::Hash: return "__hash__";
         case M::Next: return "__next__";
         case M::Reversed: return "__reversed__";
+        case M::Repr: return "__repr__";
         case M::Count: break;
     }
     return {};

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/home/assl/git/CPyGraph/builds/stdlib-model-release/matched_cg",
+    "/home/assl/git/CPyGraph/benchmarks/jarvis_comparison/artifact/inputs/bpytop",
+    "/home/assl/git/CPyGraph/benchmarks/jarvis_comparison/artifact/inputs/bpytop/analysis-roots.txt"
+  ],
+  "exit_code": 0,
+  "resources": {
+    "cpu_seconds": 1.2597359999999997,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 102559744,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 1.2574792460072786
+  }
+}

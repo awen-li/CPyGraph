@@ -1,0 +1,29 @@
+{
+  "binary_sha256": "9fb4dc5492de0948a168ffccc29875e09dd2acdefac0196e53d280b8bba295ef",
+  "case": "real.ulwazi.070d532bc8f5",
+  "command": [
+    "/home/assl/git/CPyGraph/builds/cpython-3.14/pygbench_case_analysis",
+    "--dump-observations",
+    "--sensitivity",
+    "insensitive",
+    "/home/assl/git/CPyGraph/benchmarks/packages/cpython-3.11/ulwazi/0.6/source/ulwazi/__pycache__/tabs.cpython-314.pyc",
+    "code:4",
+    "code:5",
+    "code:5/18",
+    "code:5/31"
+  ],
+  "input_sha256": "070d532bc8f575cce7277063d040315cff3dc4f2a3b3b09a0e2f7566e5216595",
+  "label_swap_checks": 510,
+  "outcome": "completed",
+  "resources": {
+    "cpu_seconds": 0.125296,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 17063936,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.12672581314109266
+  },
+  "returncode": 0,
+  "sample": "sample-02",
+  "unmapped_candidates": 0
+}

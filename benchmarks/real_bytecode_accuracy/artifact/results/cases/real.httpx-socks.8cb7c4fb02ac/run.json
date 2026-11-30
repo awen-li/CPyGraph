@@ -1,0 +1,33 @@
+{
+  "binary_sha256": "9fb4dc5492de0948a168ffccc29875e09dd2acdefac0196e53d280b8bba295ef",
+  "case": "real.httpx-socks.8cb7c4fb02ac",
+  "command": [
+    "/home/assl/git/CPyGraph/builds/cpython-3.14/pygbench_case_analysis",
+    "--dump-observations",
+    "--sensitivity",
+    "insensitive",
+    "/home/assl/git/CPyGraph/benchmarks/packages/cpython-3.10/httpx-socks/0.13.1/source/tests/__pycache__/http_server.cpython-314.pyc",
+    "code:5/9",
+    "code:5/10",
+    "code:7/1",
+    "code:7/2",
+    "code:7/3",
+    "code:7/4",
+    "code:7/5",
+    "code:7/6"
+  ],
+  "input_sha256": "8cb7c4fb02acb5c236a0fb47df44cebb0fb6d801d6ed5f3c3e9c453ca9b23f83",
+  "label_swap_checks": 146,
+  "outcome": "completed",
+  "resources": {
+    "cpu_seconds": 0.018114999999999895,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 13651968,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.02452518604695797
+  },
+  "returncode": 0,
+  "sample": "sample-03",
+  "unmapped_candidates": 0
+}

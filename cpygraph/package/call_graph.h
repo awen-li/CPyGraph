@@ -3,6 +3,7 @@
 #include "analysis/cg/call_graph.h"
 #include "analysis/argument_binding.h"
 #include "analysis/pta/sensitivity.h"
+#include "analysis/python/external_summary.h"
 #include "package/analysis.h"
 
 #include <cstddef>
@@ -40,6 +41,7 @@ struct PackageCallGraphResult {
         std::size_t unknown_fact_count{};
         std::size_t solver_iteration_count{};
     } points_to_statistics;
+    python::ExternalSummaryStatistics external_summary_statistics;
 };
 
 // Optional numeric snapshot for clients that need to correlate package-level
@@ -262,6 +264,9 @@ struct PackageAnalysisObservations {
 // client requests their qualified targets.
 struct ExternalCallConfiguration {
     std::vector<std::string> qualified_targets;
+    // Experimental, opt-in partial bytecode summaries. Empty preserves the
+    // ordinary analysis; dependency bodies never become package graph nodes.
+    std::vector<python::ExternalBytecodeFunction> bytecode_summaries;
 };
 
 // Starts from module bodies and constructs PTA constraints for nested code

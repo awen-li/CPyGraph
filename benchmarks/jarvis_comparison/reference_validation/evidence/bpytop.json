@@ -1,0 +1,255 @@
+{
+  "dependencies": {},
+  "events": [
+    {
+      "bytecode_context": [
+        {
+          "offset": 256,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 258,
+          "opcode": "LOAD_METHOD",
+          "operand": "_create"
+        },
+        {
+          "offset": 260,
+          "opcode": "LOAD_FAST",
+          "operand": "value"
+        },
+        {
+          "offset": 262,
+          "opcode": "BUILD_LIST",
+          "operand": ""
+        },
+        {
+          "offset": 264,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 266,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 268,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        }
+      ],
+      "caller": "bpytop.Graph.__call__",
+      "caller_file": "bpytop.py",
+      "caller_first_line": 1563,
+      "caller_line": 1575,
+      "caller_offset": 264,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1572,
+          "text": "\t\t\tfor n in range(self.height):"
+        },
+        {
+          "line": 1573,
+          "text": "\t\t\t\tself.graphs[self.current][n] = self.graphs[self.current][n][1:]"
+        },
+        {
+          "line": 1574,
+          "text": "\t\tif self.max_value: value = min_max((value + self.offset) * 100 // (self.max_value + self.offset), min_max(value + self.offset, 0, self.lowest), 100)"
+        },
+        {
+          "line": 1575,
+          "text": "\t\tself._create([value])"
+        },
+        {
+          "line": 1576,
+          "text": "\t\treturn self.out"
+        },
+        {
+          "line": 1577,
+          "text": ""
+        },
+        {
+          "line": 1578,
+          "text": "\tdef add(self, value: Union[int, None] = None) -> str:"
+        }
+      ],
+      "target": "bpytop.Graph._create",
+      "target_file": "bpytop.py",
+      "target_first_line": 1527,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 52,
+          "opcode": "FORMAT_VALUE",
+          "operand": ""
+        },
+        {
+          "offset": 54,
+          "opcode": "LOAD_FAST",
+          "operand": "cls"
+        },
+        {
+          "offset": 56,
+          "opcode": "LOAD_METHOD",
+          "operand": "initbg_up"
+        },
+        {
+          "offset": 58,
+          "opcode": "LOAD_FAST",
+          "operand": "x"
+        },
+        {
+          "offset": 60,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 62,
+          "opcode": "FORMAT_VALUE",
+          "operand": ""
+        },
+        {
+          "offset": 64,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "Mv"
+        }
+      ],
+      "caller": "bpytop.Init.draw_bg",
+      "caller_file": "bpytop.py",
+      "caller_first_line": 5087,
+      "caller_line": 5092,
+      "caller_offset": 60,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 5089,
+          "text": "\t\tfor _ in range(times):"
+        },
+        {
+          "line": 5090,
+          "text": "\t\t\tsleep(0.05)"
+        },
+        {
+          "line": 5091,
+          "text": "\t\t\tx = randint(0, 100)"
+        },
+        {
+          "line": 5092,
+          "text": "\t\t\tDraw.buffer(\"initbg\", f'{Fx.ub}{Mv.to(0, 0)}{cls.initbg_up(x)}{Mv.to(Term.height // 2, 0)}{cls.initbg_down(x)}')"
+        },
+        {
+          "line": 5093,
+          "text": "\t\t\tDraw.out(\"initbg\", \"banner\", \"init\")"
+        },
+        {
+          "line": 5094,
+          "text": ""
+        },
+        {
+          "line": 5095,
+          "text": "\t@classmethod"
+        }
+      ],
+      "target": "bpytop.Graph.__call__",
+      "target_file": "bpytop.py",
+      "target_first_line": 1563,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 80,
+          "opcode": "FORMAT_VALUE",
+          "operand": ""
+        },
+        {
+          "offset": 82,
+          "opcode": "LOAD_FAST",
+          "operand": "cls"
+        },
+        {
+          "offset": 84,
+          "opcode": "LOAD_METHOD",
+          "operand": "initbg_down"
+        },
+        {
+          "offset": 86,
+          "opcode": "LOAD_FAST",
+          "operand": "x"
+        },
+        {
+          "offset": 88,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 90,
+          "opcode": "FORMAT_VALUE",
+          "operand": ""
+        },
+        {
+          "offset": 92,
+          "opcode": "BUILD_STRING",
+          "operand": ""
+        }
+      ],
+      "caller": "bpytop.Init.draw_bg",
+      "caller_file": "bpytop.py",
+      "caller_first_line": 5087,
+      "caller_line": 5092,
+      "caller_offset": 88,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 5089,
+          "text": "\t\tfor _ in range(times):"
+        },
+        {
+          "line": 5090,
+          "text": "\t\t\tsleep(0.05)"
+        },
+        {
+          "line": 5091,
+          "text": "\t\t\tx = randint(0, 100)"
+        },
+        {
+          "line": 5092,
+          "text": "\t\t\tDraw.buffer(\"initbg\", f'{Fx.ub}{Mv.to(0, 0)}{cls.initbg_up(x)}{Mv.to(Term.height // 2, 0)}{cls.initbg_down(x)}')"
+        },
+        {
+          "line": 5093,
+          "text": "\t\t\tDraw.out(\"initbg\", \"banner\", \"init\")"
+        },
+        {
+          "line": 5094,
+          "text": ""
+        },
+        {
+          "line": 5095,
+          "text": "\t@classmethod"
+        }
+      ],
+      "target": "bpytop.Graph.__call__",
+      "target_file": "bpytop.py",
+      "target_first_line": 1563,
+      "target_offset": -1
+    }
+  ],
+  "executed_prefix_sha256": "7880e5d629a7e2f60fbb99fe208a3c79ae5528fe102c0abf24d590add26668cc",
+  "limits": "No negative labels from missing events. No folding of comprehension frames. Generator execution is separate from direct function entry. Isolated fixtures do not prove production-state reachability.",
+  "python": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:42:31) [GCC 14.4.0]",
+  "scope": "isolated_fixture",
+  "source_sha256": {
+    "bpytop.py": "cfe04e128f64dac9b9454840936ff20cdf0b07054ac6c3ca8437073727ba7141"
+  },
+  "workload_errors": [],
+  "workload_script": "builds/jarvis-diagnosis/jarvis-tp-gap/bpytop_witness.py",
+  "workload_script_sha256": "795b051724f5a2587c9156db0427f7f4e37b00db8c9a232241eb6106ea2aaaa3"
+}

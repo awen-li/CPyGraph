@@ -121,6 +121,30 @@ int main() {
     require(contains(missing.primary_methods, kGetAttrMethod),
             "a missing member preserves __getattr__");
 
+    using Mode = cpygraph::python::AttributeStoreMode;
+    const auto store_candidates = pythonMethod(PythonSpecialMethod::SetAttr) |
+                                  pythonMethod(PythonSpecialMethod::SetDescriptor);
+    ReceiverProtocolFacts store_receiver;
+    store_receiver.available_methods = pythonMethod(PythonSpecialMethod::SetAttr);
+    const auto intercepted = cpygraph::python::selectAttributeStoreMethods(
+        store_candidates, store_receiver, true);
+    require(contains(intercepted.primary_methods, PythonSpecialMethod::SetAttr) &&
+                !contains(intercepted.primary_methods, PythonSpecialMethod::SetDescriptor),
+            "normal stores dispatch the override before descriptors");
+    const auto delegated = cpygraph::python::selectAttributeStoreMethods(
+        store_candidates, store_receiver, true, Mode::Default);
+    require(!contains(delegated.primary_methods, PythonSpecialMethod::SetAttr) &&
+                contains(delegated.primary_methods, PythonSpecialMethod::SetDescriptor),
+            "explicit default stores bypass the override");
+    const auto mixed_store = cpygraph::python::selectAttributeStoreMethods(
+        store_candidates, store_receiver, true, Mode::Either);
+    require(mixed_store.primary_methods == store_candidates,
+            "mixed native setters preserve both dispatch paths");
+    store_receiver.unknown = true;
+    require(cpygraph::python::selectAttributeStoreMethods(
+                store_candidates, store_receiver, true).primary_methods == store_candidates,
+            "unknown receivers retain both possible protocols");
+
     ReceiverProtocolFacts async_context_receiver;
     async_context_receiver.available_methods =
         pythonMethod(kAsyncEnterMethod) | pythonMethod(kAsyncExitMethod);

@@ -1,0 +1,843 @@
+[
+  {
+    "case": "real.zxbasic.1e9a2878bde2",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 18,
+      "cfg": 9,
+      "pta": 1
+    },
+    "functions": 1,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 14,
+      "all-normal-block-pairs-reachability": 6,
+      "literal-or-allocation-output": 1,
+      "native-normal-successor": 2,
+      "normal-cfg-postdominance": 2,
+      "opposite-outcome-absence": 2,
+      "return-has-no-normal-successor": 1
+    },
+    "sample": "sample-01"
+  },
+  {
+    "case": "real.zxbasic.631bbd807b5c",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 6,
+      "cfg": 2,
+      "cg": 2,
+      "pta": 2
+    },
+    "functions": 2,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 4,
+      "all-normal-block-pairs-reachability": 2,
+      "call-free-function": 2,
+      "literal-or-allocation-output": 2,
+      "no-control-dependence": 2
+    },
+    "sample": "sample-01"
+  },
+  {
+    "case": "real.zxbasic.45f97c1c9034",
+    "excluded_functions": 0,
+    "facts": {
+      "cfg": 31,
+      "ddg": 8,
+      "pta": 27
+    },
+    "functions": 4,
+    "rules": {
+      "distinct-literal-values": 12,
+      "literal-does-not-depend-on-return": 8,
+      "literal-or-allocation-output": 15,
+      "native-normal-successor": 14,
+      "protected-call-handler": 9,
+      "return-has-no-normal-successor": 8
+    },
+    "sample": "sample-01"
+  },
+  {
+    "case": "real.httpx-socks.5ffea8c322be",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 309,
+      "cfg": 257,
+      "ddg": 102,
+      "pta": 344
+    },
+    "functions": 32,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 238,
+      "all-normal-block-pairs-reachability": 103,
+      "distinct-literal-values": 156,
+      "literal-does-not-depend-on-return": 36,
+      "literal-or-allocation-output": 188,
+      "native-normal-successor": 72,
+      "no-control-dependence": 7,
+      "normal-cfg-postdominance": 32,
+      "opposite-outcome-absence": 32,
+      "protected-call-handler": 56,
+      "reaching-local-definition-in-block": 25,
+      "return-has-no-normal-successor": 26,
+      "stack-value-to-local-definition": 2,
+      "stack-value-to-return": 39
+    },
+    "sample": "sample-01"
+  },
+  {
+    "case": "real.httpx-socks.5e712a17eb20",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 1414,
+      "cfg": 817,
+      "ddg": 115,
+      "pta": 706
+    },
+    "functions": 28,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 1236,
+      "all-normal-block-pairs-reachability": 588,
+      "distinct-literal-values": 325,
+      "literal-does-not-depend-on-return": 36,
+      "literal-or-allocation-output": 381,
+      "native-normal-successor": 153,
+      "normal-cfg-postdominance": 89,
+      "opposite-outcome-absence": 89,
+      "protected-call-handler": 45,
+      "reaching-local-definition-across-cfg": 3,
+      "reaching-local-definition-in-block": 41,
+      "return-has-no-normal-successor": 31,
+      "stack-value-to-return": 35
+    },
+    "sample": "sample-01"
+  },
+  {
+    "case": "real.airo-planner.f63955068c56",
+    "excluded_functions": 2,
+    "facts": {
+      "cdg": 6,
+      "cfg": 2,
+      "ddg": 6,
+      "pta": 16
+    },
+    "functions": 2,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 4,
+      "all-normal-block-pairs-reachability": 2,
+      "distinct-literal-values": 6,
+      "literal-does-not-depend-on-return": 2,
+      "literal-or-allocation-output": 10,
+      "no-control-dependence": 2,
+      "reaching-local-definition-in-block": 2,
+      "stack-value-to-return": 2
+    },
+    "sample": "sample-01"
+  },
+  {
+    "case": "real.airo-planner.c58007580221",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 21,
+      "cfg": 10,
+      "ddg": 15,
+      "pta": 24
+    },
+    "functions": 2,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 16,
+      "all-normal-block-pairs-reachability": 7,
+      "distinct-literal-values": 10,
+      "inspected-heap-field-flow": 2,
+      "literal-does-not-depend-on-return": 2,
+      "literal-or-allocation-output": 13,
+      "local-alias-of-allocation": 1,
+      "native-normal-successor": 2,
+      "no-control-dependence": 1,
+      "normal-cfg-postdominance": 2,
+      "opposite-outcome-absence": 2,
+      "reaching-local-definition-across-cfg": 2,
+      "reaching-local-definition-in-block": 6,
+      "return-has-no-normal-successor": 1,
+      "stack-value-to-local-definition": 1,
+      "stack-value-to-return": 2
+    },
+    "sample": "sample-01"
+  },
+  {
+    "case": "real.pyyaml.bed6e58e4352",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 84,
+      "cfg": 49,
+      "ddg": 13,
+      "pta": 38
+    },
+    "functions": 6,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 72,
+      "all-normal-block-pairs-reachability": 32,
+      "distinct-literal-values": 16,
+      "literal-does-not-depend-on-return": 3,
+      "literal-or-allocation-output": 22,
+      "native-normal-successor": 13,
+      "no-control-dependence": 4,
+      "normal-cfg-postdominance": 4,
+      "opposite-outcome-absence": 4,
+      "protected-call-handler": 1,
+      "reaching-local-definition-across-cfg": 2,
+      "reaching-local-definition-in-block": 8,
+      "return-has-no-normal-successor": 3
+    },
+    "sample": "sample-01"
+  },
+  {
+    "case": "real.distribution-shift-perception.4691c264bb23",
+    "excluded_functions": 2,
+    "facts": {
+      "cdg": 1070,
+      "cfg": 534,
+      "cg": 18,
+      "ddg": 173,
+      "pta": 183
+    },
+    "functions": 41,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 916,
+      "all-normal-block-pairs-reachability": 414,
+      "call-free-function": 2,
+      "different-fixed-function-at-call-site": 4,
+      "direct-fixed-module-function": 8,
+      "distinct-literal-values": 69,
+      "inspected-constructor-dispatch": 4,
+      "inspected-interprocedural-argument": 2,
+      "literal-does-not-depend-on-return": 43,
+      "literal-or-allocation-output": 107,
+      "local-allocation-flow-across-cfg": 7,
+      "native-normal-successor": 93,
+      "no-control-dependence": 24,
+      "normal-cfg-postdominance": 65,
+      "opposite-outcome-absence": 65,
+      "reaching-local-definition-across-cfg": 50,
+      "reaching-local-definition-in-block": 30,
+      "return-has-no-normal-successor": 27,
+      "stack-value-to-local-definition": 5,
+      "stack-value-to-return": 43
+    },
+    "sample": "sample-01"
+  },
+  {
+    "case": "real.distribution-shift-perception.6a44da2a8aa3",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 5105,
+      "cfg": 2755,
+      "cg": 42,
+      "ddg": 447,
+      "pta": 515
+    },
+    "functions": 52,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 4704,
+      "all-normal-block-pairs-reachability": 2248,
+      "different-fixed-function-at-call-site": 14,
+      "direct-fixed-module-function": 28,
+      "distinct-literal-values": 230,
+      "literal-does-not-depend-on-return": 75,
+      "literal-or-allocation-output": 277,
+      "local-alias-of-allocation": 1,
+      "local-allocation-flow-across-cfg": 7,
+      "native-normal-successor": 437,
+      "no-control-dependence": 13,
+      "normal-cfg-postdominance": 194,
+      "opposite-outcome-absence": 194,
+      "reaching-local-definition-across-cfg": 145,
+      "reaching-local-definition-in-block": 118,
+      "return-has-no-normal-successor": 70,
+      "stack-value-to-local-definition": 37,
+      "stack-value-to-return": 72
+    },
+    "sample": "sample-01"
+  },
+  {
+    "case": "real.distribution-shift-perception.a8e9cf85c2b3",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 18,
+      "cfg": 9,
+      "ddg": 3,
+      "pta": 9
+    },
+    "functions": 1,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 14,
+      "all-normal-block-pairs-reachability": 6,
+      "distinct-literal-values": 4,
+      "literal-does-not-depend-on-return": 1,
+      "literal-or-allocation-output": 5,
+      "native-normal-successor": 2,
+      "normal-cfg-postdominance": 2,
+      "opposite-outcome-absence": 2,
+      "reaching-local-definition-in-block": 1,
+      "return-has-no-normal-successor": 1,
+      "stack-value-to-return": 1
+    },
+    "sample": "sample-02"
+  },
+  {
+    "case": "real.distribution-shift-perception.0a4f62b0990d",
+    "excluded_functions": 9,
+    "facts": {
+      "cdg": 11168,
+      "cfg": 5578,
+      "cg": 1,
+      "ddg": 298,
+      "pta": 188
+    },
+    "functions": 38,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 10666,
+      "all-normal-block-pairs-reachability": 5192,
+      "call-free-function": 1,
+      "distinct-literal-values": 77,
+      "literal-does-not-depend-on-return": 33,
+      "literal-or-allocation-output": 105,
+      "local-alias-of-allocation": 1,
+      "local-allocation-flow-across-cfg": 5,
+      "native-normal-successor": 334,
+      "no-control-dependence": 12,
+      "normal-cfg-postdominance": 245,
+      "opposite-outcome-absence": 245,
+      "reaching-local-definition-across-cfg": 155,
+      "reaching-local-definition-in-block": 40,
+      "return-has-no-normal-successor": 52,
+      "stack-value-to-local-definition": 11,
+      "stack-value-to-return": 59
+    },
+    "sample": "sample-02"
+  },
+  {
+    "case": "real.distribution-shift-perception.f47a31bb4466",
+    "excluded_functions": 3,
+    "facts": {
+      "cdg": 18,
+      "cfg": 9
+    },
+    "functions": 1,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 16,
+      "all-normal-block-pairs-reachability": 5,
+      "native-normal-successor": 3,
+      "normal-cfg-postdominance": 1,
+      "opposite-outcome-absence": 1,
+      "return-has-no-normal-successor": 1
+    },
+    "sample": "sample-02"
+  },
+  {
+    "case": "real.metaloci.9c416b808707",
+    "excluded_functions": 1,
+    "facts": {
+      "cdg": 6,
+      "cfg": 239,
+      "cg": 3,
+      "ddg": 106,
+      "pta": 820
+    },
+    "functions": 6,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 4,
+      "all-normal-block-pairs-reachability": 2,
+      "different-fixed-function-at-call-site": 1,
+      "direct-fixed-module-function": 2,
+      "distinct-literal-values": 385,
+      "literal-does-not-depend-on-return": 7,
+      "literal-or-allocation-output": 435,
+      "native-normal-successor": 198,
+      "no-control-dependence": 2,
+      "protected-call-handler": 32,
+      "reaching-local-definition-in-block": 85,
+      "return-has-no-normal-successor": 7,
+      "stack-value-to-local-definition": 13,
+      "stack-value-to-return": 1
+    },
+    "sample": "sample-02"
+  },
+  {
+    "case": "real.metaloci.0fd929da4b67",
+    "excluded_functions": 3,
+    "facts": {
+      "cdg": 407,
+      "cfg": 307,
+      "cg": 3,
+      "ddg": 109,
+      "pta": 218
+    },
+    "functions": 7,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 376,
+      "all-normal-block-pairs-reachability": 175,
+      "different-fixed-function-at-call-site": 1,
+      "direct-fixed-module-function": 2,
+      "distinct-literal-values": 96,
+      "literal-does-not-depend-on-return": 9,
+      "literal-or-allocation-output": 120,
+      "local-allocation-flow-across-cfg": 2,
+      "native-normal-successor": 121,
+      "no-control-dependence": 1,
+      "normal-cfg-postdominance": 15,
+      "opposite-outcome-absence": 15,
+      "protected-call-handler": 2,
+      "reaching-local-definition-across-cfg": 9,
+      "reaching-local-definition-in-block": 80,
+      "return-has-no-normal-successor": 9,
+      "stack-value-to-local-definition": 6,
+      "stack-value-to-return": 5
+    },
+    "sample": "sample-02"
+  },
+  {
+    "case": "real.ulwazi.070d532bc8f5",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 18,
+      "cfg": 228,
+      "ddg": 60,
+      "pta": 290
+    },
+    "functions": 4,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 14,
+      "all-normal-block-pairs-reachability": 6,
+      "distinct-literal-values": 139,
+      "literal-does-not-depend-on-return": 5,
+      "literal-or-allocation-output": 151,
+      "native-normal-successor": 209,
+      "normal-cfg-postdominance": 2,
+      "opposite-outcome-absence": 2,
+      "protected-call-handler": 8,
+      "reaching-local-definition-in-block": 46,
+      "return-has-no-normal-successor": 5,
+      "stack-value-to-local-definition": 4,
+      "stack-value-to-return": 5
+    },
+    "sample": "sample-02"
+  },
+  {
+    "case": "real.ulwazi.408f7f913397",
+    "excluded_functions": 2,
+    "facts": {
+      "cdg": 2957,
+      "cfg": 1518,
+      "cg": 4,
+      "ddg": 163,
+      "pta": 506
+    },
+    "functions": 24,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 2720,
+      "all-normal-block-pairs-reachability": 1309,
+      "distinct-literal-values": 230,
+      "inspected-closure-cell-flow": 1,
+      "inspected-closure-recursive-call": 4,
+      "inspected-interprocedural-argument": 2,
+      "literal-does-not-depend-on-return": 31,
+      "literal-or-allocation-output": 264,
+      "local-alias-of-allocation": 3,
+      "local-allocation-flow-across-cfg": 9,
+      "native-normal-successor": 169,
+      "no-control-dependence": 1,
+      "normal-cfg-postdominance": 118,
+      "opposite-outcome-absence": 118,
+      "protected-call-handler": 10,
+      "reaching-local-definition-across-cfg": 57,
+      "reaching-local-definition-in-block": 34,
+      "return-has-no-normal-successor": 30,
+      "stack-value-to-local-definition": 7,
+      "stack-value-to-return": 31
+    },
+    "sample": "sample-02"
+  },
+  {
+    "case": "real.agt-agent.c13615471a49",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 6,
+      "cfg": 2,
+      "ddg": 4,
+      "pta": 17
+    },
+    "functions": 2,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 4,
+      "all-normal-block-pairs-reachability": 2,
+      "distinct-literal-values": 7,
+      "literal-does-not-depend-on-return": 2,
+      "literal-or-allocation-output": 10,
+      "no-control-dependence": 2,
+      "stack-value-to-return": 2
+    },
+    "sample": "sample-02"
+  },
+  {
+    "case": "real.vyrii.e08580958cbc",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 9,
+      "cfg": 92,
+      "cg": 3,
+      "ddg": 60,
+      "pta": 216
+    },
+    "functions": 5,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 6,
+      "all-normal-block-pairs-reachability": 3,
+      "different-fixed-function-at-call-site": 1,
+      "direct-fixed-module-function": 2,
+      "distinct-literal-values": 104,
+      "literal-does-not-depend-on-return": 10,
+      "literal-or-allocation-output": 112,
+      "native-normal-successor": 74,
+      "no-control-dependence": 3,
+      "protected-call-handler": 9,
+      "reaching-local-definition-in-block": 31,
+      "return-has-no-normal-successor": 6,
+      "stack-value-to-local-definition": 13,
+      "stack-value-to-return": 6
+    },
+    "sample": "sample-02"
+  },
+  {
+    "case": "real.vyrii.227a42a1ae83",
+    "excluded_functions": 102,
+    "facts": {
+      "cdg": 1308,
+      "cfg": 769,
+      "cg": 3,
+      "ddg": 227,
+      "pta": 1177
+    },
+    "functions": 42,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 1160,
+      "all-normal-block-pairs-reachability": 489,
+      "different-fixed-function-at-call-site": 1,
+      "direct-fixed-module-function": 2,
+      "distinct-literal-values": 470,
+      "literal-does-not-depend-on-return": 53,
+      "literal-or-allocation-output": 707,
+      "native-normal-successor": 221,
+      "no-control-dependence": 10,
+      "normal-cfg-postdominance": 69,
+      "opposite-outcome-absence": 69,
+      "protected-call-handler": 14,
+      "reaching-local-definition-across-cfg": 41,
+      "reaching-local-definition-in-block": 88,
+      "return-has-no-normal-successor": 45,
+      "stack-value-to-local-definition": 2,
+      "stack-value-to-return": 43
+    },
+    "sample": "sample-02"
+  },
+  {
+    "case": "real.vyrii.d68a2204d989",
+    "excluded_functions": 2,
+    "facts": {
+      "cdg": 4154,
+      "cfg": 2290,
+      "cg": 85,
+      "ddg": 376,
+      "pta": 531
+    },
+    "functions": 33,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 3906,
+      "all-normal-block-pairs-reachability": 1867,
+      "different-fixed-function-at-call-site": 30,
+      "direct-fixed-module-function": 55,
+      "distinct-literal-values": 214,
+      "literal-does-not-depend-on-return": 57,
+      "literal-or-allocation-output": 276,
+      "local-allocation-flow-across-cfg": 41,
+      "native-normal-successor": 315,
+      "no-control-dependence": 4,
+      "normal-cfg-postdominance": 122,
+      "opposite-outcome-absence": 122,
+      "protected-call-handler": 53,
+      "reaching-local-definition-across-cfg": 152,
+      "reaching-local-definition-in-block": 111,
+      "return-has-no-normal-successor": 55,
+      "stack-value-to-local-definition": 13,
+      "stack-value-to-return": 43
+    },
+    "sample": "sample-03"
+  },
+  {
+    "case": "real.vyrii.19e15faf73e9",
+    "excluded_functions": 103,
+    "facts": {
+      "cdg": 821,
+      "cfg": 479,
+      "ddg": 143,
+      "pta": 883
+    },
+    "functions": 32,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 722,
+      "all-normal-block-pairs-reachability": 302,
+      "distinct-literal-values": 370,
+      "literal-does-not-depend-on-return": 34,
+      "literal-or-allocation-output": 513,
+      "native-normal-successor": 142,
+      "no-control-dependence": 9,
+      "normal-cfg-postdominance": 45,
+      "opposite-outcome-absence": 45,
+      "protected-call-handler": 7,
+      "reaching-local-definition-across-cfg": 19,
+      "reaching-local-definition-in-block": 61,
+      "return-has-no-normal-successor": 28,
+      "stack-value-to-local-definition": 1,
+      "stack-value-to-return": 28
+    },
+    "sample": "sample-03"
+  },
+  {
+    "case": "real.pgl-utils.f7a6beaa8316",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 45,
+      "cfg": 157,
+      "cg": 14,
+      "ddg": 71,
+      "pta": 439
+    },
+    "functions": 29,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 30,
+      "all-normal-block-pairs-reachability": 15,
+      "direct-fixed-module-function": 14,
+      "distinct-literal-values": 206,
+      "literal-does-not-depend-on-return": 33,
+      "literal-or-allocation-output": 227,
+      "local-alias-of-allocation": 6,
+      "native-normal-successor": 73,
+      "no-control-dependence": 15,
+      "protected-call-handler": 50,
+      "reaching-local-definition-in-block": 35,
+      "return-has-no-normal-successor": 19,
+      "stack-value-to-local-definition": 3
+    },
+    "sample": "sample-03"
+  },
+  {
+    "case": "real.pgl-utils.990e24da0258",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 7834,
+      "cfg": 4196,
+      "ddg": 625,
+      "pta": 1942
+    },
+    "functions": 45,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 7286,
+      "all-normal-block-pairs-reachability": 3577,
+      "distinct-literal-values": 629,
+      "literal-does-not-depend-on-return": 54,
+      "literal-or-allocation-output": 818,
+      "local-alias-of-allocation": 13,
+      "local-allocation-flow-across-cfg": 482,
+      "native-normal-successor": 456,
+      "no-control-dependence": 6,
+      "normal-cfg-postdominance": 271,
+      "opposite-outcome-absence": 271,
+      "protected-call-handler": 115,
+      "reaching-local-definition-across-cfg": 198,
+      "reaching-local-definition-in-block": 320,
+      "return-has-no-normal-successor": 48,
+      "stack-value-to-local-definition": 50,
+      "stack-value-to-return": 3
+    },
+    "sample": "sample-03"
+  },
+  {
+    "case": "real.airo-models.457e9f0354a0",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 1175,
+      "cfg": 593,
+      "cg": 41,
+      "ddg": 73,
+      "pta": 88
+    },
+    "functions": 14,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 1070,
+      "all-normal-block-pairs-reachability": 507,
+      "different-fixed-function-at-call-site": 15,
+      "direct-fixed-module-function": 26,
+      "distinct-literal-values": 37,
+      "inspected-interprocedural-argument": 4,
+      "literal-does-not-depend-on-return": 16,
+      "literal-or-allocation-output": 49,
+      "local-alias-of-allocation": 1,
+      "local-allocation-flow-across-cfg": 1,
+      "native-normal-successor": 75,
+      "no-control-dependence": 5,
+      "normal-cfg-postdominance": 50,
+      "opposite-outcome-absence": 50,
+      "reaching-local-definition-across-cfg": 19,
+      "reaching-local-definition-in-block": 17,
+      "return-has-no-normal-successor": 11,
+      "stack-value-to-local-definition": 1,
+      "stack-value-to-return": 16
+    },
+    "sample": "sample-03"
+  },
+  {
+    "case": "real.airo-models.62d0efb96657",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 18,
+      "cfg": 9,
+      "ddg": 21,
+      "pta": 111
+    },
+    "functions": 1,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 14,
+      "all-normal-block-pairs-reachability": 6,
+      "distinct-literal-values": 54,
+      "literal-does-not-depend-on-return": 1,
+      "literal-or-allocation-output": 55,
+      "local-alias-of-allocation": 1,
+      "local-allocation-flow-across-cfg": 1,
+      "native-normal-successor": 2,
+      "normal-cfg-postdominance": 2,
+      "opposite-outcome-absence": 2,
+      "reaching-local-definition-across-cfg": 1,
+      "reaching-local-definition-in-block": 17,
+      "return-has-no-normal-successor": 1,
+      "stack-value-to-local-definition": 1,
+      "stack-value-to-return": 1
+    },
+    "sample": "sample-03"
+  },
+  {
+    "case": "real.zxbasic.083834008474",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 2313,
+      "cfg": 1800,
+      "cg": 2,
+      "ddg": 287,
+      "pta": 1122
+    },
+    "functions": 88,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 2102,
+      "all-normal-block-pairs-reachability": 1011,
+      "call-free-function": 2,
+      "distinct-literal-values": 541,
+      "literal-does-not-depend-on-return": 126,
+      "literal-or-allocation-output": 578,
+      "local-alias-of-allocation": 1,
+      "local-allocation-flow-across-cfg": 2,
+      "native-normal-successor": 395,
+      "no-control-dependence": 27,
+      "normal-cfg-postdominance": 92,
+      "opposite-outcome-absence": 92,
+      "protected-call-handler": 296,
+      "reaching-local-definition-across-cfg": 36,
+      "reaching-local-definition-in-block": 95,
+      "return-has-no-normal-successor": 98,
+      "stack-value-to-local-definition": 5,
+      "stack-value-to-return": 25
+    },
+    "sample": "sample-03"
+  },
+  {
+    "case": "real.zxbasic.e627d8da99ee",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 10842,
+      "cfg": 5473,
+      "ddg": 449,
+      "pta": 326
+    },
+    "functions": 40,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 10194,
+      "all-normal-block-pairs-reachability": 4966,
+      "distinct-literal-values": 142,
+      "inspected-heap-field-flow": 4,
+      "inspected-heap-field-membership": 6,
+      "literal-does-not-depend-on-return": 72,
+      "literal-or-allocation-output": 178,
+      "native-normal-successor": 419,
+      "no-control-dependence": 4,
+      "normal-cfg-postdominance": 322,
+      "opposite-outcome-absence": 322,
+      "protected-call-handler": 1,
+      "reaching-local-definition-across-cfg": 293,
+      "reaching-local-definition-in-block": 50,
+      "return-has-no-normal-successor": 87,
+      "stack-value-to-local-definition": 3,
+      "stack-value-to-return": 27
+    },
+    "sample": "sample-03"
+  },
+  {
+    "case": "real.httpx-socks.28d2a60fac8c",
+    "excluded_functions": 2,
+    "facts": {
+      "cdg": 57,
+      "cfg": 28,
+      "ddg": 10,
+      "pta": 50
+    },
+    "functions": 4,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 44,
+      "all-normal-block-pairs-reachability": 19,
+      "distinct-literal-values": 23,
+      "literal-does-not-depend-on-return": 4,
+      "literal-or-allocation-output": 27,
+      "native-normal-successor": 6,
+      "no-control-dependence": 1,
+      "normal-cfg-postdominance": 6,
+      "opposite-outcome-absence": 6,
+      "reaching-local-definition-in-block": 2,
+      "return-has-no-normal-successor": 3,
+      "stack-value-to-return": 4
+    },
+    "sample": "sample-03"
+  },
+  {
+    "case": "real.httpx-socks.8cb7c4fb02ac",
+    "excluded_functions": 0,
+    "facts": {
+      "cdg": 205,
+      "cfg": 110,
+      "ddg": 18,
+      "pta": 40
+    },
+    "functions": 8,
+    "rules": {
+      "all-normal-block-pairs-postdominance": 176,
+      "all-normal-block-pairs-reachability": 76,
+      "distinct-literal-values": 16,
+      "literal-does-not-depend-on-return": 7,
+      "literal-or-allocation-output": 24,
+      "native-normal-successor": 27,
+      "no-control-dependence": 1,
+      "normal-cfg-postdominance": 14,
+      "opposite-outcome-absence": 14,
+      "reaching-local-definition-in-block": 4,
+      "return-has-no-normal-successor": 7,
+      "stack-value-to-return": 7
+    },
+    "sample": "sample-03"
+  }
+]

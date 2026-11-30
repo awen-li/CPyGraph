@@ -1,0 +1,2048 @@
+[
+  {
+    "bytecode_context": [
+      {
+        "offset": 38,
+        "opcode": "LOAD_METHOD",
+        "operand": "items"
+      },
+      {
+        "offset": 40,
+        "opcode": "CALL_METHOD",
+        "operand": ""
+      },
+      {
+        "offset": 42,
+        "opcode": "GET_ITER",
+        "operand": ""
+      },
+      {
+        "offset": 44,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 46,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 48,
+        "opcode": "CALL_METHOD",
+        "operand": ""
+      },
+      {
+        "offset": 50,
+        "opcode": "POP_TOP",
+        "operand": ""
+      }
+    ],
+    "caller": "furl",
+    "caller_file": "furl/__init__.py",
+    "caller_first_line": 1,
+    "caller_line": 17,
+    "caller_offset": 46,
+    "count": 1,
+    "event_kind": "generator_execution",
+    "source_context": [
+      {
+        "line": 14,
+        "text": ""
+      },
+      {
+        "line": 15,
+        "text": "# Import all variables in __version__.py without explicit imports."
+      },
+      {
+        "line": 16,
+        "text": "from . import __version__"
+      },
+      {
+        "line": 17,
+        "text": "globals().update(dict((k, v) for k, v in __version__.__dict__.items()))"
+      }
+    ],
+    "target": "furl.<genexpr>",
+    "target_file": "furl/__init__.py",
+    "target_first_line": 17,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 38,
+        "opcode": "LOAD_METHOD",
+        "operand": "items"
+      },
+      {
+        "offset": 40,
+        "opcode": "CALL_METHOD",
+        "operand": ""
+      },
+      {
+        "offset": 42,
+        "opcode": "GET_ITER",
+        "operand": ""
+      },
+      {
+        "offset": 44,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 46,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 48,
+        "opcode": "CALL_METHOD",
+        "operand": ""
+      },
+      {
+        "offset": 50,
+        "opcode": "POP_TOP",
+        "operand": ""
+      }
+    ],
+    "caller": "furl",
+    "caller_file": "furl/__init__.py",
+    "caller_first_line": 1,
+    "caller_line": 17,
+    "caller_offset": 46,
+    "count": 16,
+    "event_kind": "generator_execution",
+    "source_context": [
+      {
+        "line": 14,
+        "text": ""
+      },
+      {
+        "line": 15,
+        "text": "# Import all variables in __version__.py without explicit imports."
+      },
+      {
+        "line": 16,
+        "text": "from . import __version__"
+      },
+      {
+        "line": 17,
+        "text": "globals().update(dict((k, v) for k, v in __version__.__dict__.items()))"
+      }
+    ],
+    "target": "furl.<genexpr>",
+    "target_file": "furl/__init__.py",
+    "target_first_line": 17,
+    "target_offset": 18
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 92,
+        "opcode": "LOAD_CONST",
+        "operand": "'UnicodeMixin'"
+      },
+      {
+        "offset": 94,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 96,
+        "opcode": "LOAD_CONST",
+        "operand": "'UnicodeMixin'"
+      },
+      {
+        "offset": 98,
+        "opcode": "LOAD_NAME",
+        "operand": "object"
+      },
+      {
+        "offset": 100,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 102,
+        "opcode": "STORE_NAME",
+        "operand": "UnicodeMixin"
+      },
+      {
+        "offset": 104,
+        "opcode": "LOAD_CONST",
+        "operand": "None"
+      }
+    ],
+    "caller": "furl.compat",
+    "caller_file": "furl/compat.py",
+    "caller_first_line": 1,
+    "caller_line": 28,
+    "caller_offset": 100,
+    "count": 1,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 25,
+        "text": "    from ordereddict import OrderedDict  # noqa"
+      },
+      {
+        "line": 26,
+        "text": ""
+      },
+      {
+        "line": 27,
+        "text": ""
+      },
+      {
+        "line": 28,
+        "text": "class UnicodeMixin(object):"
+      },
+      {
+        "line": 29,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 30,
+        "text": "    Mixin that defines proper __str__/__unicode__ methods in Python 2 or 3."
+      },
+      {
+        "line": 31,
+        "text": "    \"\"\""
+      }
+    ],
+    "target": "furl.compat.UnicodeMixin",
+    "target_file": "furl/compat.py",
+    "target_first_line": 28,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 898,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 900,
+        "opcode": "LOAD_CONST",
+        "operand": "'Fragment'"
+      },
+      {
+        "offset": 902,
+        "opcode": "LOAD_NAME",
+        "operand": "FragmentPathCompositionInterface"
+      },
+      {
+        "offset": 904,
+        "opcode": "LOAD_NAME",
+        "operand": "QueryCompositionInterface"
+      },
+      {
+        "offset": 906,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 908,
+        "opcode": "STORE_NAME",
+        "operand": "Fragment"
+      },
+      {
+        "offset": 910,
+        "opcode": "LOAD_NAME",
+        "operand": "six"
+      }
+    ],
+    "caller": "furl.furl",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1,
+    "caller_line": 1174,
+    "caller_offset": 906,
+    "count": 1,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 1171,
+        "text": "        return False"
+      },
+      {
+        "line": 1172,
+        "text": ""
+      },
+      {
+        "line": 1173,
+        "text": ""
+      },
+      {
+        "line": 1174,
+        "text": "class Fragment(FragmentPathCompositionInterface, QueryCompositionInterface):"
+      },
+      {
+        "line": 1175,
+        "text": ""
+      },
+      {
+        "line": 1176,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 1177,
+        "text": "    Represents a URL fragment, comprised internally of a Path and Query"
+      }
+    ],
+    "target": "furl.furl.Fragment",
+    "target_file": "furl/furl.py",
+    "target_first_line": 1174,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 924,
+        "opcode": "LOAD_CONST",
+        "operand": "'FragmentCompositionInterface'"
+      },
+      {
+        "offset": 926,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 928,
+        "opcode": "LOAD_CONST",
+        "operand": "'FragmentCompositionInterface'"
+      },
+      {
+        "offset": 930,
+        "opcode": "LOAD_NAME",
+        "operand": "object"
+      },
+      {
+        "offset": 932,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 934,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 936,
+        "opcode": "STORE_NAME",
+        "operand": "FragmentCompositionInterface"
+      }
+    ],
+    "caller": "furl.furl",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1,
+    "caller_line": 1302,
+    "caller_offset": 932,
+    "count": 1,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 1299,
+        "text": ""
+      },
+      {
+        "line": 1300,
+        "text": ""
+      },
+      {
+        "line": 1301,
+        "text": "@six.add_metaclass(abc.ABCMeta)"
+      },
+      {
+        "line": 1302,
+        "text": "class FragmentCompositionInterface(object):"
+      },
+      {
+        "line": 1303,
+        "text": ""
+      },
+      {
+        "line": 1304,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 1305,
+        "text": "    Abstract class interface for a parent class that contains a"
+      }
+    ],
+    "target": "furl.furl.FragmentCompositionInterface",
+    "target_file": "furl/furl.py",
+    "target_first_line": 1301,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 834,
+        "opcode": "LOAD_CONST",
+        "operand": "'FragmentPathCompositionInterface'"
+      },
+      {
+        "offset": 836,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 838,
+        "opcode": "LOAD_CONST",
+        "operand": "'FragmentPathCompositionInterface'"
+      },
+      {
+        "offset": 840,
+        "opcode": "LOAD_NAME",
+        "operand": "PathCompositionInterface"
+      },
+      {
+        "offset": 842,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 844,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 846,
+        "opcode": "STORE_NAME",
+        "operand": "FragmentPathCompositionInterface"
+      }
+    ],
+    "caller": "furl.furl",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1,
+    "caller_line": 783,
+    "caller_offset": 842,
+    "count": 1,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 780,
+        "text": ""
+      },
+      {
+        "line": 781,
+        "text": ""
+      },
+      {
+        "line": 782,
+        "text": "@six.add_metaclass(abc.ABCMeta)"
+      },
+      {
+        "line": 783,
+        "text": "class FragmentPathCompositionInterface(PathCompositionInterface):"
+      },
+      {
+        "line": 784,
+        "text": ""
+      },
+      {
+        "line": 785,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 786,
+        "text": "    Abstract class interface for a parent class that contains a Fragment"
+      }
+    ],
+    "target": "furl.furl.FragmentPathCompositionInterface",
+    "target_file": "furl/furl.py",
+    "target_first_line": 782,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 752,
+        "opcode": "LOAD_CONST",
+        "operand": "'Path'"
+      },
+      {
+        "offset": 754,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 756,
+        "opcode": "LOAD_CONST",
+        "operand": "'Path'"
+      },
+      {
+        "offset": 758,
+        "opcode": "LOAD_NAME",
+        "operand": "object"
+      },
+      {
+        "offset": 760,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 762,
+        "opcode": "STORE_NAME",
+        "operand": "Path"
+      },
+      {
+        "offset": 764,
+        "opcode": "LOAD_NAME",
+        "operand": "six"
+      }
+    ],
+    "caller": "furl.furl",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1,
+    "caller_line": 450,
+    "caller_offset": 760,
+    "count": 1,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 447,
+        "text": "        is_iterable_but_not_string(obj.segments))"
+      },
+      {
+        "line": 448,
+        "text": ""
+      },
+      {
+        "line": 449,
+        "text": ""
+      },
+      {
+        "line": 450,
+        "text": "class Path(object):"
+      },
+      {
+        "line": 451,
+        "text": ""
+      },
+      {
+        "line": 452,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 453,
+        "text": "    Represents a path comprised of zero or more path segments."
+      }
+    ],
+    "target": "furl.furl.Path",
+    "target_file": "furl/furl.py",
+    "target_first_line": 450,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 778,
+        "opcode": "LOAD_CONST",
+        "operand": "'PathCompositionInterface'"
+      },
+      {
+        "offset": 780,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 782,
+        "opcode": "LOAD_CONST",
+        "operand": "'PathCompositionInterface'"
+      },
+      {
+        "offset": 784,
+        "opcode": "LOAD_NAME",
+        "operand": "object"
+      },
+      {
+        "offset": 786,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 788,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 790,
+        "opcode": "STORE_NAME",
+        "operand": "PathCompositionInterface"
+      }
+    ],
+    "caller": "furl.furl",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1,
+    "caller_line": 704,
+    "caller_offset": 786,
+    "count": 1,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 701,
+        "text": ""
+      },
+      {
+        "line": 702,
+        "text": ""
+      },
+      {
+        "line": 703,
+        "text": "@six.add_metaclass(abc.ABCMeta)"
+      },
+      {
+        "line": 704,
+        "text": "class PathCompositionInterface(object):"
+      },
+      {
+        "line": 705,
+        "text": ""
+      },
+      {
+        "line": 706,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 707,
+        "text": "    Abstract class interface for a parent class that contains a Path."
+      }
+    ],
+    "target": "furl.furl.PathCompositionInterface",
+    "target_file": "furl/furl.py",
+    "target_first_line": 703,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 852,
+        "opcode": "LOAD_CONST",
+        "operand": "'Query'"
+      },
+      {
+        "offset": 854,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 856,
+        "opcode": "LOAD_CONST",
+        "operand": "'Query'"
+      },
+      {
+        "offset": 858,
+        "opcode": "LOAD_NAME",
+        "operand": "object"
+      },
+      {
+        "offset": 860,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 862,
+        "opcode": "STORE_NAME",
+        "operand": "Query"
+      },
+      {
+        "offset": 864,
+        "opcode": "LOAD_NAME",
+        "operand": "six"
+      }
+    ],
+    "caller": "furl.furl",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1,
+    "caller_line": 800,
+    "caller_offset": 860,
+    "count": 1,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 797,
+        "text": "        return False"
+      },
+      {
+        "line": 798,
+        "text": ""
+      },
+      {
+        "line": 799,
+        "text": ""
+      },
+      {
+        "line": 800,
+        "text": "class Query(object):"
+      },
+      {
+        "line": 801,
+        "text": ""
+      },
+      {
+        "line": 802,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 803,
+        "text": "    Represents a URL query comprised of zero or more unique parameters"
+      }
+    ],
+    "target": "furl.furl.Query",
+    "target_file": "furl/furl.py",
+    "target_first_line": 800,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 878,
+        "opcode": "LOAD_CONST",
+        "operand": "'QueryCompositionInterface'"
+      },
+      {
+        "offset": 880,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 882,
+        "opcode": "LOAD_CONST",
+        "operand": "'QueryCompositionInterface'"
+      },
+      {
+        "offset": 884,
+        "opcode": "LOAD_NAME",
+        "operand": "object"
+      },
+      {
+        "offset": 886,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 888,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 890,
+        "opcode": "STORE_NAME",
+        "operand": "QueryCompositionInterface"
+      }
+    ],
+    "caller": "furl.furl",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1,
+    "caller_line": 1134,
+    "caller_offset": 886,
+    "count": 1,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 1131,
+        "text": ""
+      },
+      {
+        "line": 1132,
+        "text": ""
+      },
+      {
+        "line": 1133,
+        "text": "@six.add_metaclass(abc.ABCMeta)"
+      },
+      {
+        "line": 1134,
+        "text": "class QueryCompositionInterface(object):"
+      },
+      {
+        "line": 1135,
+        "text": ""
+      },
+      {
+        "line": 1136,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 1137,
+        "text": "    Abstract class interface for a parent class that contains a Query."
+      }
+    ],
+    "target": "furl.furl.QueryCompositionInterface",
+    "target_file": "furl/furl.py",
+    "target_first_line": 1133,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 806,
+        "opcode": "LOAD_CONST",
+        "operand": "'URLPathCompositionInterface'"
+      },
+      {
+        "offset": 808,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 810,
+        "opcode": "LOAD_CONST",
+        "operand": "'URLPathCompositionInterface'"
+      },
+      {
+        "offset": 812,
+        "opcode": "LOAD_NAME",
+        "operand": "PathCompositionInterface"
+      },
+      {
+        "offset": 814,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 816,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 818,
+        "opcode": "STORE_NAME",
+        "operand": "URLPathCompositionInterface"
+      }
+    ],
+    "caller": "furl.furl",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1,
+    "caller_line": 755,
+    "caller_offset": 814,
+    "count": 1,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 752,
+        "text": ""
+      },
+      {
+        "line": 753,
+        "text": ""
+      },
+      {
+        "line": 754,
+        "text": "@six.add_metaclass(abc.ABCMeta)"
+      },
+      {
+        "line": 755,
+        "text": "class URLPathCompositionInterface(PathCompositionInterface):"
+      },
+      {
+        "line": 756,
+        "text": ""
+      },
+      {
+        "line": 757,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 758,
+        "text": "    Abstract class interface for a parent class that contains a URL"
+      }
+    ],
+    "target": "furl.furl.URLPathCompositionInterface",
+    "target_file": "furl/furl.py",
+    "target_first_line": 754,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 948,
+        "opcode": "LOAD_NAME",
+        "operand": "URLPathCompositionInterface"
+      },
+      {
+        "offset": 950,
+        "opcode": "LOAD_NAME",
+        "operand": "QueryCompositionInterface"
+      },
+      {
+        "offset": 952,
+        "opcode": "LOAD_NAME",
+        "operand": "FragmentCompositionInterface"
+      },
+      {
+        "offset": 954,
+        "opcode": "LOAD_NAME",
+        "operand": "UnicodeMixin"
+      },
+      {
+        "offset": 956,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 958,
+        "opcode": "STORE_NAME",
+        "operand": "furl"
+      },
+      {
+        "offset": 960,
+        "opcode": "LOAD_CONST",
+        "operand": "None"
+      }
+    ],
+    "caller": "furl.furl",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1,
+    "caller_line": 1336,
+    "caller_offset": 956,
+    "count": 1,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 1333,
+        "text": "        return False"
+      },
+      {
+        "line": 1334,
+        "text": ""
+      },
+      {
+        "line": 1335,
+        "text": ""
+      },
+      {
+        "line": 1336,
+        "text": "class furl(URLPathCompositionInterface, QueryCompositionInterface,"
+      },
+      {
+        "line": 1337,
+        "text": "           FragmentCompositionInterface, UnicodeMixin):"
+      },
+      {
+        "line": 1338,
+        "text": ""
+      },
+      {
+        "line": 1339,
+        "text": "    \"\"\""
+      }
+    ],
+    "target": "furl.furl.furl",
+    "target_file": "furl/furl.py",
+    "target_first_line": 1336,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 6,
+        "opcode": "LOAD_CONST",
+        "operand": "'Path._path_from_segments.<locals>.<listcomp>'"
+      },
+      {
+        "offset": 8,
+        "opcode": "MAKE_FUNCTION",
+        "operand": "closure"
+      },
+      {
+        "offset": 10,
+        "opcode": "LOAD_FAST",
+        "operand": "segments"
+      },
+      {
+        "offset": 12,
+        "opcode": "GET_ITER",
+        "operand": ""
+      },
+      {
+        "offset": 14,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 16,
+        "opcode": "STORE_FAST",
+        "operand": "segments"
+      },
+      {
+        "offset": 18,
+        "opcode": "LOAD_CONST",
+        "operand": "'/'"
+      }
+    ],
+    "caller": "furl.furl.Path._path_from_segments",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 690,
+    "caller_line": 697,
+    "caller_offset": 14,
+    "count": 38,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 694,
+        "text": ""
+      },
+      {
+        "line": 695,
+        "text": "        Returns: A path string with quoted path segments."
+      },
+      {
+        "line": 696,
+        "text": "        \"\"\""
+      },
+      {
+        "line": 697,
+        "text": "        segments = ["
+      },
+      {
+        "line": 698,
+        "text": "            quote(utf8(attemptstr(segment)), self.SAFE_SEGMENT_CHARS)"
+      },
+      {
+        "line": 699,
+        "text": "            for segment in segments]"
+      },
+      {
+        "line": 700,
+        "text": "        return '/'.join(segments)"
+      }
+    ],
+    "target": "furl.furl.Path._path_from_segments.<listcomp>",
+    "target_file": "furl/furl.py",
+    "target_first_line": 697,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 8,
+        "opcode": "LOAD_GLOBAL",
+        "operand": "quote"
+      },
+      {
+        "offset": 10,
+        "opcode": "LOAD_GLOBAL",
+        "operand": "utf8"
+      },
+      {
+        "offset": 12,
+        "opcode": "LOAD_GLOBAL",
+        "operand": "attemptstr"
+      },
+      {
+        "offset": 14,
+        "opcode": "LOAD_FAST",
+        "operand": "segment"
+      },
+      {
+        "offset": 16,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 18,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 20,
+        "opcode": "LOAD_DEREF",
+        "operand": "self"
+      }
+    ],
+    "caller": "furl.furl.Path._path_from_segments.<listcomp>",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 697,
+    "caller_line": 698,
+    "caller_offset": 16,
+    "count": 60,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 695,
+        "text": "        Returns: A path string with quoted path segments."
+      },
+      {
+        "line": 696,
+        "text": "        \"\"\""
+      },
+      {
+        "line": 697,
+        "text": "        segments = ["
+      },
+      {
+        "line": 698,
+        "text": "            quote(utf8(attemptstr(segment)), self.SAFE_SEGMENT_CHARS)"
+      },
+      {
+        "line": 699,
+        "text": "            for segment in segments]"
+      },
+      {
+        "line": 700,
+        "text": "        return '/'.join(segments)"
+      },
+      {
+        "line": 701,
+        "text": ""
+      }
+    ],
+    "target": "furl.furl.attemptstr",
+    "target_file": "furl/furl.py",
+    "target_first_line": 99,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 10,
+        "opcode": "LOAD_GLOBAL",
+        "operand": "utf8"
+      },
+      {
+        "offset": 12,
+        "opcode": "LOAD_GLOBAL",
+        "operand": "attemptstr"
+      },
+      {
+        "offset": 14,
+        "opcode": "LOAD_FAST",
+        "operand": "segment"
+      },
+      {
+        "offset": 16,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 18,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 20,
+        "opcode": "LOAD_DEREF",
+        "operand": "self"
+      },
+      {
+        "offset": 22,
+        "opcode": "LOAD_ATTR",
+        "operand": "SAFE_SEGMENT_CHARS"
+      }
+    ],
+    "caller": "furl.furl.Path._path_from_segments.<listcomp>",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 697,
+    "caller_line": 698,
+    "caller_offset": 18,
+    "count": 60,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 695,
+        "text": "        Returns: A path string with quoted path segments."
+      },
+      {
+        "line": 696,
+        "text": "        \"\"\""
+      },
+      {
+        "line": 697,
+        "text": "        segments = ["
+      },
+      {
+        "line": 698,
+        "text": "            quote(utf8(attemptstr(segment)), self.SAFE_SEGMENT_CHARS)"
+      },
+      {
+        "line": 699,
+        "text": "            for segment in segments]"
+      },
+      {
+        "line": 700,
+        "text": "        return '/'.join(segments)"
+      },
+      {
+        "line": 701,
+        "text": ""
+      }
+    ],
+    "target": "furl.furl.utf8",
+    "target_file": "furl/furl.py",
+    "target_first_line": 106,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 94,
+        "opcode": "LOAD_CONST",
+        "operand": "'Path._segments_from_path.<locals>.<listcomp>'"
+      },
+      {
+        "offset": 96,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 98,
+        "opcode": "LOAD_FAST",
+        "operand": "segments"
+      },
+      {
+        "offset": 100,
+        "opcode": "GET_ITER",
+        "operand": ""
+      },
+      {
+        "offset": 102,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 104,
+        "opcode": "STORE_FAST",
+        "operand": "segments"
+      },
+      {
+        "offset": 106,
+        "opcode": "LOAD_CONST",
+        "operand": "<code object <listcomp> at 0x71394834cc90, file \"/home/assl/git/CPyGraph/experiments/results/jarvis-attribute-receiver-isolation/inputs/furl/furl/furl.py\", line 688>"
+      }
+    ],
+    "caller": "furl.furl.Path._segments_from_path",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 657,
+    "caller_line": 683,
+    "caller_offset": 102,
+    "count": 13,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 680,
+        "text": "        # In Python 3, utf8() returns Bytes objects that must be decoded into"
+      },
+      {
+        "line": 681,
+        "text": "        # strings before they can be passed to unquote(). In Python 2, utf8()"
+      },
+      {
+        "line": 682,
+        "text": "        # returns strings that can be passed directly to urllib.unquote()."
+      },
+      {
+        "line": 683,
+        "text": "        segments = ["
+      },
+      {
+        "line": 684,
+        "text": "            segment.decode('utf8')"
+      },
+      {
+        "line": 685,
+        "text": "            if isinstance(segment, bytes) and not isinstance(segment, str)"
+      },
+      {
+        "line": 686,
+        "text": "            else segment for segment in segments]"
+      }
+    ],
+    "target": "furl.furl.Path._segments_from_path.<listcomp>",
+    "target_file": "furl/furl.py",
+    "target_first_line": 683,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 108,
+        "opcode": "LOAD_CONST",
+        "operand": "'Path._segments_from_path.<locals>.<listcomp>'"
+      },
+      {
+        "offset": 110,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 112,
+        "opcode": "LOAD_FAST",
+        "operand": "segments"
+      },
+      {
+        "offset": 114,
+        "opcode": "GET_ITER",
+        "operand": ""
+      },
+      {
+        "offset": 116,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 118,
+        "opcode": "RETURN_VALUE",
+        "operand": ""
+      }
+    ],
+    "caller": "furl.furl.Path._segments_from_path",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 657,
+    "caller_line": 688,
+    "caller_offset": 116,
+    "count": 13,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 685,
+        "text": "            if isinstance(segment, bytes) and not isinstance(segment, str)"
+      },
+      {
+        "line": 686,
+        "text": "            else segment for segment in segments]"
+      },
+      {
+        "line": 687,
+        "text": ""
+      },
+      {
+        "line": 688,
+        "text": "        return [unquote(segment) for segment in segments]"
+      },
+      {
+        "line": 689,
+        "text": ""
+      },
+      {
+        "line": 690,
+        "text": "    def _path_from_segments(self, segments):"
+      },
+      {
+        "line": 691,
+        "text": "        \"\"\""
+      }
+    ],
+    "target": "furl.furl.Path._segments_from_path.<listcomp>",
+    "target_file": "furl/furl.py",
+    "target_first_line": 688,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 0,
+        "opcode": "LOAD_FAST",
+        "operand": "self"
+      },
+      {
+        "offset": 2,
+        "opcode": "LOAD_METHOD",
+        "operand": "_force_absolute"
+      },
+      {
+        "offset": 4,
+        "opcode": "LOAD_FAST",
+        "operand": "self"
+      },
+      {
+        "offset": 6,
+        "opcode": "CALL_METHOD",
+        "operand": ""
+      },
+      {
+        "offset": 8,
+        "opcode": "POP_JUMP_IF_FALSE",
+        "operand": "to 14"
+      },
+      {
+        "offset": 10,
+        "opcode": "LOAD_CONST",
+        "operand": "True"
+      }
+    ],
+    "caller": "furl.furl.Path.isabsolute",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 595,
+    "caller_line": 597,
+    "caller_offset": 6,
+    "count": 7,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 594,
+        "text": ""
+      },
+      {
+        "line": 595,
+        "text": "    @property"
+      },
+      {
+        "line": 596,
+        "text": "    def isabsolute(self):"
+      },
+      {
+        "line": 597,
+        "text": "        if self._force_absolute(self):"
+      },
+      {
+        "line": 598,
+        "text": "            return True"
+      },
+      {
+        "line": 599,
+        "text": "        return self._isabsolute"
+      },
+      {
+        "line": 600,
+        "text": ""
+      }
+    ],
+    "target": "furl.furl.Path.<lambda>",
+    "target_file": "furl/furl.py",
+    "target_first_line": 491,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 48,
+        "opcode": "STORE_FAST",
+        "operand": "segments"
+      },
+      {
+        "offset": 50,
+        "opcode": "LOAD_FAST",
+        "operand": "self"
+      },
+      {
+        "offset": 52,
+        "opcode": "LOAD_METHOD",
+        "operand": "_force_absolute"
+      },
+      {
+        "offset": 54,
+        "opcode": "LOAD_FAST",
+        "operand": "self"
+      },
+      {
+        "offset": 56,
+        "opcode": "CALL_METHOD",
+        "operand": ""
+      },
+      {
+        "offset": 58,
+        "opcode": "POP_JUMP_IF_FALSE",
+        "operand": "to 76"
+      },
+      {
+        "offset": 60,
+        "opcode": "LOAD_FAST",
+        "operand": "segments"
+      }
+    ],
+    "caller": "furl.furl.Path.load",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 500,
+    "caller_line": 516,
+    "caller_offset": 56,
+    "count": 5,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 513,
+        "text": "        else:  # String interface."
+      },
+      {
+        "line": 514,
+        "text": "            segments = self._segments_from_path(path)"
+      },
+      {
+        "line": 515,
+        "text": ""
+      },
+      {
+        "line": 516,
+        "text": "        if self._force_absolute(self):"
+      },
+      {
+        "line": 517,
+        "text": "            self._isabsolute = True if segments else False"
+      },
+      {
+        "line": 518,
+        "text": "        else:"
+      },
+      {
+        "line": 519,
+        "text": "            self._isabsolute = (segments and segments[0] == '')"
+      }
+    ],
+    "target": "furl.furl.Path.<lambda>",
+    "target_file": "furl/furl.py",
+    "target_first_line": 491,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 16,
+        "opcode": "LOAD_CONST",
+        "operand": "'Query._extract_items_from_querystr.<locals>.<listcomp>'"
+      },
+      {
+        "offset": 18,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 20,
+        "opcode": "LOAD_FAST",
+        "operand": "pairstrs"
+      },
+      {
+        "offset": 22,
+        "opcode": "GET_ITER",
+        "operand": ""
+      },
+      {
+        "offset": 24,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 26,
+        "opcode": "STORE_FAST",
+        "operand": "pairs"
+      },
+      {
+        "offset": 28,
+        "opcode": "LOAD_CONST",
+        "operand": "<code object <listcomp> at 0x71394834e600, file \"/home/assl/git/CPyGraph/experiments/results/jarvis-attribute-receiver-isolation/inputs/furl/furl/furl.py\", line 1109>"
+      }
+    ],
+    "caller": "furl.furl.Query._extract_items_from_querystr",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1104,
+    "caller_line": 1108,
+    "caller_offset": 24,
+    "count": 4,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 1105,
+        "text": "        items = []"
+      },
+      {
+        "line": 1106,
+        "text": ""
+      },
+      {
+        "line": 1107,
+        "text": "        pairstrs = querystr.split('&')"
+      },
+      {
+        "line": 1108,
+        "text": "        pairs = [item.split('=', 1) for item in pairstrs]"
+      },
+      {
+        "line": 1109,
+        "text": "        pairs = [(p[0], lget(p, 1, '')) for p in pairs]  # Pad with value ''."
+      },
+      {
+        "line": 1110,
+        "text": ""
+      },
+      {
+        "line": 1111,
+        "text": "        for pairstr, (key, value) in six.moves.zip(pairstrs, pairs):"
+      }
+    ],
+    "target": "furl.furl.Query._extract_items_from_querystr.<listcomp>",
+    "target_file": "furl/furl.py",
+    "target_first_line": 1108,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 30,
+        "opcode": "LOAD_CONST",
+        "operand": "'Query._extract_items_from_querystr.<locals>.<listcomp>'"
+      },
+      {
+        "offset": 32,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 34,
+        "opcode": "LOAD_FAST",
+        "operand": "pairs"
+      },
+      {
+        "offset": 36,
+        "opcode": "GET_ITER",
+        "operand": ""
+      },
+      {
+        "offset": 38,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 40,
+        "opcode": "STORE_FAST",
+        "operand": "pairs"
+      },
+      {
+        "offset": 42,
+        "opcode": "LOAD_GLOBAL",
+        "operand": "six"
+      }
+    ],
+    "caller": "furl.furl.Query._extract_items_from_querystr",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1104,
+    "caller_line": 1109,
+    "caller_offset": 38,
+    "count": 4,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 1106,
+        "text": ""
+      },
+      {
+        "line": 1107,
+        "text": "        pairstrs = querystr.split('&')"
+      },
+      {
+        "line": 1108,
+        "text": "        pairs = [item.split('=', 1) for item in pairstrs]"
+      },
+      {
+        "line": 1109,
+        "text": "        pairs = [(p[0], lget(p, 1, '')) for p in pairs]  # Pad with value ''."
+      },
+      {
+        "line": 1110,
+        "text": ""
+      },
+      {
+        "line": 1111,
+        "text": "        for pairstr, (key, value) in six.moves.zip(pairstrs, pairs):"
+      },
+      {
+        "line": 1112,
+        "text": "            valid_key = is_valid_encoded_query_key(key)"
+      }
+    ],
+    "target": "furl.furl.Query._extract_items_from_querystr.<listcomp>",
+    "target_file": "furl/furl.py",
+    "target_first_line": 1109,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 14,
+        "opcode": "LOAD_GLOBAL",
+        "operand": "lget"
+      },
+      {
+        "offset": 16,
+        "opcode": "LOAD_FAST",
+        "operand": "p"
+      },
+      {
+        "offset": 18,
+        "opcode": "LOAD_CONST",
+        "operand": "1"
+      },
+      {
+        "offset": 20,
+        "opcode": "LOAD_CONST",
+        "operand": "''"
+      },
+      {
+        "offset": 22,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 24,
+        "opcode": "BUILD_TUPLE",
+        "operand": ""
+      },
+      {
+        "offset": 26,
+        "opcode": "LIST_APPEND",
+        "operand": ""
+      }
+    ],
+    "caller": "furl.furl.Query._extract_items_from_querystr.<listcomp>",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1109,
+    "caller_line": 1109,
+    "caller_offset": 22,
+    "count": 4,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 1106,
+        "text": ""
+      },
+      {
+        "line": 1107,
+        "text": "        pairstrs = querystr.split('&')"
+      },
+      {
+        "line": 1108,
+        "text": "        pairs = [item.split('=', 1) for item in pairstrs]"
+      },
+      {
+        "line": 1109,
+        "text": "        pairs = [(p[0], lget(p, 1, '')) for p in pairs]  # Pad with value ''."
+      },
+      {
+        "line": 1110,
+        "text": ""
+      },
+      {
+        "line": 1111,
+        "text": "        for pairstr, (key, value) in six.moves.zip(pairstrs, pairs):"
+      },
+      {
+        "line": 1112,
+        "text": "            valid_key = is_valid_encoded_query_key(key)"
+      }
+    ],
+    "target": "furl.furl.lget",
+    "target_file": "furl/furl.py",
+    "target_first_line": 92,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 114,
+        "opcode": "LOAD_FAST",
+        "operand": "query_params"
+      },
+      {
+        "offset": 116,
+        "opcode": "BUILD_TUPLE",
+        "operand": ""
+      },
+      {
+        "offset": 118,
+        "opcode": "GET_ITER",
+        "operand": ""
+      },
+      {
+        "offset": 120,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 122,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 124,
+        "opcode": "LOAD_CONST",
+        "operand": "2"
+      },
+      {
+        "offset": 126,
+        "opcode": "COMPARE_OP",
+        "operand": ">="
+      }
+    ],
+    "caller": "furl.furl.furl.set",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1622,
+    "caller_line": 1698,
+    "caller_offset": 122,
+    "count": 5,
+    "event_kind": "generator_execution",
+    "source_context": [
+      {
+        "line": 1695,
+        "text": "                 '(<host> and/or <port>) provided. See furl.set() '"
+      },
+      {
+        "line": 1696,
+        "text": "                 'documentation for more details.')"
+      },
+      {
+        "line": 1697,
+        "text": "            warnings.warn(s, UserWarning)"
+      },
+      {
+        "line": 1698,
+        "text": "        if sum(present(p) for p in [args, query, query_params]) >= 2:"
+      },
+      {
+        "line": 1699,
+        "text": "            s = ('Possible parameter overlap: <query>, <args>, and/or '"
+      },
+      {
+        "line": 1700,
+        "text": "                 '<query_params> provided. See furl.set() documentation for '"
+      },
+      {
+        "line": 1701,
+        "text": "                 'more details.')"
+      }
+    ],
+    "target": "furl.furl.furl.set.<genexpr>",
+    "target_file": "furl/furl.py",
+    "target_first_line": 1698,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 114,
+        "opcode": "LOAD_FAST",
+        "operand": "query_params"
+      },
+      {
+        "offset": 116,
+        "opcode": "BUILD_TUPLE",
+        "operand": ""
+      },
+      {
+        "offset": 118,
+        "opcode": "GET_ITER",
+        "operand": ""
+      },
+      {
+        "offset": 120,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 122,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 124,
+        "opcode": "LOAD_CONST",
+        "operand": "2"
+      },
+      {
+        "offset": 126,
+        "opcode": "COMPARE_OP",
+        "operand": ">="
+      }
+    ],
+    "caller": "furl.furl.furl.set",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1622,
+    "caller_line": 1698,
+    "caller_offset": 122,
+    "count": 15,
+    "event_kind": "generator_execution",
+    "source_context": [
+      {
+        "line": 1695,
+        "text": "                 '(<host> and/or <port>) provided. See furl.set() '"
+      },
+      {
+        "line": 1696,
+        "text": "                 'documentation for more details.')"
+      },
+      {
+        "line": 1697,
+        "text": "            warnings.warn(s, UserWarning)"
+      },
+      {
+        "line": 1698,
+        "text": "        if sum(present(p) for p in [args, query, query_params]) >= 2:"
+      },
+      {
+        "line": 1699,
+        "text": "            s = ('Possible parameter overlap: <query>, <args>, and/or '"
+      },
+      {
+        "line": 1700,
+        "text": "                 '<query_params> provided. See furl.set() documentation for '"
+      },
+      {
+        "line": 1701,
+        "text": "                 'more details.')"
+      }
+    ],
+    "target": "furl.furl.furl.set.<genexpr>",
+    "target_file": "furl/furl.py",
+    "target_first_line": 1698,
+    "target_offset": 14
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 4,
+        "opcode": "FOR_ITER",
+        "operand": "to 20"
+      },
+      {
+        "offset": 6,
+        "opcode": "STORE_FAST",
+        "operand": "p"
+      },
+      {
+        "offset": 8,
+        "opcode": "LOAD_DEREF",
+        "operand": "present"
+      },
+      {
+        "offset": 10,
+        "opcode": "LOAD_FAST",
+        "operand": "p"
+      },
+      {
+        "offset": 12,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 14,
+        "opcode": "YIELD_VALUE",
+        "operand": ""
+      },
+      {
+        "offset": 16,
+        "opcode": "POP_TOP",
+        "operand": ""
+      }
+    ],
+    "caller": "furl.furl.furl.set.<genexpr>",
+    "caller_file": "furl/furl.py",
+    "caller_first_line": 1698,
+    "caller_line": 1698,
+    "caller_offset": 12,
+    "count": 15,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 1695,
+        "text": "                 '(<host> and/or <port>) provided. See furl.set() '"
+      },
+      {
+        "line": 1696,
+        "text": "                 'documentation for more details.')"
+      },
+      {
+        "line": 1697,
+        "text": "            warnings.warn(s, UserWarning)"
+      },
+      {
+        "line": 1698,
+        "text": "        if sum(present(p) for p in [args, query, query_params]) >= 2:"
+      },
+      {
+        "line": 1699,
+        "text": "            s = ('Possible parameter overlap: <query>, <args>, and/or '"
+      },
+      {
+        "line": 1700,
+        "text": "                 '<query_params> provided. See furl.set() documentation for '"
+      },
+      {
+        "line": 1701,
+        "text": "                 'more details.')"
+      }
+    ],
+    "target": "furl.furl.furl.set.present",
+    "target_file": "furl/furl.py",
+    "target_first_line": 1684,
+    "target_offset": -1
+  },
+  {
+    "bytecode_context": [
+      {
+        "offset": 32,
+        "opcode": "LOAD_CONST",
+        "operand": "'omdict1D'"
+      },
+      {
+        "offset": 34,
+        "opcode": "MAKE_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 36,
+        "opcode": "LOAD_CONST",
+        "operand": "'omdict1D'"
+      },
+      {
+        "offset": 38,
+        "opcode": "LOAD_NAME",
+        "operand": "omdict"
+      },
+      {
+        "offset": 40,
+        "opcode": "CALL_FUNCTION",
+        "operand": ""
+      },
+      {
+        "offset": 42,
+        "opcode": "STORE_NAME",
+        "operand": "omdict1D"
+      },
+      {
+        "offset": 44,
+        "opcode": "LOAD_CONST",
+        "operand": "None"
+      }
+    ],
+    "caller": "furl.omdict1D",
+    "caller_file": "furl/omdict1D.py",
+    "caller_first_line": 1,
+    "caller_line": 18,
+    "caller_offset": 40,
+    "count": 1,
+    "event_kind": "function_entry",
+    "source_context": [
+      {
+        "line": 15,
+        "text": "from .common import is_iterable_but_not_string, absent as _absent"
+      },
+      {
+        "line": 16,
+        "text": ""
+      },
+      {
+        "line": 17,
+        "text": ""
+      },
+      {
+        "line": 18,
+        "text": "class omdict1D(omdict):"
+      },
+      {
+        "line": 19,
+        "text": ""
+      },
+      {
+        "line": 20,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 21,
+        "text": "    One dimensional ordered multivalue dictionary. Whenever a list of"
+      }
+    ],
+    "target": "furl.omdict1D.omdict1D",
+    "target_file": "furl/omdict1D.py",
+    "target_first_line": 18,
+    "target_offset": -1
+  }
+]

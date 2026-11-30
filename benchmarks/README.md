@@ -49,7 +49,7 @@ Run a package through CPyGraph with end-to-end wall time, CPU time, and
 aggregate process-tree peak RSS collected together:
 
 ```bash
-python3 experiments/run.py \
+python3 experiments/rq4/run.py \
   --tool build/tools/pygDDG \
   --input benchmarks/packages/PACKAGE/source \
   --output experiments/results/cpygraph/PACKAGE
@@ -63,7 +63,7 @@ then invoke the campaign driver:
 
 ```bash
 ./scripts/build_cpython_matrix.sh
-python3 experiments/run.py
+python3 experiments/rq4/run.py
 ```
 
 The driver reads every `source_directory` directly from the frozen manifest;

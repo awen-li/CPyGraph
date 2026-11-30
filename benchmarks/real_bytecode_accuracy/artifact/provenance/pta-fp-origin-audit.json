@@ -1,0 +1,2088 @@
+{
+  "attribution_note": "The identified local/attribute unknown source suffices to explain admission; additional unknown-producing operations can reach the same query. Counts classify the queried read and its direct conservative mechanism, not exclusive provenance of every unknown path.",
+  "counts": {
+    "concrete_assignment_merge": 1,
+    "nonparameter_local_initial_unknown_retained_by_insensitive_merge": 510,
+    "unknown_added_for_dynamic_attribute_effects": 3
+  },
+  "fixture": {
+    "code": {
+      "argument_count": 0,
+      "constant_code_objects": [
+        0
+      ],
+      "filename": "/tmp/cpygraph-local-unknown-audit-29nsi4s6/local.py",
+      "id": 2,
+      "instructions": [
+        {
+          "index": 0,
+          "offset": 0,
+          "opcode": 0,
+          "protocol": 0,
+          "protocol_methods": 0,
+          "secondary_symbol": "",
+          "symbol": ""
+        },
+        {
+          "index": 1,
+          "offset": 2,
+          "opcode": 37,
+          "protocol": 0,
+          "protocol_methods": 0,
+          "secondary_symbol": "",
+          "symbol": ""
+        },
+        {
+          "index": 2,
+          "offset": 4,
+          "opcode": 3,
+          "protocol": 0,
+          "protocol_methods": 0,
+          "secondary_symbol": "",
+          "symbol": "value"
+        },
+        {
+          "index": 3,
+          "offset": 6,
+          "opcode": 2,
+          "protocol": 0,
+          "protocol_methods": 0,
+          "secondary_symbol": "",
+          "symbol": "value"
+        },
+        {
+          "index": 4,
+          "offset": 8,
+          "opcode": 31,
+          "protocol": 0,
+          "protocol_methods": 0,
+          "secondary_symbol": "",
+          "symbol": ""
+        }
+      ],
+      "keyword_only_argument_count": 0,
+      "locals": [
+        "value"
+      ],
+      "module": "local",
+      "name": "f",
+      "parent": 1,
+      "qualname": "f"
+    },
+    "explanation": "No parameters, imports, external calls, or unresolved definitions; the local read still includes the unknown object.",
+    "policy": "insensitive",
+    "source": "def f():\n    value = []\n    return value\n",
+    "values": [
+      {
+        "code": 2,
+        "context": 0,
+        "instruction": 0,
+        "objects": [],
+        "output_index": 0,
+        "value": 8
+      },
+      {
+        "code": 2,
+        "context": 0,
+        "instruction": 1,
+        "objects": [
+          5,
+          18446744073709551615
+        ],
+        "output_index": 0,
+        "value": 9
+      },
+      {
+        "code": 2,
+        "context": 0,
+        "instruction": 2,
+        "objects": [
+          5,
+          18446744073709551615
+        ],
+        "output_index": 0,
+        "value": 10
+      },
+      {
+        "code": 2,
+        "context": 0,
+        "instruction": 3,
+        "objects": [
+          5,
+          18446744073709551615
+        ],
+        "output_index": 0,
+        "value": 11
+      },
+      {
+        "code": 2,
+        "context": 0,
+        "instruction": 4,
+        "objects": [
+          5,
+          18446744073709551615
+        ],
+        "output_index": 0,
+        "value": 12
+      }
+    ]
+  },
+  "records": [
+    {
+      "case": "real.distribution-shift-perception.4691c264bb23",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 1,
+      "function": "<module>._build_specials_replacer",
+      "instruction": {
+        "arg": 0,
+        "argrepr": "subexps",
+        "argval": "subexps",
+        "is_jump_target": false,
+        "offset": 36,
+        "opname": "LOAD_FAST",
+        "starts_line": 212
+      },
+      "query": "real.distribution-shift-perception.4691c264bb23:pta:query:d7b3e8b5f8041a31"
+    },
+    {
+      "case": "real.distribution-shift-perception.4691c264bb23",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 1,
+      "function": "<module>._build_specials_replacer",
+      "instruction": {
+        "arg": 0,
+        "argrepr": "subexps",
+        "argval": "subexps",
+        "is_jump_target": false,
+        "offset": 82,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.distribution-shift-perception.4691c264bb23:pta:query:9a6805c7d7bfe310"
+    },
+    {
+      "case": "real.distribution-shift-perception.4691c264bb23",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 1,
+      "function": "<module>.split_string_literal",
+      "instruction": {
+        "arg": 2,
+        "argrepr": "start",
+        "argval": "start",
+        "is_jump_target": false,
+        "offset": 24,
+        "opname": "LOAD_FAST",
+        "starts_line": 266
+      },
+      "query": "real.distribution-shift-perception.4691c264bb23:pta:query:fea1a1e25f1d1488"
+    },
+    {
+      "case": "real.distribution-shift-perception.0a4f62b0990d",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 1,
+      "function": "<module>.SimpleAssignmentTypeInferer.infer_types.inferred_types",
+      "instruction": {
+        "arg": 1,
+        "argrepr": "has_none",
+        "argval": "has_none",
+        "is_jump_target": true,
+        "offset": 68,
+        "opname": "LOAD_FAST",
+        "starts_line": 438
+      },
+      "query": "real.distribution-shift-perception.0a4f62b0990d:pta:query:f90db6a1500f2c73"
+    },
+    {
+      "case": "real.distribution-shift-perception.0a4f62b0990d",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 1,
+      "function": "<module>.SimpleAssignmentTypeInferer.infer_types.inferred_types",
+      "instruction": {
+        "arg": 2,
+        "argrepr": "has_pyobjects",
+        "argval": "has_pyobjects",
+        "is_jump_target": false,
+        "offset": 72,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.distribution-shift-perception.0a4f62b0990d:pta:query:ae0e638bef7a5a29"
+    },
+    {
+      "case": "real.ulwazi.408f7f913397",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 6,
+      "function": "<module>.apply_admonition_classes",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "admonition_classes",
+        "argval": "admonition_classes",
+        "is_jump_target": false,
+        "offset": 554,
+        "opname": "LOAD_FAST_BORROW",
+        "starts_line": false
+      },
+      "query": "real.ulwazi.408f7f913397:pta:query:0382dc48bf53810b"
+    },
+    {
+      "case": "real.vyrii.d68a2204d989",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 10,
+      "function": "<module>._read_term_file",
+      "instruction": {
+        "arg": 7,
+        "argrepr": "links",
+        "argval": "links",
+        "is_jump_target": false,
+        "offset": 954,
+        "opname": "LOAD_FAST",
+        "starts_line": 129
+      },
+      "query": "real.vyrii.d68a2204d989:pta:query:0757259760b28ff8"
+    },
+    {
+      "case": "real.vyrii.d68a2204d989",
+      "category": "concrete_assignment_merge",
+      "false_positives": 1,
+      "function": "<module>._read_term_file",
+      "instruction": {
+        "arg": 7,
+        "argrepr": "links",
+        "argval": "links",
+        "is_jump_target": false,
+        "offset": 954,
+        "opname": "LOAD_FAST",
+        "starts_line": 129
+      },
+      "query": "real.vyrii.d68a2204d989:pta:query:0757259760b28ff8"
+    },
+    {
+      "case": "real.vyrii.d68a2204d989",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 1,
+      "function": "<module>._split_identifier",
+      "instruction": {
+        "arg": 2,
+        "argrepr": "result",
+        "argval": "result",
+        "is_jump_target": false,
+        "offset": 150,
+        "opname": "LOAD_FAST",
+        "starts_line": 188
+      },
+      "query": "real.vyrii.d68a2204d989:pta:query:80770cd6ec70e417"
+    },
+    {
+      "case": "real.vyrii.d68a2204d989",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 1,
+      "function": "<module>._split_identifier",
+      "instruction": {
+        "arg": 2,
+        "argrepr": "result",
+        "argval": "result",
+        "is_jump_target": false,
+        "offset": 256,
+        "opname": "LOAD_FAST",
+        "starts_line": 190
+      },
+      "query": "real.vyrii.d68a2204d989:pta:query:9f558ace7e4380a0"
+    },
+    {
+      "case": "real.vyrii.d68a2204d989",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 1,
+      "function": "<module>._split_identifier",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "seen",
+        "argval": "seen",
+        "is_jump_target": false,
+        "offset": 264,
+        "opname": "LOAD_FAST",
+        "starts_line": 191
+      },
+      "query": "real.vyrii.d68a2204d989:pta:query:447b429885b49edc"
+    },
+    {
+      "case": "real.vyrii.d68a2204d989",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 1,
+      "function": "<module>._split_identifier",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "seen",
+        "argval": "seen",
+        "is_jump_target": false,
+        "offset": 322,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.vyrii.d68a2204d989:pta:query:565fcc8e059c0558"
+    },
+    {
+      "case": "real.vyrii.d68a2204d989",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>._diff_chunks",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "boundary_lines",
+        "argval": "boundary_lines",
+        "is_jump_target": true,
+        "offset": 190,
+        "opname": "LOAD_FAST",
+        "starts_line": 252
+      },
+      "query": "real.vyrii.d68a2204d989:pta:query:18338ad223e11688"
+    },
+    {
+      "case": "real.vyrii.d68a2204d989",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>._diff_chunks",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "boundary_lines",
+        "argval": "boundary_lines",
+        "is_jump_target": true,
+        "offset": 234,
+        "opname": "LOAD_FAST",
+        "starts_line": 253
+      },
+      "query": "real.vyrii.d68a2204d989:pta:query:8451dc52f3d9a1f8"
+    },
+    {
+      "case": "real.vyrii.d68a2204d989",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>._diff_chunks",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "boundary_lines",
+        "argval": "boundary_lines",
+        "is_jump_target": false,
+        "offset": 326,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.vyrii.d68a2204d989:pta:query:d75ec1fe4a9aae05"
+    },
+    {
+      "case": "real.vyrii.d68a2204d989",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>._diff_chunks",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "segments",
+        "argval": "segments",
+        "is_jump_target": false,
+        "offset": 560,
+        "opname": "LOAD_FAST",
+        "starts_line": 261
+      },
+      "query": "real.vyrii.d68a2204d989:pta:query:a4666fddccac06b9"
+    },
+    {
+      "case": "real.vyrii.d68a2204d989",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>._diff_chunks",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "segments",
+        "argval": "segments",
+        "is_jump_target": true,
+        "offset": 614,
+        "opname": "LOAD_FAST",
+        "starts_line": 262
+      },
+      "query": "real.vyrii.d68a2204d989:pta:query:8f49e2d31fc7a674"
+    },
+    {
+      "case": "real.vyrii.d68a2204d989",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>._diff_chunks",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "segments",
+        "argval": "segments",
+        "is_jump_target": false,
+        "offset": 662,
+        "opname": "LOAD_FAST",
+        "starts_line": 266
+      },
+      "query": "real.vyrii.d68a2204d989:pta:query:7fac22d6aaf2f018"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 1026,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:04e84820455b1c7d"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 1162,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:0efc7c7aca361032"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 1214,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:7c360547e5d7a000"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 1426,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:27ffdba182dce21d"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 1562,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:1187a24557ed80f9"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 1614,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:7f255f1c34d5ba71"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 1826,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:47d443b5029a76ed"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 1962,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:41d508383cbcdc82"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 2012,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:305f786a69e83323"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 2224,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:4e0b3f60b56764e1"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 2,
+        "argrepr": "@py_assert2",
+        "argval": "@py_assert2",
+        "is_jump_target": false,
+        "offset": 230,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:86a1f68ef0b55b80"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 362,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:e0434ea77735782c"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 414,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:19c0e43bf0026eaa"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 2,
+        "argrepr": "@py_assert2",
+        "argval": "@py_assert2",
+        "is_jump_target": false,
+        "offset": 58,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:1a746ddb662c5456"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 626,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:c395a9942355d911"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 762,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:5fdf24b9053b2176"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 2,
+        "argrepr": "@py_assert2",
+        "argval": "@py_assert2",
+        "is_jump_target": false,
+        "offset": 8,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:8c2a0d3a7f88e94d"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 12,
+      "function": "<module>.TestChatPGLInit.test_default_instantiation",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 814,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:a6d4f5707c341a98"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 6,
+      "function": "<module>.TestChatPGLInit.test_custom_parameters",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 1130,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:ebee7aee9b53ecfc"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 6,
+      "function": "<module>.TestChatPGLInit.test_custom_parameters",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 118,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:9193c007cffb9193"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 6,
+      "function": "<module>.TestChatPGLInit.test_custom_parameters",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 330,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:2a1dbbb5538efa67"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 6,
+      "function": "<module>.TestChatPGLInit.test_custom_parameters",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 466,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:8f9a8f98c5efc385"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 6,
+      "function": "<module>.TestChatPGLInit.test_custom_parameters",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 518,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:c86a12bb7854fba9"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 6,
+      "function": "<module>.TestChatPGLInit.test_custom_parameters",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 66,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:f0a2749519186cf5"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 6,
+      "function": "<module>.TestChatPGLInit.test_custom_parameters",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 730,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:3f2e88fa5d72174a"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 6,
+      "function": "<module>.TestChatPGLInit.test_custom_parameters",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 866,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:8f6821a58a46d33e"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 6,
+      "function": "<module>.TestChatPGLInit.test_custom_parameters",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 918,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:58eddaa7fb151a1e"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInit.test_llm_type",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 296,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:20f0385170f2a1ee"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInit.test_llm_type",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 32,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:b654bd6393736aa1"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInit.test_llm_type",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 84,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:24fbaefee6405b75"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 4,
+      "function": "<module>.TestChatPGLInit.test_identifying_params_values",
+      "instruction": {
+        "arg": 4,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 176,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:c51ffcf3fbd17247"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 4,
+      "function": "<module>.TestChatPGLInit.test_identifying_params_values",
+      "instruction": {
+        "arg": 4,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 298,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:4c162583b7ba4ff6"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 4,
+      "function": "<module>.TestChatPGLInit.test_identifying_params_values",
+      "instruction": {
+        "arg": 4,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 350,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:86cbd4465e8f894e"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 4,
+      "function": "<module>.TestChatPGLInit.test_identifying_params_values",
+      "instruction": {
+        "arg": 4,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 42,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:449f0d19e04c110b"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 4,
+      "function": "<module>.TestChatPGLInit.test_identifying_params_values",
+      "instruction": {
+        "arg": 4,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 432,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:2d6e692ce80ad39c"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 4,
+      "function": "<module>.TestChatPGLInit.test_identifying_params_values",
+      "instruction": {
+        "arg": 4,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 94,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:f242d51d7e17ab52"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInit.test_store_starts_empty",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 110,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:e6a71ab7b0663410"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInit.test_store_starts_empty",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 322,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:eb0335f178861f7c"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInit.test_store_starts_empty",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 58,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:d8a050d4181aca98"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInit.test_chain_is_built_on_init",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 108,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:2eedc7d54ec0f70f"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInit.test_chain_is_built_on_init",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 320,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:bc230892e7cc53bf"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInit.test_chain_is_built_on_init",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 58,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:e620c6e54933e5e3"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInvoke.test_invoke_calls_chain_with_correct_session",
+      "instruction": {
+        "arg": 4,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 138,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:a6a70822b0729581"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInvoke.test_invoke_calls_chain_with_correct_session",
+      "instruction": {
+        "arg": 4,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 190,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:3557e94cd0d3b874"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInvoke.test_invoke_calls_chain_with_correct_session",
+      "instruction": {
+        "arg": 4,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 272,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:f9f2daa1754605c5"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInvoke.test_invoke_uses_default_session_id",
+      "instruction": {
+        "arg": 4,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 134,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:e7690c9b819dabc2"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInvoke.test_invoke_uses_default_session_id",
+      "instruction": {
+        "arg": 4,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 186,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:a5cf7bf2f7c34646"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInvoke.test_invoke_uses_default_session_id",
+      "instruction": {
+        "arg": 4,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 268,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:d5d596c8dc97c0a5"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInvoke.test_invoke_uses_instance_session_id",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 268,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:eb8347a685e88cd7"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInvoke.test_invoke_uses_instance_session_id",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 320,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:e6c809b8c8d1dc31"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLInvoke.test_invoke_uses_instance_session_id",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 402,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:78a00374e3db9dbc"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_get_memory_new_session_is_empty",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert8",
+        "argval": "@py_assert8",
+        "is_jump_target": false,
+        "offset": 104,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:eead4ea05646cd34"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLMemory.test_get_memory_new_session_is_empty",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 316,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:5bbe4a830e75affc"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLMemory.test_get_memory_new_session_is_empty",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 34,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:6223256bae665c10"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_get_memory_new_session_is_empty",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert8",
+        "argval": "@py_assert8",
+        "is_jump_target": false,
+        "offset": 396,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:bcfc17a89fead014"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_get_memory_new_session_is_empty",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert8",
+        "argval": "@py_assert8",
+        "is_jump_target": false,
+        "offset": 52,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:34a960b62475789e"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_memory_accumulates_messages",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 202,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:d0ca10fa159fd630"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_memory_accumulates_messages",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert11",
+        "argval": "@py_assert11",
+        "is_jump_target": false,
+        "offset": 242,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:057a83737e1e5bec"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_memory_accumulates_messages",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert11",
+        "argval": "@py_assert11",
+        "is_jump_target": false,
+        "offset": 296,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:645bc8afe88e0556"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_memory_accumulates_messages",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 654,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:46b82a208ddd54fc"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_memory_accumulates_messages",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert11",
+        "argval": "@py_assert11",
+        "is_jump_target": false,
+        "offset": 774,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:86dca9de4d9a961d"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_empties_history",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 152,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:4c4f1170cb232a60"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_empties_history",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert8",
+        "argval": "@py_assert8",
+        "is_jump_target": false,
+        "offset": 170,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:989586b6b6dff05f"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_empties_history",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert8",
+        "argval": "@py_assert8",
+        "is_jump_target": false,
+        "offset": 222,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:5cb343f07ec03e6a"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_empties_history",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 434,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:02d7c0900101d381"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_empties_history",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert8",
+        "argval": "@py_assert8",
+        "is_jump_target": false,
+        "offset": 514,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:b97977b1fd2cf380"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_uses_default_session",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert6",
+        "argval": "@py_assert6",
+        "is_jump_target": false,
+        "offset": 186,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:f98d97b66f84915c"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_uses_default_session",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert6",
+        "argval": "@py_assert6",
+        "is_jump_target": false,
+        "offset": 238,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:0498396de6420aec"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_uses_default_session",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert6",
+        "argval": "@py_assert6",
+        "is_jump_target": false,
+        "offset": 490,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:3ce2ff3c4f78b41c"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 5,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_specific_session",
+      "instruction": {
+        "arg": 10,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 1196,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:305036d3c003b77c"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 5,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_specific_session",
+      "instruction": {
+        "arg": 12,
+        "argrepr": "@py_assert11",
+        "argval": "@py_assert11",
+        "is_jump_target": false,
+        "offset": 1316,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:b12ff1b490fb318a"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 5,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_specific_session",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 236,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:3461b96dea7b5552"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 4,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_specific_session",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert8",
+        "argval": "@py_assert8",
+        "is_jump_target": false,
+        "offset": 254,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:f45a860952037678"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 4,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_specific_session",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert8",
+        "argval": "@py_assert8",
+        "is_jump_target": false,
+        "offset": 306,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:029314ce0045585e"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 5,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_specific_session",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 518,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:84474bfd10e1024d"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 4,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_specific_session",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert8",
+        "argval": "@py_assert8",
+        "is_jump_target": false,
+        "offset": 598,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:956e795b73cc6a41"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 5,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_specific_session",
+      "instruction": {
+        "arg": 10,
+        "argrepr": "@py_assert4",
+        "argval": "@py_assert4",
+        "is_jump_target": false,
+        "offset": 744,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:db2a572178a81a51"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 5,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_specific_session",
+      "instruction": {
+        "arg": 12,
+        "argrepr": "@py_assert11",
+        "argval": "@py_assert11",
+        "is_jump_target": false,
+        "offset": 784,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:486a6e012f310bba"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 5,
+      "function": "<module>.TestChatPGLMemory.test_clear_memory_specific_session",
+      "instruction": {
+        "arg": 12,
+        "argrepr": "@py_assert11",
+        "argval": "@py_assert11",
+        "is_jump_target": false,
+        "offset": 838,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:7ff62b033968c253"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_sessions_are_isolated",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 202,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:37374351c7f9fcae"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_sessions_are_isolated",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert11",
+        "argval": "@py_assert11",
+        "is_jump_target": false,
+        "offset": 246,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:fd968d599ac0dc3e"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_sessions_are_isolated",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 526,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:7216e69bcfc887c6"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 2,
+      "function": "<module>.TestChatPGLMemory.test_sessions_are_isolated",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert11",
+        "argval": "@py_assert11",
+        "is_jump_target": false,
+        "offset": 776,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:4f9af382174489c4"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_concatenates_chunks",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert2",
+        "argval": "@py_assert2",
+        "is_jump_target": false,
+        "offset": 132,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:b09891a48e1ed4a6"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_concatenates_chunks",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert2",
+        "argval": "@py_assert2",
+        "is_jump_target": false,
+        "offset": 304,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:7ca0e4196042040c"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_concatenates_chunks",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert2",
+        "argval": "@py_assert2",
+        "is_jump_target": false,
+        "offset": 80,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:78921e91bcd85234"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_prints_output",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert0",
+        "argval": "@py_assert0",
+        "is_jump_target": false,
+        "offset": 132,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:e0629afbd18fd099"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_prints_output",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert0",
+        "argval": "@py_assert0",
+        "is_jump_target": false,
+        "offset": 182,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:20f655615b857c6f"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_prints_output",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert0",
+        "argval": "@py_assert0",
+        "is_jump_target": false,
+        "offset": 226,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:b7e1b2bf11423018"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_empty_stream_returns_empty_string",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert2",
+        "argval": "@py_assert2",
+        "is_jump_target": false,
+        "offset": 128,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:bf08e93b0312cd1d"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_empty_stream_returns_empty_string",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert2",
+        "argval": "@py_assert2",
+        "is_jump_target": false,
+        "offset": 300,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:46e552f764eb504f"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_empty_stream_returns_empty_string",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert2",
+        "argval": "@py_assert2",
+        "is_jump_target": false,
+        "offset": 76,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:45dcc15b861462db"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_with_custom_delay",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert2",
+        "argval": "@py_assert2",
+        "is_jump_target": false,
+        "offset": 140,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:78a830c235401b2b"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_with_custom_delay",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert2",
+        "argval": "@py_assert2",
+        "is_jump_target": false,
+        "offset": 312,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:3488d58ff65c70fd"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_with_custom_delay",
+      "instruction": {
+        "arg": 5,
+        "argrepr": "@py_assert2",
+        "argval": "@py_assert2",
+        "is_jump_target": false,
+        "offset": 88,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:e35f17db4a126eef"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_uses_session_id",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 174,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:c0b4857646db0e2c"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_uses_session_id",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 226,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:947eac9a8fd0a126"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 3,
+      "function": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_uses_session_id",
+      "instruction": {
+        "arg": 6,
+        "argrepr": "@py_assert3",
+        "argval": "@py_assert3",
+        "is_jump_target": false,
+        "offset": 308,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:225baa6b68cc5c53"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 1,
+      "function": "<module>.TestChatPGLDelegation.test_stream_delegates_to_client",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "messages",
+        "argval": "messages",
+        "is_jump_target": false,
+        "offset": 164,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:d65c8f190af72bf8"
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 1,
+      "function": "<module>.TestChatPGLDelegation.test_stream_delegates_to_client",
+      "instruction": {
+        "arg": 3,
+        "argrepr": "messages",
+        "argval": "messages",
+        "is_jump_target": false,
+        "offset": 226,
+        "opname": "LOAD_FAST",
+        "starts_line": null
+      },
+      "query": "real.pgl-utils.990e24da0258:pta:query:5f15a2c1adb1f8dd"
+    },
+    {
+      "case": "real.airo-models.457e9f0354a0",
+      "category": "nonparameter_local_initial_unknown_retained_by_insensitive_merge",
+      "false_positives": 1,
+      "function": "<module>.material_dict",
+      "instruction": {
+        "arg": 1,
+        "argrepr": "material_dict",
+        "argval": "material_dict",
+        "is_jump_target": false,
+        "offset": 24,
+        "opname": "LOAD_FAST",
+        "starts_line": 181
+      },
+      "query": "real.airo-models.457e9f0354a0:pta:query:ca95ec06ffa17eb4"
+    },
+    {
+      "case": "real.zxbasic.e627d8da99ee",
+      "category": "unknown_added_for_dynamic_attribute_effects",
+      "false_positives": 1,
+      "function": "<module>.SymbolTable.__init__",
+      "instruction": {
+        "arg": 8,
+        "argrepr": "basic_types",
+        "argval": "basic_types",
+        "is_jump_target": false,
+        "offset": 258,
+        "opname": "LOAD_ATTR",
+        "starts_line": null
+      },
+      "query": "real.zxbasic.e627d8da99ee:pta:query:47ad875b36ce7550"
+    },
+    {
+      "case": "real.zxbasic.e627d8da99ee",
+      "category": "unknown_added_for_dynamic_attribute_effects",
+      "false_positives": 1,
+      "function": "<module>.SymbolTable.__init__",
+      "instruction": {
+        "arg": 0,
+        "argrepr": "current_namespace",
+        "argval": "current_namespace",
+        "is_jump_target": false,
+        "offset": 28,
+        "opname": "LOAD_ATTR",
+        "starts_line": null
+      },
+      "query": "real.zxbasic.e627d8da99ee:pta:query:08ca453689302cce"
+    },
+    {
+      "case": "real.zxbasic.e627d8da99ee",
+      "category": "unknown_added_for_dynamic_attribute_effects",
+      "false_positives": 1,
+      "function": "<module>.SymbolTable.__init__",
+      "instruction": {
+        "arg": 4,
+        "argrepr": "table",
+        "argval": "table",
+        "is_jump_target": false,
+        "offset": 94,
+        "opname": "LOAD_ATTR",
+        "starts_line": null
+      },
+      "query": "real.zxbasic.e627d8da99ee:pta:query:5fddda5fee6567df"
+    }
+  ],
+  "source_hashes": {
+    "cpygraph/analysis/pta/semantic_pta.cpp": "80dd43a6af8c7747d8a0d1203a51baa5cb944845b3ffa4a7685c66e8f40f3e63",
+    "experiments/real_bytecode_accuracy/project.py": "9f3f96491c82f15397dbd9a2756a6054725aca1ad0abb8455d9183d0edb30202"
+  }
+}

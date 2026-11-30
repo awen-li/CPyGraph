@@ -1,0 +1,86 @@
+{
+  "confirmed_additions": 103,
+  "confirmed_removals": 6,
+  "contract": "Direct named application call relation, including package-defined implicit Python operations. Do not collapse paths through external Python wrappers. Preserve the current qualified-name projection. Comprehension and generator observations remain separate in this evidence subset.",
+  "original_reference_and_results_unchanged": true,
+  "projects": {
+    "TextRank4ZH": {
+      "additions": 0,
+      "all_candidates": {
+        "present": 26
+      },
+      "removals": 0,
+      "upstream_positives": {
+        "present": 26
+      }
+    },
+    "bpytop": {
+      "additions": 3,
+      "all_candidates": {
+        "absent": 4,
+        "present": 4,
+        "unresolved": 324
+      },
+      "removals": 4,
+      "upstream_positives": {
+        "absent": 4,
+        "present": 1,
+        "unresolved": 288
+      }
+    },
+    "furl": {
+      "additions": 53,
+      "all_candidates": {
+        "present": 178,
+        "unresolved": 73
+      },
+      "removals": 0,
+      "upstream_positives": {
+        "present": 125,
+        "unresolved": 66
+      }
+    },
+    "rich-cli": {
+      "additions": 0,
+      "all_candidates": {
+        "absent": 2,
+        "present": 17,
+        "unresolved": 2
+      },
+      "removals": 2,
+      "upstream_positives": {
+        "absent": 2,
+        "present": 17
+      }
+    },
+    "sqlparse": {
+      "additions": 34,
+      "all_candidates": {
+        "present": 255,
+        "unresolved": 196
+      },
+      "removals": 0,
+      "upstream_positives": {
+        "present": 221,
+        "unresolved": 136
+      }
+    },
+    "sshtunnel": {
+      "additions": 13,
+      "all_candidates": {
+        "present": 27,
+        "unresolved": 89
+      },
+      "removals": 0,
+      "upstream_positives": {
+        "present": 14,
+        "unresolved": 76
+      }
+    }
+  },
+  "remaining": "Unconfirmed original positive labels still need semantic validation. Windows-only helper calls need an explicit platform/root scope. Unobserved candidates require source-based reasoning; trace absence is not proof of impossibility.",
+  "reviewer": "Codex technical adjudication; no claim of human author agreement",
+  "status": "Adjudicated corrections; complete reference certification not achieved",
+  "unresolved_policy": "Unresolved is neither a positive nor a negative label. No closed-world accuracy scores or purported fully corrected ground truth are generated from this partial review.",
+  "unresolved_upstream_positives": 566
+}

@@ -1,0 +1,27 @@
+{
+  "binary_sha256": "308ef6561307fce69c0431c215976945b4993e8e29cbde502023730c83124c6a",
+  "case": "real.airo-planner.c58007580221",
+  "command": [
+    "/home/assl/git/CPyGraph/builds/cpython-3.10/pygbench_case_analysis",
+    "--dump-observations",
+    "--sensitivity",
+    "insensitive",
+    "/home/assl/git/CPyGraph/benchmarks/packages/cpython-3.11/airo-planner/0.0.6/source/airo_planner/ompl/__pycache__/mobile_platform_ompl_planner.cpython-310.pyc",
+    "code:6/5",
+    "code:6/10"
+  ],
+  "input_sha256": "c58007580221e5c6a9d0f6a3d95da99c4c5eba35a50f2151b1dba0779e9b623e",
+  "label_swap_checks": 43,
+  "outcome": "completed",
+  "resources": {
+    "cpu_seconds": 0.017176999999999998,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 11751424,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.02440274483524263
+  },
+  "returncode": 0,
+  "sample": "sample-01",
+  "unmapped_candidates": 0
+}

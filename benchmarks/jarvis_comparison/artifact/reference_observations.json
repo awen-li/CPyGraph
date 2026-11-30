@@ -1,0 +1,29 @@
+{
+  "purpose": "Post-scoring source observations; do not change reference labels or scores.",
+  "author_ground_truth_review": "Not performed for this comparison; existing published references are scored.",
+  "observations": [
+    {
+      "project": "rich-cli",
+      "caller": "rich_cli.win_vt.enable_windows_virtual_terminal_processing",
+      "targets": [
+        "rich_cli.win_vt._get_console_mode",
+        "rich_cli.win_vt._set_console_mode"
+      ],
+      "evidence_file": "inputs/rich-cli/rich_cli/win_vt.py",
+      "observation": "The Windows-conditional definition contains direct calls to both helpers. Both edges are absent from the published reference and count as FP when reported. The same source also defines a no-op non-Windows alternative.",
+      "scoring_action": "None; preserve published reference."
+    },
+    {
+      "project": "sqlparse",
+      "caller": "sqlparse.engine.grouping.group",
+      "targets": [
+        "sqlparse.engine.grouping.group_arrays",
+        "sqlparse.engine.grouping.group_as",
+        "sqlparse.engine.grouping.group_assignment"
+      ],
+      "evidence_file": "inputs/sqlparse/sqlparse/engine/grouping.py",
+      "observation": "The function list at lines 400 onward includes these undecorated functions and the loop invokes func(stmt). These edges are absent from the published reference and counted as FP when reported.",
+      "scoring_action": "None; preserve published reference."
+    }
+  ]
+}

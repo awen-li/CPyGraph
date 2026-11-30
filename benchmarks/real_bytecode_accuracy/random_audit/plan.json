@@ -1,0 +1,127 @@
+{
+  "allocation": [
+    {
+      "inclusion_probability": 0.0014980544747081712,
+      "label": "negative",
+      "population": 51400,
+      "population_weight": 0.5153037184075712,
+      "product": "cdg",
+      "sample": 77
+    },
+    {
+      "inclusion_probability": 0.0014485755673587638,
+      "label": "positive",
+      "population": 2071,
+      "population_weight": 0.02076252919887315,
+      "product": "cdg",
+      "sample": 3
+    },
+    {
+      "inclusion_probability": 0.0015068493150684932,
+      "label": "negative",
+      "population": 14600,
+      "population_weight": 0.14637031690176144,
+      "product": "cfg",
+      "sample": 22
+    },
+    {
+      "inclusion_probability": 0.001516990291262136,
+      "label": "positive",
+      "population": 16480,
+      "population_weight": 0.1652180015439061,
+      "product": "cfg",
+      "sample": 25
+    },
+    {
+      "inclusion_probability": 0.01282051282051282,
+      "label": "negative",
+      "population": 78,
+      "population_weight": 0.0007819784053655749,
+      "product": "cg",
+      "sample": 1
+    },
+    {
+      "inclusion_probability": 0.005917159763313609,
+      "label": "positive",
+      "population": 169,
+      "population_weight": 0.0016942865449587456,
+      "product": "cg",
+      "sample": 1
+    },
+    {
+      "inclusion_probability": 0.001310615989515072,
+      "label": "negative",
+      "population": 763,
+      "population_weight": 0.007649352862742739,
+      "product": "ddg",
+      "sample": 1
+    },
+    {
+      "inclusion_probability": 0.0014894250819183796,
+      "label": "positive",
+      "population": 3357,
+      "population_weight": 0.03365514752323378,
+      "product": "ddg",
+      "sample": 5
+    },
+    {
+      "inclusion_probability": 0.0013774104683195593,
+      "label": "negative",
+      "population": 5082,
+      "population_weight": 0.050948900718818614,
+      "product": "pta",
+      "sample": 7
+    },
+    {
+      "inclusion_probability": 0.001392030624673743,
+      "label": "positive",
+      "population": 5747,
+      "population_weight": 0.057615767892768704,
+      "product": "pta",
+      "sample": 8
+    }
+  ],
+  "allocation_rule": "Floor proportional quotas with minimum one, then largest deficits to total 150.",
+  "author_confirmation": "author_review.json",
+  "confidence": 0.95,
+  "existing_targeted_facts": 31,
+  "inputs_sha256": {
+    "reference/oracle.json.gz": "861e58d5f9e1a5efc300c28b92637beaa12538afd19c9fd86bce89fb535179b1",
+    "reference/supplemental.json": "bbfd86d608fde8c48b599bcd53e128eac4b3184117c0813cf39174886e47a3e0",
+    "samples/disassembly/real.airo-models.457e9f0354a0.json.gz": "47195b58a13d9238ccec5ad01132bbde68f68abf2639461cf09c64fb03b4dadd",
+    "samples/disassembly/real.airo-models.62d0efb96657.json.gz": "e8b31dcbc4aedb39e4f31d5ab8304269581cd9b8288f21296c2bc513b0794f45",
+    "samples/disassembly/real.distribution-shift-perception.0a4f62b0990d.json.gz": "40bc8cea00fb9b1ed3acf0843677cc412c2c742d73d3a95e634c582c31c3a1bf",
+    "samples/disassembly/real.distribution-shift-perception.4691c264bb23.json.gz": "2150ce9eefff3940c1dea0ee85febba2e52ecdc743f41ab3178c1a4969c05b09",
+    "samples/disassembly/real.distribution-shift-perception.6a44da2a8aa3.json.gz": "37421aaa65e194cb59c16a0f7132378b7a57e768ea64162f4a70cd54502e5244",
+    "samples/disassembly/real.httpx-socks.5e712a17eb20.json.gz": "b20fb96e107eaca6c7c3cc438abffbd1eec9abc8c47a7ac722f4f43f12254246",
+    "samples/disassembly/real.httpx-socks.5ffea8c322be.json.gz": "2edb384f6b0c219399dc48a0fe3ba2368e6daa96b7fff02b3acd90a8e15986bd",
+    "samples/disassembly/real.metaloci.0fd929da4b67.json.gz": "29aeffae7ac9f181ebe49c89e37c40907e42ef7b0dddba1401ec3346965edf86",
+    "samples/disassembly/real.metaloci.9c416b808707.json.gz": "3d709524b424de730c3dfbc5c7fe2f9a54a883740dbb0d817462ccedba3b8da8",
+    "samples/disassembly/real.pgl-utils.990e24da0258.json.gz": "209f20913503297059ee929f588a7bfd69ed0167936c10993bea13a136d052a1",
+    "samples/disassembly/real.pgl-utils.f7a6beaa8316.json.gz": "04162f51dec4a2860d41aeb37df48159fe51e00195b57683d353612bf1984ba3",
+    "samples/disassembly/real.ulwazi.408f7f913397.json.gz": "1ba629c1568410e29ab6d3f3fcef1a804db3e5e8407f94a8d3c0e13174c434c8",
+    "samples/disassembly/real.vyrii.19e15faf73e9.json.gz": "1f7f42df590c377e0c3f1575764939924f3bc861911a56132e05702b1de37cbe",
+    "samples/disassembly/real.vyrii.227a42a1ae83.json.gz": "575096258f70f7eaa9f63463825913649562a27aadab5742f506e637235d692d",
+    "samples/disassembly/real.vyrii.d68a2204d989.json.gz": "200a1175ce6c144d4ecfa3e68473b47ec3a627a5f26fc0418e1e9fadf42be5be",
+    "samples/disassembly/real.zxbasic.083834008474.json.gz": "044faf3987b898540acd49da68a0836e02a8cced1c63a6c54e4dce871f370001",
+    "samples/disassembly/real.zxbasic.e627d8da99ee.json.gz": "d19d30e3ec14983600d80016fa2b9053233b2fc6dd29fe9dc03d22a07625877b"
+  },
+  "interpretation": "The 8-point margin is a nominal sample-size planning target for overall label agreement, not tool precision/recall, a per-product bound, or a completed validation result. Minimum-stratum allocation and integer rounding give an approximately 8.04-point worst-case normal planning margin. Aggregate audit agreement must use population weights. Targeted facts are not included in the random-audit estimate.",
+  "methods_sources": [
+    "https://online.stat.psu.edu/stat506/Lesson02",
+    "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf"
+  ],
+  "nominal_margin": 0.08,
+  "planning_proportion": 0.5,
+  "population_size": 99747,
+  "population_unit": "candidate occurrence within a query",
+  "random_candidates": 150,
+  "sample_size_formula": "N*z^2*p*(1-p)/(e^2*(N-1)+z^2*p*(1-p))",
+  "seed": "cpygraph-reference-audit-20261129",
+  "selection": "Seeded SHA-256 ranking without replacement within product-label strata.",
+  "status": "two_author_review_complete",
+  "stratified_worst_case_normal_margin": 0.08035288284741551,
+  "targeted_overlap_occurrences": 0,
+  "unrounded_sample_size": 149.83858034945067,
+  "z": 1.96
+}

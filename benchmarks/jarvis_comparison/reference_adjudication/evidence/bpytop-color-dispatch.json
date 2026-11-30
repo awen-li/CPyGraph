@@ -1,0 +1,163 @@
+{
+  "events": [
+    {
+      "caller": "bpytop.CpuBox._draw_bg",
+      "line": 1852,
+      "offset": 42,
+      "target": "bpytop.CpuBox._draw_bg.<listcomp>"
+    },
+    {
+      "caller": "bpytop.CpuBox._draw_bg",
+      "line": 1854,
+      "offset": 94,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.CpuBox._draw_bg",
+      "line": 1854,
+      "offset": 110,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.CpuBox._draw_bg",
+      "line": 1854,
+      "offset": 120,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.CpuBox._draw_bg",
+      "line": 1854,
+      "offset": 138,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2130,
+      "offset": 304,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2130,
+      "offset": 314,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2130,
+      "offset": 324,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2130,
+      "offset": 336,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2131,
+      "offset": 364,
+      "target": "bpytop.MemBox._draw_bg.<listcomp>"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2124,
+      "offset": 74,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2124,
+      "offset": 90,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2124,
+      "offset": 100,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2124,
+      "offset": 118,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2125,
+      "offset": 146,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2126,
+      "offset": 184,
+      "target": "bpytop.Color.__call__"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2124,
+      "offset": 192,
+      "target": "bpytop.Color.__str__"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2127,
+      "offset": 226,
+      "target": "bpytop.MemBox._draw_bg.<genexpr>"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2127,
+      "offset": 226,
+      "target": "bpytop.MemBox._draw_bg.<genexpr>"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2127,
+      "offset": 226,
+      "target": "bpytop.MemBox._draw_bg.<genexpr>"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2127,
+      "offset": 226,
+      "target": "bpytop.MemBox._draw_bg.<genexpr>"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2127,
+      "offset": 226,
+      "target": "bpytop.MemBox._draw_bg.<genexpr>"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2127,
+      "offset": 226,
+      "target": "bpytop.MemBox._draw_bg.<genexpr>"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2127,
+      "offset": 226,
+      "target": "bpytop.MemBox._draw_bg.<genexpr>"
+    },
+    {
+      "caller": "bpytop.MemBox._draw_bg",
+      "line": 2128,
+      "offset": 254,
+      "target": "bpytop.MemBox._draw_bg.<listcomp>"
+    },
+    {
+      "caller": "bpytop.Meter._create",
+      "line": 1646,
+      "offset": 164,
+      "target": "bpytop.Color.__call__"
+    }
+  ],
+  "scope": "Original native Color and Meter class bodies and box drawing function bodies. Color instances are constructed with the original constructor before tracing. Theme fields contain those instances, matching Theme._load_theme assignments. Terminal output and create_box are stubbed; box geometry is supplied as receiver fields.",
+  "source_sha256": "cfe04e128f64dac9b9454840936ff20cdf0b07054ac6c3ca8437073727ba7141",
+  "static_reasoning": "Theme._load_theme lines 1320-1322 stores Color instances in theme fields. Meter.__init__ line 1616 retains THEME.meter_bg. The three callers invoke these objects and contain no Color class construction."
+}

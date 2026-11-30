@@ -1,0 +1,3348 @@
+{
+  "artifacts": [
+    {
+      "case": "real.vyrii.d68a2204d989",
+      "disassembly": "disassembly/real.vyrii.d68a2204d989.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 63,
+          "flags": 3,
+          "id": "5",
+          "instruction_count": 15,
+          "qualified_name": "<module>._config_path"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 67,
+          "flags": 3,
+          "id": "6",
+          "instruction_count": 62,
+          "qualified_name": "<module>._load_config"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 82,
+          "flags": 3,
+          "id": "8",
+          "instruction_count": 31,
+          "qualified_name": "<module>._kebab"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 89,
+          "flags": 3,
+          "id": "10",
+          "instruction_count": 14,
+          "qualified_name": "<module>._term_path"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 93,
+          "flags": 3,
+          "id": "11",
+          "instruction_count": 53,
+          "qualified_name": "<module>._load_terms"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 98,
+          "flags": 19,
+          "id": "11/4",
+          "instruction_count": 17,
+          "qualified_name": "<module>._load_terms.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 101,
+          "flags": 3,
+          "id": "12",
+          "instruction_count": 220,
+          "qualified_name": "<module>._read_term_file"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 114,
+          "flags": 19,
+          "id": "12/6",
+          "instruction_count": 14,
+          "qualified_name": "<module>._read_term_file.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 115,
+          "flags": 19,
+          "id": "12/7",
+          "instruction_count": 16,
+          "qualified_name": "<module>._read_term_file.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 117,
+          "flags": 19,
+          "id": "12/8",
+          "instruction_count": 16,
+          "qualified_name": "<module>._read_term_file.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 122,
+          "flags": 19,
+          "id": "12/10",
+          "instruction_count": 21,
+          "qualified_name": "<module>._read_term_file.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 125,
+          "flags": 19,
+          "id": "12/12",
+          "instruction_count": 21,
+          "qualified_name": "<module>._read_term_file.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 132,
+          "flags": 19,
+          "id": "12/15",
+          "instruction_count": 21,
+          "qualified_name": "<module>._read_term_file.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 137,
+          "flags": 3,
+          "id": "14",
+          "instruction_count": 176,
+          "qualified_name": "<module>._write_term_file"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 161,
+          "flags": 3,
+          "id": "16",
+          "instruction_count": 26,
+          "qualified_name": "<module>._source_tag"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 180,
+          "flags": 3,
+          "id": "18",
+          "instruction_count": 68,
+          "qualified_name": "<module>._split_identifier"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 188,
+          "flags": 51,
+          "id": "18/5",
+          "instruction_count": 23,
+          "qualified_name": "<module>._split_identifier.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 195,
+          "flags": 3,
+          "id": "20",
+          "instruction_count": 21,
+          "qualified_name": "<module>._phrase_in_text"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 201,
+          "flags": 3,
+          "id": "23",
+          "instruction_count": 80,
+          "qualified_name": "<module>._terms_matching"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 207,
+          "flags": 51,
+          "id": "23/1",
+          "instruction_count": 20,
+          "qualified_name": "<module>._terms_matching.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 225,
+          "flags": 3,
+          "id": "27",
+          "instruction_count": 83,
+          "qualified_name": "<module>._char_chunks"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 240,
+          "flags": 3,
+          "id": "29",
+          "instruction_count": 222,
+          "qualified_name": "<module>._diff_chunks"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 293,
+          "flags": 3,
+          "id": "30",
+          "instruction_count": 25,
+          "qualified_name": "<module>._registry_path"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 299,
+          "flags": 3,
+          "id": "31",
+          "instruction_count": 63,
+          "qualified_name": "<module>._load_registry"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 310,
+          "flags": 3,
+          "id": "33",
+          "instruction_count": 55,
+          "qualified_name": "<module>._mark_done"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 326,
+          "flags": 3,
+          "id": "38",
+          "instruction_count": 119,
+          "qualified_name": "<module>._raw_generate"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 366,
+          "flags": 3,
+          "id": "42",
+          "instruction_count": 41,
+          "qualified_name": "<module>._extract_keywords"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 376,
+          "flags": 19,
+          "id": "42/3",
+          "instruction_count": 17,
+          "qualified_name": "<module>._extract_keywords.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 379,
+          "flags": 3,
+          "id": "45",
+          "instruction_count": 27,
+          "qualified_name": "<module>._term_question_prompt"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 388,
+          "flags": 3,
+          "id": "48",
+          "instruction_count": 41,
+          "qualified_name": "<module>._pop_value"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 395,
+          "flags": 3,
+          "id": "49",
+          "instruction_count": 556,
+          "qualified_name": "<module>._cmd_index"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 432,
+          "flags": 51,
+          "id": "49/17",
+          "instruction_count": 19,
+          "qualified_name": "<module>._cmd_index.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 456,
+          "flags": 19,
+          "id": "49/29",
+          "instruction_count": 16,
+          "qualified_name": "<module>._cmd_index.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 462,
+          "flags": 51,
+          "id": "49/30",
+          "instruction_count": 28,
+          "qualified_name": "<module>._cmd_index.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 500,
+          "flags": 3,
+          "id": "51",
+          "instruction_count": 57,
+          "qualified_name": "<module>.run"
+        }
+      ],
+      "package": "cpython-3.13/vyrii/0.1.23",
+      "path": "benchmarks/packages/cpython-3.13/vyrii/0.1.23/source/vyrii/flows/__pycache__/history.cpython-311.pyc",
+      "python_version": "3.11",
+      "relative_path": "cpython-3.13/vyrii/0.1.23/source/vyrii/flows/__pycache__/history.cpython-311.pyc",
+      "sha256": "d68a2204d98917cce8ce515d7ca91bc8b9770fad2a114f448da2dd7beb86cc7f",
+      "size_bytes": 32087
+    },
+    {
+      "case": "real.vyrii.19e15faf73e9",
+      "disassembly": "disassembly/real.vyrii.19e15faf73e9.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 262,
+          "flags": 16777219,
+          "id": "87",
+          "instruction_count": 1652,
+          "qualified_name": "<module>.create_app"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 289,
+          "flags": 16777235,
+          "id": "87/20",
+          "instruction_count": 50,
+          "qualified_name": "<module>.create_app._read_auth_cfg"
+        },
+        {
+          "async_limitation": true,
+          "first_line": 299,
+          "flags": 16777363,
+          "id": "87/26",
+          "instruction_count": 136,
+          "qualified_name": "<module>.create_app._basic_auth"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 326,
+          "flags": 16777235,
+          "id": "87/30",
+          "instruction_count": 16,
+          "qualified_name": "<module>.create_app._default_model"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 332,
+          "flags": 16777235,
+          "id": "87/32",
+          "instruction_count": 41,
+          "qualified_name": "<module>.create_app._active_profile_workers"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 341,
+          "flags": 16777235,
+          "id": "87/34",
+          "instruction_count": 105,
+          "qualified_name": "<module>.create_app.get_models"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 345,
+          "flags": 16777235,
+          "id": "87/34/4",
+          "instruction_count": 22,
+          "qualified_name": "<module>.create_app.get_models.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 361,
+          "flags": 16777235,
+          "id": "87/38",
+          "instruction_count": 253,
+          "qualified_name": "<module>.create_app.chat_completions"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 364,
+          "flags": 16777235,
+          "id": "87/38/1",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app.chat_completions.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 386,
+          "flags": 16777267,
+          "id": "87/38/20",
+          "instruction_count": 148,
+          "qualified_name": "<module>.create_app.chat_completions._generate"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 437,
+          "flags": 16777235,
+          "id": "87/54",
+          "instruction_count": 626,
+          "qualified_name": "<module>.create_app.translate"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 449,
+          "flags": 16777235,
+          "id": "87/54/4",
+          "instruction_count": 23,
+          "qualified_name": "<module>.create_app.translate._stash"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 452,
+          "flags": 16777235,
+          "id": "87/54/6",
+          "instruction_count": 25,
+          "qualified_name": "<module>.create_app.translate._restore"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 485,
+          "flags": 16777235,
+          "id": "87/54/34",
+          "instruction_count": 45,
+          "qualified_name": "<module>.create_app.translate._chunk"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 493,
+          "flags": 16777235,
+          "id": "87/54/35",
+          "instruction_count": 23,
+          "qualified_name": "<module>.create_app.translate._stash"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 496,
+          "flags": 16777235,
+          "id": "87/54/36",
+          "instruction_count": 25,
+          "qualified_name": "<module>.create_app.translate._restore"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 555,
+          "flags": 16777235,
+          "id": "87/57",
+          "instruction_count": 154,
+          "qualified_name": "<module>.create_app.webask"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 582,
+          "flags": 16777235,
+          "id": "87/60",
+          "instruction_count": 334,
+          "qualified_name": "<module>.create_app.webcrawl"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 641,
+          "flags": 16777235,
+          "id": "87/63",
+          "instruction_count": 128,
+          "qualified_name": "<module>.create_app.deepagent"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 664,
+          "flags": 16777235,
+          "id": "87/66",
+          "instruction_count": 65,
+          "qualified_name": "<module>.create_app.webanalys"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 678,
+          "flags": 16777235,
+          "id": "87/69",
+          "instruction_count": 119,
+          "qualified_name": "<module>.create_app.scan_compact"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 698,
+          "flags": 16777235,
+          "id": "87/72",
+          "instruction_count": 117,
+          "qualified_name": "<module>.create_app.webindex"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 718,
+          "flags": 16777235,
+          "id": "87/75",
+          "instruction_count": 246,
+          "qualified_name": "<module>.create_app.interview"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 749,
+          "flags": 16777235,
+          "id": "87/75/23",
+          "instruction_count": 45,
+          "qualified_name": "<module>.create_app.interview.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 750,
+          "flags": 16777235,
+          "id": "87/75/23/2",
+          "instruction_count": 15,
+          "qualified_name": "<module>.create_app.interview.<listcomp>.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 760,
+          "flags": 16777235,
+          "id": "87/75/26",
+          "instruction_count": 45,
+          "qualified_name": "<module>.create_app.interview.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 762,
+          "flags": 16777235,
+          "id": "87/75/26/2",
+          "instruction_count": 15,
+          "qualified_name": "<module>.create_app.interview.<listcomp>.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 773,
+          "flags": 16777235,
+          "id": "87/77",
+          "instruction_count": 26,
+          "qualified_name": "<module>.create_app._dict_tempfile"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 782,
+          "flags": 16777235,
+          "id": "87/80",
+          "instruction_count": 120,
+          "qualified_name": "<module>.create_app.obfuscate"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 804,
+          "flags": 16777235,
+          "id": "87/83",
+          "instruction_count": 120,
+          "qualified_name": "<module>.create_app.deobfuscate"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 826,
+          "flags": 16777235,
+          "id": "87/85",
+          "instruction_count": 47,
+          "qualified_name": "<module>.create_app.list_themes"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 832,
+          "flags": 16777267,
+          "id": "87/85/5",
+          "instruction_count": 19,
+          "qualified_name": "<module>.create_app.list_themes.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 840,
+          "flags": 16777235,
+          "id": "87/87",
+          "instruction_count": 34,
+          "qualified_name": "<module>.create_app._read_cfg"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 846,
+          "flags": 16777235,
+          "id": "87/89",
+          "instruction_count": 47,
+          "qualified_name": "<module>.create_app._write_cfg"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 848,
+          "flags": 16777235,
+          "id": "87/89/1",
+          "instruction_count": 14,
+          "qualified_name": "<module>.create_app._write_cfg.<dictcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 852,
+          "flags": 16777235,
+          "id": "87/91",
+          "instruction_count": 7,
+          "qualified_name": "<module>.create_app.settings_get"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 856,
+          "flags": 16777235,
+          "id": "87/93",
+          "instruction_count": 47,
+          "qualified_name": "<module>.create_app.settings_save"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 874,
+          "flags": 16777235,
+          "id": "87/99",
+          "instruction_count": 55,
+          "qualified_name": "<module>.create_app._valid_tool"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 884,
+          "flags": 16777235,
+          "id": "87/101",
+          "instruction_count": 19,
+          "qualified_name": "<module>.create_app.tools_get"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 889,
+          "flags": 16777235,
+          "id": "87/103",
+          "instruction_count": 65,
+          "qualified_name": "<module>.create_app.tools_save"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 902,
+          "flags": 16777235,
+          "id": "87/106",
+          "instruction_count": 74,
+          "qualified_name": "<module>.create_app.tools_add"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 910,
+          "flags": 16777267,
+          "id": "87/106/7",
+          "instruction_count": 20,
+          "qualified_name": "<module>.create_app.tools_add.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 915,
+          "flags": 16777235,
+          "id": "87/108",
+          "instruction_count": 21,
+          "qualified_name": "<module>.create_app.tools_reset"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 920,
+          "flags": 16777235,
+          "id": "87/110",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app.vyrii_stats"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 924,
+          "flags": 16777235,
+          "id": "87/112",
+          "instruction_count": 8,
+          "qualified_name": "<module>.create_app.vyrii_lock_info"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 928,
+          "flags": 16777235,
+          "id": "87/116",
+          "instruction_count": 62,
+          "qualified_name": "<module>.create_app.vyrii_lock"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 941,
+          "flags": 16777235,
+          "id": "87/119",
+          "instruction_count": 33,
+          "qualified_name": "<module>.create_app.auth_change_password"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 950,
+          "flags": 16777235,
+          "id": "87/121",
+          "instruction_count": 17,
+          "qualified_name": "<module>.create_app.hist_list_chats"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 953,
+          "flags": 16777235,
+          "id": "87/121/3",
+          "instruction_count": 16,
+          "qualified_name": "<module>.create_app.hist_list_chats.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 956,
+          "flags": 16777235,
+          "id": "87/123",
+          "instruction_count": 23,
+          "qualified_name": "<module>.create_app.hist_create_chat"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 962,
+          "flags": 16777235,
+          "id": "87/128",
+          "instruction_count": 21,
+          "qualified_name": "<module>.create_app.hist_add_message"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 968,
+          "flags": 16777235,
+          "id": "87/130",
+          "instruction_count": 67,
+          "qualified_name": "<module>.create_app.hist_get_chat"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 981,
+          "flags": 16777235,
+          "id": "87/133",
+          "instruction_count": 18,
+          "qualified_name": "<module>.create_app.hist_search"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 984,
+          "flags": 16777235,
+          "id": "87/133/3",
+          "instruction_count": 16,
+          "qualified_name": "<module>.create_app.hist_search.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 987,
+          "flags": 16777235,
+          "id": "87/134",
+          "instruction_count": 17,
+          "qualified_name": "<module>.create_app.hist_delete_chat"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 997,
+          "flags": 16777235,
+          "id": "87/136",
+          "instruction_count": 49,
+          "qualified_name": "<module>.create_app.rag_projects"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1007,
+          "flags": 16777235,
+          "id": "87/139",
+          "instruction_count": 366,
+          "qualified_name": "<module>.create_app.rag_search"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1036,
+          "flags": 16777235,
+          "id": "87/139/14",
+          "instruction_count": 34,
+          "qualified_name": "<module>.create_app.rag_search.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1053,
+          "flags": 16777235,
+          "id": "87/139/19",
+          "instruction_count": 22,
+          "qualified_name": "<module>.create_app.rag_search.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1088,
+          "flags": 16777235,
+          "id": "87/142",
+          "instruction_count": 90,
+          "qualified_name": "<module>.create_app.rag_ask"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1113,
+          "flags": 16777235,
+          "id": "87/146",
+          "instruction_count": 44,
+          "qualified_name": "<module>.create_app._fsafe"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1120,
+          "flags": 16777235,
+          "id": "87/151",
+          "instruction_count": 62,
+          "qualified_name": "<module>.create_app._flist"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1124,
+          "flags": 16777235,
+          "id": "87/151/1",
+          "instruction_count": 9,
+          "qualified_name": "<module>.create_app._flist.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1131,
+          "flags": 16777235,
+          "id": "87/154",
+          "instruction_count": 118,
+          "qualified_name": "<module>.create_app.files_read"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1156,
+          "flags": 16777235,
+          "id": "87/156",
+          "instruction_count": 39,
+          "qualified_name": "<module>.create_app.files_list"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1163,
+          "flags": 16777235,
+          "id": "87/159",
+          "instruction_count": 47,
+          "qualified_name": "<module>.create_app.files_mkdir"
+        },
+        {
+          "async_limitation": true,
+          "first_line": 1171,
+          "flags": 16777363,
+          "id": "87/165",
+          "instruction_count": 136,
+          "qualified_name": "<module>.create_app.files_upload"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1190,
+          "flags": 16777235,
+          "id": "87/168",
+          "instruction_count": 70,
+          "qualified_name": "<module>.create_app.files_delete"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1204,
+          "flags": 16777235,
+          "id": "87/171",
+          "instruction_count": 105,
+          "qualified_name": "<module>.create_app.files_index"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1229,
+          "flags": 16777235,
+          "id": "87/173",
+          "instruction_count": 42,
+          "qualified_name": "<module>.create_app._glossary_index_args"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1244,
+          "flags": 16777235,
+          "id": "87/176",
+          "instruction_count": 126,
+          "qualified_name": "<module>.create_app.glossary_index"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1260,
+          "flags": 16777235,
+          "id": "87/176/14",
+          "instruction_count": 6,
+          "qualified_name": "<module>.create_app.glossary_index.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1262,
+          "flags": 16777267,
+          "id": "87/176/15",
+          "instruction_count": 82,
+          "qualified_name": "<module>.create_app.glossary_index._gen"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1263,
+          "flags": 16777235,
+          "id": "87/176/15/1",
+          "instruction_count": 20,
+          "qualified_name": "<module>.create_app.glossary_index._gen._run"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1276,
+          "flags": 16777235,
+          "id": "87/179",
+          "instruction_count": 23,
+          "qualified_name": "<module>.create_app.glossary_index_cancel"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1283,
+          "flags": 16777235,
+          "id": "87/181",
+          "instruction_count": 55,
+          "qualified_name": "<module>.create_app.glossary_projects"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1294,
+          "flags": 16777235,
+          "id": "87/186",
+          "instruction_count": 42,
+          "qualified_name": "<module>.create_app.glossary_terms"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1300,
+          "flags": 16777235,
+          "id": "87/186/4",
+          "instruction_count": 14,
+          "qualified_name": "<module>.create_app.glossary_terms.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1303,
+          "flags": 16777235,
+          "id": "87/189",
+          "instruction_count": 76,
+          "qualified_name": "<module>.create_app.glossary_term"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1323,
+          "flags": 16777235,
+          "id": "87/192",
+          "instruction_count": 9,
+          "qualified_name": "<module>.create_app.roles_list"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1327,
+          "flags": 16777235,
+          "id": "87/195",
+          "instruction_count": 29,
+          "qualified_name": "<module>.create_app.roles_get"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1335,
+          "flags": 16777235,
+          "id": "87/197",
+          "instruction_count": 17,
+          "qualified_name": "<module>.create_app.roles_save"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1340,
+          "flags": 16777235,
+          "id": "87/198",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app.roles_delete"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1350,
+          "flags": 16777235,
+          "id": "87/201",
+          "instruction_count": 9,
+          "qualified_name": "<module>.create_app.team_profiles"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1354,
+          "flags": 16777235,
+          "id": "87/203",
+          "instruction_count": 29,
+          "qualified_name": "<module>.create_app.team_profile_get"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1362,
+          "flags": 16777235,
+          "id": "87/206",
+          "instruction_count": 15,
+          "qualified_name": "<module>.create_app.team_profile_save"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1367,
+          "flags": 16777235,
+          "id": "87/207",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app.team_profile_delete"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1372,
+          "flags": 16777235,
+          "id": "87/210",
+          "instruction_count": 110,
+          "qualified_name": "<module>.create_app.team_run"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1378,
+          "flags": 16777267,
+          "id": "87/210/2",
+          "instruction_count": 25,
+          "qualified_name": "<module>.create_app.team_run._e"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1384,
+          "flags": 16777267,
+          "id": "87/210/6",
+          "instruction_count": 20,
+          "qualified_name": "<module>.create_app.team_run._e"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1391,
+          "flags": 16777235,
+          "id": "87/210/7",
+          "instruction_count": 94,
+          "qualified_name": "<module>.create_app.team_run._run"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1396,
+          "flags": 16777235,
+          "id": "87/210/7/1",
+          "instruction_count": 11,
+          "qualified_name": "<module>.create_app.team_run._run.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1411,
+          "flags": 16777267,
+          "id": "87/210/10",
+          "instruction_count": 31,
+          "qualified_name": "<module>.create_app.team_run._gen"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1424,
+          "flags": 16777235,
+          "id": "87/213",
+          "instruction_count": 154,
+          "qualified_name": "<module>.create_app.ctxtimer_run"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1433,
+          "flags": 16777267,
+          "id": "87/213/5",
+          "instruction_count": 20,
+          "qualified_name": "<module>.create_app.ctxtimer_run._e"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1448,
+          "flags": 16777235,
+          "id": "87/213/11",
+          "instruction_count": 90,
+          "qualified_name": "<module>.create_app.ctxtimer_run._run"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1453,
+          "flags": 16777235,
+          "id": "87/213/11/1",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app.ctxtimer_run._run.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1454,
+          "flags": 16777235,
+          "id": "87/213/11/2",
+          "instruction_count": 6,
+          "qualified_name": "<module>.create_app.ctxtimer_run._run.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1464,
+          "flags": 16777267,
+          "id": "87/213/14",
+          "instruction_count": 46,
+          "qualified_name": "<module>.create_app.ctxtimer_run._gen"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1474,
+          "flags": 16777235,
+          "id": "87/215",
+          "instruction_count": 23,
+          "qualified_name": "<module>.create_app.ctxtimer_cancel"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1481,
+          "flags": 16777235,
+          "id": "87/219",
+          "instruction_count": 15,
+          "qualified_name": "<module>.create_app.ctxtimer_report"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1486,
+          "flags": 16777235,
+          "id": "87/220",
+          "instruction_count": 14,
+          "qualified_name": "<module>.create_app.ctxtimer_report_clear"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1498,
+          "flags": 16777235,
+          "id": "87/222",
+          "instruction_count": 25,
+          "qualified_name": "<module>.create_app.system_restart"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1500,
+          "flags": 16777235,
+          "id": "87/222/1",
+          "instruction_count": 88,
+          "qualified_name": "<module>.create_app.system_restart._do"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1519,
+          "flags": 16777235,
+          "id": "87/223",
+          "instruction_count": 116,
+          "qualified_name": "<module>.create_app._ollama_env"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1535,
+          "flags": 16777235,
+          "id": "87/226",
+          "instruction_count": 72,
+          "qualified_name": "<module>.create_app._ollama_persist_windows"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1550,
+          "flags": 16777235,
+          "id": "87/228",
+          "instruction_count": 193,
+          "qualified_name": "<module>.create_app.ollama_restart"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1577,
+          "flags": 16777235,
+          "id": "87/231",
+          "instruction_count": 46,
+          "qualified_name": "<module>.create_app.system_reboot"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1588,
+          "flags": 16777235,
+          "id": "87/233",
+          "instruction_count": 46,
+          "qualified_name": "<module>.create_app.system_shutdown"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1603,
+          "flags": 16777235,
+          "id": "87/236",
+          "instruction_count": 33,
+          "qualified_name": "<module>.create_app._load_projects"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1611,
+          "flags": 16777235,
+          "id": "87/238",
+          "instruction_count": 27,
+          "qualified_name": "<module>.create_app._save_projects"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1615,
+          "flags": 16777235,
+          "id": "87/240",
+          "instruction_count": 29,
+          "qualified_name": "<module>.create_app._resolve_project_cwd"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1621,
+          "flags": 16777235,
+          "id": "87/242",
+          "instruction_count": 9,
+          "qualified_name": "<module>.create_app.projects_list"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1625,
+          "flags": 16777235,
+          "id": "87/244",
+          "instruction_count": 57,
+          "qualified_name": "<module>.create_app.projects_add"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1630,
+          "flags": 16777235,
+          "id": "87/244/3",
+          "instruction_count": 19,
+          "qualified_name": "<module>.create_app.projects_add.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1635,
+          "flags": 16777235,
+          "id": "87/246",
+          "instruction_count": 26,
+          "qualified_name": "<module>.create_app.projects_delete"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1637,
+          "flags": 16777235,
+          "id": "87/246/1",
+          "instruction_count": 18,
+          "qualified_name": "<module>.create_app.projects_delete.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1642,
+          "flags": 16777235,
+          "id": "87/249",
+          "instruction_count": 157,
+          "qualified_name": "<module>.create_app.run_command"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1681,
+          "flags": 16777235,
+          "id": "87/251",
+          "instruction_count": 9,
+          "qualified_name": "<module>.create_app.sch_tasks_list"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1685,
+          "flags": 16777235,
+          "id": "87/253",
+          "instruction_count": 49,
+          "qualified_name": "<module>.create_app.sch_tasks_create"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1697,
+          "flags": 16777235,
+          "id": "87/256",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app.sch_tasks_delete"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1702,
+          "flags": 16777235,
+          "id": "87/258",
+          "instruction_count": 13,
+          "qualified_name": "<module>.create_app.sch_tasks_toggle"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1707,
+          "flags": 16777235,
+          "id": "87/260",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app.sch_tasks_run_now"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1712,
+          "flags": 16777235,
+          "id": "87/262",
+          "instruction_count": 21,
+          "qualified_name": "<module>.create_app.sch_task_logs"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1716,
+          "flags": 16777235,
+          "id": "87/262/3",
+          "instruction_count": 22,
+          "qualified_name": "<module>.create_app.sch_task_logs.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1719,
+          "flags": 16777235,
+          "id": "87/265",
+          "instruction_count": 69,
+          "qualified_name": "<module>.create_app.sch_log_read"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1736,
+          "flags": 16777235,
+          "id": "87/267",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app._prm_path"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1739,
+          "flags": 16777235,
+          "id": "87/268",
+          "instruction_count": 39,
+          "qualified_name": "<module>.create_app._load_prompts"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1748,
+          "flags": 16777235,
+          "id": "87/270",
+          "instruction_count": 34,
+          "qualified_name": "<module>.create_app._save_prompts"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1752,
+          "flags": 16777235,
+          "id": "87/272",
+          "instruction_count": 9,
+          "qualified_name": "<module>.create_app.prompts_list"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1756,
+          "flags": 16777235,
+          "id": "87/274",
+          "instruction_count": 87,
+          "qualified_name": "<module>.create_app.prompts_save"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1762,
+          "flags": 16777235,
+          "id": "87/274/4",
+          "instruction_count": 18,
+          "qualified_name": "<module>.create_app.prompts_save.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1770,
+          "flags": 16777235,
+          "id": "87/277",
+          "instruction_count": 25,
+          "qualified_name": "<module>.create_app.prompts_delete"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1772,
+          "flags": 16777235,
+          "id": "87/277/1",
+          "instruction_count": 18,
+          "qualified_name": "<module>.create_app.prompts_delete.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1783,
+          "flags": 16777235,
+          "id": "87/282",
+          "instruction_count": 8,
+          "qualified_name": "<module>.create_app._ui_root"
+        }
+      ],
+      "package": "cpython-3.13/vyrii/0.1.23",
+      "path": "benchmarks/packages/cpython-3.13/vyrii/0.1.23/source/vyrii/__pycache__/api.cpython-311.pyc",
+      "python_version": "3.11",
+      "relative_path": "cpython-3.13/vyrii/0.1.23/source/vyrii/__pycache__/api.cpython-311.pyc",
+      "sha256": "19e15faf73e91dca446b8a8dea1194776cdad409928534293b98bd81ecc7317e",
+      "size_bytes": 124334
+    },
+    {
+      "case": "real.pgl-utils.f7a6beaa8316",
+      "disassembly": "disassembly/real.pgl-utils.f7a6beaa8316.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 12,
+          "flags": 11,
+          "id": "7",
+          "instruction_count": 66,
+          "qualified_name": "<module>._make_tracker"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 19,
+          "flags": 3,
+          "id": "8/1",
+          "instruction_count": 11,
+          "qualified_name": "<module>.TestRunLifecycle.setUp"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 23,
+          "flags": 3,
+          "id": "8/2",
+          "instruction_count": 17,
+          "qualified_name": "<module>.TestRunLifecycle.test_start_run_calls_client"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 29,
+          "flags": 3,
+          "id": "8/3",
+          "instruction_count": 19,
+          "qualified_name": "<module>.TestRunLifecycle.test_start_run_with_name"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 35,
+          "flags": 3,
+          "id": "8/4",
+          "instruction_count": 14,
+          "qualified_name": "<module>.TestRunLifecycle.test_end_run_calls_client"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 39,
+          "flags": 3,
+          "id": "8/5",
+          "instruction_count": 44,
+          "qualified_name": "<module>.TestRunLifecycle.test_context_manager_start_and_end"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 47,
+          "flags": 3,
+          "id": "10/1",
+          "instruction_count": 14,
+          "qualified_name": "<module>.TestRunName.test_run_name_stored_on_init"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 51,
+          "flags": 3,
+          "id": "10/2",
+          "instruction_count": 11,
+          "qualified_name": "<module>.TestRunName.test_run_name_none_by_default"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 55,
+          "flags": 3,
+          "id": "10/3",
+          "instruction_count": 46,
+          "qualified_name": "<module>.TestRunName.test_run_name_passed_to_start_run_via_context_manager"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 66,
+          "flags": 3,
+          "id": "12/1",
+          "instruction_count": 11,
+          "qualified_name": "<module>.TestParamsAndMetrics.setUp"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 70,
+          "flags": 3,
+          "id": "12/2",
+          "instruction_count": 21,
+          "qualified_name": "<module>.TestParamsAndMetrics.test_log_params"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 75,
+          "flags": 3,
+          "id": "12/3",
+          "instruction_count": 22,
+          "qualified_name": "<module>.TestParamsAndMetrics.test_log_metrics_without_step"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 80,
+          "flags": 3,
+          "id": "12/4",
+          "instruction_count": 24,
+          "qualified_name": "<module>.TestParamsAndMetrics.test_log_metrics_with_step"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 85,
+          "flags": 3,
+          "id": "12/5",
+          "instruction_count": 44,
+          "qualified_name": "<module>.TestParamsAndMetrics.test_log_metric_single"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 92,
+          "flags": 3,
+          "id": "14/1",
+          "instruction_count": 11,
+          "qualified_name": "<module>.TestPyTorchEpochLog.setUp"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 96,
+          "flags": 3,
+          "id": "14/2",
+          "instruction_count": 22,
+          "qualified_name": "<module>.TestPyTorchEpochLog.test_logs_train_loss"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 102,
+          "flags": 3,
+          "id": "14/3",
+          "instruction_count": 35,
+          "qualified_name": "<module>.TestPyTorchEpochLog.test_logs_val_loss"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 108,
+          "flags": 3,
+          "id": "14/4",
+          "instruction_count": 29,
+          "qualified_name": "<module>.TestPyTorchEpochLog.test_logs_extra_metrics"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 117,
+          "flags": 3,
+          "id": "16/1",
+          "instruction_count": 65,
+          "qualified_name": "<module>.TestDagHubIntegration.test_dagshub_sets_tracking_uri"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 130,
+          "flags": 3,
+          "id": "16/2",
+          "instruction_count": 65,
+          "qualified_name": "<module>.TestDagHubIntegration.test_dagshub_strips_extra_path_segments"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 143,
+          "flags": 3,
+          "id": "16/3",
+          "instruction_count": 111,
+          "qualified_name": "<module>.TestDagHubIntegration.test_dagshub_sets_env_vars"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 160,
+          "flags": 3,
+          "id": "16/4",
+          "instruction_count": 63,
+          "qualified_name": "<module>.TestDagHubIntegration.test_no_dagshub_uses_local_uri"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 166,
+          "flags": 3,
+          "id": "16/5",
+          "instruction_count": 64,
+          "qualified_name": "<module>.TestDagHubIntegration.test_partial_dagshub_params_falls_back_to_local"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 179,
+          "flags": 3,
+          "id": "18/1",
+          "instruction_count": 6,
+          "qualified_name": "<module>.TestLogImage.setUp"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 182,
+          "flags": 3,
+          "id": "18/2",
+          "instruction_count": 83,
+          "qualified_name": "<module>.TestLogImage.test_log_image_from_png_path"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 192,
+          "flags": 3,
+          "id": "18/3",
+          "instruction_count": 83,
+          "qualified_name": "<module>.TestLogImage.test_log_image_from_gif_path"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 202,
+          "flags": 3,
+          "id": "18/4",
+          "instruction_count": 77,
+          "qualified_name": "<module>.TestLogImage.test_log_image_invalid_extension_raises"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 211,
+          "flags": 3,
+          "id": "18/5",
+          "instruction_count": 55,
+          "qualified_name": "<module>.TestLogImage.test_log_image_from_numpy_array"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 218,
+          "flags": 3,
+          "id": "18/6",
+          "instruction_count": 56,
+          "qualified_name": "<module>.TestLogImage.test_log_image_from_numpy_with_step"
+        }
+      ],
+      "package": "cpython-3.10/pgl-utils/0.4.0",
+      "path": "benchmarks/packages/cpython-3.10/pgl-utils/0.4.0/source/tests/__pycache__/test_mlflow_tracker.cpython-312-pytest-9.1.1.pyc",
+      "python_version": "3.12",
+      "relative_path": "cpython-3.10/pgl-utils/0.4.0/source/tests/__pycache__/test_mlflow_tracker.cpython-312-pytest-9.1.1.pyc",
+      "sha256": "f7a6beaa83162e15cc9995eebf366015871e6ed48db846e69698865d8d313d5d",
+      "size_bytes": 17048
+    },
+    {
+      "case": "real.pgl-utils.990e24da0258",
+      "disassembly": "disassembly/real.pgl-utils.990e24da0258.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 18,
+          "flags": 35,
+          "id": "6",
+          "instruction_count": 35,
+          "qualified_name": "<module>.mock_chat_groq"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 24,
+          "flags": 3,
+          "id": "7",
+          "instruction_count": 44,
+          "qualified_name": "<module>.llm"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 38,
+          "flags": 3,
+          "id": "8",
+          "instruction_count": 27,
+          "qualified_name": "<module>.llm_with_system"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 52,
+          "flags": 3,
+          "id": "9/1",
+          "instruction_count": 193,
+          "qualified_name": "<module>.TestFetchAvailableModels.test_returns_sorted_by_created_descending"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 68,
+          "flags": 3,
+          "id": "9/2",
+          "instruction_count": 131,
+          "qualified_name": "<module>.TestFetchAvailableModels.test_returns_list"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 77,
+          "flags": 3,
+          "id": "9/3",
+          "instruction_count": 82,
+          "qualified_name": "<module>.TestFetchAvailableModels.test_uses_pgl_api_key"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 93,
+          "flags": 3,
+          "id": "11/1",
+          "instruction_count": 119,
+          "qualified_name": "<module>.TestResolveDefaultModel.test_prefers_llama_33_model"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 102,
+          "flags": 3,
+          "id": "11/2",
+          "instruction_count": 118,
+          "qualified_name": "<module>.TestResolveDefaultModel.test_falls_back_when_api_fails"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 107,
+          "flags": 3,
+          "id": "11/3",
+          "instruction_count": 123,
+          "qualified_name": "<module>.TestResolveDefaultModel.test_falls_back_when_no_llama_33_available"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 120,
+          "flags": 3,
+          "id": "13/1",
+          "instruction_count": 407,
+          "qualified_name": "<module>.TestChatPGLInit.test_default_instantiation"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 128,
+          "flags": 3,
+          "id": "13/2",
+          "instruction_count": 223,
+          "qualified_name": "<module>.TestChatPGLInit.test_custom_parameters"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 135,
+          "flags": 3,
+          "id": "13/3",
+          "instruction_count": 39,
+          "qualified_name": "<module>.TestChatPGLInit.test_invalid_model_raises_value_error"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 140,
+          "flags": 3,
+          "id": "13/4",
+          "instruction_count": 71,
+          "qualified_name": "<module>.TestChatPGLInit.test_llm_type"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 143,
+          "flags": 3,
+          "id": "13/5",
+          "instruction_count": 80,
+          "qualified_name": "<module>.TestChatPGLInit.test_identifying_params_keys"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 148,
+          "flags": 3,
+          "id": "13/6",
+          "instruction_count": 111,
+          "qualified_name": "<module>.TestChatPGLInit.test_identifying_params_values"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 153,
+          "flags": 3,
+          "id": "13/7",
+          "instruction_count": 97,
+          "qualified_name": "<module>.TestChatPGLInit.test_chat_groq_called_with_api_key"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 160,
+          "flags": 3,
+          "id": "13/8",
+          "instruction_count": 81,
+          "qualified_name": "<module>.TestChatPGLInit.test_store_starts_empty"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 165,
+          "flags": 3,
+          "id": "13/9",
+          "instruction_count": 81,
+          "qualified_name": "<module>.TestChatPGLInit.test_chain_is_built_on_init"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 176,
+          "flags": 3,
+          "id": "15/1",
+          "instruction_count": 84,
+          "qualified_name": "<module>.TestChatPGLInvoke.test_invoke_returns_ai_message"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 180,
+          "flags": 3,
+          "id": "15/2",
+          "instruction_count": 86,
+          "qualified_name": "<module>.TestChatPGLInvoke.test_invoke_with_custom_session_id"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 184,
+          "flags": 3,
+          "id": "15/3",
+          "instruction_count": 73,
+          "qualified_name": "<module>.TestChatPGLInvoke.test_invoke_calls_chain_with_correct_session"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 189,
+          "flags": 3,
+          "id": "15/4",
+          "instruction_count": 71,
+          "qualified_name": "<module>.TestChatPGLInvoke.test_invoke_uses_default_session_id"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 194,
+          "flags": 3,
+          "id": "15/5",
+          "instruction_count": 95,
+          "qualified_name": "<module>.TestChatPGLInvoke.test_invoke_uses_instance_session_id"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 209,
+          "flags": 3,
+          "id": "17/1",
+          "instruction_count": 98,
+          "qualified_name": "<module>.TestChatPGLMemory.test_get_memory_returns_list"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 212,
+          "flags": 3,
+          "id": "17/2",
+          "instruction_count": 90,
+          "qualified_name": "<module>.TestChatPGLMemory.test_get_memory_new_session_is_empty"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 215,
+          "flags": 3,
+          "id": "17/3",
+          "instruction_count": 140,
+          "qualified_name": "<module>.TestChatPGLMemory.test_memory_accumulates_messages"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 220,
+          "flags": 3,
+          "id": "17/4",
+          "instruction_count": 106,
+          "qualified_name": "<module>.TestChatPGLMemory.test_clear_memory_empties_history"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 225,
+          "flags": 3,
+          "id": "17/5",
+          "instruction_count": 99,
+          "qualified_name": "<module>.TestChatPGLMemory.test_clear_memory_uses_default_session"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 231,
+          "flags": 3,
+          "id": "17/6",
+          "instruction_count": 233,
+          "qualified_name": "<module>.TestChatPGLMemory.test_clear_memory_specific_session"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 238,
+          "flags": 3,
+          "id": "17/7",
+          "instruction_count": 150,
+          "qualified_name": "<module>.TestChatPGLMemory.test_sessions_are_isolated"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 243,
+          "flags": 3,
+          "id": "17/8",
+          "instruction_count": 7,
+          "qualified_name": "<module>.TestChatPGLMemory.test_clear_nonexistent_session_does_not_raise"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 252,
+          "flags": 3,
+          "id": "19/1",
+          "instruction_count": 47,
+          "qualified_name": "<module>.TestChatPGLStreamedInvoke._make_pgl"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 259,
+          "flags": 3,
+          "id": "19/2",
+          "instruction_count": 90,
+          "qualified_name": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_returns_string"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 264,
+          "flags": 3,
+          "id": "19/3",
+          "instruction_count": 74,
+          "qualified_name": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_concatenates_chunks"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 269,
+          "flags": 3,
+          "id": "19/4",
+          "instruction_count": 86,
+          "qualified_name": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_prints_output"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 275,
+          "flags": 3,
+          "id": "19/5",
+          "instruction_count": 72,
+          "qualified_name": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_empty_stream_returns_empty_string"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 280,
+          "flags": 3,
+          "id": "19/6",
+          "instruction_count": 78,
+          "qualified_name": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_with_custom_delay"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 285,
+          "flags": 3,
+          "id": "19/7",
+          "instruction_count": 79,
+          "qualified_name": "<module>.TestChatPGLStreamedInvoke.test_streamed_invoke_uses_session_id"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 297,
+          "flags": 3,
+          "id": "21/1",
+          "instruction_count": 23,
+          "qualified_name": "<module>.TestChatPGLDelegation.test_bind_tools_delegates_to_client"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 304,
+          "flags": 3,
+          "id": "21/2",
+          "instruction_count": 28,
+          "qualified_name": "<module>.TestChatPGLDelegation.test_generate_delegates_to_client"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 311,
+          "flags": 3,
+          "id": "21/3",
+          "instruction_count": 38,
+          "qualified_name": "<module>.TestChatPGLDelegation.test_stream_delegates_to_client"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 325,
+          "flags": 3,
+          "id": "23/1",
+          "instruction_count": 178,
+          "qualified_name": "<module>.TestChatPGLListModels.test_list_models_returns_list_of_strings"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 331,
+          "flags": 51,
+          "id": "23/1/12",
+          "instruction_count": 18,
+          "qualified_name": "<module>.TestChatPGLListModels.test_list_models_returns_list_of_strings.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 333,
+          "flags": 3,
+          "id": "23/2",
+          "instruction_count": 125,
+          "qualified_name": "<module>.TestChatPGLListModels.test_list_models_returns_correct_ids"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 339,
+          "flags": 3,
+          "id": "23/3",
+          "instruction_count": 114,
+          "qualified_name": "<module>.TestChatPGLListModels.test_list_models_empty"
+        }
+      ],
+      "package": "cpython-3.10/pgl-utils/0.4.0",
+      "path": "benchmarks/packages/cpython-3.10/pgl-utils/0.4.0/source/tests/__pycache__/test_chat_pgl.cpython-312-pytest-9.1.1.pyc",
+      "python_version": "3.12",
+      "relative_path": "cpython-3.10/pgl-utils/0.4.0/source/tests/__pycache__/test_chat_pgl.cpython-312-pytest-9.1.1.pyc",
+      "sha256": "990e24da025835918eb5be195fe9d1a68882eca5e6766784868e65b1aa3cae4a",
+      "size_bytes": 50403
+    },
+    {
+      "case": "real.airo-models.457e9f0354a0",
+      "disassembly": "disassembly/real.airo-models.457e9f0354a0.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 9,
+          "flags": 67,
+          "id": "5",
+          "instruction_count": 32,
+          "qualified_name": "<module>.read_urdf"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 26,
+          "flags": 67,
+          "id": "8",
+          "instruction_count": 33,
+          "qualified_name": "<module>.write_urdf_to_file"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 32,
+          "flags": 67,
+          "id": "13",
+          "instruction_count": 33,
+          "qualified_name": "<module>.write_urdf_to_tempfile"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 42,
+          "flags": 67,
+          "id": "15",
+          "instruction_count": 13,
+          "qualified_name": "<module>.dict_to_xml_str"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 48,
+          "flags": 67,
+          "id": "18",
+          "instruction_count": 47,
+          "qualified_name": "<module>.delete_key"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 60,
+          "flags": 67,
+          "id": "22",
+          "instruction_count": 54,
+          "qualified_name": "<module>.replace_value"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 72,
+          "flags": 67,
+          "id": "25",
+          "instruction_count": 19,
+          "qualified_name": "<module>.make_path_absolute"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 76,
+          "flags": 67,
+          "id": "27",
+          "instruction_count": 55,
+          "qualified_name": "<module>.make_paths_absolute"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 88,
+          "flags": 67,
+          "id": "32",
+          "instruction_count": 16,
+          "qualified_name": "<module>.single_link_urdf_dict"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 123,
+          "flags": 67,
+          "id": "34",
+          "instruction_count": 28,
+          "qualified_name": "<module>.make_static"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 134,
+          "flags": 67,
+          "id": "39",
+          "instruction_count": 29,
+          "qualified_name": "<module>._get_robot_element_by_name"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 153,
+          "flags": 67,
+          "id": "42",
+          "instruction_count": 6,
+          "qualified_name": "<module>.get_link_by_name"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 166,
+          "flags": 67,
+          "id": "45",
+          "instruction_count": 6,
+          "qualified_name": "<module>.get_joint_by_name"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 179,
+          "flags": 67,
+          "id": "48",
+          "instruction_count": 14,
+          "qualified_name": "<module>.material_dict"
+        }
+      ],
+      "package": "cpython-3.13/airo-models/0.0.12",
+      "path": "benchmarks/packages/cpython-3.13/airo-models/0.0.12/source/airo_models/__pycache__/urdf.cpython-310.pyc",
+      "python_version": "3.10",
+      "relative_path": "cpython-3.13/airo-models/0.0.12/source/airo_models/__pycache__/urdf.cpython-310.pyc",
+      "sha256": "457e9f0354a05e90724620d4b3b31c375fd7074b4d22e990ca0c65744a156d34",
+      "size_bytes": 5827
+    },
+    {
+      "case": "real.airo-models.62d0efb96657",
+      "disassembly": "disassembly/real.airo-models.62d0efb96657.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 6,
+          "flags": 67,
+          "id": "5",
+          "instruction_count": 157,
+          "qualified_name": "<module>.get_urdf_path"
+        }
+      ],
+      "package": "cpython-3.13/airo-models/0.0.12",
+      "path": "benchmarks/packages/cpython-3.13/airo-models/0.0.12/source/airo_models/__pycache__/files.cpython-310.pyc",
+      "python_version": "3.10",
+      "relative_path": "cpython-3.13/airo-models/0.0.12/source/airo_models/__pycache__/files.cpython-310.pyc",
+      "sha256": "62d0efb966578fd74d8c76c7c24789e95c723362039ceda8c0d6a75ac9a7a8c1",
+      "size_bytes": 1767
+    },
+    {
+      "case": "real.zxbasic.083834008474",
+      "disassembly": "disassembly/real.zxbasic.083834008474.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 50,
+          "flags": 3,
+          "id": "23/2",
+          "instruction_count": 2,
+          "qualified_name": "<module>.Translator.visit_NOP"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 53,
+          "flags": 3,
+          "id": "23/3",
+          "instruction_count": 9,
+          "qualified_name": "<module>.Translator.visit_CLS"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 56,
+          "flags": 35,
+          "id": "23/4",
+          "instruction_count": 19,
+          "qualified_name": "<module>.Translator.visit_NUMBER"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 60,
+          "flags": 35,
+          "id": "23/5",
+          "instruction_count": 28,
+          "qualified_name": "<module>.Translator.visit_STRING"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 65,
+          "flags": 35,
+          "id": "23/6",
+          "instruction_count": 26,
+          "qualified_name": "<module>.Translator.visit_END"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 70,
+          "flags": 35,
+          "id": "23/7",
+          "instruction_count": 31,
+          "qualified_name": "<module>.Translator.visit_ERROR"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 76,
+          "flags": 35,
+          "id": "23/8",
+          "instruction_count": 36,
+          "qualified_name": "<module>.Translator.visit_STOP"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 83,
+          "flags": 35,
+          "id": "23/9",
+          "instruction_count": 51,
+          "qualified_name": "<module>.Translator.visit_LET"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 90,
+          "flags": 35,
+          "id": "23/10",
+          "instruction_count": 68,
+          "qualified_name": "<module>.Translator.visit_POKE"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 101,
+          "flags": 35,
+          "id": "23/11",
+          "instruction_count": 34,
+          "qualified_name": "<module>.Translator.visit_RANDOMIZE"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 106,
+          "flags": 3,
+          "id": "23/12",
+          "instruction_count": 8,
+          "qualified_name": "<module>.Translator.visit_LABEL"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 109,
+          "flags": 35,
+          "id": "23/13",
+          "instruction_count": 11,
+          "qualified_name": "<module>.Translator.visit_CONST"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 112,
+          "flags": 3,
+          "id": "23/14",
+          "instruction_count": 96,
+          "qualified_name": "<module>.Translator.visit_VAR"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 130,
+          "flags": 35,
+          "id": "23/15",
+          "instruction_count": 11,
+          "qualified_name": "<module>.Translator.visit_CONSTEXPR"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 133,
+          "flags": 3,
+          "id": "23/16",
+          "instruction_count": 2,
+          "qualified_name": "<module>.Translator.visit_VARARRAY"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 136,
+          "flags": 3,
+          "id": "23/17",
+          "instruction_count": 15,
+          "qualified_name": "<module>.Translator.visit_PARAMDECL"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 140,
+          "flags": 35,
+          "id": "23/18",
+          "instruction_count": 37,
+          "qualified_name": "<module>.Translator.visit_UNARY"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 149,
+          "flags": 35,
+          "id": "23/19",
+          "instruction_count": 54,
+          "qualified_name": "<module>.Translator.visit_BUILTIN"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 161,
+          "flags": 35,
+          "id": "23/20",
+          "instruction_count": 129,
+          "qualified_name": "<module>.Translator.visit_BINARY"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 190,
+          "flags": 35,
+          "id": "23/21",
+          "instruction_count": 38,
+          "qualified_name": "<module>.Translator.visit_TYPECAST"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 196,
+          "flags": 3,
+          "id": "23/22",
+          "instruction_count": 9,
+          "qualified_name": "<module>.Translator.visit_FUNCDECL"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 200,
+          "flags": 35,
+          "id": "23/24",
+          "instruction_count": 71,
+          "qualified_name": "<module>.Translator.visit_CALL"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 210,
+          "flags": 35,
+          "id": "23/25",
+          "instruction_count": 26,
+          "qualified_name": "<module>.Translator.visit_ARGLIST"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 214,
+          "flags": 35,
+          "id": "23/26",
+          "instruction_count": 286,
+          "qualified_name": "<module>.Translator.visit_ARGUMENT"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 257,
+          "flags": 19,
+          "id": "23/26/12",
+          "instruction_count": 5,
+          "qualified_name": "<module>.Translator.visit_ARGUMENT.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 265,
+          "flags": 35,
+          "id": "23/27",
+          "instruction_count": 176,
+          "qualified_name": "<module>.Translator.visit_ARRAYLOAD"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 291,
+          "flags": 3,
+          "id": "23/29",
+          "instruction_count": 88,
+          "qualified_name": "<module>.Translator._emit_arraycopy_child"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 307,
+          "flags": 3,
+          "id": "23/30",
+          "instruction_count": 111,
+          "qualified_name": "<module>.Translator.visit_ARRAYCOPY"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 329,
+          "flags": 35,
+          "id": "23/31",
+          "instruction_count": 237,
+          "qualified_name": "<module>.Translator.visit_LETARRAY"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 366,
+          "flags": 35,
+          "id": "23/32",
+          "instruction_count": 202,
+          "qualified_name": "<module>.Translator.visit_LETSUBSTR"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 404,
+          "flags": 35,
+          "id": "23/33",
+          "instruction_count": 247,
+          "qualified_name": "<module>.Translator.visit_LETARRAYSUBSTR"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 448,
+          "flags": 35,
+          "id": "23/34",
+          "instruction_count": 11,
+          "qualified_name": "<module>.Translator.visit_ARRAYACCESS"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 451,
+          "flags": 35,
+          "id": "23/35",
+          "instruction_count": 116,
+          "qualified_name": "<module>.Translator.visit_STRSLICE"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 470,
+          "flags": 35,
+          "id": "23/36",
+          "instruction_count": 47,
+          "qualified_name": "<module>.Translator.visit_FUNCCALL"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 479,
+          "flags": 3,
+          "id": "23/37",
+          "instruction_count": 68,
+          "qualified_name": "<module>.Translator.visit_RESTORE"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 498,
+          "flags": 35,
+          "id": "23/38",
+          "instruction_count": 212,
+          "qualified_name": "<module>.Translator.visit_READ"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 535,
+          "flags": 35,
+          "id": "23/39",
+          "instruction_count": 57,
+          "qualified_name": "<module>.Translator.visit_DO_LOOP"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 549,
+          "flags": 3,
+          "id": "23/40",
+          "instruction_count": 6,
+          "qualified_name": "<module>.Translator.visit_DO_UNTIL"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 552,
+          "flags": 35,
+          "id": "23/41",
+          "instruction_count": 99,
+          "qualified_name": "<module>.Translator.visit_DO_WHILE"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 573,
+          "flags": 3,
+          "id": "23/42",
+          "instruction_count": 10,
+          "qualified_name": "<module>.Translator.visit_EXIT_DO"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 576,
+          "flags": 3,
+          "id": "23/43",
+          "instruction_count": 10,
+          "qualified_name": "<module>.Translator.visit_EXIT_WHILE"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 579,
+          "flags": 3,
+          "id": "23/44",
+          "instruction_count": 10,
+          "qualified_name": "<module>.Translator.visit_EXIT_FOR"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 582,
+          "flags": 3,
+          "id": "23/45",
+          "instruction_count": 10,
+          "qualified_name": "<module>.Translator.visit_CONTINUE_DO"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 585,
+          "flags": 3,
+          "id": "23/46",
+          "instruction_count": 10,
+          "qualified_name": "<module>.Translator.visit_CONTINUE_WHILE"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 588,
+          "flags": 3,
+          "id": "23/47",
+          "instruction_count": 10,
+          "qualified_name": "<module>.Translator.visit_CONTINUE_FOR"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 591,
+          "flags": 35,
+          "id": "23/48",
+          "instruction_count": 292,
+          "qualified_name": "<module>.Translator.visit_FOR"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 651,
+          "flags": 3,
+          "id": "23/49",
+          "instruction_count": 11,
+          "qualified_name": "<module>.Translator.visit_GOTO"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 654,
+          "flags": 3,
+          "id": "23/50",
+          "instruction_count": 12,
+          "qualified_name": "<module>.Translator.visit_GOSUB"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 657,
+          "flags": 35,
+          "id": "23/51",
+          "instruction_count": 62,
+          "qualified_name": "<module>.Translator.visit_ON_GOTO"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 665,
+          "flags": 35,
+          "id": "23/52",
+          "instruction_count": 62,
+          "qualified_name": "<module>.Translator.visit_ON_GOSUB"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 673,
+          "flags": 3,
+          "id": "23/53",
+          "instruction_count": 32,
+          "qualified_name": "<module>.Translator.visit_CHKBREAK"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 679,
+          "flags": 35,
+          "id": "23/54",
+          "instruction_count": 122,
+          "qualified_name": "<module>.Translator.visit_IF"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 699,
+          "flags": 35,
+          "id": "23/55",
+          "instruction_count": 66,
+          "qualified_name": "<module>.Translator.visit_RETURN"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 708,
+          "flags": 35,
+          "id": "23/56",
+          "instruction_count": 99,
+          "qualified_name": "<module>.Translator.visit_UNTIL_DO"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 729,
+          "flags": 35,
+          "id": "23/57",
+          "instruction_count": 83,
+          "qualified_name": "<module>.Translator.visit_WHILE"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 745,
+          "flags": 3,
+          "id": "23/58",
+          "instruction_count": 6,
+          "qualified_name": "<module>.Translator.visit_WHILE_DO"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 754,
+          "flags": 35,
+          "id": "23/59",
+          "instruction_count": 74,
+          "qualified_name": "<module>.Translator.visit_PLOT"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 765,
+          "flags": 35,
+          "id": "23/60",
+          "instruction_count": 74,
+          "qualified_name": "<module>.Translator.visit_DRAW"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 776,
+          "flags": 35,
+          "id": "23/61",
+          "instruction_count": 95,
+          "qualified_name": "<module>.Translator.visit_DRAW3"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 789,
+          "flags": 35,
+          "id": "23/62",
+          "instruction_count": 95,
+          "qualified_name": "<module>.Translator.visit_CIRCLE"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 808,
+          "flags": 35,
+          "id": "23/63",
+          "instruction_count": 34,
+          "qualified_name": "<module>.Translator.visit_OUT"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 813,
+          "flags": 35,
+          "id": "23/64",
+          "instruction_count": 86,
+          "qualified_name": "<module>.Translator.visit_PRINT"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 848,
+          "flags": 35,
+          "id": "23/65",
+          "instruction_count": 49,
+          "qualified_name": "<module>.Translator.visit_PRINT_AT"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 855,
+          "flags": 35,
+          "id": "23/66",
+          "instruction_count": 31,
+          "qualified_name": "<module>.Translator.visit_PRINT_TAB"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 860,
+          "flags": 3,
+          "id": "23/67",
+          "instruction_count": 9,
+          "qualified_name": "<module>.Translator.visit_PRINT_COMMA"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 863,
+          "flags": 35,
+          "id": "23/68",
+          "instruction_count": 79,
+          "qualified_name": "<module>.Translator.visit_LOAD"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 874,
+          "flags": 35,
+          "id": "23/69",
+          "instruction_count": 67,
+          "qualified_name": "<module>.Translator.visit_SAVE"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 883,
+          "flags": 3,
+          "id": "23/70",
+          "instruction_count": 6,
+          "qualified_name": "<module>.Translator.visit_VERIFY"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 886,
+          "flags": 35,
+          "id": "23/71",
+          "instruction_count": 31,
+          "qualified_name": "<module>.Translator.visit_BORDER"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 891,
+          "flags": 35,
+          "id": "23/72",
+          "instruction_count": 114,
+          "qualified_name": "<module>.Translator.visit_BEEP"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 904,
+          "flags": 35,
+          "id": "23/73",
+          "instruction_count": 34,
+          "qualified_name": "<module>.Translator.visit_PAUSE"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 915,
+          "flags": 35,
+          "id": "23/74",
+          "instruction_count": 55,
+          "qualified_name": "<module>.Translator.visit_ATTR_sentence"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 933,
+          "flags": 3,
+          "id": "23/75",
+          "instruction_count": 6,
+          "qualified_name": "<module>.Translator.visit_INK"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 936,
+          "flags": 3,
+          "id": "23/76",
+          "instruction_count": 6,
+          "qualified_name": "<module>.Translator.visit_PAPER"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 939,
+          "flags": 3,
+          "id": "23/77",
+          "instruction_count": 6,
+          "qualified_name": "<module>.Translator.visit_BRIGHT"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 942,
+          "flags": 3,
+          "id": "23/78",
+          "instruction_count": 6,
+          "qualified_name": "<module>.Translator.visit_FLASH"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 945,
+          "flags": 3,
+          "id": "23/79",
+          "instruction_count": 6,
+          "qualified_name": "<module>.Translator.visit_INVERSE"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 948,
+          "flags": 3,
+          "id": "23/80",
+          "instruction_count": 6,
+          "qualified_name": "<module>.Translator.visit_OVER"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 951,
+          "flags": 3,
+          "id": "23/81",
+          "instruction_count": 6,
+          "qualified_name": "<module>.Translator.visit_BOLD"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 954,
+          "flags": 3,
+          "id": "23/82",
+          "instruction_count": 6,
+          "qualified_name": "<module>.Translator.visit_ITALIC"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 963,
+          "flags": 3,
+          "id": "23/83",
+          "instruction_count": 46,
+          "qualified_name": "<module>.Translator.visit_ASM"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 975,
+          "flags": 3,
+          "id": "23/84",
+          "instruction_count": 82,
+          "qualified_name": "<module>.Translator.emit_var_assign"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 994,
+          "flags": 3,
+          "id": "23/86",
+          "instruction_count": 22,
+          "qualified_name": "<module>.Translator.emit_let_left_part"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1009,
+          "flags": 3,
+          "id": "23/87",
+          "instruction_count": 38,
+          "qualified_name": "<module>.Translator.loop_exit_label"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1019,
+          "flags": 3,
+          "id": "23/88",
+          "instruction_count": 38,
+          "qualified_name": "<module>.Translator.loop_cont_label"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1029,
+          "flags": 3,
+          "id": "23/91",
+          "instruction_count": 270,
+          "qualified_name": "<module>.Translator.default_value"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1080,
+          "flags": 3,
+          "id": "23/92",
+          "instruction_count": 31,
+          "qualified_name": "<module>.Translator.array_default_value"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1094,
+          "flags": 3,
+          "id": "23/93",
+          "instruction_count": 63,
+          "qualified_name": "<module>.Translator.has_control_chars"
+        }
+      ],
+      "package": "cpython-3.12/zxbasic/1.18.7",
+      "path": "benchmarks/packages/cpython-3.12/zxbasic/1.18.7/source/src/arch/z80/visitor/__pycache__/translator.cpython-312.pyc",
+      "python_version": "3.12",
+      "relative_path": "cpython-3.12/zxbasic/1.18.7/source/src/arch/z80/visitor/__pycache__/translator.cpython-312.pyc",
+      "sha256": "083834008474787cf20712082e3ac7e6b820242e996026d8371da0d6535d6862",
+      "size_bytes": 73088
+    },
+    {
+      "case": "real.zxbasic.e627d8da99ee",
+      "disassembly": "disassembly/real.zxbasic.e627d8da99ee.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 52,
+          "flags": 3,
+          "id": "12/2",
+          "instruction_count": 42,
+          "qualified_name": "<module>.SymbolTable.__init__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 63,
+          "flags": 3,
+          "id": "12/4",
+          "instruction_count": 6,
+          "qualified_name": "<module>.SymbolTable.current_scope"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 67,
+          "flags": 3,
+          "id": "12/5",
+          "instruction_count": 6,
+          "qualified_name": "<module>.SymbolTable.global_scope"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 71,
+          "flags": 3,
+          "id": "12/9",
+          "instruction_count": 35,
+          "qualified_name": "<module>.SymbolTable.get_entry"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 88,
+          "flags": 3,
+          "id": "12/10",
+          "instruction_count": 13,
+          "qualified_name": "<module>.SymbolTable.get_existing_entry"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 94,
+          "flags": 3,
+          "id": "12/13",
+          "instruction_count": 125,
+          "qualified_name": "<module>.SymbolTable.declare"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 133,
+          "flags": 3,
+          "id": "12/14",
+          "instruction_count": 14,
+          "qualified_name": "<module>.SymbolTable.declare_safe"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 140,
+          "flags": 3,
+          "id": "12/17",
+          "instruction_count": 19,
+          "qualified_name": "<module>.SymbolTable.make_child_namespace"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 154,
+          "flags": 3,
+          "id": "12/19",
+          "instruction_count": 42,
+          "qualified_name": "<module>.SymbolTable.check_is_declared"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 177,
+          "flags": 3,
+          "id": "12/21",
+          "instruction_count": 38,
+          "qualified_name": "<module>.SymbolTable.check_is_undeclared"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 197,
+          "flags": 3,
+          "id": "12/23",
+          "instruction_count": 35,
+          "qualified_name": "<module>.SymbolTable.check_class"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 222,
+          "flags": 3,
+          "id": "12/24",
+          "instruction_count": 41,
+          "qualified_name": "<module>.SymbolTable.enter_scope"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 234,
+          "flags": 3,
+          "id": "12/25",
+          "instruction_count": 92,
+          "qualified_name": "<module>.SymbolTable.compute_offsets"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 236,
+          "flags": 19,
+          "id": "12/25/2",
+          "instruction_count": 29,
+          "qualified_name": "<module>.SymbolTable.compute_offsets.entry_size"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 268,
+          "flags": 3,
+          "id": "12/26",
+          "instruction_count": 94,
+          "qualified_name": "<module>.SymbolTable.leave_scope"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 289,
+          "flags": 3,
+          "id": "12/27",
+          "instruction_count": 69,
+          "qualified_name": "<module>.SymbolTable.move_to_global_scope"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 307,
+          "flags": 3,
+          "id": "12/28",
+          "instruction_count": 21,
+          "qualified_name": "<module>.SymbolTable.make_static"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 326,
+          "flags": 3,
+          "id": "12/29",
+          "instruction_count": 109,
+          "qualified_name": "<module>.SymbolTable.access_id"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 368,
+          "flags": 3,
+          "id": "12/30",
+          "instruction_count": 45,
+          "qualified_name": "<module>.SymbolTable.access_var"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 393,
+          "flags": 3,
+          "id": "12/31",
+          "instruction_count": 29,
+          "qualified_name": "<module>.SymbolTable.access_array"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 409,
+          "flags": 3,
+          "id": "12/32",
+          "instruction_count": 86,
+          "qualified_name": "<module>.SymbolTable.access_func"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 434,
+          "flags": 3,
+          "id": "12/33",
+          "instruction_count": 59,
+          "qualified_name": "<module>.SymbolTable.access_call"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 464,
+          "flags": 3,
+          "id": "12/34",
+          "instruction_count": 43,
+          "qualified_name": "<module>.SymbolTable.access_label"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 478,
+          "flags": 3,
+          "id": "12/35",
+          "instruction_count": 282,
+          "qualified_name": "<module>.SymbolTable.declare_variable"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 549,
+          "flags": 3,
+          "id": "12/36",
+          "instruction_count": 56,
+          "qualified_name": "<module>.SymbolTable.declare_type"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 568,
+          "flags": 3,
+          "id": "12/37",
+          "instruction_count": 64,
+          "qualified_name": "<module>.SymbolTable.declare_const"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 587,
+          "flags": 3,
+          "id": "12/38",
+          "instruction_count": 156,
+          "qualified_name": "<module>.SymbolTable.declare_label"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 630,
+          "flags": 3,
+          "id": "12/40",
+          "instruction_count": 78,
+          "qualified_name": "<module>.SymbolTable.declare_param"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 660,
+          "flags": 3,
+          "id": "12/41",
+          "instruction_count": 209,
+          "qualified_name": "<module>.SymbolTable.declare_array"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 718,
+          "flags": 3,
+          "id": "12/42",
+          "instruction_count": 156,
+          "qualified_name": "<module>.SymbolTable.declare_func"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 759,
+          "flags": 3,
+          "id": "12/43",
+          "instruction_count": 20,
+          "qualified_name": "<module>.SymbolTable.check_labels"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 764,
+          "flags": 3,
+          "id": "12/44",
+          "instruction_count": 25,
+          "qualified_name": "<module>.SymbolTable.check_classes"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 776,
+          "flags": 3,
+          "id": "12/45",
+          "instruction_count": 33,
+          "qualified_name": "<module>.SymbolTable.vars_"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 783,
+          "flags": 3,
+          "id": "12/46",
+          "instruction_count": 33,
+          "qualified_name": "<module>.SymbolTable.labels"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 790,
+          "flags": 3,
+          "id": "12/47",
+          "instruction_count": 31,
+          "qualified_name": "<module>.SymbolTable.types"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 797,
+          "flags": 3,
+          "id": "12/48",
+          "instruction_count": 31,
+          "qualified_name": "<module>.SymbolTable.arrays"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 804,
+          "flags": 3,
+          "id": "12/49",
+          "instruction_count": 34,
+          "qualified_name": "<module>.SymbolTable.functions"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 811,
+          "flags": 3,
+          "id": "12/50",
+          "instruction_count": 28,
+          "qualified_name": "<module>.SymbolTable.aliases"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 816,
+          "flags": 3,
+          "id": "12/52",
+          "instruction_count": 6,
+          "qualified_name": "<module>.SymbolTable.__getitem__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 820,
+          "flags": 35,
+          "id": "12/53",
+          "instruction_count": 22,
+          "qualified_name": "<module>.SymbolTable.__iter__"
+        }
+      ],
+      "package": "cpython-3.12/zxbasic/1.18.7",
+      "path": "benchmarks/packages/cpython-3.12/zxbasic/1.18.7/source/src/api/symboltable/__pycache__/symboltable.cpython-312.pyc",
+      "python_version": "3.12",
+      "relative_path": "cpython-3.12/zxbasic/1.18.7/source/src/api/symboltable/__pycache__/symboltable.cpython-312.pyc",
+      "sha256": "e627d8da99ee741d05fe928f21946399f1e0457615de8d6a46da81546d4b597a",
+      "size_bytes": 40939
+    },
+    {
+      "case": "real.httpx-socks.28d2a60fac8c",
+      "disassembly": "disassembly/real.httpx-socks.28d2a60fac8c.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 13,
+          "flags": 16777219,
+          "id": "9",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": true,
+          "first_line": 13,
+          "flags": 16777347,
+          "id": "10",
+          "instruction_count": 12,
+          "qualified_name": "<module>.ip"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 17,
+          "flags": 16777219,
+          "id": "11",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": true,
+          "first_line": 17,
+          "flags": 16777347,
+          "id": "12",
+          "instruction_count": 30,
+          "qualified_name": "<module>.delay"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 32,
+          "flags": 16777219,
+          "id": "17",
+          "instruction_count": 20,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 32,
+          "flags": 16777219,
+          "id": "18",
+          "instruction_count": 28,
+          "qualified_name": "<module>.run_app"
+        }
+      ],
+      "package": "cpython-3.10/httpx-socks/0.13.1",
+      "path": "benchmarks/packages/cpython-3.10/httpx-socks/0.13.1/source/tests/__pycache__/http_app2.cpython-314.pyc",
+      "python_version": "3.14",
+      "relative_path": "cpython-3.10/httpx-socks/0.13.1/source/tests/__pycache__/http_app2.cpython-314.pyc",
+      "sha256": "28d2a60fac8c1b93f4f324fc705d7b8c00ccd49a0971d904634e5a287823dea7",
+      "size_bytes": 2219
+    },
+    {
+      "case": "real.httpx-socks.8cb7c4fb02ac",
+      "disassembly": "disassembly/real.httpx-socks.8cb7c4fb02ac.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 15,
+          "flags": 16777219,
+          "id": "5/9",
+          "instruction_count": 12,
+          "qualified_name": "<module>.HttpServerConfig.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 15,
+          "flags": 150994947,
+          "id": "5/10",
+          "instruction_count": 34,
+          "qualified_name": "<module>.HttpServerConfig.to_dict"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 20,
+          "flags": 16777219,
+          "id": "7/1",
+          "instruction_count": 14,
+          "qualified_name": "<module>.HttpServer.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 20,
+          "flags": 150994947,
+          "id": "7/2",
+          "instruction_count": 8,
+          "qualified_name": "<module>.HttpServer.__init__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 24,
+          "flags": 16777219,
+          "id": "7/3",
+          "instruction_count": 12,
+          "qualified_name": "<module>.HttpServer.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 24,
+          "flags": 150994947,
+          "id": "7/4",
+          "instruction_count": 37,
+          "qualified_name": "<module>.HttpServer.start"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 32,
+          "flags": 16777219,
+          "id": "7/5",
+          "instruction_count": 12,
+          "qualified_name": "<module>.HttpServer.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 32,
+          "flags": 150994947,
+          "id": "7/6",
+          "instruction_count": 15,
+          "qualified_name": "<module>.HttpServer.terminate"
+        }
+      ],
+      "package": "cpython-3.10/httpx-socks/0.13.1",
+      "path": "benchmarks/packages/cpython-3.10/httpx-socks/0.13.1/source/tests/__pycache__/http_server.cpython-314.pyc",
+      "python_version": "3.14",
+      "relative_path": "cpython-3.10/httpx-socks/0.13.1/source/tests/__pycache__/http_server.cpython-314.pyc",
+      "sha256": "8cb7c4fb02acb5c236a0fb47df44cebb0fb6d801d6ed5f3c3e9c453ca9b23f83",
+      "size_bytes": 2861
+    }
+  ],
+  "id": "sample-03",
+  "inventory_counts": {
+    "artifacts": 10,
+    "async_functions": 4,
+    "functions": 401,
+    "packages": 5,
+    "synchronous_functions": 397
+  },
+  "packages": [
+    "cpython-3.13/vyrii/0.1.23",
+    "cpython-3.10/pgl-utils/0.4.0",
+    "cpython-3.13/airo-models/0.0.12",
+    "cpython-3.12/zxbasic/1.18.7",
+    "cpython-3.10/httpx-socks/0.13.1"
+  ],
+  "status": "selection_fixed"
+}

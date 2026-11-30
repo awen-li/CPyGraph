@@ -24,6 +24,7 @@ enum class StackEffect {
     Unpack,
     UnpackEx,
     FormatValue,
+    ConvertValue,
     CallFunctionEx,
     RaiseArguments
 };
@@ -41,11 +42,30 @@ struct OpcodeSemantics {
     bool fresh_result{false};
     bool provenance_preserving{false};
     bool positional_collection{false};
+    CollectionKind collection_kind{CollectionKind::Unknown};
+    bool mutable_sequence{false};
+    bool slice_creation{false};
+    bool collection_copy{false};
     PythonProtocolOperation protocol_operation{PythonProtocolOperation::None};
     PythonMethodSet protocol_methods{};
     LexicalAccessKind lexical_access{LexicalAccessKind::FastLocal};
+    bool namespace_local{false};
     bool setup_annotations{false};
+    bool exception_match{false};
+    bool exception_group_match{false};
+    bool reraises_active_exception{false};
+    bool mapping_update{false};
+    bool mapping_reject_duplicates{false};
+    bool string_build{false};
+    ExceptionStateOperation exception_state_operation{ExceptionStateOperation::None};
+    BranchPredicate branch_predicate{BranchPredicate::Truth};
 };
+
+inline OpcodeSemantics noneBranch(JumpKind direction, bool on_none) {
+    OpcodeSemantics result{SemanticOpcode::ConditionalBranch, OperandSource::None, direction, on_none};
+    result.branch_predicate = BranchPredicate::IsNone;
+    return result;
+}
 
 inline OpcodeSemantics setupAnnotations() {
     OpcodeSemantics result;
@@ -60,6 +80,12 @@ inline OpcodeSemantics lexicalAccess(SemanticOpcode opcode,
     result.opcode = opcode;
     result.operand_source = OperandSource::Deref;
     result.lexical_access = access;
+    return result;
+}
+
+inline OpcodeSemantics namespaceAccess(SemanticOpcode opcode) {
+    OpcodeSemantics result{opcode, OperandSource::Name};
+    result.namespace_local = true;
     return result;
 }
 
@@ -87,12 +113,63 @@ inline OpcodeSemantics fixedStackOperand(
     return result;
 }
 
+inline OpcodeSemantics exceptionMatch() {
+    auto result = fixedStack(SemanticOpcode::Generic, 2U, 2U);
+    result.exception_match = true;
+    return result;
+}
+
+inline OpcodeSemantics exceptionState(ExceptionStateOperation operation) {
+    auto result = fixedStack(SemanticOpcode::Generic,
+                             1U, operation == ExceptionStateOperation::Enter ? 2U : 0U);
+    result.exception_state_operation = operation;
+    return result;
+}
+
+inline OpcodeSemantics exceptionMatchBranch(OpcodeSemantics result) {
+    result.exception_match = true;
+    return result;
+}
+
+inline OpcodeSemantics exceptionGroupMatch() {
+    auto result = exceptionMatch();
+    result.exception_group_match = true;
+    return result;
+}
+
+inline OpcodeSemantics activeExceptionReraise(OpcodeSemantics result) {
+    result.reraises_active_exception = true;
+    return result;
+}
+
+inline OpcodeSemantics collectionUpdate() {
+    // DICT_UPDATE/DICT_MERGE and SET_UPDATE have the same stack/dependency
+    // shape: consume one input and retain the mutated collection on stack.
+    auto result = fixedStack(SemanticOpcode::Generic, 1U, 0U);
+    result.mapping_update = true;
+    return result;
+}
+
+inline OpcodeSemantics mappingUpdate(bool reject_duplicates = false) {
+    auto result = collectionUpdate();
+    result.collection_kind = CollectionKind::Map;
+    result.mapping_reject_duplicates = reject_duplicates;
+    return result;
+}
+
 inline OpcodeSemantics dynamicStack(SemanticOpcode opcode, StackEffect effect,
                                     bool fresh_result = false) {
     OpcodeSemantics result;
     result.opcode = opcode;
     result.stack_effect = effect;
     result.fresh_result = fresh_result;
+    return result;
+}
+
+inline OpcodeSemantics stringBuild() {
+    auto result = dynamicStack(
+        SemanticOpcode::Generic, StackEffect::CountToOne, true);
+    result.string_build = true;
     return result;
 }
 
@@ -131,6 +208,25 @@ inline OpcodeSemantics dynamicProtocol(
     return result;
 }
 
+inline OpcodeSemantics delegatedYieldProtocol() {
+    auto result = fixedStack(SemanticOpcode::Yield, 2U, 1U);
+    result.protocol_operation = PythonProtocolOperation::Iteration;
+    result.protocol_methods = pythonMethod(PythonSpecialMethod::Next);
+    return result;
+}
+
+inline OpcodeSemantics buildSlice() {
+    auto result = dynamicStack(SemanticOpcode::Generic, StackEffect::CountToOne, true);
+    result.slice_creation = true;
+    return result;
+}
+
+inline OpcodeSemantics copyCollection() {
+    auto result = fixedStack(SemanticOpcode::Generic, 1, 1, 0, true);
+    result.collection_copy = true;
+    return result;
+}
+
 inline OpcodeSemantics iterationNextProtocol() {
     OpcodeSemantics result{
         SemanticOpcode::ConditionalBranch,
@@ -148,10 +244,19 @@ inline OpcodeSemantics unaryProtocol(PythonProtocolOperation operation,
     return protocolStack(1U, 1U, operation, pythonMethod(method));
 }
 
+inline OpcodeSemantics truthProtocol() {
+    auto result = preservingStack(1U, 1U);
+    result.protocol_operation = PythonProtocolOperation::Truth;
+    result.protocol_methods = pythonMethod(PythonSpecialMethod::Bool) | pythonMethod(PythonSpecialMethod::Len);
+    return result;
+}
+
 inline OpcodeSemantics deleteAttributeProtocol() {
-    return protocolStack(
+    auto result = protocolStack(
         1U, 0U, PythonProtocolOperation::DeleteAttribute,
         pythonMethod(PythonSpecialMethod::DeleteAttribute));
+    result.operand_source = OperandSource::Name;
+    return result;
 }
 
 inline OpcodeSemantics iterationProtocol() {
@@ -165,13 +270,23 @@ inline OpcodeSemantics collectionStore(std::uint32_t values) {
     return result;
 }
 
-inline OpcodeSemantics collectionResult(StackEffect effect) {
-    return dynamicStack(SemanticOpcode::BuildCollection, effect, true);
+inline OpcodeSemantics collectionResult(
+    StackEffect effect, CollectionKind kind = CollectionKind::Unknown) {
+    auto result = dynamicStack(SemanticOpcode::BuildCollection, effect, true);
+    result.collection_kind = kind;
+    return result;
 }
 
-inline OpcodeSemantics positionalCollectionResult(StackEffect effect) {
-    auto result = collectionResult(effect);
+inline OpcodeSemantics positionalCollectionResult(
+    StackEffect effect, CollectionKind kind = CollectionKind::Unknown) {
+    auto result = collectionResult(effect, kind);
     result.positional_collection = true;
+    return result;
+}
+
+inline OpcodeSemantics listCollectionResult(StackEffect effect) {
+    auto result = positionalCollectionResult(effect, CollectionKind::List);
+    result.mutable_sequence = true;
     return result;
 }
 
@@ -218,6 +333,7 @@ struct AdapterFeatures {
     std::uint32_t comparison_argument_shift{};
     std::optional<std::uint8_t> import_star_intrinsic_opcode;
     std::uint32_t import_star_intrinsic_operand{};
+    std::optional<std::uint32_t> collection_copy_intrinsic_operand;
     std::vector<std::uint8_t> receiver_opcodes;
     std::vector<std::uint8_t> clear_local_opcodes;
     std::vector<std::uint8_t> preserve_argument_opcodes;

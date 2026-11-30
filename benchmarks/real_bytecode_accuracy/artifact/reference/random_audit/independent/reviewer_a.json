@@ -1,0 +1,1101 @@
+{
+  "reviewer": "A",
+  "method": "Independent reconstruction of maximal native basic blocks, normal-flow edges plus native exception-table transfers for CFG queries, iterative postdominator sets with a common synthetic exit, and direct outcome-labelled control dependence; LLM native operand/local reasoning for DDG/PTA and package CG calls with supplied native module bindings. All adjacent path relations checked. No original generator, reference labels, analyzer graph, scores, or other reviewer outputs consulted.",
+  "provenance": {
+    "input": "blind_candidates.json",
+    "input_sha256": "245f1f066f61fcba2cef553eee8c030f4d534fd0ad1d4aefa57549b6a72aade0",
+    "supplement": "cg_module_context.json",
+    "supplement_sha256": "1b29fbc762a302b33723e33dfe012b775ef2f82a30190cf6aac50727de49ba39",
+    "contract_only_read": "experiments/real_bytecode_accuracy/project.py lines75-185",
+    "contract_clarifications_from_coordinator": [
+      "PTA semantic instruction observations include returned values, including RETURN_CONST co_consts value.",
+      "None-branch predicate is is None: IF_NONE jump=true, IF_NOT_NONE jump=false.",
+      "CFG reachability includes exception edges; initial normal-only pass preserved in reviewer_a_initial.json."
+    ],
+    "implementation": "reviewer_a.py"
+  },
+  "limitations": [
+    "Native exception table provides protected-region to handler transfers. CFG positive exception-only witnesses occur at actual CALL instructions (106,111,116). All CDG contexts lack exception metadata.",
+    "CG uses supplied static package module bindings, without unconstrained external monkeypatching."
+  ],
+  "entries": [
+    {
+      "audit_id": "random-001",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 204->176, block 178..204 (STORE_FAST terms) -> block 82..176 (POP_JUMP_FORWARD_IF_FALSE to 206). Source block has no conditional true/false successor (normal successors [206]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-002",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 532->532, block 450..532 (POP_JUMP_IF_FALSE to 716) -> block 450..532 (POP_JUMP_IF_FALSE to 716). Successor outcomes {'false': 716, 'true': 534}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-003",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 230->190, block 228..230 (RETURN_VALUE ) -> block 182..190 (POP_JUMP_IF_FALSE to 198). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-004",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 80->76, block 78..80 (POP_JUMP_IF_FALSE to 114) -> block 66..76 (POP_JUMP_IF_FALSE to 114). Successor outcomes {'false': 114, 'true': 82}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-005",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 1292->792, block 1270..1292 (POP_JUMP_IF_NONE to 1360) -> block 756..792 (POP_JUMP_IF_FALSE to 830). Successor outcomes {'true': 1360, 'false': 1294}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-006",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 224->260, block 168..224 (POP_JUMP_IF_FALSE to 258) -> block 258..260 (RETURN_VALUE ). Successor outcomes {'false': 258, 'true': 226}; target postdominates each successor: {'false': True, 'true': True}; target strictly postdominates source: True; direct CD tests {'false': False, 'true': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-007",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 322->246, block 280..322 (JUMP_BACKWARD to 192) -> block 194..246 (POP_JUMP_FORWARD_IF_TRUE to 280). Source block has no conditional true/false successor (normal successors [192]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-008",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 490->360, block 486..490 (POP_JUMP_IF_FALSE to 526) -> block 360..360 (FOR_ITER to 452). Successor outcomes {'false': 526, 'true': 492}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-009",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 910->1668, block 870..910 (POP_JUMP_IF_FALSE to 954) -> block 1574..1668 (POP_JUMP_IF_TRUE to 1712). Successor outcomes {'false': 954, 'true': 912}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-010",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 102->24, block 100..102 (GET_ITER ) -> block 8..24 (POP_JUMP_IF_TRUE to 34). Source block has no conditional true/false successor (normal successors [104]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-011",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 800->566, block 734..800 (POP_JUMP_FORWARD_IF_FALSE to 1044) -> block 562..566 (STORE_FAST definitions). Successor outcomes {'false': 1044, 'true': 802}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-012",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 532->56, block 530..532 (RETURN_VALUE ) -> block 48..56 (GET_ITER ). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-013",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 18->126, block 6..18 (JUMP_FORWARD to 26) -> block 116..126 (COMPARE_OP >). Source block has no conditional true/false successor (normal successors [26]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-014",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 1310->112, block 1270..1310 (POP_JUMP_IF_FALSE to 1354) -> block 18..112 (POP_JUMP_IF_TRUE to 156). Successor outcomes {'false': 1354, 'true': 1312}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-015",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 324->82, block 310..324 (STORE_FAST args) -> block 82..82 (LOAD_CONST 'default'). Source block has no conditional true/false successor (normal successors [326]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-016",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 464->176, block 250..464 (RETURN_VALUE ) -> block 116..176 (POP_JUMP_IF_FALSE to 212). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-017",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 876->196, block 806..876 (STORE_ATTR scope_owner) -> block 160..196 (POP_JUMP_IF_NONE to 378). Source block has no conditional true/false successor (normal successors [886]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-018",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 188->338, block 154..188 (POP_JUMP_IF_NONE to L4) -> block 334..338 (JUMP_BACKWARD to L2). Successor outcomes {'true': 256, 'false': 192}; target postdominates each successor: {'true': True, 'false': True}; target strictly postdominates source: True; direct CD tests {'true': False, 'false': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-019",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 1416->544, block 1360..1416 (POP_JUMP_IF_FALSE to 1568) -> block 544..544 (RETURN_CONST None). Successor outcomes {'false': 1568, 'true': 1418}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-020",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 8->50, block 8..8 (FOR_ITER to 104) -> block 42..50 (POP_JUMP_IF_FALSE to 68). Successor outcomes {'true': 10, 'false': 104}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-021",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 480->342, block 432..480 (POP_JUMP_IF_FALSE to 532) -> block 302..342 (POP_JUMP_IF_FALSE to 386). Successor outcomes {'false': 532, 'true': 482}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-022",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 220->248, block 196..220 (RETURN_CONST None) -> block 226..248 (POP_JUMP_IF_NOT_NONE to 352). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-023",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 16->772, block 0..16 (POP_JUMP_IF_TRUE to 324) -> block 720..772 (POP_JUMP_IF_TRUE to 1120). Successor outcomes {'true': 324, 'false': 18}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-024",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 218->218, block 204..218 (POP_JUMP_FORWARD_IF_FALSE to 254) -> block 204..218 (POP_JUMP_FORWARD_IF_FALSE to 254). Successor outcomes {'false': 254, 'true': 220}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-025",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 480->396, block 398..480 (RETURN_CONST None) -> block 314..396 (RETURN_CONST None). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-026",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 850->318, block 822..850 (POP_JUMP_IF_FALSE to 928) -> block 264..318 (RETURN_CONST None). Successor outcomes {'false': 928, 'true': 852}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-027",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 18->10, block 14..18 (RAISE_VARARGS ) -> block 0..10 (POP_JUMP_IF_FALSE to L1). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-028",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 6->268, block 6..6 (FOR_ITER to 268) -> block 268..268 (RETURN_VALUE ). Successor outcomes {'true': 8, 'false': 268}; target postdominates each successor: {'true': True, 'false': True}; target strictly postdominates source: True; direct CD tests {'true': False, 'false': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-029",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 202->32, block 194..202 (POP_JUMP_IF_FALSE to 218) -> block 28..32 (JUMP_FORWARD to 92). Successor outcomes {'false': 218, 'true': 204}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-030",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 58->58, block 0..58 (RETURN_VALUE ) -> block 0..58 (RETURN_VALUE ). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-031",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 314->368, block 304..314 (CALL ) -> block 334..368 (POP_TOP ). Source block has no conditional true/false successor (normal successors [322]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-032",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 40->40, block 36..40 (JUMP_IF_TRUE_OR_POP to 54) -> block 36..40 (JUMP_IF_TRUE_OR_POP to 54). Successor outcomes {'true': 54, 'false': 42}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-033",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 450->166, block 436..450 (JUMP_ABSOLUTE to 360) -> block 166..166 (FOR_ITER to 184). Source block has no conditional true/false successor (normal successors [360]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-034",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 24->114, block 20..24 (STORE_ATTR parent) -> block 100..114 (JUMP_IF_TRUE_OR_POP to 128). Source block has no conditional true/false successor (normal successors [26]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-035",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 558->1026, block 426..558 (POP_JUMP_FORWARD_IF_FALSE to 612) -> block 1016..1026 (JUMP_BACKWARD to 666). Successor outcomes {'false': 612, 'true': 560}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-036",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 82->262, block 68..82 (STORE_FAST dirs) -> block 260..262 (GET_ITER ). Source block has no conditional true/false successor (normal successors [84]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-037",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 2066->1970, block 1972..2066 (POP_JUMP_IF_TRUE to 2110) -> block 1920..1970 (POP_JUMP_IF_TRUE to 2318). Successor outcomes {'true': 2110, 'false': 2068}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-038",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 104->74, block 86..104 (POP_JUMP_IF_FALSE to 116) -> block 74..74 (FOR_ITER to 184). Successor outcomes {'false': 116, 'true': 106}; target postdominates each successor: {'false': True, 'true': True}; target strictly postdominates source: True; direct CD tests {'false': False, 'true': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-039",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 952->1310, block 912..952 (JUMP_FORWARD to 956) -> block 1270..1310 (POP_JUMP_IF_FALSE to 1354). Source block has no conditional true/false successor (normal successors [956]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-040",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 256->108, block 256..256 (LOAD_CONST 'isinstance') -> block 0..108 (POP_JUMP_IF_TRUE to 644). Source block has no conditional true/false successor (normal successors [258]), hence no immediate outcome-labelled CD edge.",
+        "Native offsets 108->204, block 0..108 (POP_JUMP_IF_TRUE to 644) -> block 156..204 (POP_JUMP_IF_FALSE to 256). Successor outcomes {'true': 644, 'false': 110}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested may-follow-path.",
+        "Native offsets 204->154, block 156..204 (POP_JUMP_IF_FALSE to 256) -> block 110..154 (POP_JUMP_IF_TRUE to 206). Successor outcomes {'false': 256, 'true': 206}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested may-follow-path.",
+        "Native offsets 154->300, block 110..154 (POP_JUMP_IF_TRUE to 206) -> block 258..300 (POP_JUMP_IF_TRUE to 344). Successor outcomes {'true': 206, 'false': 156}; target postdominates each successor: {'true': True, 'false': True}; target strictly postdominates source: True; direct CD tests {'true': False, 'false': False}. Requested may-follow-path.",
+        "Native offsets 300->254, block 258..300 (POP_JUMP_IF_TRUE to 344) -> block 206..254 (JUMP_FORWARD to 258). Successor outcomes {'true': 344, 'false': 302}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested may-follow-path.",
+        "Native offsets 254->342, block 206..254 (JUMP_FORWARD to 258) -> block 302..342 (POP_JUMP_IF_FALSE to 386). Source block has no conditional true/false successor (normal successors [258]), hence no immediate outcome-labelled CD edge.",
+        "Native offsets 342->430, block 302..342 (POP_JUMP_IF_FALSE to 386) -> block 388..430 (POP_JUMP_IF_TRUE to 482). Successor outcomes {'false': 386, 'true': 344}; target postdominates each successor: {'false': True, 'true': True}; target strictly postdominates source: True; direct CD tests {'false': False, 'true': False}. Requested may-follow-path."
+      ]
+    },
+    {
+      "audit_id": "random-041",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 16->44, block 0..16 (POP_JUMP_IF_TRUE to 46) -> block 22..44 (STORE_FAST path). Successor outcomes {'true': 46, 'false': 18}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-042",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 146->98, block 144..146 (POP_JUMP_IF_TRUE to 294) -> block 92..98 (STORE_FAST dotted_filename). Successor outcomes {'true': 294, 'false': 148}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-043",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 992->992, block 944..992 (JUMP_FORWARD to 996) -> block 944..992 (JUMP_FORWARD to 996). Source block has no conditional true/false successor (normal successors [996]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-044",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 552->362, block 366..552 (RAISE_VARARGS ) -> block 320..362 (JUMP_FORWARD to L3). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-045",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 942->1122, block 894..942 (POP_JUMP_IF_FALSE to 994) -> block 1082..1122 (JUMP_FORWARD to 1126). Successor outcomes {'false': 994, 'true': 944}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-046",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 338->368, block 302..338 (POP_JUMP_IF_FALSE to 342) -> block 366..368 (JUMP_FORWARD to 372). Successor outcomes {'false': 342, 'true': 340}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-047",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 20->282, block 16..20 (RETURN_VALUE ) -> block 274..282 (POP_JUMP_IF_FALSE to L6). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-048",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 250->132, block 180..250 (RETURN_VALUE ) -> block 100..132 (RETURN_VALUE ). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-049",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 350->124, block 334..350 (GET_ITER ) -> block 114..124 (JUMP_FORWARD to 256). Source block has no conditional true/false successor (normal successors [352]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-050",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 256->40, block 226..256 (POP_TOP ) -> block 0..40 (POP_JUMP_IF_NOT_NONE to 94). Source block has no conditional true/false successor (normal successors [258]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-051",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 192->40, block 184..192 (JUMP_ABSOLUTE to 136) -> block 34..40 (POP_JUMP_IF_FALSE to 48). Source block has no conditional true/false successor (normal successors [136]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-052",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 122->528, block 122..122 (FOR_ITER to 232) -> block 526..528 (RETURN_VALUE ). Successor outcomes {'true': 124, 'false': 232}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-053",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 86->14, block 84..86 (RETURN_VALUE ) -> block 12..14 (STORE_FAST c_suffix). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-054",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 874->230, block 808..874 (JUMP_BACKWARD to 806) -> block 190..230 (POP_TOP ). Source block has no conditional true/false successor (normal successors [806]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-055",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 130->20, block 130..130 (FOR_ITER to L4) -> block 16..20 (RETURN_VALUE ). Successor outcomes {'true': 134, 'false': 226}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-056",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 100->32, block 98..100 (RETURN_VALUE ) -> block 24..32 (POP_JUMP_IF_TRUE to 44). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-057",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 258->282, block 258..258 (JUMP_ABSOLUTE to 190) -> block 266..282 (POP_JUMP_IF_FALSE to 292). Source block has no conditional true/false successor (normal successors [190]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-058",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 66->102, block 48..66 (JUMP_FORWARD to 84) -> block 100..102 (GET_ITER ). Source block has no conditional true/false successor (normal successors [84]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-059",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 464->70, block 366..464 (POP_JUMP_IF_FALSE to 492) -> block 68..70 (POP_JUMP_IF_FALSE to 252). Successor outcomes {'false': 492, 'true': 466}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-060",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 382->140, block 302..382 (POP_JUMP_FORWARD_IF_FALSE to 568) -> block 126..140 (RETURN_VALUE ). Successor outcomes {'false': 568, 'true': 384}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-061",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 204->1172, block 204..204 (RETURN_CONST None) -> block 1142..1172 (JUMP_FORWARD to 1204). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-062",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 92->170, block 92..92 (FOR_ITER to 174) -> block 166..170 (RETURN_VALUE ). Successor outcomes {'true': 94, 'false': 174}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-063",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 1092->1758, block 1090..1092 (RAISE_VARARGS ) -> block 1756..1758 (RETURN_VALUE ). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-064",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 382->174, block 382..382 (RETURN_CONST None) -> block 52..174 (POP_JUMP_IF_NONE to 352). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-065",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 952->910, block 912..952 (JUMP_FORWARD to 956) -> block 870..910 (POP_JUMP_IF_FALSE to 954). Source block has no conditional true/false successor (normal successors [956]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-066",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 360->548, block 360..360 (LOAD_CONST 'res') -> block 362..548 (RAISE_VARARGS ). Source block has no conditional true/false successor (normal successors [362]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-067",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 18->18, block 0..18 (RETURN_VALUE ) -> block 0..18 (RETURN_VALUE ). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-068",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 350->1062, block 266..350 (POP_JUMP_IF_NOT_NONE to 356) -> block 1000..1062 (STORE_FAST entry). Successor outcomes {'false': 356, 'true': 352}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested may-follow-path.",
+        "Native offsets 1062->108, block 1000..1062 (STORE_FAST entry) -> block 58..108 (POP_JUMP_IF_TRUE to 114). Source block has no conditional true/false successor (normal successors [1064]), hence no immediate outcome-labelled CD edge.",
+        "Native offsets 108->1140, block 58..108 (POP_JUMP_IF_TRUE to 114) -> block 1064..1140 (POP_JUMP_IF_FALSE to 1174). Successor outcomes {'true': 114, 'false': 110}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested may-follow-path.",
+        "Native offsets 1140->112, block 1064..1140 (POP_JUMP_IF_FALSE to 1174) -> block 110..112 (RAISE_VARARGS ). Successor outcomes {'false': 1174, 'true': 1142}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested may-follow-path.",
+        "Native offsets 112->1172, block 110..112 (RAISE_VARARGS ) -> block 1142..1172 (JUMP_FORWARD to 1204). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge.",
+        "Native offsets 1172->1184, block 1142..1172 (JUMP_FORWARD to 1204) -> block 1174..1184 (LOAD_ATTR local). Source block has no conditional true/false successor (normal successors [1204]), hence no immediate outcome-labelled CD edge.",
+        "Native offsets 1184->1384, block 1174..1184 (LOAD_ATTR local) -> block 1204..1384 (RETURN_VALUE ). Source block has no conditional true/false successor (normal successors [1204]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-069",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 80->70, block 78..80 (RETURN_VALUE ) -> block 68..70 (RETURN_VALUE ). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-070",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 256->220, block 250..256 (RETURN_VALUE ) -> block 218..220 (POP_JUMP_IF_FALSE to 234). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-071",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 48->20, block 46..48 (RETURN_VALUE ) -> block 18..20 (POP_JUMP_IF_FALSE to 46). Source block has no conditional true/false successor (normal successors ['EXIT']), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-072",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 828->544, block 794..828 (JUMP_FORWARD to 902) -> block 544..544 (RETURN_CONST None). Source block has no conditional true/false successor (normal successors [902]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-073",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 190->248, block 190..190 (FOR_ITER to 260) -> block 234..248 (POP_JUMP_IF_FALSE to 258). Successor outcomes {'true': 192, 'false': 260}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-074",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 510->1752, block 470..510 (POP_JUMP_IF_FALSE to 554) -> block 1712..1752 (JUMP_FORWARD to 1756). Successor outcomes {'false': 554, 'true': 512}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-075",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 342->434, block 342..342 (JUMP_ABSOLUTE to 324) -> block 412..434 (POP_TOP ). Source block has no conditional true/false successor (normal successors [324]), hence no immediate outcome-labelled CD edge."
+      ]
+    },
+    {
+      "audit_id": "random-076",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 4->24, block 4..4 (FOR_ITER to 26) -> block 20..24 (JUMP_ABSOLUTE to 4). Successor outcomes {'true': 6, 'false': 26}; target postdominates each successor: {'true': False, 'false': False}; target strictly postdominates source: False; direct CD tests {'true': False, 'false': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-077",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 742->742, block 714..742 (POP_JUMP_IF_FALSE to 892) -> block 714..742 (POP_JUMP_IF_FALSE to 892). Successor outcomes {'false': 892, 'true': 744}; target postdominates each successor: {'false': False, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': False}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-078",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 64->92, block 42..64 (POP_JUMP_IF_FALSE to 82) -> block 92..92 (FOR_ITER to 174). Successor outcomes {'false': 82, 'true': 66}; target postdominates each successor: {'false': True, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': True, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-079",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 52->276, block 0..52 (POP_JUMP_IF_FALSE to L3) -> block 274..276 (RETURN_VALUE ). Successor outcomes {'false': 274, 'true': 56}; target postdominates each successor: {'false': True, 'true': False}; target strictly postdominates source: False; direct CD tests {'false': True, 'true': False}. Requested false."
+      ]
+    },
+    {
+      "audit_id": "random-080",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 4->10, block 0..4 (POP_JUMP_IF_FALSE to 12) -> block 6..10 (STORE_ATTR in_parallel_block). Successor outcomes {'false': 12, 'true': 6}; target postdominates each successor: {'false': False, 'true': True}; target strictly postdominates source: False; direct CD tests {'false': False, 'true': True}. Requested true."
+      ]
+    },
+    {
+      "audit_id": "random-081",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 154->112, block 150..154 (POP_JUMP_IF_FALSE to 256) -> block 100..112 (POP_JUMP_IF_FALSE to 126). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [150, 156, 170, 186, 202, 256, 268, 284, 290, 300, 316, 322, 334, 352, 354, 370, 384, 422, 426, 468], excluding 100; successors of source are [256, 156].",
+        "Native offsets 112->24, block 100..112 (POP_JUMP_IF_FALSE to 126) -> block 0..24 (JUMP_IF_TRUE_OR_POP to 32). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [100, 114, 126, 136, 150, 156, 170, 186, 202, 256, 268, 284, 290, 300, 316, 322, 334, 352, 354, 370, 384, 422, 426, 468], excluding 0; successors of source are [126, 114]."
+      ]
+    },
+    {
+      "audit_id": "random-082",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 226->76, block 214..226 (JUMP_ABSOLUTE to 180) -> block 66..76 (POP_JUMP_IF_FALSE to 114). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [180, 182, 192, 198, 204, 214, 228], excluding 66; successors of source are [180]."
+      ]
+    },
+    {
+      "audit_id": "random-083",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 874->422, block 808..874 (JUMP_BACKWARD to 806) -> block 234..422 (GET_ITER ). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [666, 668, 714, 718, 774, 806, 808, 876, 878, 882, 952, 1008, 1012, 1016, 1028, 1032, 1078], excluding 234; successors of source are [806]."
+      ]
+    },
+    {
+      "audit_id": "random-084",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 14->58, block 12..14 (RETURN_VALUE ) -> block 36..58 (POP_JUMP_IF_FALSE to 180). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [12], excluding 36; successors of source are ['EXIT']."
+      ]
+    },
+    {
+      "audit_id": "random-085",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 434->90, block 412..434 (POP_TOP ) -> block 88..90 (RETURN_VALUE ). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [360, 362, 374, 376, 392, 404, 412, 436, 452, 478, 486, 492, 496, 498, 526, 530], excluding 88; successors of source are [436]."
+      ]
+    },
+    {
+      "audit_id": "random-086",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 532->154, block 532..532 (LOAD_CONST 'str') -> block 110..154 (POP_JUMP_IF_TRUE to 206). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [532, 534], excluding 110; successors of source are [534]."
+      ]
+    },
+    {
+      "audit_id": "random-087",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 290->208, block 258..290 (POP_TOP ) -> block 176..208 (POP_TOP ). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [258, 292, 340, 374, 408, 412, 476, 482, 496], excluding 176; successors of source are [292]."
+      ]
+    },
+    {
+      "audit_id": "random-088",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 48->56, block 42..48 (JUMP_FORWARD to 100) -> block 50..56 (JUMP_IF_TRUE_OR_POP to 66). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [42, 100, 116, 128, 136, 140, 146, 164, 170, 200, 214, 216, 236], excluding 50; successors of source are [100]."
+      ]
+    },
+    {
+      "audit_id": "random-089",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 464->184, block 342..464 (RETURN_CONST None) -> block 170..184 (POP_TOP ). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [342], excluding 170; successors of source are ['EXIT']."
+      ]
+    },
+    {
+      "audit_id": "random-090",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 58->4, block 58..58 (RETURN_VALUE ) -> block 0..4 (LOAD_FAST .0). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [58], excluding 0; successors of source are ['EXIT']."
+      ]
+    },
+    {
+      "audit_id": "random-091",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 146->456, block 144..146 (RAISE_VARARGS ) -> block 456..456 (RETURN_CONST None). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [144], excluding 456; successors of source are ['EXIT']."
+      ]
+    },
+    {
+      "audit_id": "random-092",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 174->100, block 170..174 (POP_JUMP_IF_TRUE to 180) -> block 98..100 (RETURN_VALUE ). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [170, 176, 180], excluding 98; successors of source are [180, 176].",
+        "Native offsets 100->106, block 98..100 (RETURN_VALUE ) -> block 102..106 (POP_JUMP_IF_FALSE to 112). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [98], excluding 102; successors of source are ['EXIT'].",
+        "Native offsets 106->18, block 102..106 (POP_JUMP_IF_FALSE to 112) -> block 0..18 (POP_JUMP_IF_FALSE to 24). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [102, 108, 112, 122, 126, 136, 140, 146, 152, 156, 160, 170, 176, 180], excluding 0; successors of source are [112, 108]."
+      ]
+    },
+    {
+      "audit_id": "random-093",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 48->16, block 46..48 (RETURN_VALUE ) -> block 0..16 (POP_JUMP_IF_TRUE to 46). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [46], excluding 0; successors of source are ['EXIT']."
+      ]
+    },
+    {
+      "audit_id": "random-094",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 524->90, block 498..524 (JUMP_ABSOLUTE to 496) -> block 88..90 (RETURN_VALUE ). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [496, 498, 530], excluding 88; successors of source are [496]."
+      ]
+    },
+    {
+      "audit_id": "random-095",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 340->12, block 338..340 (RETURN_VALUE ) -> block 0..12 (POP_JUMP_FORWARD_IF_TRUE to 52). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [338], excluding 0; successors of source are ['EXIT']."
+      ]
+    },
+    {
+      "audit_id": "random-096",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 112->940, block 110..112 (RAISE_VARARGS ) -> block 916..940 (POP_TOP ). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [110], excluding 916; successors of source are ['EXIT']."
+      ]
+    },
+    {
+      "audit_id": "random-097",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 78->6, block 78..78 (RETURN_VALUE ) -> block 6..6 (FOR_ITER to 78). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [78], excluding 6; successors of source are ['EXIT']."
+      ]
+    },
+    {
+      "audit_id": "random-098",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 354->718, block 254..354 (STORE_FAST default_type) -> block 716..718 (RETURN_VALUE ). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [254, 356], excluding 716; successors of source are [356]."
+      ]
+    },
+    {
+      "audit_id": "random-099",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 408->406, block 408..408 (FOR_ITER to L8) -> block 374..406 (GET_ITER ). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [408, 412, 476, 482, 496], excluding 374; successors of source are [496, 412]."
+      ]
+    },
+    {
+      "audit_id": "random-100",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 250->74, block 100..250 (JUMP_FORWARD to 366) -> block 72..74 (POP_JUMP_IF_NONE to 100). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [100, 366, 466, 492], excluding 72; successors of source are [366]."
+      ]
+    },
+    {
+      "audit_id": "random-101",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 266->258, block 260..266 (RETURN_VALUE ) -> block 50..258 (POP_JUMP_FORWARD_IF_TRUE to 268). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [260], excluding 50; successors of source are ['EXIT'].",
+        "Native offsets 258->40, block 50..258 (POP_JUMP_FORWARD_IF_TRUE to 268) -> block 0..40 (POP_JUMP_FORWARD_IF_TRUE to 50). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [50, 260, 268, 308, 316], excluding 0; successors of source are [268, 260]."
+      ]
+    },
+    {
+      "audit_id": "random-102",
+      "label": "negative",
+      "evidence": [
+        "Native offsets 712->80, block 668..712 (POP_JUMP_FORWARD_IF_FALSE to 878) -> block 0..80 (GET_ITER ). Exhaustive full-CFG traversal (including protected-region handler transfers) reaches block starts [666, 668, 714, 718, 774, 806, 808, 876, 878, 882, 952, 1008, 1012, 1016, 1028, 1032, 1078], excluding 0; successors of source are [878, 714]."
+      ]
+    },
+    {
+      "audit_id": "random-103",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 316->856, block 132..316 (GET_ITER ) -> block 822..856 (POP_TOP ). Full CFG witness block-start path [132, 318, 804, 822]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-104",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 84->114, block 82..84 (JUMP_FORWARD to 90) -> block 110..114 (POP_JUMP_IF_TRUE to 130). Full CFG witness block-start path [82, 90, 100, 110]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-105",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 116->220, block 88..116 (POP_JUMP_IF_FALSE to 120) -> block 220..220 (JUMP_BACKWARD to 174). Full CFG witness block-start path [88, 120, 150, 174, 178, 212, 220]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-106",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 2464->2648, block 2444..2602 (JUMP_BACKWARD to 2266) -> block 2648..2664 (POP_JUMP_FORWARD_IF_FALSE to 2704). Full CFG witness block-start path [2444, 2648]; equality is reflexive reachability. Exceptional steps [{'from_block': 2444, 'to_block': 2648, 'range': [1140, 2646], 'handler': 2648, 'protected_offsets': [2444, 2456, 2458, 2460, 2464, 2474, 2476, 2488, 2490, 2492, 2496, 2506, 2508, 2510, 2512, 2522, 2544, 2546, 2548, 2552, 2556, 2566, 2568, 2580, 2582, 2584, 2586, 2590, 2600, 2602]}]. Normal-only reachable: False."
+      ]
+    },
+    {
+      "audit_id": "random-107",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 134->134, block 130..134 (STORE_FAST source) -> block 130..134 (STORE_FAST source). Full CFG witness block-start path [130]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-108",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 1208->1186, block 1190..1208 (JUMP_BACKWARD to 1186) -> block 1186..1186 (FOR_ITER to 1210). Full CFG witness block-start path [1190, 1186]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True.",
+        "Native offsets 1186->1244, block 1186..1186 (FOR_ITER to 1210) -> block 1212..1244 (RETURN_VALUE ). Full CFG witness block-start path [1186, 1210, 1212]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-109",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 340->340, block 338..340 (RETURN_VALUE ) -> block 338..340 (RETURN_VALUE ). Full CFG witness block-start path [338]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-110",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 634->800, block 568..634 (POP_JUMP_FORWARD_IF_FALSE to 734) -> block 734..800 (POP_JUMP_FORWARD_IF_FALSE to 1044). Full CFG witness block-start path [568, 734]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-111",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 1318->1990, block 1220..1328 (JUMP_FORWARD to 1814) -> block 1990..1992 (RERAISE ). Full CFG witness block-start path [1220, 1990]; equality is reflexive reachability. Exceptional steps [{'from_block': 1220, 'to_block': 1990, 'range': [4, 1990], 'handler': 1990, 'protected_offsets': [1220, 1222, 1242, 1252, 1272, 1274, 1294, 1296, 1316, 1318, 1326, 1328]}]. Normal-only reachable: False."
+      ]
+    },
+    {
+      "audit_id": "random-112",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 438->488, block 368..438 (POP_JUMP_IF_FALSE to 516) -> block 440..488 (POP_JUMP_IF_FALSE to 504). Full CFG witness block-start path [368, 440]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True.",
+        "Native offsets 488->502, block 440..488 (POP_JUMP_IF_FALSE to 504) -> block 490..502 (RETURN_VALUE ). Full CFG witness block-start path [440, 490]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-113",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 6->18, block 6..6 (FOR_ITER to 28) -> block 8..18 (POP_JUMP_BACKWARD_IF_NONE to 6). Full CFG witness block-start path [6, 8]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True.",
+        "Native offsets 18->26, block 8..18 (POP_JUMP_BACKWARD_IF_NONE to 6) -> block 20..26 (JUMP_BACKWARD to 6). Full CFG witness block-start path [8, 20]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True.",
+        "Native offsets 26->28, block 20..26 (JUMP_BACKWARD to 6) -> block 28..28 (RETURN_VALUE ). Full CFG witness block-start path [20, 6, 28]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-114",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 1620->1848, block 1572..1620 (POP_JUMP_IF_FALSE to 1846) -> block 1846..1848 (RETURN_VALUE ). Full CFG witness block-start path [1572, 1846]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-115",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 10->22, block 0..10 (POP_JUMP_IF_FALSE to 70) -> block 12..22 (POP_JUMP_IF_FALSE to 74). Full CFG witness block-start path [0, 12]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True.",
+        "Native offsets 22->34, block 12..22 (POP_JUMP_IF_FALSE to 74) -> block 24..34 (POP_JUMP_IF_FALSE to 78). Full CFG witness block-start path [12, 24]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True.",
+        "Native offsets 34->40, block 24..34 (POP_JUMP_IF_FALSE to 78) -> block 36..40 (JUMP_IF_TRUE_OR_POP to 54). Full CFG witness block-start path [24, 36]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True.",
+        "Native offsets 40->52, block 36..40 (JUMP_IF_TRUE_OR_POP to 54) -> block 42..52 (CALL_METHOD ). Full CFG witness block-start path [36, 42]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True.",
+        "Native offsets 52->58, block 42..52 (CALL_METHOD ) -> block 54..58 (POP_JUMP_IF_FALSE to 82). Full CFG witness block-start path [42, 54]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True.",
+        "Native offsets 58->68, block 54..58 (POP_JUMP_IF_FALSE to 82) -> block 60..68 (RETURN_VALUE ). Full CFG witness block-start path [54, 60]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-116",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 2428->2478, block 2218..2438 (STORE_ATTR value) -> block 2478..2480 (RERAISE ). Full CFG witness block-start path [2218, 2478]; equality is reflexive reachability. Exceptional steps [{'from_block': 2218, 'to_block': 2478, 'range': [4, 2478], 'handler': 2478, 'protected_offsets': [2218, 2228, 2248, 2250, 2270, 2278, 2280, 2290, 2300, 2320, 2322, 2324, 2344, 2346, 2366, 2368, 2388, 2398, 2418, 2426, 2428, 2436, 2438]}]. Normal-only reachable: False."
+      ]
+    },
+    {
+      "audit_id": "random-117",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 252->444, block 250..252 (POP_JUMP_IF_NOT_NONE to 356) -> block 356..444 (RETURN_VALUE ). Full CFG witness block-start path [250, 356]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-118",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 118->306, block 74..118 (POP_JUMP_IF_TRUE to 170) -> block 266..306 (POP_JUMP_IF_FALSE to 350). Full CFG witness block-start path [74, 170, 222, 266]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-119",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 158->158, block 64..158 (POP_JUMP_IF_TRUE to 202) -> block 64..158 (POP_JUMP_IF_TRUE to 202). Full CFG witness block-start path [64]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-120",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 194->280, block 100..194 (POP_JUMP_IF_TRUE to 238) -> block 280..280 (LOAD_CONST 'result'). Full CFG witness block-start path [100, 196, 280]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-121",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 64->68, block 0..64 (POP_JUMP_IF_FALSE to 70) -> block 66..68 (JUMP_FORWARD to 72). Full CFG witness block-start path [0, 66]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True.",
+        "Native offsets 68->82, block 66..68 (JUMP_FORWARD to 72) -> block 72..82 (RETURN_VALUE ). Full CFG witness block-start path [66, 72]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-122",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 10->28, block 10..10 (FOR_ITER to 38) -> block 22..28 (POP_JUMP_IF_FALSE to 36). Full CFG witness block-start path [10, 12, 22]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-123",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 126->212, block 116..126 (COMPARE_OP >) -> block 200..212 (STORE_ATTR else_clause). Full CFG witness block-start path [116, 128, 164, 170, 200]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-124",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 160->198, block 0..160 (POP_JUMP_FORWARD_IF_FALSE to 166) -> block 166..198 (RETURN_VALUE ). Full CFG witness block-start path [0, 166]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-125",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 256->276, block 244..256 (POP_JUMP_IF_TRUE to L1) -> block 266..276 (RETURN_VALUE ). Full CFG witness block-start path [244, 264, 266]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-126",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 154->154, block 114..154 (POP_JUMP_IF_FALSE to 198) -> block 114..154 (POP_JUMP_IF_FALSE to 198). Full CFG witness block-start path [114]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-127",
+      "label": "positive",
+      "evidence": [
+        "Native offsets 524->540, block 510..524 (POP_TOP ) -> block 526..540 (POP_TOP ). Full CFG witness block-start path [510, 526]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True.",
+        "Native offsets 540->556, block 526..540 (POP_TOP ) -> block 542..556 (POP_TOP ). Full CFG witness block-start path [526, 542]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True.",
+        "Native offsets 556->576, block 542..556 (POP_TOP ) -> block 558..576 (RETURN_VALUE ). Full CFG witness block-start path [542, 558]; equality is reflexive reachability. Exceptional steps []. Normal-only reachable: True."
+      ]
+    },
+    {
+      "audit_id": "random-128",
+      "label": "negative",
+      "evidence": [
+        "Call142 consumes callable LOAD_GLOBAL _split_identifier124 and keyword136 (PRECALL138). Supplementary native module root binds code:_split_identifier at204 -> MAKE_FUNCTION206 -> STORE_NAME _split_identifier208, distinct from code:_term_path112 -> MAKE_FUNCTION114 -> STORE_NAME _term_path116. The selected site calls function18 _split_identifier, not candidate function10 _term_path."
+      ]
+    },
+    {
+      "audit_id": "random-129",
+      "label": "positive",
+      "evidence": [
+        "Call2496 consumes LOAD_GLOBAL _read_term_file2476 with arguments glossary_dir2488 and term2490, PRECALL2492. Supplementary native module root binds code:_read_term_file148 -> MAKE_FUNCTION150 -> STORE_NAME _read_term_file152, identifying candidate function12. Thus this exact selected site directly calls that function."
+      ]
+    },
+    {
+      "audit_id": "random-130",
+      "label": "negative",
+      "evidence": [
+        "Subject384 is RETURN_VALUE terminating the error-return branch, consuming CALL374. Candidate46 is an earlier LOAD_CONST filename. Return384 defines no later in-function value, and no normal successor reaches46; def-to-use relation cannot run backward from this terminal return to46."
+      ]
+    },
+    {
+      "audit_id": "random-131",
+      "label": "positive",
+      "evidence": [
+        "STORE_FAST @py_assert2 at274 defines the local loaded at276 and then312 along false branch278->280. No intervening store to @py_assert2 occurs. Direct definition274->use312 establishes DDG reachability."
+      ]
+    },
+    {
+      "audit_id": "random-132",
+      "label": "positive",
+      "evidence": [
+        "STORE_FAST url12 defines the value loaded by LOAD_FAST_BORROW url300; normal path through with setup132/206/276 reaches300 and contains no intervening assignment to url. Thus direct local definition12->use300."
+      ]
+    },
+    {
+      "audit_id": "random-133",
+      "label": "positive",
+      "evidence": [
+        "FOR_ITER4448 yields element stored by STORE_FAST i4452. LOAD_FAST i4464 immediately reads that binding (intervening4454 only loads global round). Def-to-use edge4452->4464."
+      ]
+    },
+    {
+      "audit_id": "random-134",
+      "label": "positive",
+      "evidence": [
+        "LOAD_CONST True32 pushes the value consumed by RETURN_VALUE34. Direct operand def32->use34."
+      ]
+    },
+    {
+      "audit_id": "random-135",
+      "label": "positive",
+      "evidence": [
+        "STORE_FAST m8 binds each iteration element; LOAD_FAST m52 reads it after the first m.get call42. No intervening STORE_FAST m exists between8 and52. Direct definition8->use52."
+      ]
+    },
+    {
+      "audit_id": "random-136",
+      "label": "negative",
+      "evidence": [
+        "LOAD_FAST @py_assert2 at230 reads None established by LOAD_CONST None2 -> STORE_FAST @py_assert2 4. Candidate BUILD_MAP1452 executes later on a different assertion-failure path; it cannot supply this already-read constant binding."
+      ]
+    },
+    {
+      "audit_id": "random-137",
+      "label": "negative",
+      "evidence": [
+        "Subject LOAD_CONST144 produces 'urdf'; candidate LOAD_CONST20 denotes 'arms'. Distinct unequal string constants cannot denote the same concrete object."
+      ]
+    },
+    {
+      "audit_id": "random-138",
+      "label": "negative",
+      "evidence": [
+        "Subject LOAD_CONST78 produces None, while candidate LOAD_CONST60 produces True. None and True are distinct objects; the branch34->78 bypasses60."
+      ]
+    },
+    {
+      "audit_id": "random-139",
+      "label": "negative",
+      "evidence": [
+        "Subject LOAD_CONST986 produces string 'py7'; candidate LOAD_CONST14 is keyword-name tuple ('ca',). Their distinct types/values exclude identity."
+      ]
+    },
+    {
+      "audit_id": "random-140",
+      "label": "negative",
+      "evidence": [
+        "LOAD_FAST @py_assert11 at246 reads LOAD_CONST 'b'238 -> STORE_FAST @py_assert11 240; candidate BUILD_MAP842 is a later formatting dictionary. A string binding cannot alias that map."
+      ]
+    },
+    {
+      "audit_id": "random-141",
+      "label": "negative",
+      "evidence": [
+        "Subject LOAD_CONST176 produces integer1; candidate LOAD_CONST86 produces None. These objects differ, and86 lies on the early-return path ending88."
+      ]
+    },
+    {
+      "audit_id": "random-142",
+      "label": "negative",
+      "evidence": [
+        "Subject LOAD_CONST140 produces 'my-run'; candidate RETURN_CONST None156 returns None. Even if returned constants count as allocation origins, this string cannot point to None."
+      ]
+    },
+    {
+      "audit_id": "random-143",
+      "label": "positive",
+      "evidence": [
+        "Offset232 is RETURN_CONST None. Under clarified semantic instruction-observation contract (returned values included), the observed value is its co_consts None constant at origin232. Thus its returned constant denotes the same candidate constant object."
+      ]
+    },
+    {
+      "audit_id": "random-144",
+      "label": "positive",
+      "evidence": [
+        "LOAD_CONST46 produces constant string 'transmission' at candidate origin46; the instruction result is exactly its own constant object."
+      ]
+    },
+    {
+      "audit_id": "random-145",
+      "label": "positive",
+      "evidence": [
+        "LOAD_CONST66 produces constant string 'c++' at candidate origin66 on true branch64->66; its result denotes that constant object."
+      ]
+    },
+    {
+      "audit_id": "random-146",
+      "label": "positive",
+      "evidence": [
+        "LOAD_CONST5936 (prefixed by EXTENDED_ARG5934) produces tuple ('name', 'str') at the same candidate offset5936. The prefix changes operand encoding, not the loaded constant identity."
+      ]
+    },
+    {
+      "audit_id": "random-147",
+      "label": "positive",
+      "evidence": [
+        "LOAD_CONST318 produces string 'llm'; its instruction result is the candidate constant object originating at318."
+      ]
+    },
+    {
+      "audit_id": "random-148",
+      "label": "positive",
+      "evidence": [
+        "LOAD_CONST142 produces keyword tuple ('before',), consumed by CALL_FUNCTION_KW144. Subject and candidate origin142 denote this same loaded tuple."
+      ]
+    },
+    {
+      "audit_id": "random-149",
+      "label": "positive",
+      "evidence": [
+        "Offset1752 is RETURN_CONST None. Under clarified semantic instruction-observation contract (returned values included), the observed value is its co_consts None constant at origin1752. Subject and candidate denote that same returned constant."
+      ]
+    },
+    {
+      "audit_id": "random-150",
+      "label": "positive",
+      "evidence": [
+        "BUILD_MAP2 creates dictionary, STORE_FAST coord_id_dict4 binds it. Loop STORE_SUBSCR154 mutates contents, with no rebinding of coord_id_dict. LOAD_FAST coord_id_dict168 therefore returns the object allocated at2, via2->4->168."
+      ]
+    }
+  ]
+}

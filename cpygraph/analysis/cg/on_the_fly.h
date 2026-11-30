@@ -5,6 +5,7 @@
 
 #include <cstddef>
 #include <functional>
+#include <optional>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -27,6 +28,8 @@ struct CallableBodySummary {
     // Hidden numeric binding for the concrete function object whose capture
     // fields supply this independently analyzed code object's free cells.
     NodeId capture_environment{};
+    // Optional relational return summary supplied by the semantic analysis.
+    std::optional<std::size_t> unchanged_return_parameter;
 };
 
 struct OnTheFlyCallGraphResult {
@@ -38,7 +41,8 @@ struct OnTheFlyCallGraphResult {
 // Couples incremental points-to propagation with call-graph discovery.
 // BodyProvider adds a newly reachable callable's local constraints and returns
 // its interprocedural boundary. BindingProvider may provide target-specific
-// argument bindings; an empty result uses positional binding.
+// argument bindings; its empty result means no argument connections.
+// Without a BindingProvider, positional binding is used.
 class OnTheFlyCallGraphBuilder {
 public:
     using ContextId = std::uint64_t;

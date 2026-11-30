@@ -1,0 +1,512 @@
+{
+  "all_runs_successful": true,
+  "projects": {
+    "TextRank4ZH": {
+      "physical_source_lines": 587,
+      "python_files": 5,
+      "reference": {
+        "excluded_by_reason": {
+          "anonymous_or_implicit_function": 2,
+          "class_body": 6,
+          "external_or_builtin": 35,
+          "module_import_target": 9
+        },
+        "excluded_edges": 52,
+        "included_before_deduplication": 26,
+        "included_edges": 26,
+        "merged_duplicates": 0,
+        "raw_edges": 78
+      },
+      "roots": 28,
+      "tools": {
+        "cpygraph": {
+          "fn": 0,
+          "fp": 0,
+          "median_peak_rss_mib": 20.18359375,
+          "median_seconds": 0.16443187021650374,
+          "normalized_predictions_identical_across_repetitions": true,
+          "precision": 1.0,
+          "projection": {
+            "excluded_by_reason": {},
+            "excluded_edges": 0,
+            "included_before_deduplication": 26,
+            "included_edges": 26,
+            "merged_duplicates": 0,
+            "raw_edges": 26
+          },
+          "recall": 1.0,
+          "sample_std_seconds": 0.007361934772540698,
+          "tp": 26,
+          "wall_seconds": [
+            0.15556643716990948,
+            0.17625864897854626,
+            0.16473486297763884,
+            0.16443187021650374,
+            0.16418970911763608
+          ]
+        },
+        "jarvis": {
+          "fn": 1,
+          "fp": 0,
+          "median_peak_rss_mib": 26.6640625,
+          "median_seconds": 0.09389160014688969,
+          "normalized_predictions_identical_across_repetitions": true,
+          "precision": 1.0,
+          "projection": {
+            "excluded_by_reason": {
+              "external_or_builtin": 34
+            },
+            "excluded_edges": 34,
+            "included_before_deduplication": 25,
+            "included_edges": 25,
+            "merged_duplicates": 0,
+            "raw_edges": 59
+          },
+          "recall": 0.9615384615384616,
+          "sample_std_seconds": 0.005935261791221622,
+          "tp": 25,
+          "wall_seconds": [
+            0.10461362614296377,
+            0.09373839409090579,
+            0.09389160014688969,
+            0.1042188920546323,
+            0.09315398707985878
+          ]
+        }
+      }
+    },
+    "bpytop": {
+      "physical_source_lines": 5687,
+      "python_files": 1,
+      "reference": {
+        "excluded_by_reason": {
+          "anonymous_or_implicit_function": 1,
+          "class_body": 80,
+          "external_or_builtin": 237,
+          "unmapped_application_identity": 6
+        },
+        "excluded_edges": 324,
+        "included_before_deduplication": 294,
+        "included_edges": 293,
+        "merged_duplicates": 1,
+        "raw_edges": 618
+      },
+      "roots": 136,
+      "tools": {
+        "cpygraph": {
+          "fn": 18,
+          "fp": 71,
+          "median_peak_rss_mib": 108.796875,
+          "median_seconds": 5.661412186920643,
+          "normalized_predictions_identical_across_repetitions": true,
+          "precision": 0.7947976878612717,
+          "projection": {
+            "excluded_by_reason": {
+              "class_body": 10
+            },
+            "excluded_edges": 10,
+            "included_before_deduplication": 346,
+            "included_edges": 346,
+            "merged_duplicates": 0,
+            "raw_edges": 356
+          },
+          "recall": 0.9385665529010239,
+          "sample_std_seconds": 0.09786751644324562,
+          "tp": 275,
+          "wall_seconds": [
+            5.817359064007178,
+            5.828468122053891,
+            5.661412186920643,
+            5.637816752074286,
+            5.636642629047856
+          ]
+        },
+        "jarvis": {
+          "fn": 28,
+          "fp": 0,
+          "median_peak_rss_mib": 67.4296875,
+          "median_seconds": 0.7313182281795889,
+          "normalized_predictions_identical_across_repetitions": true,
+          "precision": 1.0,
+          "projection": {
+            "excluded_by_reason": {
+              "class_body": 46,
+              "external_or_builtin": 232
+            },
+            "excluded_edges": 278,
+            "included_before_deduplication": 265,
+            "included_edges": 265,
+            "merged_duplicates": 0,
+            "raw_edges": 543
+          },
+          "recall": 0.9044368600682594,
+          "sample_std_seconds": 0.018286623685213,
+          "tp": 265,
+          "wall_seconds": [
+            0.7227317788638175,
+            0.7317815490532666,
+            0.690367243019864,
+            0.7313182281795889,
+            0.7344097378663719
+          ]
+        }
+      }
+    },
+    "furl": {
+      "physical_source_lines": 2104,
+      "python_files": 6,
+      "reference": {
+        "excluded_by_reason": {
+          "anonymous_or_implicit_function": 3,
+          "class_body": 19,
+          "external_or_builtin": 95,
+          "module_import_target": 7,
+          "unmapped_application_identity": 4
+        },
+        "excluded_edges": 128,
+        "included_before_deduplication": 191,
+        "included_edges": 191,
+        "merged_duplicates": 0,
+        "raw_edges": 319
+      },
+      "roots": 124,
+      "tools": {
+        "cpygraph": {
+          "fn": 62,
+          "fp": 66,
+          "median_peak_rss_mib": 27.95703125,
+          "median_seconds": 0.3417437958996743,
+          "normalized_predictions_identical_across_repetitions": true,
+          "precision": 0.6615384615384615,
+          "projection": {
+            "excluded_by_reason": {
+              "anonymous_or_implicit_function": 2
+            },
+            "excluded_edges": 2,
+            "included_before_deduplication": 195,
+            "included_edges": 195,
+            "merged_duplicates": 0,
+            "raw_edges": 197
+          },
+          "recall": 0.675392670157068,
+          "sample_std_seconds": 0.014000169474033966,
+          "tp": 129,
+          "wall_seconds": [
+            0.3477158478926867,
+            0.37059105304069817,
+            0.3376098498702049,
+            0.3417437958996743,
+            0.33644894510507584
+          ]
+        },
+        "jarvis": {
+          "fn": 92,
+          "fp": 0,
+          "median_peak_rss_mib": 31.43359375,
+          "median_seconds": 0.17569645890034735,
+          "normalized_predictions_identical_across_repetitions": true,
+          "precision": 1.0,
+          "projection": {
+            "excluded_by_reason": {
+              "class_body": 6,
+              "external_or_builtin": 75
+            },
+            "excluded_edges": 81,
+            "included_before_deduplication": 99,
+            "included_edges": 99,
+            "merged_duplicates": 0,
+            "raw_edges": 180
+          },
+          "recall": 0.518324607329843,
+          "sample_std_seconds": 0.004397635822728733,
+          "tp": 99,
+          "wall_seconds": [
+            0.16615585493855178,
+            0.17670700210146606,
+            0.17640671296976507,
+            0.17569645890034735,
+            0.17408677004277706
+          ]
+        }
+      }
+    },
+    "rich-cli": {
+      "physical_source_lines": 1112,
+      "python_files": 5,
+      "reference": {
+        "excluded_by_reason": {
+          "class_body": 7,
+          "external_or_builtin": 31,
+          "module_import_target": 3,
+          "unmapped_application_identity": 1
+        },
+        "excluded_edges": 42,
+        "included_before_deduplication": 19,
+        "included_edges": 19,
+        "merged_duplicates": 0,
+        "raw_edges": 61
+      },
+      "roots": 28,
+      "tools": {
+        "cpygraph": {
+          "fn": 3,
+          "fp": 2,
+          "median_peak_rss_mib": 27.375,
+          "median_seconds": 0.597723051905632,
+          "normalized_predictions_identical_across_repetitions": true,
+          "precision": 0.8888888888888888,
+          "projection": {
+            "excluded_by_reason": {},
+            "excluded_edges": 0,
+            "included_before_deduplication": 18,
+            "included_edges": 18,
+            "merged_duplicates": 0,
+            "raw_edges": 18
+          },
+          "recall": 0.8421052631578947,
+          "sample_std_seconds": 0.012129219488189028,
+          "tp": 16,
+          "wall_seconds": [
+            0.5767811238765717,
+            0.5867253169417381,
+            0.597723051905632,
+            0.6078881260473281,
+            0.5997092251200229
+          ]
+        },
+        "jarvis": {
+          "fn": 1,
+          "fp": 0,
+          "median_peak_rss_mib": 29.0390625,
+          "median_seconds": 0.1444425960071385,
+          "normalized_predictions_identical_across_repetitions": true,
+          "precision": 1.0,
+          "projection": {
+            "excluded_by_reason": {
+              "class_body": 1,
+              "external_or_builtin": 29
+            },
+            "excluded_edges": 30,
+            "included_before_deduplication": 18,
+            "included_edges": 18,
+            "merged_duplicates": 0,
+            "raw_edges": 48
+          },
+          "recall": 0.9473684210526315,
+          "sample_std_seconds": 0.0007990478162059723,
+          "tp": 18,
+          "wall_seconds": [
+            0.1444425960071385,
+            0.14580955496057868,
+            0.1448314490262419,
+            0.1439928759355098,
+            0.1437955000437796
+          ]
+        }
+      }
+    },
+    "sqlparse": {
+      "physical_source_lines": 3803,
+      "python_files": 21,
+      "reference": {
+        "excluded_by_reason": {
+          "anonymous_or_implicit_function": 6,
+          "class_body": 54,
+          "external_or_builtin": 126,
+          "module_import_target": 48,
+          "unmapped_application_identity": 21
+        },
+        "excluded_edges": 255,
+        "included_before_deduplication": 357,
+        "included_edges": 357,
+        "merged_duplicates": 0,
+        "raw_edges": 612
+      },
+      "roots": 223,
+      "tools": {
+        "cpygraph": {
+          "fn": 111,
+          "fp": 64,
+          "median_peak_rss_mib": 50.421875,
+          "median_seconds": 1.1312500319909304,
+          "normalized_predictions_identical_across_repetitions": true,
+          "precision": 0.7935483870967742,
+          "projection": {
+            "excluded_by_reason": {
+              "anonymous_or_implicit_function": 10,
+              "class_body": 2
+            },
+            "excluded_edges": 12,
+            "included_before_deduplication": 310,
+            "included_edges": 310,
+            "merged_duplicates": 0,
+            "raw_edges": 322
+          },
+          "recall": 0.6890756302521008,
+          "sample_std_seconds": 0.006924337652266513,
+          "tp": 246,
+          "wall_seconds": [
+            1.132004298036918,
+            1.1352907039690763,
+            1.1312500319909304,
+            1.1277181769255549,
+            1.1172998158726841
+          ]
+        },
+        "jarvis": {
+          "fn": 182,
+          "fp": 0,
+          "median_peak_rss_mib": 36.19921875,
+          "median_seconds": 0.2988852940034121,
+          "normalized_predictions_identical_across_repetitions": true,
+          "precision": 1.0,
+          "projection": {
+            "excluded_by_reason": {
+              "anonymous_or_implicit_function": 2,
+              "class_body": 10,
+              "external_or_builtin": 115
+            },
+            "excluded_edges": 127,
+            "included_before_deduplication": 175,
+            "included_edges": 175,
+            "merged_duplicates": 0,
+            "raw_edges": 302
+          },
+          "recall": 0.49019607843137253,
+          "sample_std_seconds": 0.0053289307646126344,
+          "tp": 175,
+          "wall_seconds": [
+            0.2974384331610054,
+            0.2988852940034121,
+            0.309629829833284,
+            0.2994674618821591,
+            0.29634084296412766
+          ]
+        }
+      }
+    },
+    "sshtunnel": {
+      "physical_source_lines": 1929,
+      "python_files": 1,
+      "reference": {
+        "excluded_by_reason": {
+          "class_body": 13,
+          "external_or_builtin": 65,
+          "unmapped_application_identity": 3
+        },
+        "excluded_edges": 81,
+        "included_before_deduplication": 90,
+        "included_edges": 90,
+        "merged_duplicates": 0,
+        "raw_edges": 171
+      },
+      "roots": 74,
+      "tools": {
+        "cpygraph": {
+          "fn": 4,
+          "fp": 26,
+          "median_peak_rss_mib": 26.0390625,
+          "median_seconds": 0.268786930013448,
+          "normalized_predictions_identical_across_repetitions": true,
+          "precision": 0.7678571428571429,
+          "projection": {
+            "excluded_by_reason": {},
+            "excluded_edges": 0,
+            "included_before_deduplication": 112,
+            "included_edges": 112,
+            "merged_duplicates": 0,
+            "raw_edges": 112
+          },
+          "recall": 0.9555555555555556,
+          "sample_std_seconds": 0.005159520984888767,
+          "tp": 86,
+          "wall_seconds": [
+            0.2783347840886563,
+            0.26550984592176974,
+            0.26608448009938,
+            0.26891922298818827,
+            0.268786930013448
+          ]
+        },
+        "jarvis": {
+          "fn": 20,
+          "fp": 0,
+          "median_peak_rss_mib": 29.52734375,
+          "median_seconds": 0.13478026003576815,
+          "normalized_predictions_identical_across_repetitions": true,
+          "precision": 1.0,
+          "projection": {
+            "excluded_by_reason": {
+              "class_body": 4,
+              "external_or_builtin": 62
+            },
+            "excluded_edges": 66,
+            "included_before_deduplication": 70,
+            "included_edges": 70,
+            "merged_duplicates": 0,
+            "raw_edges": 136
+          },
+          "recall": 0.7777777777777778,
+          "sample_std_seconds": 0.00019560657943567248,
+          "tp": 70,
+          "wall_seconds": [
+            0.13514303090050817,
+            0.13478026003576815,
+            0.13464734493754804,
+            0.13478319603018463,
+            0.13469132711179554
+          ]
+        }
+      }
+    }
+  },
+  "protocol": {
+    "accuracy_summary": "per-project TP, FP, FN, precision TP/(TP+FP), recall TP/(TP+FN); retain predictions and candidate differences",
+    "canonicalization": "source-derived import aliases and statically resolvable inherited method declarations; explicit source-evidenced spelling corrections; no prediction-based mappings",
+    "cpygraph": "default insensitive configuration; default concrete-alternative constructor argument 32; explicit common roots through public API",
+    "excluded": "external targets, module/import targets, class-body endpoints, anonymous functions, and identities not unambiguously mapped to the source domain; retain every excluded edge and reason",
+    "failure_accounting": "retain every failure, timeout and invalid output; no synthetic empty graphs or perfect scores",
+    "guardrails": "assert identical source/root hashes; verify deterministic normalized predictions across repetitions; no benchmark labels fitted to outputs",
+    "inputs": "application modules shipped with the pinned JARVIS artifact; no tests, setup scripts, or examples",
+    "jarvis": "unmodified source; --precision, explicit --entry_point, no --decy; setuptools 80.9.0",
+    "limits": {
+      "memory_gib": 32,
+      "timeout_seconds": 1800
+    },
+    "oracle": "published EA.json, preserved byte-for-byte; separately recorded projection and identity corrections",
+    "prediction": "concrete qualified-name edges; CPyGraph unresolved summaries are not expanded into expected reference edges",
+    "projects": [
+      "bpytop",
+      "sshtunnel",
+      "sqlparse",
+      "furl",
+      "rich-cli",
+      "TextRank4ZH"
+    ],
+    "python": "3.10.21",
+    "repetitions": 5,
+    "roots": "all source-declared synchronous named functions and application modules; identical explicit names for both tools",
+    "runtime_summary": "median and sample standard deviation across five runs for each tool/project",
+    "schedule": "serial runs; alternate which tool runs first by repetition",
+    "scope": "module or named synchronous function callers to named synchronous functions defined in the application",
+    "status": "default argument 32 requested by authors; frozen before repeated execution",
+    "timing": "external process-tree elapsed time, including interpreter startup, input preparation performed by tool, analysis and graph serialization; CPyGraph source compilation included",
+    "upstream_commit": "8871b86494a1aec0095686ffa543994a7361af88"
+  },
+  "totals": {
+    "cpygraph": {
+      "fn": 198,
+      "fp": 229,
+      "precision": 0.7725918570009931,
+      "recall": 0.7971311475409836,
+      "tp": 778
+    },
+    "jarvis": {
+      "fn": 324,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.6680327868852459,
+      "tp": 652
+    }
+  }
+}

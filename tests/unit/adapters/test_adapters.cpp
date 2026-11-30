@@ -18,8 +18,113 @@
 #include <stdexcept>
 #include <vector>
 
-int main() {
+static void namespaceAccesses() {
     using namespace cpygraph::bytecode;
+    CodeMetadata metadata{};
+    metadata.names = {"value"};
+    const auto check = [&](const auto& adapter, const std::vector<std::uint8_t>& codes) {
+        for (std::size_t i = 0; i < codes.size(); ++i) {
+            const auto op = adapter.lift(RawInstruction{0, codes[i], 0}, metadata);
+            require(op.namespace_local == (i < 3), "namespace-local and module-global operations differ");
+            require(op.symbol == "value", "namespace identity keeps the decoded binding name");
+        }
+    };
+    check(Python310Adapter{}, {CPYGRAPH_PY310_LOAD_NAME, CPYGRAPH_PY310_STORE_NAME, CPYGRAPH_PY310_DELETE_NAME, CPYGRAPH_PY310_LOAD_GLOBAL, CPYGRAPH_PY310_STORE_GLOBAL, CPYGRAPH_PY310_DELETE_GLOBAL});
+    check(Python311Adapter{}, {CPYGRAPH_PY311_LOAD_NAME, CPYGRAPH_PY311_STORE_NAME, CPYGRAPH_PY311_DELETE_NAME, CPYGRAPH_PY311_LOAD_GLOBAL, CPYGRAPH_PY311_STORE_GLOBAL, CPYGRAPH_PY311_DELETE_GLOBAL});
+    check(Python312Adapter{}, {CPYGRAPH_PY312_LOAD_NAME, CPYGRAPH_PY312_STORE_NAME, CPYGRAPH_PY312_DELETE_NAME, CPYGRAPH_PY312_LOAD_GLOBAL, CPYGRAPH_PY312_STORE_GLOBAL, CPYGRAPH_PY312_DELETE_GLOBAL});
+    check(Python313Adapter{}, {CPYGRAPH_PY313_LOAD_NAME, CPYGRAPH_PY313_STORE_NAME, CPYGRAPH_PY313_DELETE_NAME, CPYGRAPH_PY313_LOAD_GLOBAL, CPYGRAPH_PY313_STORE_GLOBAL, CPYGRAPH_PY313_DELETE_GLOBAL});
+    check(Python314Adapter{}, {CPYGRAPH_PY314_LOAD_NAME, CPYGRAPH_PY314_STORE_NAME, CPYGRAPH_PY314_DELETE_NAME, CPYGRAPH_PY314_LOAD_GLOBAL, CPYGRAPH_PY314_STORE_GLOBAL, CPYGRAPH_PY314_DELETE_GLOBAL});
+}
+
+void activeExceptionSemantics() {
+    using namespace cpygraph::bytecode;
+    const CodeMetadata metadata{};
+    const Python310Adapter py310;
+    const Python311Adapter py311;
+    const Python312Adapter py312;
+    const Python313Adapter py313;
+    const Python314Adapter py314;
+    require(py310.lift(RawInstruction{0, CPYGRAPH_PY310_JUMP_IF_NOT_EXC_MATCH, 0}, metadata)
+                .exception_match,
+            "3.10 combined handler branch carries exception-match metadata");
+    const std::vector<SemanticInstruction> reraises{
+        py310.lift(RawInstruction{0, CPYGRAPH_PY310_RERAISE, 0}, metadata),
+        py311.lift(RawInstruction{0, CPYGRAPH_PY311_RERAISE, 0}, metadata),
+        py312.lift(RawInstruction{0, CPYGRAPH_PY312_RERAISE, 0}, metadata),
+        py313.lift(RawInstruction{0, CPYGRAPH_PY313_RERAISE, 0}, metadata),
+        py314.lift(RawInstruction{0, CPYGRAPH_PY314_RERAISE, 0}, metadata),
+    };
+    require(std::all_of(reraises.begin(), reraises.end(),
+                        [](const auto &instruction) {
+                            return instruction.reraises_active_exception &&
+                                   instruction.opcode == SemanticOpcode::Raise;
+                        }),
+            "all adapters preserve active-exception identity on compiler re-raise");
+    require(py312.lift(RawInstruction{0, CPYGRAPH_PY312_RAISE_VARARGS, 0}, metadata)
+                    .reraises_active_exception &&
+                !py312.lift(RawInstruction{0, CPYGRAPH_PY312_RAISE_VARARGS, 1}, metadata)
+                     .reraises_active_exception,
+            "bare raise reuses the active exception; explicit raise does not");
+    const auto ordinary =
+        py311.lift(RawInstruction{0, CPYGRAPH_PY311_CHECK_EXC_MATCH, 0}, metadata);
+    const auto group = py311.lift(RawInstruction{0, CPYGRAPH_PY311_CHECK_EG_MATCH, 0}, metadata);
+    require(ordinary.exception_match && !ordinary.exception_group_match && group.exception_match &&
+                group.exception_group_match,
+            "exception-group matching remains distinct from ordinary handlers");
+}
+
+static void noneBranches(const cpygraph::bytecode::CPythonAdapter& adapter,
+                         std::uint8_t on_none, std::uint8_t on_value) {
+    using namespace cpygraph::bytecode;
+    for (auto opcode : {on_none, on_value}) {
+        const auto op = adapter.lift(RawInstruction{100, opcode, 2}, CodeMetadata{});
+        require(op.opcode == SemanticOpcode::ConditionalBranch &&
+                    op.branch_predicate == BranchPredicate::IsNone &&
+                    op.jump_on_true == (opcode == on_none) &&
+                    op.stack_input_count == 1 && op.jump_stack_input_count == 1,
+                "None branches retain their predicate, polarity, and operand consumption");
+    }
+}
+
+static void storageAndTruthMetadata() {
+    using namespace cpygraph::bytecode;
+    CodeMetadata metadata;
+    metadata.names = {"unused", "__annotations__"};
+    const std::vector<SemanticInstruction> deletions{
+        Python310Adapter{}.lift(RawInstruction{0, CPYGRAPH_PY310_DELETE_ATTR, 1}, metadata),
+        Python311Adapter{}.lift(RawInstruction{0, CPYGRAPH_PY311_DELETE_ATTR, 1}, metadata),
+        Python312Adapter{}.lift(RawInstruction{0, CPYGRAPH_PY312_DELETE_ATTR, 1}, metadata),
+        Python313Adapter{}.lift(RawInstruction{0, CPYGRAPH_PY313_DELETE_ATTR, 1}, metadata),
+        Python314Adapter{}.lift(RawInstruction{0, CPYGRAPH_PY314_DELETE_ATTR, 1}, metadata)};
+    for (const auto& instruction : deletions)
+        require(instruction.protocol_operation == PythonProtocolOperation::DeleteAttribute &&
+                    instruction.symbol == "__annotations__" && instruction.operand == 1 &&
+                    instruction.stack_input_count == 1 && instruction.stack_output_count == 0,
+                "attribute deletion exports its name and receiver in every adapter");
+    const std::vector<SemanticInstruction> conversions{
+        Python313Adapter{}.lift(RawInstruction{0, CPYGRAPH_PY313_TO_BOOL, 0}, metadata),
+        Python314Adapter{}.lift(RawInstruction{0, CPYGRAPH_PY314_TO_BOOL, 0}, metadata)};
+    for (const auto& instruction : conversions)
+        require(instruction.protocol_operation == PythonProtocolOperation::Truth &&
+                    instruction.stack_input_count == 1 && instruction.stack_output_count == 1 &&
+                    instruction.provenance_preserving &&
+                    instruction.protocol_methods == (pythonMethod(PythonSpecialMethod::Bool) |
+                                                     pythonMethod(PythonSpecialMethod::Len)),
+                "truth conversion exports its runtime protocol and preserves branch provenance");
+}
+
+int main() {
+    storageAndTruthMetadata();
+    namespaceAccesses();
+    activeExceptionSemantics();
+    using namespace cpygraph::bytecode;
+    noneBranches(Python311Adapter{}, CPYGRAPH_PY311_POP_JUMP_FORWARD_IF_NONE,
+                 CPYGRAPH_PY311_POP_JUMP_FORWARD_IF_NOT_NONE);
+    noneBranches(Python311Adapter{}, CPYGRAPH_PY311_POP_JUMP_BACKWARD_IF_NONE,
+                 CPYGRAPH_PY311_POP_JUMP_BACKWARD_IF_NOT_NONE);
+    noneBranches(Python312Adapter{}, CPYGRAPH_PY312_POP_JUMP_IF_NONE, CPYGRAPH_PY312_POP_JUMP_IF_NOT_NONE);
+    noneBranches(Python313Adapter{}, CPYGRAPH_PY313_POP_JUMP_IF_NONE, CPYGRAPH_PY313_POP_JUMP_IF_NOT_NONE);
+    noneBranches(Python314Adapter{}, CPYGRAPH_PY314_POP_JUMP_IF_NONE, CPYGRAPH_PY314_POP_JUMP_IF_NOT_NONE);
     const auto raw = WordcodeParser(144).parse({144, 1, 100, 2});
     require(raw.size() == 1 && raw[0].offset == 0 && raw[0].prefix_size == 2 &&
                 raw[0].argument == 258,
@@ -36,11 +141,36 @@ int main() {
     metadata.deref_names = {"cell"};
     metadata.cell_names = {"cell"};
     metadata.constant_string_tuples = {{}, {}, {"argument", "Type"}};
+    metadata.constant_tuple_sizes = {std::nullopt, std::nullopt, 2U};
+    metadata.constant_tuple_strings = {
+        {}, {}, {{0U, "argument"}, {1U, "Type"}}};
     metadata.source_positions.resize(1);
+    metadata.constant_tuple_values = {{}, {}, {{PythonConstantKind::Boolean, {}, 0},
+                                               {PythonConstantKind::None, {}, {}}}};
     metadata.source_positions.front().start_line = 7;
     metadata.source_positions.front().end_line = 7;
     metadata.source_positions.front().line_available = true;
+    // None-test outcomes refer to the canonical predicate operand is None,
+    // so complementary jump opcodes must have complementary polarities.
+    Python311Adapter none311;
+    for (auto opcode : {CPYGRAPH_PY311_POP_JUMP_FORWARD_IF_NONE,
+                        CPYGRAPH_PY311_POP_JUMP_BACKWARD_IF_NONE}) {
+        require(none311.lift(RawInstruction{20, static_cast<std::uint8_t>(opcode), 1}, metadata).jump_on_true,
+                "3.11 None-test true outcome includes forward and backward jumps");
+    }
+    for (auto opcode : {CPYGRAPH_PY311_POP_JUMP_FORWARD_IF_NOT_NONE,
+                        CPYGRAPH_PY311_POP_JUMP_BACKWARD_IF_NOT_NONE}) {
+        require(!none311.lift(RawInstruction{20, static_cast<std::uint8_t>(opcode), 1}, metadata).jump_on_true,
+                "3.11 not-None jumps take the false outcome of the None predicate");
+    }
     Python310Adapter py310;
+    const auto method310 = py310.lift(
+        RawInstruction{0, CPYGRAPH_PY310_LOAD_METHOD, 1}, metadata);
+    const auto method_call310 = py310.lift(
+        RawInstruction{2, CPYGRAPH_PY310_CALL_METHOD, 0}, metadata);
+    require(method310.push_call_receiver &&
+                method_call310.call_protocol_input_count == 2U,
+            "3.10 method-call normalization preserves the receiver stack slot");
     auto load310 = py310.lift(RawInstruction{0, 116, 1}, metadata);
     require(load310.opcode == SemanticOpcode::LoadGlobal && load310.symbol == "member",
             "3.10 adapter uses the unshifted name index");
@@ -49,9 +179,19 @@ int main() {
             "adapter attaches code-object positions without changing the opcode");
     const auto tuple310 = py310.lift(
         RawInstruction{0, CPYGRAPH_PY310_LOAD_CONST, 2}, metadata);
+    require(tuple310.constant_tuple_values.size() == 2 &&
+                tuple310.constant_tuple_values[0].kind == PythonConstantKind::Boolean &&
+                tuple310.constant_tuple_values[0].integer == 0 &&
+                tuple310.constant_tuple_values[1].kind == PythonConstantKind::None,
+            "scalar tuple metadata is additive to the existing tuple view");
     require(tuple310.constant_string_tuple ==
                 std::vector<std::string>({"argument", "Type"}),
             "adapter retains string-tuple constants as semantic metadata");
+    require(tuple310.constant_tuple_size == 2U &&
+                tuple310.constant_tuple_strings ==
+                    std::vector<std::pair<std::size_t, std::string>>(
+                        {{0U, "argument"}, {1U, "Type"}}),
+            "adapter retains indexed strings from tuple constants");
     auto jump310 = py310.lift(RawInstruction{2, 114, 5}, metadata);
     require(jump310.jump_target && *jump310.jump_target == 10,
             "3.10 adapter resolves absolute jump code units");
@@ -301,6 +441,30 @@ int main() {
             "3.13 adapter exposes LOAD_FAST_AND_CLEAR without leaking its opcode");
 
     Python314Adapter py314;
+    require(py310.lift(
+                RawInstruction{0, CPYGRAPH_PY310_BUILD_STRING, 2},
+                metadata).string_build,
+            "3.10 marks string construction");
+    require(py311.lift(
+                    RawInstruction{0, CPYGRAPH_PY311_BUILD_STRING, 2},
+                    metadata).string_build,
+            "3.11 marks string construction");
+    require(py312.lift(
+                    RawInstruction{0, CPYGRAPH_PY312_BUILD_STRING, 2},
+                    metadata).string_build,
+            "3.12 marks string construction");
+    require(py313.lift(
+                    RawInstruction{0, CPYGRAPH_PY313_BUILD_STRING, 2},
+                    metadata).string_build,
+            "3.13 marks string construction");
+    require(py314.lift(
+                    RawInstruction{0, CPYGRAPH_PY314_BUILD_STRING, 2},
+                    metadata).string_build,
+            "3.14 marks string construction");
+    require(!py311.lift(
+                    RawInstruction{0, CPYGRAPH_PY311_BUILD_SLICE, 2},
+                    metadata).string_build,
+            "adapters distinguish string construction from other generic results");
     require(py314.lift(RawInstruction{0, 92, 2}, metadata).symbol == "member" &&
             py314.lift(RawInstruction{0, 80, 2}, metadata).symbol == "member",
             "3.14 adapter removes name flag bits");
@@ -425,8 +589,83 @@ int main() {
         0U, CPYGRAPH_PY310_BUILD_LIST, 3U}, metadata);
     require(built_list.opcode == SemanticOpcode::BuildCollection &&
             built_list.stack_input_count == 3 && built_list.stack_output_count == 1 &&
-            built_list.fresh_result && built_list.positional_collection,
+            built_list.fresh_result && built_list.positional_collection &&
+            built_list.collection_kind == CollectionKind::List && built_list.mutable_sequence,
             "adapter exposes argument-sized fresh container construction");
+    const auto lists = std::vector<SemanticInstruction>{
+        built_list,
+        py311.lift(RawInstruction{0U, CPYGRAPH_PY311_BUILD_LIST, 3U}, metadata),
+        py312.lift(RawInstruction{0U, CPYGRAPH_PY312_BUILD_LIST, 3U}, metadata),
+        py313.lift(RawInstruction{0U, CPYGRAPH_PY313_BUILD_LIST, 3U}, metadata),
+        py314.lift(RawInstruction{0U, CPYGRAPH_PY314_BUILD_LIST, 3U}, metadata),
+    };
+    require(std::all_of(lists.begin(), lists.end(), [](const auto& instruction) {
+                return instruction.collection_kind == CollectionKind::List &&
+                       instruction.mutable_sequence && instruction.positional_collection &&
+                       instruction.stack_input_count == 3U &&
+                       instruction.stack_output_count == 1U;
+            }),
+            "all adapters retain list shape and runtime mutation metadata together");
+    const auto empty_maps = std::vector<SemanticInstruction>{
+        py310.lift(RawInstruction{0U, CPYGRAPH_PY310_BUILD_MAP, 0U}, metadata),
+        py311.lift(RawInstruction{0U, CPYGRAPH_PY311_BUILD_MAP, 0U}, metadata),
+        py312.lift(RawInstruction{0U, CPYGRAPH_PY312_BUILD_MAP, 0U}, metadata),
+        py313.lift(RawInstruction{0U, CPYGRAPH_PY313_BUILD_MAP, 0U}, metadata),
+        py314.lift(RawInstruction{0U, CPYGRAPH_PY314_BUILD_MAP, 0U}, metadata),
+    };
+    require(std::all_of(
+                empty_maps.begin(), empty_maps.end(),
+                [](const auto& instruction) {
+                    return instruction.opcode == SemanticOpcode::BuildCollection &&
+                        instruction.collection_kind == CollectionKind::Map &&
+                        !instruction.constant_key_map &&
+                        instruction.operand == 0U &&
+                        instruction.stack_input_count == 0U &&
+                        instruction.stack_output_count == 1U;
+                }),
+            "all adapters preserve empty-map shape without changing stack semantics");
+    const auto tuples = std::vector<SemanticInstruction>{
+        py310.lift(RawInstruction{0U, CPYGRAPH_PY310_BUILD_TUPLE, 0U}, metadata),
+        py311.lift(RawInstruction{0U, CPYGRAPH_PY311_BUILD_TUPLE, 0U}, metadata),
+        py312.lift(RawInstruction{0U, CPYGRAPH_PY312_BUILD_TUPLE, 0U}, metadata),
+        py313.lift(RawInstruction{0U, CPYGRAPH_PY313_BUILD_TUPLE, 0U}, metadata),
+        py314.lift(RawInstruction{0U, CPYGRAPH_PY314_BUILD_TUPLE, 0U}, metadata),
+    };
+    require(std::all_of(
+                tuples.begin(), tuples.end(),
+                [](const auto& instruction) {
+                    return instruction.collection_kind == CollectionKind::Tuple &&
+                        instruction.positional_collection;
+                }),
+            "all adapters distinguish tuple construction from map construction");
+    const auto sets = std::vector<SemanticInstruction>{
+        py310.lift(RawInstruction{0U, CPYGRAPH_PY310_BUILD_SET, 0U}, metadata),
+        py311.lift(RawInstruction{0U, CPYGRAPH_PY311_BUILD_SET, 0U}, metadata),
+        py312.lift(RawInstruction{0U, CPYGRAPH_PY312_BUILD_SET, 0U}, metadata),
+        py313.lift(RawInstruction{0U, CPYGRAPH_PY313_BUILD_SET, 0U}, metadata),
+        py314.lift(RawInstruction{0U, CPYGRAPH_PY314_BUILD_SET, 0U}, metadata),
+    };
+    require(std::all_of(
+                sets.begin(), sets.end(),
+                [](const auto& instruction) {
+                    return instruction.collection_kind == CollectionKind::Set &&
+                        !instruction.positional_collection;
+                }),
+            "all adapters distinguish set construction");
+    const auto keyed_maps = std::vector<SemanticInstruction>{
+        py310.lift(RawInstruction{0U, CPYGRAPH_PY310_BUILD_CONST_KEY_MAP, 1U}, metadata),
+        py311.lift(RawInstruction{0U, CPYGRAPH_PY311_BUILD_CONST_KEY_MAP, 1U}, metadata),
+        py312.lift(RawInstruction{0U, CPYGRAPH_PY312_BUILD_CONST_KEY_MAP, 1U}, metadata),
+        py313.lift(RawInstruction{0U, CPYGRAPH_PY313_BUILD_CONST_KEY_MAP, 1U}, metadata),
+    };
+    require(std::all_of(
+                keyed_maps.begin(), keyed_maps.end(),
+                [](const auto& instruction) {
+                    return instruction.collection_kind == CollectionKind::Map &&
+                        instruction.constant_key_map &&
+                        instruction.stack_input_count == 2U;
+                }),
+            "adapters with constant-key map construction retain shape and stack effects");
     const auto unpacked = py310.lift(RawInstruction{
         0U, CPYGRAPH_PY310_UNPACK_SEQUENCE, 3U}, metadata);
     require(unpacked.opcode == SemanticOpcode::UnpackCollection &&
@@ -452,6 +691,45 @@ int main() {
                            instruction.stack_input_count == 1;
                 }),
             "all adapters normalize comprehension collection updates");
+    const auto mapping_updates = std::vector<SemanticInstruction>{
+        py310.lift(RawInstruction{0, CPYGRAPH_PY310_DICT_MERGE, 2}, metadata),
+        py311.lift(RawInstruction{0, CPYGRAPH_PY311_DICT_MERGE, 2}, metadata),
+        py312.lift(RawInstruction{0, CPYGRAPH_PY312_DICT_MERGE, 2}, metadata),
+        py313.lift(RawInstruction{0, CPYGRAPH_PY313_DICT_MERGE, 2}, metadata),
+        py314.lift(RawInstruction{0, CPYGRAPH_PY314_DICT_MERGE, 2}, metadata),
+        py310.lift(RawInstruction{0, CPYGRAPH_PY310_DICT_UPDATE, 2}, metadata),
+        py311.lift(RawInstruction{0, CPYGRAPH_PY311_DICT_UPDATE, 2}, metadata),
+        py312.lift(RawInstruction{0, CPYGRAPH_PY312_DICT_UPDATE, 2}, metadata),
+        py313.lift(RawInstruction{0, CPYGRAPH_PY313_DICT_UPDATE, 2}, metadata),
+        py314.lift(RawInstruction{0, CPYGRAPH_PY314_DICT_UPDATE, 2}, metadata),
+    };
+    require(std::all_of(mapping_updates.begin(), mapping_updates.end(),
+                [](const auto& instruction) {
+                    return instruction.opcode == SemanticOpcode::Generic &&
+                        instruction.stack_input_count == 1U &&
+                        instruction.stack_output_count == 0U &&
+                        instruction.mapping_update_depth == 2U;
+                }),
+            "mapping updates preserve stack semantics and identify the mutated mapping");
+    for (std::size_t i = 0; i < mapping_updates.size(); ++i)
+        require(mapping_updates[i].collection_kind == CollectionKind::Map &&
+                    mapping_updates[i].mapping_reject_duplicates == (i < 5),
+                "mapping merge rejects duplicates while mapping update replaces them");
+    const auto set_updates = std::vector<SemanticInstruction>{
+        py310.lift(RawInstruction{0, CPYGRAPH_PY310_SET_UPDATE, 1}, metadata),
+        py311.lift(RawInstruction{0, CPYGRAPH_PY311_SET_UPDATE, 1}, metadata),
+        py312.lift(RawInstruction{0, CPYGRAPH_PY312_SET_UPDATE, 1}, metadata),
+        py313.lift(RawInstruction{0, CPYGRAPH_PY313_SET_UPDATE, 1}, metadata),
+        py314.lift(RawInstruction{0, CPYGRAPH_PY314_SET_UPDATE, 1}, metadata),
+    };
+    require(std::all_of(set_updates.begin(), set_updates.end(),
+                [](const auto& instruction) {
+                    return instruction.opcode == SemanticOpcode::Generic &&
+                        instruction.stack_input_count == 1U &&
+                        instruction.stack_output_count == 0U &&
+                        instruction.mapping_update_depth == 1U;
+                }),
+            "set updates retain the input-to-result dependency and mutated-set depth");
     require(py313.lift(RawInstruction{0, 95, 3}, metadata).stack_input_count == 2 &&
                 py314.lift(RawInstruction{0, 98, 3}, metadata).opcode ==
                     SemanticOpcode::StoreCollectionElement,
@@ -545,6 +823,25 @@ int main() {
         py313.lift(RawInstruction{0, CPYGRAPH_PY313_SETUP_ANNOTATIONS, 0}, metadata),
         py314.lift(RawInstruction{0, CPYGRAPH_PY314_SETUP_ANNOTATIONS, 0}, metadata),
     };
+    const auto exception_matches = std::vector<SemanticInstruction>{
+        py311.lift(RawInstruction{0, CPYGRAPH_PY311_CHECK_EXC_MATCH, 0}, metadata),
+        py312.lift(RawInstruction{0, CPYGRAPH_PY312_CHECK_EXC_MATCH, 0}, metadata),
+        py313.lift(RawInstruction{0, CPYGRAPH_PY313_CHECK_EXC_MATCH, 0}, metadata),
+        py314.lift(RawInstruction{0, CPYGRAPH_PY314_CHECK_EXC_MATCH, 0}, metadata),
+        py311.lift(RawInstruction{0, CPYGRAPH_PY311_CHECK_EG_MATCH, 0}, metadata),
+        py312.lift(RawInstruction{0, CPYGRAPH_PY312_CHECK_EG_MATCH, 0}, metadata),
+        py313.lift(RawInstruction{0, CPYGRAPH_PY313_CHECK_EG_MATCH, 0}, metadata),
+        py314.lift(RawInstruction{0, CPYGRAPH_PY314_CHECK_EG_MATCH, 0}, metadata),
+    };
+    require(std::all_of(
+                exception_matches.begin(), exception_matches.end(),
+                [](const auto& instruction) {
+                    return instruction.exception_match &&
+                        instruction.opcode == SemanticOpcode::Generic &&
+                        instruction.stack_input_count == 2U &&
+                        instruction.stack_output_count == 2U;
+                }),
+            "exception-match metadata preserves existing stack and opcode semantics");
     require(std::all_of(
                 annotation_setups.begin(), annotation_setups.end(),
                 [](const auto& instruction) {

@@ -107,6 +107,19 @@ int main() {
                     cpygraph::cdg::BranchOutcome::True),
             "loop body and repeated header are controlled by loop continuation");
 
+    const auto self_loop = cpygraph::cfg::CFGBuilder().build({
+        {kOffset0, SemanticOpcode::LoadLocal, {}, "condition"},
+        {kOffset2, SemanticOpcode::ConditionalBranch, {}, {}, kOffset0, true},
+        {kOffset4, SemanticOpcode::Return},
+    });
+    const auto self_loop_analysis = cpygraph::cdg::CDGBuilder().build(self_loop);
+    require(self_loop_analysis.graph.hasEdge(
+                kBlock1, kBlock1, cpygraph::cdg::BranchOutcome::True),
+            "a direct conditional self-loop controls its next iteration");
+    require(!self_loop_analysis.graph.hasEdge(
+                kBlock1, kBlock1, cpygraph::cdg::BranchOutcome::False),
+            "the loop exit does not control another iteration");
+
     const auto exceptional = cpygraph::cfg::CFGBuilder().build({
         {kOffset0, SemanticOpcode::LoadGlobal, {}, "value"},
         {kOffset2, SemanticOpcode::Return},

@@ -11,6 +11,7 @@
 
 namespace cpygraph {
 
+inline constexpr std::string_view kPTASliceKeyFieldName = "$cpygraph.slice.key";
 inline constexpr std::string_view kPTAClassInstanceFieldName =
     "$cpygraph.class.instance";
 inline constexpr std::string_view kPTACellContentsFieldName =
@@ -111,6 +112,11 @@ struct SemanticPTAOptions {
     bool allocation_sensitive{false};
     bool defer_global_unknowns{false};
     bool defer_call_fallbacks{false};
+    // Package analysis resolves all attribute spellings through its shared
+    // Python lookup/binding service. Standalone PTA retains raw field loads.
+    bool defer_attribute_loads{false};
+    // Package runtime semantics distinguish indexed accesses from slices.
+    bool defer_subscripts{false};
     bool seed_external_parameters{true};
     // Direct semantic-builder clients receive copy observations by default.
     // Package analysis disables this when no observation snapshot was

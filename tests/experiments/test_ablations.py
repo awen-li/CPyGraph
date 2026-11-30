@@ -13,7 +13,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from experiments.run_ablations import policy_metrics, sha256, validate_build
+from experiments.rq3.run_ablations import policy_metrics, sha256, validate_build
 
 
 def main() -> int:

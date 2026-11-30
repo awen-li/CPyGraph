@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/home/assl/git/CPyGraph/builds/jarvis-diagnosis/local-field-overwrite/integrated/all_named_roots",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-attribute-receiver-isolation/inputs/sqlparse",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-attribute-receiver-isolation/inputs/sqlparse/analysis-roots.txt",
+    "--flow"
+  ],
+  "exit_code": 0,
+  "graph_sha256": "d56e24a0bc51ba4f5070d5ba206d2aa671316922427001ae120a2eff5bf27570",
+  "normalized_predictions_match_archived_run": true,
+  "project": "sqlparse",
+  "resources": {
+    "cpu_seconds": 0.831212,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 49328128,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.8293748560827225
+  },
+  "tool": "cpygraph"
+}

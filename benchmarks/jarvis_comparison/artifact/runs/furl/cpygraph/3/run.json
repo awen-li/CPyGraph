@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/home/assl/git/CPyGraph/builds/dataset-callgraph/3.10/matched_cg",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-default-32/inputs/furl",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-default-32/inputs/furl/analysis-roots.txt"
+  ],
+  "exit_code": 0,
+  "project": "furl",
+  "repetition": 3,
+  "resources": {
+    "cpu_seconds": 0.33787400000000267,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 29310976,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.3376098498702049
+  },
+  "tool": "cpygraph",
+  "valid_json": true
+}

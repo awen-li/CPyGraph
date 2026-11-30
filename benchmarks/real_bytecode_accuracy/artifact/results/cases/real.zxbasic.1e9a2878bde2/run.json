@@ -1,0 +1,26 @@
+{
+  "binary_sha256": "d72f4ac63b6c2598dca0d524364f918814c21d3a86177e77c7253b60b3568575",
+  "case": "real.zxbasic.1e9a2878bde2",
+  "command": [
+    "/home/assl/git/CPyGraph/builds/cpython-3.12/pygbench_case_analysis",
+    "--dump-observations",
+    "--sensitivity",
+    "insensitive",
+    "/home/assl/git/CPyGraph/benchmarks/packages/cpython-3.12/zxbasic/1.18.7/source/src/arch/z80/optimizer/__pycache__/labels_dict.cpython-312.pyc",
+    "code:5/6"
+  ],
+  "input_sha256": "1e9a2878bde2a4ae643ad4cfa678a92efe993c732218dc9ffcac49b6796bb0d8",
+  "label_swap_checks": 10,
+  "outcome": "completed",
+  "resources": {
+    "cpu_seconds": 0.012511999999999999,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 13660160,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.024233877891674638
+  },
+  "returncode": 0,
+  "sample": "sample-01",
+  "unmapped_candidates": 0
+}

@@ -1,0 +1,5585 @@
+{
+  "dependencies": {},
+  "events": [
+    {
+      "bytecode_context": [
+        {
+          "offset": 0,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 2,
+          "opcode": "LOAD_ATTR",
+          "operand": "is_active"
+        },
+        {
+          "offset": 4,
+          "opcode": "POP_JUMP_IF_TRUE",
+          "operand": "to 18"
+        },
+        {
+          "offset": 6,
+          "opcode": "LOAD_CONST",
+          "operand": "'Server is not started. Please .start() first!'"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1557,
+      "caller_line": 1558,
+      "caller_offset": 2,
+      "count": 10,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1555,
+          "text": "        return False"
+        },
+        {
+          "line": 1556,
+          "text": ""
+        },
+        {
+          "line": 1557,
+          "text": "    def _check_is_started(self):"
+        },
+        {
+          "line": 1558,
+          "text": "        if not self.is_active:  # underlying transport not alive"
+        },
+        {
+          "line": 1559,
+          "text": "            msg = 'Server is not started. Please .start() first!'"
+        },
+        {
+          "line": 1560,
+          "text": "            raise BaseSSHTunnelForwarderError(msg)"
+        },
+        {
+          "line": 1561,
+          "text": "        if not self.is_alive:"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder.is_active",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1547,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 38,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 40,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 42,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "isinstance"
+        },
+        {
+          "offset": 44,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 46,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 48,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "string_types"
+        },
+        {
+          "offset": 50,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 791,
+      "caller_line": 797,
+      "caller_offset": 46,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 794,
+          "text": "            self.tunnel_is_up[_srv.local_address] = True"
+        },
+        {
+          "line": 795,
+          "text": "            return"
+        },
+        {
+          "line": 796,
+          "text": "        self.logger.info('Checking tunnel to: {0}'.format(_srv.remote_address))"
+        },
+        {
+          "line": 797,
+          "text": "        if isinstance(_srv.local_address, string_types):  # UNIX stream"
+        },
+        {
+          "line": 798,
+          "text": "            s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)"
+        },
+        {
+          "line": 799,
+          "text": "        else:"
+        },
+        {
+          "line": 800,
+          "text": "            s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 408,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 116,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_port"
+        },
+        {
+          "offset": 118,
+          "opcode": "BUILD_TUPLE",
+          "operand": ""
+        },
+        {
+          "offset": 120,
+          "opcode": "JUMP_FORWARD",
+          "operand": "to 126"
+        },
+        {
+          "offset": 122,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 124,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 126,
+          "opcode": "STORE_FAST",
+          "operand": "connect_to"
+        },
+        {
+          "offset": 128,
+          "opcode": "LOAD_FAST",
+          "operand": "s"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 791,
+      "caller_line": 805,
+      "caller_offset": 124,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 802,
+          "text": "        try:"
+        },
+        {
+          "line": 803,
+          "text": "            # Windows raises WinError 10049 if trying to connect to 0.0.0.0"
+        },
+        {
+          "line": 804,
+          "text": "            connect_to = ('127.0.0.1', _srv.local_port) \\"
+        },
+        {
+          "line": 805,
+          "text": "                if _srv.local_host == '0.0.0.0' else _srv.local_address"
+        },
+        {
+          "line": 806,
+          "text": "            s.connect(connect_to)"
+        },
+        {
+          "line": 807,
+          "text": "            self.tunnel_is_up[_srv.local_address] = _srv.tunnel_ok.get("
+        },
+        {
+          "line": 808,
+          "text": "                timeout=TUNNEL_TIMEOUT * 1.1"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 408,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 152,
+          "opcode": "CALL_FUNCTION_KW",
+          "operand": ""
+        },
+        {
+          "offset": 154,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 156,
+          "opcode": "LOAD_ATTR",
+          "operand": "tunnel_is_up"
+        },
+        {
+          "offset": 158,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 160,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 162,
+          "opcode": "STORE_SUBSCR",
+          "operand": ""
+        },
+        {
+          "offset": 164,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 791,
+      "caller_line": 807,
+      "caller_offset": 160,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 804,
+          "text": "            connect_to = ('127.0.0.1', _srv.local_port) \\"
+        },
+        {
+          "line": 805,
+          "text": "                if _srv.local_host == '0.0.0.0' else _srv.local_address"
+        },
+        {
+          "line": 806,
+          "text": "            s.connect(connect_to)"
+        },
+        {
+          "line": 807,
+          "text": "            self.tunnel_is_up[_srv.local_address] = _srv.tunnel_ok.get("
+        },
+        {
+          "line": 808,
+          "text": "                timeout=TUNNEL_TIMEOUT * 1.1"
+        },
+        {
+          "line": 809,
+          "text": "            )"
+        },
+        {
+          "line": 810,
+          "text": "            self.logger.debug("
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 408,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 96,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 98,
+          "opcode": "SETUP_FINALLY",
+          "operand": "to 332"
+        },
+        {
+          "offset": 100,
+          "opcode": "SETUP_FINALLY",
+          "operand": "to 188"
+        },
+        {
+          "offset": 102,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 104,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_host"
+        },
+        {
+          "offset": 106,
+          "opcode": "LOAD_CONST",
+          "operand": "'0.0.0.0'"
+        },
+        {
+          "offset": 108,
+          "opcode": "COMPARE_OP",
+          "operand": "=="
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 791,
+      "caller_line": 805,
+      "caller_offset": 104,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 802,
+          "text": "        try:"
+        },
+        {
+          "line": 803,
+          "text": "            # Windows raises WinError 10049 if trying to connect to 0.0.0.0"
+        },
+        {
+          "line": 804,
+          "text": "            connect_to = ('127.0.0.1', _srv.local_port) \\"
+        },
+        {
+          "line": 805,
+          "text": "                if _srv.local_host == '0.0.0.0' else _srv.local_address"
+        },
+        {
+          "line": 806,
+          "text": "            s.connect(connect_to)"
+        },
+        {
+          "line": 807,
+          "text": "            self.tunnel_is_up[_srv.local_address] = _srv.tunnel_ok.get("
+        },
+        {
+          "line": 808,
+          "text": "                timeout=TUNNEL_TIMEOUT * 1.1"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_host",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 412,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 26,
+          "opcode": "LOAD_METHOD",
+          "operand": "info"
+        },
+        {
+          "offset": 28,
+          "opcode": "LOAD_CONST",
+          "operand": "'Checking tunnel to: {0}'"
+        },
+        {
+          "offset": 30,
+          "opcode": "LOAD_METHOD",
+          "operand": "format"
+        },
+        {
+          "offset": 32,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 34,
+          "opcode": "LOAD_ATTR",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 36,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 38,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 791,
+      "caller_line": 796,
+      "caller_offset": 34,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 793,
+          "text": "        if self.skip_tunnel_checkup:"
+        },
+        {
+          "line": 794,
+          "text": "            self.tunnel_is_up[_srv.local_address] = True"
+        },
+        {
+          "line": 795,
+          "text": "            return"
+        },
+        {
+          "line": 796,
+          "text": "        self.logger.info('Checking tunnel to: {0}'.format(_srv.remote_address))"
+        },
+        {
+          "line": 797,
+          "text": "        if isinstance(_srv.local_address, string_types):  # UNIX stream"
+        },
+        {
+          "line": 798,
+          "text": "            s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)"
+        },
+        {
+          "line": 799,
+          "text": "        else:"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.remote_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 420,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 168,
+          "opcode": "LOAD_METHOD",
+          "operand": "debug"
+        },
+        {
+          "offset": 170,
+          "opcode": "LOAD_CONST",
+          "operand": "'Tunnel to {0} is DOWN'"
+        },
+        {
+          "offset": 172,
+          "opcode": "LOAD_METHOD",
+          "operand": "format"
+        },
+        {
+          "offset": 174,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 176,
+          "opcode": "LOAD_ATTR",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 178,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 180,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 791,
+      "caller_line": 811,
+      "caller_offset": 176,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 808,
+          "text": "                timeout=TUNNEL_TIMEOUT * 1.1"
+        },
+        {
+          "line": 809,
+          "text": "            )"
+        },
+        {
+          "line": 810,
+          "text": "            self.logger.debug("
+        },
+        {
+          "line": 811,
+          "text": "                'Tunnel to {0} is DOWN'.format(_srv.remote_address)"
+        },
+        {
+          "line": 812,
+          "text": "            )"
+        },
+        {
+          "line": 813,
+          "text": "        except socket.error:"
+        },
+        {
+          "line": 814,
+          "text": "            self.logger.debug("
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.remote_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 420,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 38,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 40,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 42,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "isinstance"
+        },
+        {
+          "offset": 44,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 46,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 48,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "string_types"
+        },
+        {
+          "offset": 50,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 791,
+      "caller_line": 797,
+      "caller_offset": 46,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 794,
+          "text": "            self.tunnel_is_up[_srv.local_address] = True"
+        },
+        {
+          "line": 795,
+          "text": "            return"
+        },
+        {
+          "line": 796,
+          "text": "        self.logger.info('Checking tunnel to: {0}'.format(_srv.remote_address))"
+        },
+        {
+          "line": 797,
+          "text": "        if isinstance(_srv.local_address, string_types):  # UNIX stream"
+        },
+        {
+          "line": 798,
+          "text": "            s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)"
+        },
+        {
+          "line": 799,
+          "text": "        else:"
+        },
+        {
+          "line": 800,
+          "text": "            s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 452,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 116,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_port"
+        },
+        {
+          "offset": 118,
+          "opcode": "BUILD_TUPLE",
+          "operand": ""
+        },
+        {
+          "offset": 120,
+          "opcode": "JUMP_FORWARD",
+          "operand": "to 126"
+        },
+        {
+          "offset": 122,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 124,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 126,
+          "opcode": "STORE_FAST",
+          "operand": "connect_to"
+        },
+        {
+          "offset": 128,
+          "opcode": "LOAD_FAST",
+          "operand": "s"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 791,
+      "caller_line": 805,
+      "caller_offset": 124,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 802,
+          "text": "        try:"
+        },
+        {
+          "line": 803,
+          "text": "            # Windows raises WinError 10049 if trying to connect to 0.0.0.0"
+        },
+        {
+          "line": 804,
+          "text": "            connect_to = ('127.0.0.1', _srv.local_port) \\"
+        },
+        {
+          "line": 805,
+          "text": "                if _srv.local_host == '0.0.0.0' else _srv.local_address"
+        },
+        {
+          "line": 806,
+          "text": "            s.connect(connect_to)"
+        },
+        {
+          "line": 807,
+          "text": "            self.tunnel_is_up[_srv.local_address] = _srv.tunnel_ok.get("
+        },
+        {
+          "line": 808,
+          "text": "                timeout=TUNNEL_TIMEOUT * 1.1"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 452,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 152,
+          "opcode": "CALL_FUNCTION_KW",
+          "operand": ""
+        },
+        {
+          "offset": 154,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 156,
+          "opcode": "LOAD_ATTR",
+          "operand": "tunnel_is_up"
+        },
+        {
+          "offset": 158,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 160,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 162,
+          "opcode": "STORE_SUBSCR",
+          "operand": ""
+        },
+        {
+          "offset": 164,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 791,
+      "caller_line": 807,
+      "caller_offset": 160,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 804,
+          "text": "            connect_to = ('127.0.0.1', _srv.local_port) \\"
+        },
+        {
+          "line": 805,
+          "text": "                if _srv.local_host == '0.0.0.0' else _srv.local_address"
+        },
+        {
+          "line": 806,
+          "text": "            s.connect(connect_to)"
+        },
+        {
+          "line": 807,
+          "text": "            self.tunnel_is_up[_srv.local_address] = _srv.tunnel_ok.get("
+        },
+        {
+          "line": 808,
+          "text": "                timeout=TUNNEL_TIMEOUT * 1.1"
+        },
+        {
+          "line": 809,
+          "text": "            )"
+        },
+        {
+          "line": 810,
+          "text": "            self.logger.debug("
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 452,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 96,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 98,
+          "opcode": "SETUP_FINALLY",
+          "operand": "to 332"
+        },
+        {
+          "offset": 100,
+          "opcode": "SETUP_FINALLY",
+          "operand": "to 188"
+        },
+        {
+          "offset": 102,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 104,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_host"
+        },
+        {
+          "offset": 106,
+          "opcode": "LOAD_CONST",
+          "operand": "'0.0.0.0'"
+        },
+        {
+          "offset": 108,
+          "opcode": "COMPARE_OP",
+          "operand": "=="
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 791,
+      "caller_line": 805,
+      "caller_offset": 104,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 802,
+          "text": "        try:"
+        },
+        {
+          "line": 803,
+          "text": "            # Windows raises WinError 10049 if trying to connect to 0.0.0.0"
+        },
+        {
+          "line": 804,
+          "text": "            connect_to = ('127.0.0.1', _srv.local_port) \\"
+        },
+        {
+          "line": 805,
+          "text": "                if _srv.local_host == '0.0.0.0' else _srv.local_address"
+        },
+        {
+          "line": 806,
+          "text": "            s.connect(connect_to)"
+        },
+        {
+          "line": 807,
+          "text": "            self.tunnel_is_up[_srv.local_address] = _srv.tunnel_ok.get("
+        },
+        {
+          "line": 808,
+          "text": "                timeout=TUNNEL_TIMEOUT * 1.1"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_host",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 456,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 26,
+          "opcode": "LOAD_METHOD",
+          "operand": "info"
+        },
+        {
+          "offset": 28,
+          "opcode": "LOAD_CONST",
+          "operand": "'Checking tunnel to: {0}'"
+        },
+        {
+          "offset": 30,
+          "opcode": "LOAD_METHOD",
+          "operand": "format"
+        },
+        {
+          "offset": 32,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 34,
+          "opcode": "LOAD_ATTR",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 36,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 38,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 791,
+      "caller_line": 796,
+      "caller_offset": 34,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 793,
+          "text": "        if self.skip_tunnel_checkup:"
+        },
+        {
+          "line": 794,
+          "text": "            self.tunnel_is_up[_srv.local_address] = True"
+        },
+        {
+          "line": 795,
+          "text": "            return"
+        },
+        {
+          "line": 796,
+          "text": "        self.logger.info('Checking tunnel to: {0}'.format(_srv.remote_address))"
+        },
+        {
+          "line": 797,
+          "text": "        if isinstance(_srv.local_address, string_types):  # UNIX stream"
+        },
+        {
+          "line": 798,
+          "text": "            s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)"
+        },
+        {
+          "line": 799,
+          "text": "        else:"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.remote_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 464,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 168,
+          "opcode": "LOAD_METHOD",
+          "operand": "debug"
+        },
+        {
+          "offset": 170,
+          "opcode": "LOAD_CONST",
+          "operand": "'Tunnel to {0} is DOWN'"
+        },
+        {
+          "offset": 172,
+          "opcode": "LOAD_METHOD",
+          "operand": "format"
+        },
+        {
+          "offset": 174,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 176,
+          "opcode": "LOAD_ATTR",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 178,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 180,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 791,
+      "caller_line": 811,
+      "caller_offset": 176,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 808,
+          "text": "                timeout=TUNNEL_TIMEOUT * 1.1"
+        },
+        {
+          "line": 809,
+          "text": "            )"
+        },
+        {
+          "line": 810,
+          "text": "            self.logger.debug("
+        },
+        {
+          "line": 811,
+          "text": "                'Tunnel to {0} is DOWN'.format(_srv.remote_address)"
+        },
+        {
+          "line": 812,
+          "text": "            )"
+        },
+        {
+          "line": 813,
+          "text": "        except socket.error:"
+        },
+        {
+          "line": 814,
+          "text": "            self.logger.debug("
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.remote_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 464,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 10,
+          "opcode": "LOAD_CONST",
+          "operand": "'Handler'"
+        },
+        {
+          "offset": 12,
+          "opcode": "MAKE_FUNCTION",
+          "operand": "closure"
+        },
+        {
+          "offset": 14,
+          "opcode": "LOAD_CONST",
+          "operand": "'Handler'"
+        },
+        {
+          "offset": 16,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "_ForwardHandler"
+        },
+        {
+          "offset": 18,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 20,
+          "opcode": "STORE_FAST",
+          "operand": "Handler"
+        },
+        {
+          "offset": 22,
+          "opcode": "LOAD_FAST",
+          "operand": "Handler"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_handler_class",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 827,
+      "caller_line": 831,
+      "caller_offset": 18,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 828,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 829,
+          "text": "        Make SSH Handler class"
+        },
+        {
+          "line": 830,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 831,
+          "text": "        class Handler(_ForwardHandler):"
+        },
+        {
+          "line": 832,
+          "text": "            remote_address = remote_address_"
+        },
+        {
+          "line": 833,
+          "text": "            ssh_transport = self._transport"
+        },
+        {
+          "line": 834,
+          "text": "            logger = self.logger"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_handler_class.Handler",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 831,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 0,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 2,
+          "opcode": "LOAD_METHOD",
+          "operand": "_make_ssh_forward_handler_class"
+        },
+        {
+          "offset": 4,
+          "opcode": "LOAD_FAST",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 6,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 8,
+          "opcode": "STORE_FAST",
+          "operand": "_Handler"
+        },
+        {
+          "offset": 10,
+          "opcode": "SETUP_FINALLY",
+          "operand": "to 134"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 844,
+      "caller_line": 848,
+      "caller_offset": 6,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 845,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 846,
+          "text": "        Make SSH forward proxy Server class"
+        },
+        {
+          "line": 847,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 848,
+          "text": "        _Handler = self._make_ssh_forward_handler_class(remote_address)"
+        },
+        {
+          "line": 849,
+          "text": "        try:"
+        },
+        {
+          "line": 850,
+          "text": "            forward_maker_class = self._make_stream_ssh_forward_server_class \\"
+        },
+        {
+          "line": 851,
+          "text": "                if isinstance(local_bind_address, string_types) \\"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_handler_class",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 827,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 30,
+          "opcode": "LOAD_ATTR",
+          "operand": "_make_ssh_forward_server_class"
+        },
+        {
+          "offset": 32,
+          "opcode": "STORE_FAST",
+          "operand": "forward_maker_class"
+        },
+        {
+          "offset": 34,
+          "opcode": "LOAD_FAST",
+          "operand": "forward_maker_class"
+        },
+        {
+          "offset": 36,
+          "opcode": "LOAD_FAST",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 38,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 40,
+          "opcode": "STORE_FAST",
+          "operand": "_Server"
+        },
+        {
+          "offset": 42,
+          "opcode": "LOAD_FAST",
+          "operand": "_Server"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 844,
+      "caller_line": 853,
+      "caller_offset": 38,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 850,
+          "text": "            forward_maker_class = self._make_stream_ssh_forward_server_class \\"
+        },
+        {
+          "line": 851,
+          "text": "                if isinstance(local_bind_address, string_types) \\"
+        },
+        {
+          "line": 852,
+          "text": "                else self._make_ssh_forward_server_class"
+        },
+        {
+          "line": 853,
+          "text": "            _Server = forward_maker_class(remote_address)"
+        },
+        {
+          "line": 854,
+          "text": "            ssh_forward_server = _Server("
+        },
+        {
+          "line": 855,
+          "text": "                local_bind_address,"
+        },
+        {
+          "line": 856,
+          "text": "                _Handler,"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder._make_stream_ssh_forward_server_class",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 840,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 46,
+          "opcode": "LOAD_FAST",
+          "operand": "_Handler"
+        },
+        {
+          "offset": 48,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 50,
+          "opcode": "LOAD_ATTR",
+          "operand": "logger"
+        },
+        {
+          "offset": 52,
+          "opcode": "LOAD_CONST",
+          "operand": "('logger',)"
+        },
+        {
+          "offset": 54,
+          "opcode": "CALL_FUNCTION_KW",
+          "operand": ""
+        },
+        {
+          "offset": 56,
+          "opcode": "STORE_FAST",
+          "operand": "ssh_forward_server"
+        },
+        {
+          "offset": 58,
+          "opcode": "LOAD_FAST",
+          "operand": "ssh_forward_server"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 844,
+      "caller_line": 854,
+      "caller_offset": 54,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 851,
+          "text": "                if isinstance(local_bind_address, string_types) \\"
+        },
+        {
+          "line": 852,
+          "text": "                else self._make_ssh_forward_server_class"
+        },
+        {
+          "line": 853,
+          "text": "            _Server = forward_maker_class(remote_address)"
+        },
+        {
+          "line": 854,
+          "text": "            ssh_forward_server = _Server("
+        },
+        {
+          "line": 855,
+          "text": "                local_bind_address,"
+        },
+        {
+          "line": 856,
+          "text": "                _Handler,"
+        },
+        {
+          "line": 857,
+          "text": "                logger=self.logger,"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.__init__",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 447,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 0,
+          "opcode": "SETUP_FINALLY",
+          "operand": "to 14"
+        },
+        {
+          "offset": 2,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 4,
+          "opcode": "LOAD_METHOD",
+          "operand": "_check_is_started"
+        },
+        {
+          "offset": 6,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 8,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 10,
+          "opcode": "POP_BLOCK",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1447,
+      "caller_line": 1450,
+      "caller_offset": 6,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1447,
+          "text": "    def _stop_transport(self, force=False):"
+        },
+        {
+          "line": 1448,
+          "text": "        \"\"\" Close the underlying transport when nothing more is needed \"\"\""
+        },
+        {
+          "line": 1449,
+          "text": "        try:"
+        },
+        {
+          "line": 1450,
+          "text": "            self._check_is_started()"
+        },
+        {
+          "line": 1451,
+          "text": "        except (BaseSSHTunnelForwarderError,"
+        },
+        {
+          "line": 1452,
+          "text": "                HandlerSSHTunnelForwarderError) as e:"
+        },
+        {
+          "line": 1453,
+          "text": "            self.logger.warning(e)"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1557,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 280,
+          "opcode": "LOAD_CONST",
+          "operand": "False"
+        },
+        {
+          "offset": 282,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 284,
+          "opcode": "STORE_ATTR",
+          "operand": "is_alive"
+        },
+        {
+          "offset": 286,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 288,
+          "opcode": "LOAD_ATTR",
+          "operand": "is_active"
+        },
+        {
+          "offset": 290,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "operand": "to 324"
+        },
+        {
+          "offset": 292,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1447,
+      "caller_line": 1476,
+      "caller_offset": 288,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1473,
+          "text": "                    self.logger.error('Unable to unlink socket {0}: {1}'"
+        },
+        {
+          "line": 1474,
+          "text": "                                      .format(_srv.local_address, repr(e)))"
+        },
+        {
+          "line": 1475,
+          "text": "        self.is_alive = False"
+        },
+        {
+          "line": 1476,
+          "text": "        if self.is_active:"
+        },
+        {
+          "line": 1477,
+          "text": "            self.logger.info('Closing ssh transport')"
+        },
+        {
+          "line": 1478,
+          "text": "            self._transport.close()"
+        },
+        {
+          "line": 1479,
+          "text": "            self._transport.stop_thread()"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder.is_active",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1547,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 116,
+          "opcode": "STORE_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 118,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 120,
+          "opcode": "LOAD_ATTR",
+          "operand": "tunnel_is_up"
+        },
+        {
+          "offset": 122,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 124,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 126,
+          "opcode": "BINARY_SUBSCR",
+          "operand": ""
+        },
+        {
+          "offset": 128,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "operand": "to 134"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1447,
+      "caller_line": 1460,
+      "caller_offset": 124,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1457,
+          "text": "            self._transport.close()"
+        },
+        {
+          "line": 1458,
+          "text": "            self._transport.stop_thread()"
+        },
+        {
+          "line": 1459,
+          "text": "        for _srv in self._server_list:"
+        },
+        {
+          "line": 1460,
+          "text": "            status = 'up' if self.tunnel_is_up[_srv.local_address] else 'down'"
+        },
+        {
+          "line": 1461,
+          "text": "            self.logger.info('Shutting down tunnel: {0} <> {1} ({2})'.format("
+        },
+        {
+          "line": 1462,
+          "text": "                address_to_str(_srv.local_address),"
+        },
+        {
+          "line": 1463,
+          "text": "                address_to_str(_srv.remote_address),"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 408,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 144,
+          "opcode": "LOAD_CONST",
+          "operand": "'Shutting down tunnel: {0} <> {1} ({2})'"
+        },
+        {
+          "offset": 146,
+          "opcode": "LOAD_METHOD",
+          "operand": "format"
+        },
+        {
+          "offset": 148,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        },
+        {
+          "offset": 150,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 152,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 154,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 156,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1447,
+      "caller_line": 1462,
+      "caller_offset": 152,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1459,
+          "text": "        for _srv in self._server_list:"
+        },
+        {
+          "line": 1460,
+          "text": "            status = 'up' if self.tunnel_is_up[_srv.local_address] else 'down'"
+        },
+        {
+          "line": 1461,
+          "text": "            self.logger.info('Shutting down tunnel: {0} <> {1} ({2})'.format("
+        },
+        {
+          "line": 1462,
+          "text": "                address_to_str(_srv.local_address),"
+        },
+        {
+          "line": 1463,
+          "text": "                address_to_str(_srv.remote_address),"
+        },
+        {
+          "line": 1464,
+          "text": "                status"
+        },
+        {
+          "line": 1465,
+          "text": "            ))"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 408,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 152,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 154,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 156,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        },
+        {
+          "offset": 158,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 160,
+          "opcode": "LOAD_ATTR",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 162,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 164,
+          "opcode": "LOAD_FAST",
+          "operand": "status"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1447,
+      "caller_line": 1463,
+      "caller_offset": 160,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1460,
+          "text": "            status = 'up' if self.tunnel_is_up[_srv.local_address] else 'down'"
+        },
+        {
+          "line": 1461,
+          "text": "            self.logger.info('Shutting down tunnel: {0} <> {1} ({2})'.format("
+        },
+        {
+          "line": 1462,
+          "text": "                address_to_str(_srv.local_address),"
+        },
+        {
+          "line": 1463,
+          "text": "                address_to_str(_srv.remote_address),"
+        },
+        {
+          "line": 1464,
+          "text": "                status"
+        },
+        {
+          "line": 1465,
+          "text": "            ))"
+        },
+        {
+          "line": 1466,
+          "text": "            _srv.shutdown()"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.remote_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 420,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 116,
+          "opcode": "STORE_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 118,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 120,
+          "opcode": "LOAD_ATTR",
+          "operand": "tunnel_is_up"
+        },
+        {
+          "offset": 122,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 124,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 126,
+          "opcode": "BINARY_SUBSCR",
+          "operand": ""
+        },
+        {
+          "offset": 128,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "operand": "to 134"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1447,
+      "caller_line": 1460,
+      "caller_offset": 124,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1457,
+          "text": "            self._transport.close()"
+        },
+        {
+          "line": 1458,
+          "text": "            self._transport.stop_thread()"
+        },
+        {
+          "line": 1459,
+          "text": "        for _srv in self._server_list:"
+        },
+        {
+          "line": 1460,
+          "text": "            status = 'up' if self.tunnel_is_up[_srv.local_address] else 'down'"
+        },
+        {
+          "line": 1461,
+          "text": "            self.logger.info('Shutting down tunnel: {0} <> {1} ({2})'.format("
+        },
+        {
+          "line": 1462,
+          "text": "                address_to_str(_srv.local_address),"
+        },
+        {
+          "line": 1463,
+          "text": "                address_to_str(_srv.remote_address),"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 452,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 144,
+          "opcode": "LOAD_CONST",
+          "operand": "'Shutting down tunnel: {0} <> {1} ({2})'"
+        },
+        {
+          "offset": 146,
+          "opcode": "LOAD_METHOD",
+          "operand": "format"
+        },
+        {
+          "offset": 148,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        },
+        {
+          "offset": 150,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 152,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 154,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 156,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1447,
+      "caller_line": 1462,
+      "caller_offset": 152,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1459,
+          "text": "        for _srv in self._server_list:"
+        },
+        {
+          "line": 1460,
+          "text": "            status = 'up' if self.tunnel_is_up[_srv.local_address] else 'down'"
+        },
+        {
+          "line": 1461,
+          "text": "            self.logger.info('Shutting down tunnel: {0} <> {1} ({2})'.format("
+        },
+        {
+          "line": 1462,
+          "text": "                address_to_str(_srv.local_address),"
+        },
+        {
+          "line": 1463,
+          "text": "                address_to_str(_srv.remote_address),"
+        },
+        {
+          "line": 1464,
+          "text": "                status"
+        },
+        {
+          "line": 1465,
+          "text": "            ))"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 452,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 198,
+          "opcode": "SETUP_FINALLY",
+          "operand": "to 216"
+        },
+        {
+          "offset": 200,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "os"
+        },
+        {
+          "offset": 202,
+          "opcode": "LOAD_METHOD",
+          "operand": "unlink"
+        },
+        {
+          "offset": 204,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 206,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 208,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 210,
+          "opcode": "POP_TOP",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1447,
+      "caller_line": 1471,
+      "caller_offset": 206,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1468,
+          "text": "            # clean up the UNIX domain socket if we're using one"
+        },
+        {
+          "line": 1469,
+          "text": "            if isinstance(_srv, _StreamForwardServer):"
+        },
+        {
+          "line": 1470,
+          "text": "                try:"
+        },
+        {
+          "line": 1471,
+          "text": "                    os.unlink(_srv.local_address)"
+        },
+        {
+          "line": 1472,
+          "text": "                except Exception as e:"
+        },
+        {
+          "line": 1473,
+          "text": "                    self.logger.error('Unable to unlink socket {0}: {1}'"
+        },
+        {
+          "line": 1474,
+          "text": "                                      .format(_srv.local_address, repr(e)))"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 452,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 152,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 154,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 156,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        },
+        {
+          "offset": 158,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 160,
+          "opcode": "LOAD_ATTR",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 162,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 164,
+          "opcode": "LOAD_FAST",
+          "operand": "status"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1447,
+      "caller_line": 1463,
+      "caller_offset": 160,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1460,
+          "text": "            status = 'up' if self.tunnel_is_up[_srv.local_address] else 'down'"
+        },
+        {
+          "line": 1461,
+          "text": "            self.logger.info('Shutting down tunnel: {0} <> {1} ({2})'.format("
+        },
+        {
+          "line": 1462,
+          "text": "                address_to_str(_srv.local_address),"
+        },
+        {
+          "line": 1463,
+          "text": "                address_to_str(_srv.remote_address),"
+        },
+        {
+          "line": 1464,
+          "text": "                status"
+        },
+        {
+          "line": 1465,
+          "text": "            ))"
+        },
+        {
+          "line": 1466,
+          "text": "            _srv.shutdown()"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.remote_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 464,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 146,
+          "opcode": "LOAD_METHOD",
+          "operand": "format"
+        },
+        {
+          "offset": 148,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        },
+        {
+          "offset": 150,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 152,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 154,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 156,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        },
+        {
+          "offset": 158,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1447,
+      "caller_line": 1462,
+      "caller_offset": 154,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1459,
+          "text": "        for _srv in self._server_list:"
+        },
+        {
+          "line": 1460,
+          "text": "            status = 'up' if self.tunnel_is_up[_srv.local_address] else 'down'"
+        },
+        {
+          "line": 1461,
+          "text": "            self.logger.info('Shutting down tunnel: {0} <> {1} ({2})'.format("
+        },
+        {
+          "line": 1462,
+          "text": "                address_to_str(_srv.local_address),"
+        },
+        {
+          "line": 1463,
+          "text": "                address_to_str(_srv.remote_address),"
+        },
+        {
+          "line": 1464,
+          "text": "                status"
+        },
+        {
+          "line": 1465,
+          "text": "            ))"
+        }
+      ],
+      "target": "sshtunnel.address_to_str",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 251,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 154,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 156,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        },
+        {
+          "offset": 158,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 160,
+          "opcode": "LOAD_ATTR",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 162,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 164,
+          "opcode": "LOAD_FAST",
+          "operand": "status"
+        },
+        {
+          "offset": 166,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1447,
+      "caller_line": 1463,
+      "caller_offset": 162,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1460,
+          "text": "            status = 'up' if self.tunnel_is_up[_srv.local_address] else 'down'"
+        },
+        {
+          "line": 1461,
+          "text": "            self.logger.info('Shutting down tunnel: {0} <> {1} ({2})'.format("
+        },
+        {
+          "line": 1462,
+          "text": "                address_to_str(_srv.local_address),"
+        },
+        {
+          "line": 1463,
+          "text": "                address_to_str(_srv.remote_address),"
+        },
+        {
+          "line": 1464,
+          "text": "                status"
+        },
+        {
+          "line": 1465,
+          "text": "            ))"
+        },
+        {
+          "line": 1466,
+          "text": "            _srv.shutdown()"
+        }
+      ],
+      "target": "sshtunnel.address_to_str",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 251,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 0,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 2,
+          "opcode": "LOAD_METHOD",
+          "operand": "_check_is_started"
+        },
+        {
+          "offset": 4,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 6,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "len"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_address",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1502,
+      "caller_line": 1505,
+      "caller_offset": 4,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1502,
+          "text": "    @property"
+        },
+        {
+          "line": 1503,
+          "text": "    def local_bind_address(self):"
+        },
+        {
+          "line": 1504,
+          "text": "        # BACKWARDS COMPATIBILITY"
+        },
+        {
+          "line": 1505,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1506,
+          "text": "        if len(self._server_list) != 1:"
+        },
+        {
+          "line": 1507,
+          "text": "            raise BaseSSHTunnelForwarderError("
+        },
+        {
+          "line": 1508,
+          "text": "                'Use .local_bind_addresses property for more than one tunnel'"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1557,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 24,
+          "opcode": "LOAD_CONST",
+          "operand": "'Use .local_bind_addresses property for more than one tunnel'"
+        },
+        {
+          "offset": 26,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 28,
+          "opcode": "RAISE_VARARGS",
+          "operand": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 32,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_bind_addresses"
+        },
+        {
+          "offset": 34,
+          "opcode": "LOAD_CONST",
+          "operand": "0"
+        },
+        {
+          "offset": 36,
+          "opcode": "BINARY_SUBSCR",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_address",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1502,
+      "caller_line": 1510,
+      "caller_offset": 32,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1507,
+          "text": "            raise BaseSSHTunnelForwarderError("
+        },
+        {
+          "line": 1508,
+          "text": "                'Use .local_bind_addresses property for more than one tunnel'"
+        },
+        {
+          "line": 1509,
+          "text": "            )"
+        },
+        {
+          "line": 1510,
+          "text": "        return self.local_bind_addresses[0]"
+        },
+        {
+          "line": 1511,
+          "text": ""
+        },
+        {
+          "line": 1512,
+          "text": "    @property"
+        },
+        {
+          "line": 1513,
+          "text": "    def local_bind_ports(self):"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1530,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 0,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 2,
+          "opcode": "LOAD_METHOD",
+          "operand": "_check_is_started"
+        },
+        {
+          "offset": 4,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 6,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_CONST",
+          "operand": "<code object <listcomp> at 0x725052620b30, file \"/home/assl/git/CPyGraph/experiments/results/jarvis-attribute-receiver-isolation/inputs/sshtunnel/sshtunnel.py\", line 1536>"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1530,
+      "caller_line": 1535,
+      "caller_offset": 4,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1532,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1533,
+          "text": "        Return a list of (IP, port) pairs for the local side of the tunnels"
+        },
+        {
+          "line": 1534,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1535,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1536,
+          "text": "        return [_server.local_address for _server in self._server_list]"
+        },
+        {
+          "line": 1537,
+          "text": ""
+        },
+        {
+          "line": 1538,
+          "text": "    @property"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1557,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 12,
+          "opcode": "MAKE_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 14,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 16,
+          "opcode": "LOAD_ATTR",
+          "operand": "_server_list"
+        },
+        {
+          "offset": 18,
+          "opcode": "GET_ITER",
+          "operand": ""
+        },
+        {
+          "offset": 20,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 22,
+          "opcode": "RETURN_VALUE",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1530,
+      "caller_line": 1536,
+      "caller_offset": 20,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1533,
+          "text": "        Return a list of (IP, port) pairs for the local side of the tunnels"
+        },
+        {
+          "line": 1534,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1535,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1536,
+          "text": "        return [_server.local_address for _server in self._server_list]"
+        },
+        {
+          "line": 1537,
+          "text": ""
+        },
+        {
+          "line": 1538,
+          "text": "    @property"
+        },
+        {
+          "line": 1539,
+          "text": "    def tunnel_bindings(self):"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder.local_bind_addresses.<listcomp>",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1536,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 2,
+          "opcode": "LOAD_FAST",
+          "operand": ".0"
+        },
+        {
+          "offset": 4,
+          "opcode": "FOR_ITER",
+          "operand": "to 16"
+        },
+        {
+          "offset": 6,
+          "opcode": "STORE_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 10,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 12,
+          "opcode": "LIST_APPEND",
+          "operand": ""
+        },
+        {
+          "offset": 14,
+          "opcode": "JUMP_ABSOLUTE",
+          "operand": "to 4"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_addresses.<listcomp>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1536,
+      "caller_line": 1536,
+      "caller_offset": 10,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1533,
+          "text": "        Return a list of (IP, port) pairs for the local side of the tunnels"
+        },
+        {
+          "line": 1534,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1535,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1536,
+          "text": "        return [_server.local_address for _server in self._server_list]"
+        },
+        {
+          "line": 1537,
+          "text": ""
+        },
+        {
+          "line": 1538,
+          "text": "    @property"
+        },
+        {
+          "line": 1539,
+          "text": "    def tunnel_bindings(self):"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 408,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 2,
+          "opcode": "LOAD_FAST",
+          "operand": ".0"
+        },
+        {
+          "offset": 4,
+          "opcode": "FOR_ITER",
+          "operand": "to 16"
+        },
+        {
+          "offset": 6,
+          "opcode": "STORE_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 10,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 12,
+          "opcode": "LIST_APPEND",
+          "operand": ""
+        },
+        {
+          "offset": 14,
+          "opcode": "JUMP_ABSOLUTE",
+          "operand": "to 4"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_addresses.<listcomp>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1536,
+      "caller_line": 1536,
+      "caller_offset": 10,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1533,
+          "text": "        Return a list of (IP, port) pairs for the local side of the tunnels"
+        },
+        {
+          "line": 1534,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1535,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1536,
+          "text": "        return [_server.local_address for _server in self._server_list]"
+        },
+        {
+          "line": 1537,
+          "text": ""
+        },
+        {
+          "line": 1538,
+          "text": "    @property"
+        },
+        {
+          "line": 1539,
+          "text": "    def tunnel_bindings(self):"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 452,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 0,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 2,
+          "opcode": "LOAD_METHOD",
+          "operand": "_check_is_started"
+        },
+        {
+          "offset": 4,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 6,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "len"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_host",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1492,
+      "caller_line": 1495,
+      "caller_offset": 4,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1492,
+          "text": "    @property"
+        },
+        {
+          "line": 1493,
+          "text": "    def local_bind_host(self):"
+        },
+        {
+          "line": 1494,
+          "text": "        # BACKWARDS COMPATIBILITY"
+        },
+        {
+          "line": 1495,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1496,
+          "text": "        if len(self._server_list) != 1:"
+        },
+        {
+          "line": 1497,
+          "text": "            raise BaseSSHTunnelForwarderError("
+        },
+        {
+          "line": 1498,
+          "text": "                'Use .local_bind_hosts property for more than one tunnel'"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1557,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 24,
+          "opcode": "LOAD_CONST",
+          "operand": "'Use .local_bind_hosts property for more than one tunnel'"
+        },
+        {
+          "offset": 26,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 28,
+          "opcode": "RAISE_VARARGS",
+          "operand": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 32,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_bind_hosts"
+        },
+        {
+          "offset": 34,
+          "opcode": "LOAD_CONST",
+          "operand": "0"
+        },
+        {
+          "offset": 36,
+          "opcode": "BINARY_SUBSCR",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_host",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1492,
+      "caller_line": 1500,
+      "caller_offset": 32,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1497,
+          "text": "            raise BaseSSHTunnelForwarderError("
+        },
+        {
+          "line": 1498,
+          "text": "                'Use .local_bind_hosts property for more than one tunnel'"
+        },
+        {
+          "line": 1499,
+          "text": "            )"
+        },
+        {
+          "line": 1500,
+          "text": "        return self.local_bind_hosts[0]"
+        },
+        {
+          "line": 1501,
+          "text": ""
+        },
+        {
+          "line": 1502,
+          "text": "    @property"
+        },
+        {
+          "line": 1503,
+          "text": "    def local_bind_address(self):"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1521,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 0,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 2,
+          "opcode": "LOAD_METHOD",
+          "operand": "_check_is_started"
+        },
+        {
+          "offset": 4,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 6,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_CONST",
+          "operand": "<code object <listcomp> at 0x7250526209d0, file \"/home/assl/git/CPyGraph/experiments/results/jarvis-attribute-receiver-isolation/inputs/sshtunnel/sshtunnel.py\", line 1527>"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1521,
+      "caller_line": 1526,
+      "caller_offset": 4,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1523,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1524,
+          "text": "        Return a list containing the IP addresses listening for the tunnels"
+        },
+        {
+          "line": 1525,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1526,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1527,
+          "text": "        return [_server.local_host for _server in self._server_list if"
+        },
+        {
+          "line": 1528,
+          "text": "                _server.local_host is not None]"
+        },
+        {
+          "line": 1529,
+          "text": ""
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1557,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 12,
+          "opcode": "MAKE_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 14,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 16,
+          "opcode": "LOAD_ATTR",
+          "operand": "_server_list"
+        },
+        {
+          "offset": 18,
+          "opcode": "GET_ITER",
+          "operand": ""
+        },
+        {
+          "offset": 20,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 22,
+          "opcode": "RETURN_VALUE",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1521,
+      "caller_line": 1527,
+      "caller_offset": 20,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1524,
+          "text": "        Return a list containing the IP addresses listening for the tunnels"
+        },
+        {
+          "line": 1525,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1526,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1527,
+          "text": "        return [_server.local_host for _server in self._server_list if"
+        },
+        {
+          "line": 1528,
+          "text": "                _server.local_host is not None]"
+        },
+        {
+          "line": 1529,
+          "text": ""
+        },
+        {
+          "line": 1530,
+          "text": "    @property"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder.local_bind_hosts.<listcomp>",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1527,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 12,
+          "opcode": "LOAD_CONST",
+          "operand": "None"
+        },
+        {
+          "offset": 14,
+          "opcode": "IS_OP",
+          "operand": ""
+        },
+        {
+          "offset": 16,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "operand": "to 4"
+        },
+        {
+          "offset": 18,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 20,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_host"
+        },
+        {
+          "offset": 22,
+          "opcode": "LIST_APPEND",
+          "operand": ""
+        },
+        {
+          "offset": 24,
+          "opcode": "JUMP_ABSOLUTE",
+          "operand": "to 4"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_hosts.<listcomp>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1527,
+      "caller_line": 1527,
+      "caller_offset": 20,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1524,
+          "text": "        Return a list containing the IP addresses listening for the tunnels"
+        },
+        {
+          "line": 1525,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1526,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1527,
+          "text": "        return [_server.local_host for _server in self._server_list if"
+        },
+        {
+          "line": 1528,
+          "text": "                _server.local_host is not None]"
+        },
+        {
+          "line": 1529,
+          "text": ""
+        },
+        {
+          "line": 1530,
+          "text": "    @property"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_host",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 412,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 2,
+          "opcode": "LOAD_FAST",
+          "operand": ".0"
+        },
+        {
+          "offset": 4,
+          "opcode": "FOR_ITER",
+          "operand": "to 26"
+        },
+        {
+          "offset": 6,
+          "opcode": "STORE_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 10,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_host"
+        },
+        {
+          "offset": 12,
+          "opcode": "LOAD_CONST",
+          "operand": "None"
+        },
+        {
+          "offset": 14,
+          "opcode": "IS_OP",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_hosts.<listcomp>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1527,
+      "caller_line": 1528,
+      "caller_offset": 10,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1525,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1526,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1527,
+          "text": "        return [_server.local_host for _server in self._server_list if"
+        },
+        {
+          "line": 1528,
+          "text": "                _server.local_host is not None]"
+        },
+        {
+          "line": 1529,
+          "text": ""
+        },
+        {
+          "line": 1530,
+          "text": "    @property"
+        },
+        {
+          "line": 1531,
+          "text": "    def local_bind_addresses(self):"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_host",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 412,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 2,
+          "opcode": "LOAD_FAST",
+          "operand": ".0"
+        },
+        {
+          "offset": 4,
+          "opcode": "FOR_ITER",
+          "operand": "to 26"
+        },
+        {
+          "offset": 6,
+          "opcode": "STORE_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 10,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_host"
+        },
+        {
+          "offset": 12,
+          "opcode": "LOAD_CONST",
+          "operand": "None"
+        },
+        {
+          "offset": 14,
+          "opcode": "IS_OP",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_hosts.<listcomp>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1527,
+      "caller_line": 1528,
+      "caller_offset": 10,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1525,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1526,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1527,
+          "text": "        return [_server.local_host for _server in self._server_list if"
+        },
+        {
+          "line": 1528,
+          "text": "                _server.local_host is not None]"
+        },
+        {
+          "line": 1529,
+          "text": ""
+        },
+        {
+          "line": 1530,
+          "text": "    @property"
+        },
+        {
+          "line": 1531,
+          "text": "    def local_bind_addresses(self):"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_host",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 456,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 0,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 2,
+          "opcode": "LOAD_METHOD",
+          "operand": "_check_is_started"
+        },
+        {
+          "offset": 4,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 6,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "len"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_port",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1482,
+      "caller_line": 1485,
+      "caller_offset": 4,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1482,
+          "text": "    @property"
+        },
+        {
+          "line": 1483,
+          "text": "    def local_bind_port(self):"
+        },
+        {
+          "line": 1484,
+          "text": "        # BACKWARDS COMPATIBILITY"
+        },
+        {
+          "line": 1485,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1486,
+          "text": "        if len(self._server_list) != 1:"
+        },
+        {
+          "line": 1487,
+          "text": "            raise BaseSSHTunnelForwarderError("
+        },
+        {
+          "line": 1488,
+          "text": "                'Use .local_bind_ports property for more than one tunnel'"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1557,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 24,
+          "opcode": "LOAD_CONST",
+          "operand": "'Use .local_bind_ports property for more than one tunnel'"
+        },
+        {
+          "offset": 26,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 28,
+          "opcode": "RAISE_VARARGS",
+          "operand": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 32,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_bind_ports"
+        },
+        {
+          "offset": 34,
+          "opcode": "LOAD_CONST",
+          "operand": "0"
+        },
+        {
+          "offset": 36,
+          "opcode": "BINARY_SUBSCR",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_port",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1482,
+      "caller_line": 1490,
+      "caller_offset": 32,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1487,
+          "text": "            raise BaseSSHTunnelForwarderError("
+        },
+        {
+          "line": 1488,
+          "text": "                'Use .local_bind_ports property for more than one tunnel'"
+        },
+        {
+          "line": 1489,
+          "text": "            )"
+        },
+        {
+          "line": 1490,
+          "text": "        return self.local_bind_ports[0]"
+        },
+        {
+          "line": 1491,
+          "text": ""
+        },
+        {
+          "line": 1492,
+          "text": "    @property"
+        },
+        {
+          "line": 1493,
+          "text": "    def local_bind_host(self):"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1512,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 0,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 2,
+          "opcode": "LOAD_METHOD",
+          "operand": "_check_is_started"
+        },
+        {
+          "offset": 4,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 6,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_CONST",
+          "operand": "<code object <listcomp> at 0x725052620870, file \"/home/assl/git/CPyGraph/experiments/results/jarvis-attribute-receiver-isolation/inputs/sshtunnel/sshtunnel.py\", line 1518>"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1512,
+      "caller_line": 1517,
+      "caller_offset": 4,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1514,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1515,
+          "text": "        Return a list containing the ports of local side of the TCP tunnels"
+        },
+        {
+          "line": 1516,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1517,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1518,
+          "text": "        return [_server.local_port for _server in self._server_list if"
+        },
+        {
+          "line": 1519,
+          "text": "                _server.local_port is not None]"
+        },
+        {
+          "line": 1520,
+          "text": ""
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1557,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 12,
+          "opcode": "MAKE_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 14,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 16,
+          "opcode": "LOAD_ATTR",
+          "operand": "_server_list"
+        },
+        {
+          "offset": 18,
+          "opcode": "GET_ITER",
+          "operand": ""
+        },
+        {
+          "offset": 20,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 22,
+          "opcode": "RETURN_VALUE",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1512,
+      "caller_line": 1518,
+      "caller_offset": 20,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1515,
+          "text": "        Return a list containing the ports of local side of the TCP tunnels"
+        },
+        {
+          "line": 1516,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1517,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1518,
+          "text": "        return [_server.local_port for _server in self._server_list if"
+        },
+        {
+          "line": 1519,
+          "text": "                _server.local_port is not None]"
+        },
+        {
+          "line": 1520,
+          "text": ""
+        },
+        {
+          "line": 1521,
+          "text": "    @property"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder.local_bind_ports.<listcomp>",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1518,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 12,
+          "opcode": "LOAD_CONST",
+          "operand": "None"
+        },
+        {
+          "offset": 14,
+          "opcode": "IS_OP",
+          "operand": ""
+        },
+        {
+          "offset": 16,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "operand": "to 4"
+        },
+        {
+          "offset": 18,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 20,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_port"
+        },
+        {
+          "offset": 22,
+          "opcode": "LIST_APPEND",
+          "operand": ""
+        },
+        {
+          "offset": 24,
+          "opcode": "JUMP_ABSOLUTE",
+          "operand": "to 4"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_ports.<listcomp>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1518,
+      "caller_line": 1518,
+      "caller_offset": 20,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1515,
+          "text": "        Return a list containing the ports of local side of the TCP tunnels"
+        },
+        {
+          "line": 1516,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1517,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1518,
+          "text": "        return [_server.local_port for _server in self._server_list if"
+        },
+        {
+          "line": 1519,
+          "text": "                _server.local_port is not None]"
+        },
+        {
+          "line": 1520,
+          "text": ""
+        },
+        {
+          "line": 1521,
+          "text": "    @property"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_port",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 416,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 2,
+          "opcode": "LOAD_FAST",
+          "operand": ".0"
+        },
+        {
+          "offset": 4,
+          "opcode": "FOR_ITER",
+          "operand": "to 26"
+        },
+        {
+          "offset": 6,
+          "opcode": "STORE_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 10,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_port"
+        },
+        {
+          "offset": 12,
+          "opcode": "LOAD_CONST",
+          "operand": "None"
+        },
+        {
+          "offset": 14,
+          "opcode": "IS_OP",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_ports.<listcomp>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1518,
+      "caller_line": 1519,
+      "caller_offset": 10,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1516,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1517,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1518,
+          "text": "        return [_server.local_port for _server in self._server_list if"
+        },
+        {
+          "line": 1519,
+          "text": "                _server.local_port is not None]"
+        },
+        {
+          "line": 1520,
+          "text": ""
+        },
+        {
+          "line": 1521,
+          "text": "    @property"
+        },
+        {
+          "line": 1522,
+          "text": "    def local_bind_hosts(self):"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_port",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 416,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 2,
+          "opcode": "LOAD_FAST",
+          "operand": ".0"
+        },
+        {
+          "offset": 4,
+          "opcode": "FOR_ITER",
+          "operand": "to 26"
+        },
+        {
+          "offset": 6,
+          "opcode": "STORE_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 10,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_port"
+        },
+        {
+          "offset": 12,
+          "opcode": "LOAD_CONST",
+          "operand": "None"
+        },
+        {
+          "offset": 14,
+          "opcode": "IS_OP",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.local_bind_ports.<listcomp>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1518,
+      "caller_line": 1519,
+      "caller_offset": 10,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1516,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1517,
+          "text": "        self._check_is_started()"
+        },
+        {
+          "line": 1518,
+          "text": "        return [_server.local_port for _server in self._server_list if"
+        },
+        {
+          "line": 1519,
+          "text": "                _server.local_port is not None]"
+        },
+        {
+          "line": 1520,
+          "text": ""
+        },
+        {
+          "line": 1521,
+          "text": "    @property"
+        },
+        {
+          "line": 1522,
+          "text": "    def local_bind_hosts(self):"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_port",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 460,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 106,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 108,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 110,
+          "opcode": "LOAD_METHOD",
+          "operand": "_check_tunnel"
+        },
+        {
+          "offset": 112,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 114,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 116,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 118,
+          "opcode": "JUMP_ABSOLUTE",
+          "operand": "to 56"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.start",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1327,
+      "caller_line": 1344,
+      "caller_offset": 114,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1341,
+          "text": "            )"
+        },
+        {
+          "line": 1342,
+          "text": "            thread.daemon = self.daemon_forward_servers"
+        },
+        {
+          "line": 1343,
+          "text": "            thread.start()"
+        },
+        {
+          "line": 1344,
+          "text": "            self._check_tunnel(_srv)"
+        },
+        {
+          "line": 1345,
+          "text": "        self.is_alive = any(self.tunnel_is_up.values())"
+        },
+        {
+          "line": 1346,
+          "text": "        if not self.is_alive:"
+        },
+        {
+          "line": 1347,
+          "text": "            self._raise(HandlerSSHTunnelForwarderError,"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 791,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 24,
+          "opcode": "LOAD_METHOD",
+          "operand": "_create_tunnels"
+        },
+        {
+          "offset": 26,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 28,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 32,
+          "opcode": "LOAD_ATTR",
+          "operand": "is_active"
+        },
+        {
+          "offset": 34,
+          "opcode": "POP_JUMP_IF_TRUE",
+          "operand": "to 50"
+        },
+        {
+          "offset": 36,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.start",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1327,
+      "caller_line": 1333,
+      "caller_offset": 32,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1330,
+          "text": "            self.logger.warning('Already started!')"
+        },
+        {
+          "line": 1331,
+          "text": "            return"
+        },
+        {
+          "line": 1332,
+          "text": "        self._create_tunnels()"
+        },
+        {
+          "line": 1333,
+          "text": "        if not self.is_active:"
+        },
+        {
+          "line": 1334,
+          "text": "            self._raise(BaseSSHTunnelForwarderError,"
+        },
+        {
+          "line": 1335,
+          "text": "                        reason='Could not establish session to SSH gateway')"
+        },
+        {
+          "line": 1336,
+          "text": "        for _srv in self._server_list:"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder.is_active",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1547,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 72,
+          "opcode": "LOAD_CONST",
+          "operand": "'Srv-{0}'"
+        },
+        {
+          "offset": 74,
+          "opcode": "LOAD_METHOD",
+          "operand": "format"
+        },
+        {
+          "offset": 76,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        },
+        {
+          "offset": 78,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 80,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_port"
+        },
+        {
+          "offset": 82,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 84,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.start",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1327,
+      "caller_line": 1340,
+      "caller_offset": 80,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1337,
+          "text": "            thread = threading.Thread("
+        },
+        {
+          "line": 1338,
+          "text": "                target=self._serve_forever_wrapper,"
+        },
+        {
+          "line": 1339,
+          "text": "                args=(_srv, ),"
+        },
+        {
+          "line": 1340,
+          "text": "                name='Srv-{0}'.format(address_to_str(_srv.local_port))"
+        },
+        {
+          "line": 1341,
+          "text": "            )"
+        },
+        {
+          "line": 1342,
+          "text": "            thread.daemon = self.daemon_forward_servers"
+        },
+        {
+          "line": 1343,
+          "text": "            thread.start()"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_port",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 460,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 74,
+          "opcode": "LOAD_METHOD",
+          "operand": "format"
+        },
+        {
+          "offset": 76,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        },
+        {
+          "offset": 78,
+          "opcode": "LOAD_FAST",
+          "operand": "_srv"
+        },
+        {
+          "offset": 80,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_port"
+        },
+        {
+          "offset": 82,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 84,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 86,
+          "opcode": "LOAD_CONST",
+          "operand": "('target', 'args', 'name')"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.start",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1327,
+      "caller_line": 1340,
+      "caller_offset": 82,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1337,
+          "text": "            thread = threading.Thread("
+        },
+        {
+          "line": 1338,
+          "text": "                target=self._serve_forever_wrapper,"
+        },
+        {
+          "line": 1339,
+          "text": "                args=(_srv, ),"
+        },
+        {
+          "line": 1340,
+          "text": "                name='Srv-{0}'.format(address_to_str(_srv.local_port))"
+        },
+        {
+          "line": 1341,
+          "text": "            )"
+        },
+        {
+          "line": 1342,
+          "text": "            thread.daemon = self.daemon_forward_servers"
+        },
+        {
+          "line": 1343,
+          "text": "            thread.start()"
+        }
+      ],
+      "target": "sshtunnel.address_to_str",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 251,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 54,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 56,
+          "opcode": "LOAD_ATTR",
+          "operand": "_stop_transport"
+        },
+        {
+          "offset": 58,
+          "opcode": "LOAD_FAST",
+          "operand": "force"
+        },
+        {
+          "offset": 60,
+          "opcode": "LOAD_CONST",
+          "operand": "('force',)"
+        },
+        {
+          "offset": 62,
+          "opcode": "CALL_FUNCTION_KW",
+          "operand": ""
+        },
+        {
+          "offset": 64,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 66,
+          "opcode": "BUILD_LIST",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.stop",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1350,
+      "caller_line": 1382,
+      "caller_offset": 62,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1379,
+          "text": "            (address_to_str(k.local_address) for k in self._server_list)"
+        },
+        {
+          "line": 1380,
+          "text": "        ) or 'None'"
+        },
+        {
+          "line": 1381,
+          "text": "        self.logger.debug('Listening tunnels: ' + opened_address_text)"
+        },
+        {
+          "line": 1382,
+          "text": "        self._stop_transport(force=force)"
+        },
+        {
+          "line": 1383,
+          "text": "        self._server_list = []  # reset server list"
+        },
+        {
+          "line": 1384,
+          "text": "        self.tunnel_is_up = {}  # reset tunnel status"
+        },
+        {
+          "line": 1385,
+          "text": ""
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1447,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 22,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 24,
+          "opcode": "LOAD_ATTR",
+          "operand": "_server_list"
+        },
+        {
+          "offset": 26,
+          "opcode": "GET_ITER",
+          "operand": ""
+        },
+        {
+          "offset": 28,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 32,
+          "opcode": "JUMP_IF_TRUE_OR_POP",
+          "operand": "to 36"
+        },
+        {
+          "offset": 34,
+          "opcode": "LOAD_CONST",
+          "operand": "'None'"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.stop",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1350,
+      "caller_line": 1378,
+      "caller_offset": 30,
+      "count": 1,
+      "event_kind": "generator_execution",
+      "source_context": [
+        {
+          "line": 1375,
+          "text": "            ``shutdown()`` will be skipped on that tunnel"
+        },
+        {
+          "line": 1376,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1377,
+          "text": "        self.logger.info('Closing all open connections...')"
+        },
+        {
+          "line": 1378,
+          "text": "        opened_address_text = ', '.join("
+        },
+        {
+          "line": 1379,
+          "text": "            (address_to_str(k.local_address) for k in self._server_list)"
+        },
+        {
+          "line": 1380,
+          "text": "        ) or 'None'"
+        },
+        {
+          "line": 1381,
+          "text": "        self.logger.debug('Listening tunnels: ' + opened_address_text)"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder.stop.<genexpr>",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1379,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 22,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 24,
+          "opcode": "LOAD_ATTR",
+          "operand": "_server_list"
+        },
+        {
+          "offset": 26,
+          "opcode": "GET_ITER",
+          "operand": ""
+        },
+        {
+          "offset": 28,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 32,
+          "opcode": "JUMP_IF_TRUE_OR_POP",
+          "operand": "to 36"
+        },
+        {
+          "offset": 34,
+          "opcode": "LOAD_CONST",
+          "operand": "'None'"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.stop",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1350,
+      "caller_line": 1378,
+      "caller_offset": 30,
+      "count": 2,
+      "event_kind": "generator_execution",
+      "source_context": [
+        {
+          "line": 1375,
+          "text": "            ``shutdown()`` will be skipped on that tunnel"
+        },
+        {
+          "line": 1376,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1377,
+          "text": "        self.logger.info('Closing all open connections...')"
+        },
+        {
+          "line": 1378,
+          "text": "        opened_address_text = ', '.join("
+        },
+        {
+          "line": 1379,
+          "text": "            (address_to_str(k.local_address) for k in self._server_list)"
+        },
+        {
+          "line": 1380,
+          "text": "        ) or 'None'"
+        },
+        {
+          "line": 1381,
+          "text": "        self.logger.debug('Listening tunnels: ' + opened_address_text)"
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder.stop.<genexpr>",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1379,
+      "target_offset": 16
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 4,
+          "opcode": "FOR_ITER",
+          "operand": "to 22"
+        },
+        {
+          "offset": 6,
+          "opcode": "STORE_FAST",
+          "operand": "k"
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        },
+        {
+          "offset": 10,
+          "opcode": "LOAD_FAST",
+          "operand": "k"
+        },
+        {
+          "offset": 12,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 14,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 16,
+          "opcode": "YIELD_VALUE",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.stop.<genexpr>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1379,
+      "caller_line": 1379,
+      "caller_offset": 12,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1376,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1377,
+          "text": "        self.logger.info('Closing all open connections...')"
+        },
+        {
+          "line": 1378,
+          "text": "        opened_address_text = ', '.join("
+        },
+        {
+          "line": 1379,
+          "text": "            (address_to_str(k.local_address) for k in self._server_list)"
+        },
+        {
+          "line": 1380,
+          "text": "        ) or 'None'"
+        },
+        {
+          "line": 1381,
+          "text": "        self.logger.debug('Listening tunnels: ' + opened_address_text)"
+        },
+        {
+          "line": 1382,
+          "text": "        self._stop_transport(force=force)"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 408,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 4,
+          "opcode": "FOR_ITER",
+          "operand": "to 22"
+        },
+        {
+          "offset": 6,
+          "opcode": "STORE_FAST",
+          "operand": "k"
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        },
+        {
+          "offset": 10,
+          "opcode": "LOAD_FAST",
+          "operand": "k"
+        },
+        {
+          "offset": 12,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 14,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 16,
+          "opcode": "YIELD_VALUE",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.stop.<genexpr>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1379,
+      "caller_line": 1379,
+      "caller_offset": 12,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1376,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1377,
+          "text": "        self.logger.info('Closing all open connections...')"
+        },
+        {
+          "line": 1378,
+          "text": "        opened_address_text = ', '.join("
+        },
+        {
+          "line": 1379,
+          "text": "            (address_to_str(k.local_address) for k in self._server_list)"
+        },
+        {
+          "line": 1380,
+          "text": "        ) or 'None'"
+        },
+        {
+          "line": 1381,
+          "text": "        self.logger.debug('Listening tunnels: ' + opened_address_text)"
+        },
+        {
+          "line": 1382,
+          "text": "        self._stop_transport(force=force)"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 452,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 6,
+          "opcode": "STORE_FAST",
+          "operand": "k"
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "address_to_str"
+        },
+        {
+          "offset": 10,
+          "opcode": "LOAD_FAST",
+          "operand": "k"
+        },
+        {
+          "offset": 12,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 14,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 16,
+          "opcode": "YIELD_VALUE",
+          "operand": ""
+        },
+        {
+          "offset": 18,
+          "opcode": "POP_TOP",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.stop.<genexpr>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1379,
+      "caller_line": 1379,
+      "caller_offset": 14,
+      "count": 2,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1376,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1377,
+          "text": "        self.logger.info('Closing all open connections...')"
+        },
+        {
+          "line": 1378,
+          "text": "        opened_address_text = ', '.join("
+        },
+        {
+          "line": 1379,
+          "text": "            (address_to_str(k.local_address) for k in self._server_list)"
+        },
+        {
+          "line": 1380,
+          "text": "        ) or 'None'"
+        },
+        {
+          "line": 1381,
+          "text": "        self.logger.debug('Listening tunnels: ' + opened_address_text)"
+        },
+        {
+          "line": 1382,
+          "text": "        self._stop_transport(force=force)"
+        }
+      ],
+      "target": "sshtunnel.address_to_str",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 251,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 12,
+          "opcode": "LOAD_DEREF",
+          "operand": "self"
+        },
+        {
+          "offset": 14,
+          "opcode": "LOAD_ATTR",
+          "operand": "_server_list"
+        },
+        {
+          "offset": 16,
+          "opcode": "GET_ITER",
+          "operand": ""
+        },
+        {
+          "offset": 18,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 20,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 22,
+          "opcode": "RETURN_VALUE",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1538,
+      "caller_line": 1543,
+      "caller_offset": 20,
+      "count": 1,
+      "event_kind": "generator_execution",
+      "source_context": [
+        {
+          "line": 1540,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1541,
+          "text": "        Return a dictionary containing the active local<>remote tunnel_bindings"
+        },
+        {
+          "line": 1542,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1543,
+          "text": "        return dict((_server.remote_address, _server.local_address) for"
+        },
+        {
+          "line": 1544,
+          "text": "                    _server in self._server_list if"
+        },
+        {
+          "line": 1545,
+          "text": "                    self.tunnel_is_up[_server.local_address])"
+        },
+        {
+          "line": 1546,
+          "text": ""
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder.tunnel_bindings.<genexpr>",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1543,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 12,
+          "opcode": "LOAD_DEREF",
+          "operand": "self"
+        },
+        {
+          "offset": 14,
+          "opcode": "LOAD_ATTR",
+          "operand": "_server_list"
+        },
+        {
+          "offset": 16,
+          "opcode": "GET_ITER",
+          "operand": ""
+        },
+        {
+          "offset": 18,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 20,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 22,
+          "opcode": "RETURN_VALUE",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1538,
+      "caller_line": 1543,
+      "caller_offset": 20,
+      "count": 2,
+      "event_kind": "generator_execution",
+      "source_context": [
+        {
+          "line": 1540,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1541,
+          "text": "        Return a dictionary containing the active local<>remote tunnel_bindings"
+        },
+        {
+          "line": 1542,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1543,
+          "text": "        return dict((_server.remote_address, _server.local_address) for"
+        },
+        {
+          "line": 1544,
+          "text": "                    _server in self._server_list if"
+        },
+        {
+          "line": 1545,
+          "text": "                    self.tunnel_is_up[_server.local_address])"
+        },
+        {
+          "line": 1546,
+          "text": ""
+        }
+      ],
+      "target": "sshtunnel.SSHTunnelForwarder.tunnel_bindings.<genexpr>",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 1543,
+      "target_offset": 30
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 18,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "operand": "to 4"
+        },
+        {
+          "offset": 20,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 22,
+          "opcode": "LOAD_ATTR",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 24,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 26,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 28,
+          "opcode": "BUILD_TUPLE",
+          "operand": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "YIELD_VALUE",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.tunnel_bindings.<genexpr>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1543,
+      "caller_line": 1543,
+      "caller_offset": 26,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1540,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1541,
+          "text": "        Return a dictionary containing the active local<>remote tunnel_bindings"
+        },
+        {
+          "line": 1542,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1543,
+          "text": "        return dict((_server.remote_address, _server.local_address) for"
+        },
+        {
+          "line": 1544,
+          "text": "                    _server in self._server_list if"
+        },
+        {
+          "line": 1545,
+          "text": "                    self.tunnel_is_up[_server.local_address])"
+        },
+        {
+          "line": 1546,
+          "text": ""
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 408,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 6,
+          "opcode": "STORE_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_DEREF",
+          "operand": "self"
+        },
+        {
+          "offset": 10,
+          "opcode": "LOAD_ATTR",
+          "operand": "tunnel_is_up"
+        },
+        {
+          "offset": 12,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 14,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 16,
+          "opcode": "BINARY_SUBSCR",
+          "operand": ""
+        },
+        {
+          "offset": 18,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "operand": "to 4"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.tunnel_bindings.<genexpr>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1543,
+      "caller_line": 1545,
+      "caller_offset": 14,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1542,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1543,
+          "text": "        return dict((_server.remote_address, _server.local_address) for"
+        },
+        {
+          "line": 1544,
+          "text": "                    _server in self._server_list if"
+        },
+        {
+          "line": 1545,
+          "text": "                    self.tunnel_is_up[_server.local_address])"
+        },
+        {
+          "line": 1546,
+          "text": ""
+        },
+        {
+          "line": 1547,
+          "text": "    @property"
+        },
+        {
+          "line": 1548,
+          "text": "    def is_active(self):"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 408,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 14,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 16,
+          "opcode": "BINARY_SUBSCR",
+          "operand": ""
+        },
+        {
+          "offset": 18,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "operand": "to 4"
+        },
+        {
+          "offset": 20,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 22,
+          "opcode": "LOAD_ATTR",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 24,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 26,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.tunnel_bindings.<genexpr>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1543,
+      "caller_line": 1543,
+      "caller_offset": 22,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1540,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1541,
+          "text": "        Return a dictionary containing the active local<>remote tunnel_bindings"
+        },
+        {
+          "line": 1542,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1543,
+          "text": "        return dict((_server.remote_address, _server.local_address) for"
+        },
+        {
+          "line": 1544,
+          "text": "                    _server in self._server_list if"
+        },
+        {
+          "line": 1545,
+          "text": "                    self.tunnel_is_up[_server.local_address])"
+        },
+        {
+          "line": 1546,
+          "text": ""
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.remote_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 420,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 18,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "operand": "to 4"
+        },
+        {
+          "offset": 20,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 22,
+          "opcode": "LOAD_ATTR",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 24,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 26,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 28,
+          "opcode": "BUILD_TUPLE",
+          "operand": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "YIELD_VALUE",
+          "operand": ""
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.tunnel_bindings.<genexpr>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1543,
+      "caller_line": 1543,
+      "caller_offset": 26,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1540,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1541,
+          "text": "        Return a dictionary containing the active local<>remote tunnel_bindings"
+        },
+        {
+          "line": 1542,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1543,
+          "text": "        return dict((_server.remote_address, _server.local_address) for"
+        },
+        {
+          "line": 1544,
+          "text": "                    _server in self._server_list if"
+        },
+        {
+          "line": 1545,
+          "text": "                    self.tunnel_is_up[_server.local_address])"
+        },
+        {
+          "line": 1546,
+          "text": ""
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 452,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 6,
+          "opcode": "STORE_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_DEREF",
+          "operand": "self"
+        },
+        {
+          "offset": 10,
+          "opcode": "LOAD_ATTR",
+          "operand": "tunnel_is_up"
+        },
+        {
+          "offset": 12,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 14,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 16,
+          "opcode": "BINARY_SUBSCR",
+          "operand": ""
+        },
+        {
+          "offset": 18,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "operand": "to 4"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.tunnel_bindings.<genexpr>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1543,
+      "caller_line": 1545,
+      "caller_offset": 14,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1542,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1543,
+          "text": "        return dict((_server.remote_address, _server.local_address) for"
+        },
+        {
+          "line": 1544,
+          "text": "                    _server in self._server_list if"
+        },
+        {
+          "line": 1545,
+          "text": "                    self.tunnel_is_up[_server.local_address])"
+        },
+        {
+          "line": 1546,
+          "text": ""
+        },
+        {
+          "line": 1547,
+          "text": "    @property"
+        },
+        {
+          "line": 1548,
+          "text": "    def is_active(self):"
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.local_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 452,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 14,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        },
+        {
+          "offset": 16,
+          "opcode": "BINARY_SUBSCR",
+          "operand": ""
+        },
+        {
+          "offset": 18,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "operand": "to 4"
+        },
+        {
+          "offset": 20,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 22,
+          "opcode": "LOAD_ATTR",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 24,
+          "opcode": "LOAD_FAST",
+          "operand": "_server"
+        },
+        {
+          "offset": 26,
+          "opcode": "LOAD_ATTR",
+          "operand": "local_address"
+        }
+      ],
+      "caller": "sshtunnel.SSHTunnelForwarder.tunnel_bindings.<genexpr>",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 1543,
+      "caller_line": 1543,
+      "caller_offset": 22,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 1540,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1541,
+          "text": "        Return a dictionary containing the active local<>remote tunnel_bindings"
+        },
+        {
+          "line": 1542,
+          "text": "        \"\"\""
+        },
+        {
+          "line": 1543,
+          "text": "        return dict((_server.remote_address, _server.local_address) for"
+        },
+        {
+          "line": 1544,
+          "text": "                    _server in self._server_list if"
+        },
+        {
+          "line": 1545,
+          "text": "                    self.tunnel_is_up[_server.local_address])"
+        },
+        {
+          "line": 1546,
+          "text": ""
+        }
+      ],
+      "target": "sshtunnel._StreamForwardServer.remote_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 464,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 16,
+          "opcode": "LOAD_METHOD",
+          "operand": "getsockname"
+        },
+        {
+          "offset": 18,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 20,
+          "opcode": "STORE_FAST",
+          "operand": "local_side"
+        },
+        {
+          "offset": 22,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 24,
+          "opcode": "LOAD_ATTR",
+          "operand": "remote_address"
+        },
+        {
+          "offset": 26,
+          "opcode": "STORE_FAST",
+          "operand": "remote_side"
+        },
+        {
+          "offset": 28,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        }
+      ],
+      "caller": "sshtunnel._ForwardServer.handle_error",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 393,
+      "caller_line": 396,
+      "caller_offset": 24,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 393,
+          "text": "    def handle_error(self, request, client_address):"
+        },
+        {
+          "line": 394,
+          "text": "        (exc_class, exc, tb) = sys.exc_info()"
+        },
+        {
+          "line": 395,
+          "text": "        local_side = request.getsockname()"
+        },
+        {
+          "line": 396,
+          "text": "        remote_side = self.remote_address"
+        },
+        {
+          "line": 397,
+          "text": "        self.logger.error('Could not establish connection from local {0} '"
+        },
+        {
+          "line": 398,
+          "text": "                          'to remote {1} side of the tunnel: {2}'"
+        },
+        {
+          "line": 399,
+          "text": "                          .format(local_side, remote_side, exc))"
+        }
+      ],
+      "target": "sshtunnel._ForwardServer.remote_address",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 420,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 4,
+          "opcode": "LOAD_METHOD",
+          "operand": "pop"
+        },
+        {
+          "offset": 6,
+          "opcode": "LOAD_CONST",
+          "operand": "'logger'"
+        },
+        {
+          "offset": 8,
+          "opcode": "LOAD_CONST",
+          "operand": "None"
+        },
+        {
+          "offset": 10,
+          "opcode": "CALL_METHOD",
+          "operand": ""
+        },
+        {
+          "offset": 12,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 14,
+          "opcode": "LOAD_FAST",
+          "operand": "self"
+        },
+        {
+          "offset": 16,
+          "opcode": "STORE_ATTR",
+          "operand": "logger"
+        }
+      ],
+      "caller": "sshtunnel._StreamForwardServer.__init__",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 447,
+      "caller_line": 448,
+      "caller_offset": 12,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 445,
+          "text": "    \"\"\""
+        },
+        {
+          "line": 446,
+          "text": ""
+        },
+        {
+          "line": 447,
+          "text": "    def __init__(self, *args, **kwargs):"
+        },
+        {
+          "line": 448,
+          "text": "        self.logger = create_logger(kwargs.pop('logger', None))"
+        },
+        {
+          "line": 449,
+          "text": "        self.tunnel_ok = queue.Queue(1)"
+        },
+        {
+          "line": 450,
+          "text": "        _StreamServer.__init__(self, *args, **kwargs)"
+        },
+        {
+          "line": 451,
+          "text": ""
+        }
+      ],
+      "target": "sshtunnel.create_logger",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 159,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 112,
+          "opcode": "POP_JUMP_IF_FALSE",
+          "operand": "to 124"
+        },
+        {
+          "offset": 114,
+          "opcode": "LOAD_GLOBAL",
+          "operand": "_check_paramiko_handlers"
+        },
+        {
+          "offset": 116,
+          "opcode": "LOAD_FAST",
+          "operand": "logger"
+        },
+        {
+          "offset": 118,
+          "opcode": "LOAD_CONST",
+          "operand": "('logger',)"
+        },
+        {
+          "offset": 120,
+          "opcode": "CALL_FUNCTION_KW",
+          "operand": ""
+        },
+        {
+          "offset": 122,
+          "opcode": "POP_TOP",
+          "operand": ""
+        },
+        {
+          "offset": 124,
+          "opcode": "LOAD_FAST",
+          "operand": "capture_warnings"
+        }
+      ],
+      "caller": "sshtunnel.create_logger",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 159,
+      "caller_line": 209,
+      "caller_offset": 120,
+      "count": 1,
+      "event_kind": "function_entry",
+      "source_context": [
+        {
+          "line": 206,
+          "text": "            handler.setLevel(loglevel)"
+        },
+        {
+          "line": 207,
+          "text": ""
+        },
+        {
+          "line": 208,
+          "text": "    if add_paramiko_handler:"
+        },
+        {
+          "line": 209,
+          "text": "        _check_paramiko_handlers(logger=logger)"
+        },
+        {
+          "line": 210,
+          "text": ""
+        },
+        {
+          "line": 211,
+          "text": "    if capture_warnings and sys.version_info >= (2, 7):"
+        },
+        {
+          "line": 212,
+          "text": "        logging.captureWarnings(True)"
+        }
+      ],
+      "target": "sshtunnel._check_paramiko_handlers",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 234,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 22,
+          "opcode": "LOAD_FAST",
+          "operand": "logger"
+        },
+        {
+          "offset": 24,
+          "opcode": "LOAD_ATTR",
+          "operand": "handlers"
+        },
+        {
+          "offset": 26,
+          "opcode": "GET_ITER",
+          "operand": ""
+        },
+        {
+          "offset": 28,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 32,
+          "opcode": "POP_JUMP_IF_TRUE",
+          "operand": "to 74"
+        },
+        {
+          "offset": 34,
+          "opcode": "LOAD_FAST",
+          "operand": "logger"
+        }
+      ],
+      "caller": "sshtunnel.create_logger",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 159,
+      "caller_line": 197,
+      "caller_offset": 30,
+      "count": 1,
+      "event_kind": "generator_execution",
+      "source_context": [
+        {
+          "line": 194,
+          "text": "    logger = logger or logging.getLogger("
+        },
+        {
+          "line": 195,
+          "text": "        'sshtunnel.SSHTunnelForwarder'"
+        },
+        {
+          "line": 196,
+          "text": "    )"
+        },
+        {
+          "line": 197,
+          "text": "    if not any(isinstance(x, logging.Handler) for x in logger.handlers):"
+        },
+        {
+          "line": 198,
+          "text": "        logger.setLevel(loglevel or DEFAULT_LOGLEVEL)"
+        },
+        {
+          "line": 199,
+          "text": "        console_handler = logging.StreamHandler()"
+        },
+        {
+          "line": 200,
+          "text": "        _add_handler(logger,"
+        }
+      ],
+      "target": "sshtunnel.create_logger.<genexpr>",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 197,
+      "target_offset": -1
+    },
+    {
+      "bytecode_context": [
+        {
+          "offset": 22,
+          "opcode": "LOAD_FAST",
+          "operand": "logger"
+        },
+        {
+          "offset": 24,
+          "opcode": "LOAD_ATTR",
+          "operand": "handlers"
+        },
+        {
+          "offset": 26,
+          "opcode": "GET_ITER",
+          "operand": ""
+        },
+        {
+          "offset": 28,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "CALL_FUNCTION",
+          "operand": ""
+        },
+        {
+          "offset": 32,
+          "opcode": "POP_JUMP_IF_TRUE",
+          "operand": "to 74"
+        },
+        {
+          "offset": 34,
+          "opcode": "LOAD_FAST",
+          "operand": "logger"
+        }
+      ],
+      "caller": "sshtunnel.create_logger",
+      "caller_file": "sshtunnel.py",
+      "caller_first_line": 159,
+      "caller_line": 197,
+      "caller_offset": 30,
+      "count": 1,
+      "event_kind": "generator_execution",
+      "source_context": [
+        {
+          "line": 194,
+          "text": "    logger = logger or logging.getLogger("
+        },
+        {
+          "line": 195,
+          "text": "        'sshtunnel.SSHTunnelForwarder'"
+        },
+        {
+          "line": 196,
+          "text": "    )"
+        },
+        {
+          "line": 197,
+          "text": "    if not any(isinstance(x, logging.Handler) for x in logger.handlers):"
+        },
+        {
+          "line": 198,
+          "text": "        logger.setLevel(loglevel or DEFAULT_LOGLEVEL)"
+        },
+        {
+          "line": 199,
+          "text": "        console_handler = logging.StreamHandler()"
+        },
+        {
+          "line": 200,
+          "text": "        _add_handler(logger,"
+        }
+      ],
+      "target": "sshtunnel.create_logger.<genexpr>",
+      "target_file": "sshtunnel.py",
+      "target_first_line": 197,
+      "target_offset": 18
+    }
+  ],
+  "executed_prefix_sha256": "08679e307bf718fe2e2287891c3d2a5fa996e8dcde60187a4ee313bb182136de",
+  "limits": "No negative labels from missing events. No folding of comprehension frames. Generator execution is separate from direct function entry. Isolated fixtures do not prove production-state reachability.",
+  "python": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:42:31) [GCC 14.4.0]",
+  "scope": "isolated_fixture",
+  "source_sha256": {
+    "sshtunnel.py": "458f66e70411ecb000d5375c5eb3b88a10b3486e8d53b6fa1b6a239eed743a1c"
+  },
+  "workload_errors": [],
+  "workload_script": "builds/jarvis-diagnosis/return-alias-refinement/sshtunnel_witness.py",
+  "workload_script_sha256": "5e11e18dc8e3804323e998a674685df305ac7a3330cd33c5be2e1fb73e28ab74"
+}

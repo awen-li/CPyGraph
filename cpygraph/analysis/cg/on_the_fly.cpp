@@ -224,6 +224,8 @@ OnTheFlyCallGraphResult OnTheFlyCallGraphBuilder::build(
                         body.return_values,
                         site.call_result,
                         bindings,
+                        static_cast<bool>(binding_provider),
+                        body.unchanged_return_parameter,
                     }});
                     edges.push_back({site.site.id, site.site.caller, target, 0U});
                     changed = true;

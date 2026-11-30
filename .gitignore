@@ -1,6 +1,7 @@
 /build/
 /builds/
 *.py[cod]
+!/benchmarks/real_bytecode_accuracy/artifact/samples/bytecode/*.pyc
 *.so
 __pycache__/
 .pytest_cache/

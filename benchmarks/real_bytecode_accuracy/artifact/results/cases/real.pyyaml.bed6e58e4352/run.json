@@ -1,0 +1,31 @@
+{
+  "binary_sha256": "82f1bfcd140c7949f54bbbe4d680a1730ccbd6b7a59015e9c38429fc2715b57c",
+  "case": "real.pyyaml.bed6e58e4352",
+  "command": [
+    "/home/assl/git/CPyGraph/builds/cpython-3.13/pygbench_case_analysis",
+    "--dump-observations",
+    "--sensitivity",
+    "insensitive",
+    "/home/assl/git/CPyGraph/benchmarks/packages/cpython-3.12/pyyaml/6.0.3/source/packaging/__pycache__/_pyyaml_pep517.cpython-313.pyc",
+    "code:2",
+    "code:3/2",
+    "code:3/3",
+    "code:3/4",
+    "code:3/5",
+    "code:5"
+  ],
+  "input_sha256": "bed6e58e4352fb1de6d0d413c8332c5659b8e300115fb8cf48ffca7f2a9929e3",
+  "label_swap_checks": 88,
+  "outcome": "completed",
+  "resources": {
+    "cpu_seconds": 0.013683000000000004,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 13496320,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.023953086929395795
+  },
+  "returncode": 0,
+  "sample": "sample-01",
+  "unmapped_candidates": 0
+}

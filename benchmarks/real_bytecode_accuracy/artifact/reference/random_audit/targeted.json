@@ -1,0 +1,622 @@
+[
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.distribution-shift-perception.4691c264bb23",
+    "component": "cg",
+    "expected": true,
+    "feature": "constructor-dispatch",
+    "id": "supplement-01",
+    "reason": "StrLiteralBuilder.__init__ constructs BytesLiteralBuilder at offset 4 and UnicodeLiteralBuilder at offset 12; the fixed module class binding selects its own initializer.",
+    "source": {
+      "code": "6/2",
+      "offset": 4,
+      "role": "call"
+    },
+    "target": {
+      "code": "4/2",
+      "offset": null,
+      "role": "function"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.distribution-shift-perception.4691c264bb23",
+    "component": "cg",
+    "expected": false,
+    "feature": "constructor-dispatch",
+    "id": "supplement-02",
+    "reason": "StrLiteralBuilder.__init__ constructs BytesLiteralBuilder at offset 4 and UnicodeLiteralBuilder at offset 12; the fixed module class binding selects its own initializer.",
+    "source": {
+      "code": "6/2",
+      "offset": 4,
+      "role": "call"
+    },
+    "target": {
+      "code": "2/2",
+      "offset": null,
+      "role": "function"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.distribution-shift-perception.4691c264bb23",
+    "component": "cg",
+    "expected": true,
+    "feature": "constructor-dispatch",
+    "id": "supplement-03",
+    "reason": "StrLiteralBuilder.__init__ constructs BytesLiteralBuilder at offset 4 and UnicodeLiteralBuilder at offset 12; the fixed module class binding selects its own initializer.",
+    "source": {
+      "code": "6/2",
+      "offset": 12,
+      "role": "call"
+    },
+    "target": {
+      "code": "2/2",
+      "offset": null,
+      "role": "function"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.distribution-shift-perception.4691c264bb23",
+    "component": "cg",
+    "expected": false,
+    "feature": "constructor-dispatch",
+    "id": "supplement-04",
+    "reason": "StrLiteralBuilder.__init__ constructs BytesLiteralBuilder at offset 4 and UnicodeLiteralBuilder at offset 12; the fixed module class binding selects its own initializer.",
+    "source": {
+      "code": "6/2",
+      "offset": 12,
+      "role": "call"
+    },
+    "target": {
+      "code": "4/2",
+      "offset": null,
+      "role": "function"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.distribution-shift-perception.4691c264bb23",
+    "component": "ddg",
+    "expected": true,
+    "feature": "interprocedural-argument",
+    "id": "supplement-05",
+    "reason": "The target_encoding actual at the BytesLiteralBuilder constructor is read as its target_encoding formal.",
+    "source": {
+      "code": "6/2",
+      "offset": 2,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "4/2",
+      "offset": 6,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.distribution-shift-perception.4691c264bb23",
+    "component": "ddg",
+    "expected": false,
+    "feature": "interprocedural-argument",
+    "id": "supplement-06",
+    "reason": "UnicodeLiteralBuilder creates an empty list without reading target_encoding; that allocation does not depend on the argument passed to the other constructor.",
+    "source": {
+      "code": "6/2",
+      "offset": 2,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "2/2",
+      "offset": 0,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.airo-planner.c58007580221",
+    "component": "ddg",
+    "expected": true,
+    "feature": "heap-field-flow",
+    "id": "supplement-07",
+    "reason": "The constructor stores is_state_valid_fn at offset 4 and allowed_planning_time at 10; offset 60 reads is_state_valid_fn from the same self before any intervening write to that field.",
+    "source": {
+      "code": "6/5",
+      "offset": 4,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "6/5",
+      "offset": 60,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.airo-planner.c58007580221",
+    "component": "ddg",
+    "expected": false,
+    "feature": "heap-field-flow",
+    "id": "supplement-08",
+    "reason": "The constructor stores is_state_valid_fn at offset 4 and allowed_planning_time at 10; offset 60 reads is_state_valid_fn from the same self before any intervening write to that field.",
+    "source": {
+      "code": "6/5",
+      "offset": 10,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "6/5",
+      "offset": 60,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.ulwazi.408f7f913397",
+    "component": "cg",
+    "expected": true,
+    "feature": "closure-recursive-call",
+    "id": "supplement-09",
+    "reason": "truncate_local_toc stores the trim_ul closure in its cell; the outer call and recursive cell call target trim_ul, not its separate annotation function.",
+    "source": {
+      "code": "29",
+      "offset": 96,
+      "role": "call"
+    },
+    "target": {
+      "code": "29/3",
+      "offset": null,
+      "role": "function"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.ulwazi.408f7f913397",
+    "component": "cg",
+    "expected": false,
+    "feature": "closure-recursive-call",
+    "id": "supplement-10",
+    "reason": "truncate_local_toc stores the trim_ul closure in its cell; the outer call and recursive cell call target trim_ul, not its separate annotation function.",
+    "source": {
+      "code": "29",
+      "offset": 96,
+      "role": "call"
+    },
+    "target": {
+      "code": "29/2",
+      "offset": null,
+      "role": "function"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.ulwazi.408f7f913397",
+    "component": "cg",
+    "expected": true,
+    "feature": "closure-recursive-call",
+    "id": "supplement-11",
+    "reason": "truncate_local_toc stores the trim_ul closure in its cell; the outer call and recursive cell call target trim_ul, not its separate annotation function.",
+    "source": {
+      "code": "29/3",
+      "offset": 286,
+      "role": "call"
+    },
+    "target": {
+      "code": "29/3",
+      "offset": null,
+      "role": "function"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.ulwazi.408f7f913397",
+    "component": "cg",
+    "expected": false,
+    "feature": "closure-recursive-call",
+    "id": "supplement-12",
+    "reason": "truncate_local_toc stores the trim_ul closure in its cell; the outer call and recursive cell call target trim_ul, not its separate annotation function.",
+    "source": {
+      "code": "29/3",
+      "offset": 286,
+      "role": "call"
+    },
+    "target": {
+      "code": "29/2",
+      "offset": null,
+      "role": "function"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.ulwazi.408f7f913397",
+    "component": "ddg",
+    "expected": true,
+    "feature": "interprocedural-argument",
+    "id": "supplement-13",
+    "reason": "The outer trim_ul call passes toc_html to ul and the constant one to depth; the selected inner reads use those formal parameters.",
+    "source": {
+      "code": "29",
+      "offset": 92,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "29/3",
+      "offset": 18,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.ulwazi.408f7f913397",
+    "component": "ddg",
+    "expected": true,
+    "feature": "interprocedural-argument",
+    "id": "supplement-14",
+    "reason": "The outer trim_ul call passes toc_html to ul and the constant one to depth; the selected inner reads use those formal parameters.",
+    "source": {
+      "code": "29",
+      "offset": 94,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "29/3",
+      "offset": 4,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.ulwazi.408f7f913397",
+    "component": "ddg",
+    "expected": true,
+    "feature": "closure-cell-flow",
+    "id": "supplement-15",
+    "reason": "The created trim_ul function is stored in the closure cell at 86 and loaded from that cell at 88.",
+    "source": {
+      "code": "29",
+      "offset": 78,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "29",
+      "offset": 88,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.zxbasic.e627d8da99ee",
+    "component": "pta",
+    "expected": true,
+    "feature": "heap-field-membership",
+    "id": "supplement-16",
+    "reason": "SymbolTable.__init__ stores the empty string in current_namespace, a fresh list in table, and separate maps in namespaces and basic_types; the selected loads read their respective fields.",
+    "source": {
+      "code": "12/2",
+      "offset": 28,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "12/2",
+      "offset": 2,
+      "role": "object"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.zxbasic.e627d8da99ee",
+    "component": "pta",
+    "expected": false,
+    "feature": "heap-field-membership",
+    "id": "supplement-17",
+    "reason": "SymbolTable.__init__ stores the empty string in current_namespace, a fresh list in table, and separate maps in namespaces and basic_types; the selected loads read their respective fields.",
+    "source": {
+      "code": "12/2",
+      "offset": 28,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "12/2",
+      "offset": 134,
+      "role": "object"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.zxbasic.e627d8da99ee",
+    "component": "pta",
+    "expected": true,
+    "feature": "heap-field-membership",
+    "id": "supplement-18",
+    "reason": "SymbolTable.__init__ stores the empty string in current_namespace, a fresh list in table, and separate maps in namespaces and basic_types; the selected loads read their respective fields.",
+    "source": {
+      "code": "12/2",
+      "offset": 94,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "12/2",
+      "offset": 56,
+      "role": "object"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.zxbasic.e627d8da99ee",
+    "component": "pta",
+    "expected": false,
+    "feature": "heap-field-membership",
+    "id": "supplement-19",
+    "reason": "SymbolTable.__init__ stores the empty string in current_namespace, a fresh list in table, and separate maps in namespaces and basic_types; the selected loads read their respective fields.",
+    "source": {
+      "code": "12/2",
+      "offset": 94,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "12/2",
+      "offset": 134,
+      "role": "object"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.zxbasic.e627d8da99ee",
+    "component": "pta",
+    "expected": true,
+    "feature": "heap-field-membership",
+    "id": "supplement-20",
+    "reason": "SymbolTable.__init__ stores the empty string in current_namespace, a fresh list in table, and separate maps in namespaces and basic_types; the selected loads read their respective fields.",
+    "source": {
+      "code": "12/2",
+      "offset": 258,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "12/2",
+      "offset": 134,
+      "role": "object"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.zxbasic.e627d8da99ee",
+    "component": "pta",
+    "expected": false,
+    "feature": "heap-field-membership",
+    "id": "supplement-21",
+    "reason": "SymbolTable.__init__ stores the empty string in current_namespace, a fresh list in table, and separate maps in namespaces and basic_types; the selected loads read their respective fields.",
+    "source": {
+      "code": "12/2",
+      "offset": 258,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "12/2",
+      "offset": 120,
+      "role": "object"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.zxbasic.e627d8da99ee",
+    "component": "ddg",
+    "expected": true,
+    "feature": "heap-field-flow",
+    "id": "supplement-22",
+    "reason": "The same self carries the named fields; current_namespace/table/basic_types reads depend on their stores, while the namespaces store does not define the basic_types object.",
+    "source": {
+      "code": "12/2",
+      "offset": 6,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "12/2",
+      "offset": 28,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.zxbasic.e627d8da99ee",
+    "component": "ddg",
+    "expected": true,
+    "feature": "heap-field-flow",
+    "id": "supplement-23",
+    "reason": "The same self carries the named fields; current_namespace/table/basic_types reads depend on their stores, while the namespaces store does not define the basic_types object.",
+    "source": {
+      "code": "12/2",
+      "offset": 60,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "12/2",
+      "offset": 94,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.zxbasic.e627d8da99ee",
+    "component": "ddg",
+    "expected": true,
+    "feature": "heap-field-flow",
+    "id": "supplement-24",
+    "reason": "The same self carries the named fields; current_namespace/table/basic_types reads depend on their stores, while the namespaces store does not define the basic_types object.",
+    "source": {
+      "code": "12/2",
+      "offset": 138,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "12/2",
+      "offset": 258,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.zxbasic.e627d8da99ee",
+    "component": "ddg",
+    "expected": false,
+    "feature": "heap-field-flow",
+    "id": "supplement-25",
+    "reason": "The same self carries the named fields; current_namespace/table/basic_types reads depend on their stores, while the namespaces store does not define the basic_types object.",
+    "source": {
+      "code": "12/2",
+      "offset": 124,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "12/2",
+      "offset": 258,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.airo-models.457e9f0354a0",
+    "component": "ddg",
+    "expected": true,
+    "feature": "interprocedural-argument",
+    "id": "supplement-26",
+    "reason": "make_static passes dict_, @type, joint_type, and fixed to replace_value; the selected reads are the matching formals in replace_value.",
+    "source": {
+      "code": "34",
+      "offset": 18,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "22",
+      "offset": 0,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.airo-models.457e9f0354a0",
+    "component": "ddg",
+    "expected": true,
+    "feature": "interprocedural-argument",
+    "id": "supplement-27",
+    "reason": "make_static passes dict_, @type, joint_type, and fixed to replace_value; the selected reads are the matching formals in replace_value.",
+    "source": {
+      "code": "34",
+      "offset": 20,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "22",
+      "offset": 16,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.airo-models.457e9f0354a0",
+    "component": "ddg",
+    "expected": true,
+    "feature": "interprocedural-argument",
+    "id": "supplement-28",
+    "reason": "make_static passes dict_, @type, joint_type, and fixed to replace_value; the selected reads are the matching formals in replace_value.",
+    "source": {
+      "code": "34",
+      "offset": 22,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "22",
+      "offset": 26,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.airo-models.457e9f0354a0",
+    "component": "ddg",
+    "expected": true,
+    "feature": "interprocedural-argument",
+    "id": "supplement-29",
+    "reason": "make_static passes dict_, @type, joint_type, and fixed to replace_value; the selected reads are the matching formals in replace_value.",
+    "source": {
+      "code": "34",
+      "offset": 24,
+      "role": "instruction"
+    },
+    "target": {
+      "code": "22",
+      "offset": 32,
+      "role": "instruction"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.airo-models.457e9f0354a0",
+    "component": "cg",
+    "expected": true,
+    "feature": "recursive-call",
+    "id": "supplement-30",
+    "reason": "delete_key recurses on a nested dictionary or list element through its fixed module binding.",
+    "source": {
+      "code": "18",
+      "offset": 52,
+      "role": "call"
+    },
+    "target": {
+      "code": "18",
+      "offset": null,
+      "role": "function"
+    }
+  },
+  {
+    "annotation_method": "assistant inspection of frozen native disassembly",
+    "author_review": "two_author_agreement",
+    "case": "real.airo-models.457e9f0354a0",
+    "component": "cg",
+    "expected": true,
+    "feature": "recursive-call",
+    "id": "supplement-31",
+    "reason": "delete_key recurses on a nested dictionary or list element through its fixed module binding.",
+    "source": {
+      "code": "18",
+      "offset": 82,
+      "role": "call"
+    },
+    "target": {
+      "code": "18",
+      "offset": null,
+      "role": "function"
+    }
+  }
+]

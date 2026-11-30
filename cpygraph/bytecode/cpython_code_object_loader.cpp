@@ -7,6 +7,7 @@
 #include <fstream>
 #include <iterator>
 #include <optional>
+#include <set>
 #include <stdexcept>
 #include <string_view>
 
@@ -90,6 +91,32 @@ std::optional<std::string> optionalString(PyObject* value) {
         return std::nullopt;
     }
     return std::string(text, static_cast<std::size_t>(size));
+}
+
+LiteralConstant literalConstant(PyObject* value, std::set<PyObject*> ancestors = {}) {
+    LiteralConstant result;
+    result.string = optionalString(value);
+    if (value == Py_None)
+        result.kind = PythonConstantKind::None;
+    else if (value == Py_NotImplemented)
+        result.kind = PythonConstantKind::NotImplemented;
+    else if (PyBool_Check(value))
+        result.kind = PythonConstantKind::Boolean;
+    if (PyLong_Check(value)) {
+        const auto integer = PyLong_AsLongLong(value);
+        if (PyErr_Occurred())
+            PyErr_Clear();
+        else
+            result.integer = integer;
+    }
+    if (PyTuple_Check(value)) {
+        if (!ancestors.insert(value).second)
+            return result; // A malformed/cyclic constant has no finite tuple description.
+        result.elements.emplace();
+        for (Py_ssize_t i = 0; i < PyTuple_GET_SIZE(value); ++i)
+            result.elements->push_back(literalConstant(PyTuple_GET_ITEM(value, i), ancestors));
+    }
+    return result;
 }
 
 std::uint32_t asUInt(PyObject* value, std::string_view field) {
@@ -238,6 +265,9 @@ LoadedCodeObject CPythonCodeObjectLoader::loadCodeObject(PyObject* code) const {
     result.metadata.constant_strings.resize(result.metadata.constant_count);
     result.metadata.constant_integers.resize(result.metadata.constant_count);
     result.metadata.constant_kinds.resize(result.metadata.constant_count);
+    result.metadata.constant_tuple_sizes.resize(result.metadata.constant_count);
+    result.metadata.constant_tuple_strings.resize(result.metadata.constant_count);
+    result.metadata.constant_tuple_values.resize(result.metadata.constant_count);
     result.constants.reserve(result.metadata.constant_count);
     for (Py_ssize_t i = 0; i < PyTuple_GET_SIZE(constants.get()); ++i) {
         auto* constant = PyTuple_GET_ITEM(constants.get(), i);
@@ -249,6 +279,8 @@ LoadedCodeObject CPythonCodeObjectLoader::loadCodeObject(PyObject* code) const {
             constant_kind = PythonConstantKind::NotImplemented;
         else if (PyBool_Check(constant))
             constant_kind = PythonConstantKind::Boolean;
+        else if (PySlice_Check(constant))
+            constant_kind = PythonConstantKind::Slice;
         if (PyLong_Check(constant)) {
             const auto value = PyLong_AsLongLong(constant);
             if (PyErr_Occurred()) {
@@ -258,15 +290,24 @@ LoadedCodeObject CPythonCodeObjectLoader::loadCodeObject(PyObject* code) const {
             }
         }
         if (PyTuple_Check(constant)) {
+            result.metadata.constant_tuple_sizes[static_cast<std::size_t>(i)] =
+                static_cast<std::size_t>(PyTuple_GET_SIZE(constant));
+            auto& indexed_strings = result.metadata.constant_tuple_strings[
+                static_cast<std::size_t>(i)];
             auto& strings = result.metadata.constant_string_tuples[
                 static_cast<std::size_t>(i)];
             bool all_strings = true;
             for (Py_ssize_t item = 0; item < PyTuple_GET_SIZE(constant); ++item) {
                 auto* value = PyTuple_GET_ITEM(constant, item);
                 const auto text = optionalString(value);
+                result.metadata.constant_tuple_values[static_cast<std::size_t>(i)].push_back(
+                    literalConstant(value));
+                if (text)
+                    indexed_strings.emplace_back(
+                        static_cast<std::size_t>(item), *text);
                 if (!text) {
                     all_strings = false;
-                    break;
+                    continue;
                 }
                 strings.push_back(*text);
             }

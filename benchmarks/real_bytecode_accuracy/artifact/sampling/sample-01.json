@@ -1,0 +1,1532 @@
+{
+  "artifacts": [
+    {
+      "case": "real.zxbasic.1e9a2878bde2",
+      "disassembly": "disassembly/real.zxbasic.1e9a2878bde2.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 17,
+          "flags": 3,
+          "id": "5/6",
+          "instruction_count": 16,
+          "qualified_name": "<module>.LabelsDict.__setitem__"
+        }
+      ],
+      "package": "cpython-3.12/zxbasic/1.18.7",
+      "path": "benchmarks/packages/cpython-3.12/zxbasic/1.18.7/source/src/arch/z80/optimizer/__pycache__/labels_dict.cpython-312.pyc",
+      "python_version": "3.12",
+      "relative_path": "cpython-3.12/zxbasic/1.18.7/source/src/arch/z80/optimizer/__pycache__/labels_dict.cpython-312.pyc",
+      "sha256": "1e9a2878bde2a4ae643ad4cfa678a92efe993c732218dc9ffcac49b6796bb0d8",
+      "size_bytes": 935
+    },
+    {
+      "case": "real.zxbasic.631bbd807b5c",
+      "disassembly": "disassembly/real.zxbasic.631bbd807b5c.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 14,
+          "flags": 3,
+          "id": "2/4",
+          "instruction_count": 2,
+          "qualified_name": "<module>.OptimizerInterface.init"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 18,
+          "flags": 3,
+          "id": "2/6",
+          "instruction_count": 2,
+          "qualified_name": "<module>.OptimizerInterface.optimize"
+        }
+      ],
+      "package": "cpython-3.12/zxbasic/1.18.7",
+      "path": "benchmarks/packages/cpython-3.12/zxbasic/1.18.7/source/src/arch/interface/__pycache__/optimizer.cpython-312.pyc",
+      "python_version": "3.12",
+      "relative_path": "cpython-3.12/zxbasic/1.18.7/source/src/arch/interface/__pycache__/optimizer.cpython-312.pyc",
+      "sha256": "631bbd807b5c4446863a4b62f1225bedc79ebd3ecd5c3b2a044a3f5c39401156",
+      "size_bytes": 894
+    },
+    {
+      "case": "real.zxbasic.45f97c1c9034",
+      "disassembly": "disassembly/real.zxbasic.45f97c1c9034.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 15,
+          "flags": 35,
+          "id": "3/2",
+          "instruction_count": 22,
+          "qualified_name": "<module>.UnaryOpTranslator.visit_MINUS"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 19,
+          "flags": 35,
+          "id": "3/3",
+          "instruction_count": 23,
+          "qualified_name": "<module>.UnaryOpTranslator.visit_NOT"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 23,
+          "flags": 35,
+          "id": "3/4",
+          "instruction_count": 23,
+          "qualified_name": "<module>.UnaryOpTranslator.visit_BNOT"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 27,
+          "flags": 35,
+          "id": "3/5",
+          "instruction_count": 131,
+          "qualified_name": "<module>.UnaryOpTranslator.visit_ADDRESS"
+        }
+      ],
+      "package": "cpython-3.12/zxbasic/1.18.7",
+      "path": "benchmarks/packages/cpython-3.12/zxbasic/1.18.7/source/src/arch/z80/visitor/__pycache__/unary_op_translator.cpython-312.pyc",
+      "python_version": "3.12",
+      "relative_path": "cpython-3.12/zxbasic/1.18.7/source/src/arch/z80/visitor/__pycache__/unary_op_translator.cpython-312.pyc",
+      "sha256": "45f97c1c9034a716efe76e69dcd5c9fa18bba87afd7369d3c26a4412f4b24a20",
+      "size_bytes": 3475
+    },
+    {
+      "case": "real.httpx-socks.5ffea8c322be",
+      "disassembly": "disassembly/real.httpx-socks.5ffea8c322be.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 48,
+          "flags": 16777219,
+          "id": "14",
+          "instruction_count": 12,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 47,
+          "flags": 16777219,
+          "id": "15",
+          "instruction_count": 6,
+          "qualified_name": "<module>.target_ssl_ca"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 53,
+          "flags": 16777219,
+          "id": "16",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 52,
+          "flags": 16777219,
+          "id": "17",
+          "instruction_count": 10,
+          "qualified_name": "<module>.target_ssl_cert"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 64,
+          "flags": 16777219,
+          "id": "18",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 63,
+          "flags": 16777251,
+          "id": "19",
+          "instruction_count": 45,
+          "qualified_name": "<module>.target_ssl_certfile"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 70,
+          "flags": 16777219,
+          "id": "20",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 69,
+          "flags": 16777251,
+          "id": "21",
+          "instruction_count": 43,
+          "qualified_name": "<module>.target_ssl_keyfile"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 76,
+          "flags": 16777219,
+          "id": "22",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 75,
+          "flags": 16777219,
+          "id": "23",
+          "instruction_count": 22,
+          "qualified_name": "<module>.target_ssl_context"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 85,
+          "flags": 16777219,
+          "id": "24",
+          "instruction_count": 12,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 84,
+          "flags": 16777219,
+          "id": "25",
+          "instruction_count": 6,
+          "qualified_name": "<module>.proxy_ssl_ca"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 90,
+          "flags": 16777219,
+          "id": "26",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 89,
+          "flags": 16777219,
+          "id": "27",
+          "instruction_count": 10,
+          "qualified_name": "<module>.proxy_ssl_cert"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 101,
+          "flags": 16777219,
+          "id": "28",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 100,
+          "flags": 16777219,
+          "id": "29",
+          "instruction_count": 22,
+          "qualified_name": "<module>.proxy_ssl_context"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 110,
+          "flags": 16777219,
+          "id": "30",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 109,
+          "flags": 16777219,
+          "id": "31",
+          "instruction_count": 15,
+          "qualified_name": "<module>.proxy_server_ssl_context"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 117,
+          "flags": 16777219,
+          "id": "32",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 116,
+          "flags": 16777251,
+          "id": "33",
+          "instruction_count": 45,
+          "qualified_name": "<module>.proxy_ssl_certfile"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 123,
+          "flags": 16777219,
+          "id": "34",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 122,
+          "flags": 16777251,
+          "id": "35",
+          "instruction_count": 43,
+          "qualified_name": "<module>.proxy_ssl_keyfile"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 129,
+          "flags": 16777219,
+          "id": "38",
+          "instruction_count": 12,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 128,
+          "flags": 16777251,
+          "id": "39",
+          "instruction_count": 47,
+          "qualified_name": "<module>.patch_socket_getaddrinfo"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 135,
+          "flags": 16777219,
+          "id": "40",
+          "instruction_count": 12,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 134,
+          "flags": 16777251,
+          "id": "41",
+          "instruction_count": 53,
+          "qualified_name": "<module>.patch_anyio_getaddrinfo"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 146,
+          "flags": 16777219,
+          "id": "42",
+          "instruction_count": 12,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 145,
+          "flags": 16777251,
+          "id": "43",
+          "instruction_count": 168,
+          "qualified_name": "<module>.patch_resolvers"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 168,
+          "flags": 16777219,
+          "id": "44",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 167,
+          "flags": 16777251,
+          "id": "45",
+          "instruction_count": 107,
+          "qualified_name": "<module>.proxy_server"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 237,
+          "flags": 16777219,
+          "id": "46",
+          "instruction_count": 16,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 236,
+          "flags": 16777251,
+          "id": "47",
+          "instruction_count": 66,
+          "qualified_name": "<module>.web_server"
+        }
+      ],
+      "package": "cpython-3.10/httpx-socks/0.13.1",
+      "path": "benchmarks/packages/cpython-3.10/httpx-socks/0.13.1/source/tests/__pycache__/conftest.cpython-314-pytest-9.1.1.pyc",
+      "python_version": "3.14",
+      "relative_path": "cpython-3.10/httpx-socks/0.13.1/source/tests/__pycache__/conftest.cpython-314-pytest-9.1.1.pyc",
+      "sha256": "5ffea8c322be2a2ad451b1c8501c936041511aa4895381aa3f55e8a0dd34adae",
+      "size_bytes": 12888
+    },
+    {
+      "case": "real.httpx-socks.5e712a17eb20",
+      "disassembly": "disassembly/real.httpx-socks.5e712a17eb20.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 37,
+          "flags": 16777219,
+          "id": "8",
+          "instruction_count": 18,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 37,
+          "flags": 16777219,
+          "id": "9",
+          "instruction_count": 47,
+          "qualified_name": "<module>.create_ssl_context"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 54,
+          "flags": 16777219,
+          "id": "10",
+          "instruction_count": 18,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 54,
+          "flags": 16777219,
+          "id": "11",
+          "instruction_count": 45,
+          "qualified_name": "<module>.fetch"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 68,
+          "flags": 16777219,
+          "id": "14",
+          "instruction_count": 18,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 64,
+          "flags": 16777219,
+          "id": "15",
+          "instruction_count": 214,
+          "qualified_name": "<module>.test_proxy_direct"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 83,
+          "flags": 16777219,
+          "id": "18",
+          "instruction_count": 18,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 81,
+          "flags": 16777219,
+          "id": "19",
+          "instruction_count": 99,
+          "qualified_name": "<module>.test_socks5_proxy_ipv4"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 93,
+          "flags": 16777219,
+          "id": "20",
+          "instruction_count": 16,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 93,
+          "flags": 16777219,
+          "id": "21",
+          "instruction_count": 57,
+          "qualified_name": "<module>.test_socks5_proxy_with_invalid_credentials"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 109,
+          "flags": 16777219,
+          "id": "22",
+          "instruction_count": 16,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 109,
+          "flags": 16777219,
+          "id": "23",
+          "instruction_count": 65,
+          "qualified_name": "<module>.test_socks5_proxy_with_read_timeout"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 127,
+          "flags": 16777219,
+          "id": "24",
+          "instruction_count": 16,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 127,
+          "flags": 16777219,
+          "id": "25",
+          "instruction_count": 64,
+          "qualified_name": "<module>.test_socks5_proxy_with_connect_timeout"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 144,
+          "flags": 16777219,
+          "id": "26",
+          "instruction_count": 18,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 144,
+          "flags": 16777219,
+          "id": "27",
+          "instruction_count": 54,
+          "qualified_name": "<module>.test_socks5_proxy_with_invalid_proxy_port"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 163,
+          "flags": 16777219,
+          "id": "30",
+          "instruction_count": 16,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 161,
+          "flags": 16777219,
+          "id": "31",
+          "instruction_count": 98,
+          "qualified_name": "<module>.test_socks5_proxy_ipv6"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 174,
+          "flags": 16777219,
+          "id": "32",
+          "instruction_count": 18,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 172,
+          "flags": 16777219,
+          "id": "33",
+          "instruction_count": 99,
+          "qualified_name": "<module>.test_socks4_proxy"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 185,
+          "flags": 16777219,
+          "id": "34",
+          "instruction_count": 16,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 184,
+          "flags": 16777219,
+          "id": "35",
+          "instruction_count": 98,
+          "qualified_name": "<module>.test_http_proxy"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 196,
+          "flags": 16777219,
+          "id": "37",
+          "instruction_count": 20,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 194,
+          "flags": 16777219,
+          "id": "38",
+          "instruction_count": 101,
+          "qualified_name": "<module>.test_secure_proxy"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 212,
+          "flags": 16777219,
+          "id": "39",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 212,
+          "flags": 16777219,
+          "id": "40",
+          "instruction_count": 184,
+          "qualified_name": "<module>.test_proxy_http2"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 223,
+          "flags": 16777219,
+          "id": "41",
+          "instruction_count": 12,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 223,
+          "flags": 16777219,
+          "id": "42",
+          "instruction_count": 257,
+          "qualified_name": "<module>.test_failed_proxy_connection"
+        }
+      ],
+      "package": "cpython-3.10/httpx-socks/0.13.1",
+      "path": "benchmarks/packages/cpython-3.10/httpx-socks/0.13.1/source/tests/__pycache__/test_transport_sync.cpython-314-pytest-9.1.1.pyc",
+      "python_version": "3.14",
+      "relative_path": "cpython-3.10/httpx-socks/0.13.1/source/tests/__pycache__/test_transport_sync.cpython-314-pytest-9.1.1.pyc",
+      "sha256": "5e712a17eb20bd08c3abfc647ac6b4d2c0b8fcace1a2597b35f5c2d7ca0a0284",
+      "size_bytes": 19869
+    },
+    {
+      "case": "real.airo-planner.f63955068c56",
+      "disassembly": "disassembly/real.airo-planner.f63955068c56.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 6,
+          "flags": 3,
+          "id": "9",
+          "instruction_count": 20,
+          "qualified_name": "<module>.convert_dual_arm_joints_modifier_to_single_arm"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 12,
+          "flags": 19,
+          "id": "9/3",
+          "instruction_count": 58,
+          "qualified_name": "<module>.convert_dual_arm_joints_modifier_to_single_arm.single_arm_fn"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 38,
+          "flags": 3,
+          "id": "11",
+          "instruction_count": 18,
+          "qualified_name": "<module>.convert_dual_arm_path_chooser_to_single_arm"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 44,
+          "flags": 19,
+          "id": "11/3",
+          "instruction_count": 51,
+          "qualified_name": "<module>.convert_dual_arm_path_chooser_to_single_arm.single_arm_fn"
+        }
+      ],
+      "package": "cpython-3.11/airo-planner/0.0.6",
+      "path": "benchmarks/packages/cpython-3.11/airo-planner/0.0.6/source/airo_planner/__pycache__/function_conversions.cpython-310.pyc",
+      "python_version": "3.10",
+      "relative_path": "cpython-3.11/airo-planner/0.0.6/source/airo_planner/__pycache__/function_conversions.cpython-310.pyc",
+      "sha256": "f63955068c562c22cda00a07762aba9e80585fbb12bbb70ca7cad196435b68d7",
+      "size_bytes": 1842
+    },
+    {
+      "case": "real.airo-planner.c58007580221",
+      "disassembly": "disassembly/real.airo-planner.c58007580221.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 19,
+          "flags": 67,
+          "id": "6/5",
+          "instruction_count": 37,
+          "qualified_name": "<module>.MobilePlatformOmplPlanner.__init__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 30,
+          "flags": 67,
+          "id": "6/10",
+          "instruction_count": 56,
+          "qualified_name": "<module>.MobilePlatformOmplPlanner.plan_to_pose"
+        }
+      ],
+      "package": "cpython-3.11/airo-planner/0.0.6",
+      "path": "benchmarks/packages/cpython-3.11/airo-planner/0.0.6/source/airo_planner/ompl/__pycache__/mobile_platform_ompl_planner.cpython-310.pyc",
+      "python_version": "3.10",
+      "relative_path": "cpython-3.11/airo-planner/0.0.6/source/airo_planner/ompl/__pycache__/mobile_platform_ompl_planner.cpython-310.pyc",
+      "sha256": "c58007580221e5c6a9d0f6a3d95da99c4c5eba35a50f2151b1dba0779e9b623e",
+      "size_bytes": 2121
+    },
+    {
+      "case": "real.pyyaml.bed6e58e4352",
+      "disassembly": "disassembly/real.pyyaml.bed6e58e4352.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 4,
+          "flags": 3,
+          "id": "2",
+          "instruction_count": 48,
+          "qualified_name": "<module>._bridge_build_meta"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 21,
+          "flags": 3,
+          "id": "3/2",
+          "instruction_count": 4,
+          "qualified_name": "<module>.ActiveConfigSettings.__init__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 24,
+          "flags": 3,
+          "id": "3/3",
+          "instruction_count": 8,
+          "qualified_name": "<module>.ActiveConfigSettings.__enter__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 27,
+          "flags": 3,
+          "id": "3/4",
+          "instruction_count": 7,
+          "qualified_name": "<module>.ActiveConfigSettings.__exit__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 30,
+          "flags": 3,
+          "id": "3/5",
+          "instruction_count": 4,
+          "qualified_name": "<module>.ActiveConfigSettings.current"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 35,
+          "flags": 15,
+          "id": "5",
+          "instruction_count": 73,
+          "qualified_name": "<module>._expose_config_settings"
+        }
+      ],
+      "package": "cpython-3.12/pyyaml/6.0.3",
+      "path": "benchmarks/packages/cpython-3.12/pyyaml/6.0.3/source/packaging/__pycache__/_pyyaml_pep517.cpython-313.pyc",
+      "python_version": "3.13",
+      "relative_path": "cpython-3.12/pyyaml/6.0.3/source/packaging/__pycache__/_pyyaml_pep517.cpython-313.pyc",
+      "sha256": "bed6e58e4352fb1de6d0d413c8332c5659b8e300115fb8cf48ffca7f2a9929e3",
+      "size_bytes": 2503
+    },
+    {
+      "case": "real.distribution-shift-perception.4691c264bb23",
+      "disassembly": "disassembly/real.distribution-shift-perception.4691c264bb23.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 13,
+          "flags": 67,
+          "id": "2/2",
+          "instruction_count": 5,
+          "qualified_name": "<module>.UnicodeLiteralBuilder.__init__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 16,
+          "flags": 67,
+          "id": "2/4",
+          "instruction_count": 22,
+          "qualified_name": "<module>.UnicodeLiteralBuilder.append"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 20,
+          "flags": 67,
+          "id": "2/6",
+          "instruction_count": 10,
+          "qualified_name": "<module>.UnicodeLiteralBuilder.append_charval"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 23,
+          "flags": 67,
+          "id": "2/8",
+          "instruction_count": 7,
+          "qualified_name": "<module>.UnicodeLiteralBuilder.append_uescape"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 26,
+          "flags": 67,
+          "id": "2/10",
+          "instruction_count": 8,
+          "qualified_name": "<module>.UnicodeLiteralBuilder.getstring"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 29,
+          "flags": 67,
+          "id": "2/12",
+          "instruction_count": 6,
+          "qualified_name": "<module>.UnicodeLiteralBuilder.getstrings"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 36,
+          "flags": 67,
+          "id": "4/2",
+          "instruction_count": 8,
+          "qualified_name": "<module>.BytesLiteralBuilder.__init__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 40,
+          "flags": 67,
+          "id": "4/4",
+          "instruction_count": 32,
+          "qualified_name": "<module>.BytesLiteralBuilder.append"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 46,
+          "flags": 67,
+          "id": "4/6",
+          "instruction_count": 13,
+          "qualified_name": "<module>.BytesLiteralBuilder.append_charval"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 49,
+          "flags": 67,
+          "id": "4/8",
+          "instruction_count": 7,
+          "qualified_name": "<module>.BytesLiteralBuilder.append_uescape"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 52,
+          "flags": 67,
+          "id": "4/10",
+          "instruction_count": 10,
+          "qualified_name": "<module>.BytesLiteralBuilder.getstring"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 56,
+          "flags": 67,
+          "id": "4/12",
+          "instruction_count": 4,
+          "qualified_name": "<module>.BytesLiteralBuilder.getchar"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 60,
+          "flags": 67,
+          "id": "4/14",
+          "instruction_count": 6,
+          "qualified_name": "<module>.BytesLiteralBuilder.getstrings"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 67,
+          "flags": 67,
+          "id": "6/2",
+          "instruction_count": 11,
+          "qualified_name": "<module>.StrLiteralBuilder.__init__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 71,
+          "flags": 67,
+          "id": "6/4",
+          "instruction_count": 14,
+          "qualified_name": "<module>.StrLiteralBuilder.append"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 75,
+          "flags": 67,
+          "id": "6/6",
+          "instruction_count": 14,
+          "qualified_name": "<module>.StrLiteralBuilder.append_charval"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 79,
+          "flags": 67,
+          "id": "6/8",
+          "instruction_count": 14,
+          "qualified_name": "<module>.StrLiteralBuilder.append_uescape"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 83,
+          "flags": 67,
+          "id": "6/10",
+          "instruction_count": 10,
+          "qualified_name": "<module>.StrLiteralBuilder.getstrings"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 93,
+          "flags": 67,
+          "id": "8/2",
+          "instruction_count": 2,
+          "qualified_name": "<module>.EncodedString.__deepcopy__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 96,
+          "flags": 67,
+          "id": "8/4",
+          "instruction_count": 13,
+          "qualified_name": "<module>.EncodedString.byteencode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 100,
+          "flags": 67,
+          "id": "8/6",
+          "instruction_count": 12,
+          "qualified_name": "<module>.EncodedString.utf8encode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 104,
+          "flags": 67,
+          "id": "8/8",
+          "instruction_count": 5,
+          "qualified_name": "<module>.EncodedString.is_unicode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 108,
+          "flags": 67,
+          "id": "8/10",
+          "instruction_count": 7,
+          "qualified_name": "<module>.EncodedString.as_utf8_string"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 111,
+          "flags": 67,
+          "id": "8/12",
+          "instruction_count": 25,
+          "qualified_name": "<module>.EncodedString.as_c_string_literal"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 120,
+          "flags": 67,
+          "id": "10",
+          "instruction_count": 21,
+          "qualified_name": "<module>.string_contains_lone_surrogates"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 139,
+          "flags": 67,
+          "id": "12/2",
+          "instruction_count": 2,
+          "qualified_name": "<module>.BytesLiteral.__deepcopy__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 142,
+          "flags": 67,
+          "id": "12/4",
+          "instruction_count": 4,
+          "qualified_name": "<module>.BytesLiteral.byteencode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 145,
+          "flags": 67,
+          "id": "12/6",
+          "instruction_count": 6,
+          "qualified_name": "<module>.BytesLiteral.utf8encode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 148,
+          "flags": 67,
+          "id": "12/8",
+          "instruction_count": 5,
+          "qualified_name": "<module>.BytesLiteral.__str__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 156,
+          "flags": 67,
+          "id": "12/11",
+          "instruction_count": 10,
+          "qualified_name": "<module>.BytesLiteral.as_c_string_literal"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 161,
+          "flags": 67,
+          "id": "14",
+          "instruction_count": 16,
+          "qualified_name": "<module>.bytes_literal"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 168,
+          "flags": 67,
+          "id": "16",
+          "instruction_count": 22,
+          "qualified_name": "<module>.encoded_string"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 175,
+          "flags": 67,
+          "id": "18",
+          "instruction_count": 15,
+          "qualified_name": "<module>.encoded_string_or_bytes_literal"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 195,
+          "flags": 67,
+          "id": "30",
+          "instruction_count": 34,
+          "qualified_name": "<module>._to_escape_sequence"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 204,
+          "flags": 83,
+          "id": "30/9",
+          "instruction_count": 14,
+          "qualified_name": "<module>._to_escape_sequence.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 207,
+          "flags": 3,
+          "id": "32",
+          "instruction_count": 65,
+          "qualified_name": "<module>._build_specials_replacer"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 211,
+          "flags": 83,
+          "id": "32/2",
+          "instruction_count": 14,
+          "qualified_name": "<module>._build_specials_replacer.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 215,
+          "flags": 19,
+          "id": "32/7",
+          "instruction_count": 7,
+          "qualified_name": "<module>._build_specials_replacer.replace_specials"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 217,
+          "flags": 19,
+          "id": "32/9",
+          "instruction_count": 5,
+          "qualified_name": "<module>._build_specials_replacer.replace"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 224,
+          "flags": 67,
+          "id": "34",
+          "instruction_count": 41,
+          "qualified_name": "<module>.escape_char"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 239,
+          "flags": 67,
+          "id": "36",
+          "instruction_count": 55,
+          "qualified_name": "<module>.escape_byte_string"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 259,
+          "flags": 67,
+          "id": "39",
+          "instruction_count": 112,
+          "qualified_name": "<module>.split_string_literal"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 281,
+          "flags": 67,
+          "id": "41",
+          "instruction_count": 77,
+          "qualified_name": "<module>.encode_pyunicode_string"
+        }
+      ],
+      "package": "cpython-3.13/distribution-shift-perception/0.1.7",
+      "path": "benchmarks/packages/cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/.eggs/cython-3.2.0-py3.10-linux-x86_64.egg/Cython/Compiler/__pycache__/StringEncoding.cpython-310.pyc",
+      "python_version": "3.10",
+      "relative_path": "cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/.eggs/cython-3.2.0-py3.10-linux-x86_64.egg/Cython/Compiler/__pycache__/StringEncoding.cpython-310.pyc",
+      "sha256": "4691c264bb23e340df4c2ed9fcf71f6abfdcf638d2e3873ab08aff02208e9cc8",
+      "size_bytes": 10196
+    },
+    {
+      "case": "real.distribution-shift-perception.6a44da2a8aa3",
+      "disassembly": "disassembly/real.distribution-shift-perception.6a44da2a8aa3.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 33,
+          "flags": 67,
+          "id": "16",
+          "instruction_count": 33,
+          "qualified_name": "<module>._make_range_re"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 66,
+          "flags": 67,
+          "id": "21/3",
+          "instruction_count": 73,
+          "qualified_name": "<module>.Context.__init__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 93,
+          "flags": 67,
+          "id": "21/5",
+          "instruction_count": 13,
+          "qualified_name": "<module>.Context.from_options"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 98,
+          "flags": 67,
+          "id": "21/7",
+          "instruction_count": 9,
+          "qualified_name": "<module>.Context.shared_c_file_path"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 102,
+          "flags": 67,
+          "id": "21/9",
+          "instruction_count": 9,
+          "qualified_name": "<module>.Context.shared_utility_qualified_name"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 106,
+          "flags": 67,
+          "id": "21/11",
+          "instruction_count": 64,
+          "qualified_name": "<module>.Context.set_language_level"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 120,
+          "flags": 67,
+          "id": "21/13",
+          "instruction_count": 37,
+          "qualified_name": "<module>.Context.intern_ustring"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 134,
+          "flags": 67,
+          "id": "21/15",
+          "instruction_count": 97,
+          "qualified_name": "<module>.Context.process_pxd"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 154,
+          "flags": 67,
+          "id": "21/17",
+          "instruction_count": 5,
+          "qualified_name": "<module>.Context.nonfatal_error"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 157,
+          "flags": 67,
+          "id": "21/19",
+          "instruction_count": 56,
+          "qualified_name": "<module>.Context._split_qualified_name"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 161,
+          "flags": 83,
+          "id": "21/19/2",
+          "instruction_count": 10,
+          "qualified_name": "<module>.Context._split_qualified_name.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 176,
+          "flags": 67,
+          "id": "21/21",
+          "instruction_count": 12,
+          "qualified_name": "<module>.Context._is_init_file"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 180,
+          "flags": 67,
+          "id": "21/23",
+          "instruction_count": 39,
+          "qualified_name": "<module>.Context._check_pxd_filename"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 189,
+          "flags": 67,
+          "id": "21/27",
+          "instruction_count": 307,
+          "qualified_name": "<module>.Context.find_module"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 281,
+          "flags": 67,
+          "id": "21/29",
+          "instruction_count": 27,
+          "qualified_name": "<module>.Context.find_pxd_file"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 296,
+          "flags": 67,
+          "id": "21/31",
+          "instruction_count": 10,
+          "qualified_name": "<module>.Context.find_pyx_file"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 302,
+          "flags": 67,
+          "id": "21/33",
+          "instruction_count": 20,
+          "qualified_name": "<module>.Context.find_include_file"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 311,
+          "flags": 67,
+          "id": "21/35",
+          "instruction_count": 28,
+          "qualified_name": "<module>.Context.search_include_directories"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 321,
+          "flags": 67,
+          "id": "21/37",
+          "instruction_count": 5,
+          "qualified_name": "<module>.Context.find_root_package_dir"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 324,
+          "flags": 67,
+          "id": "21/39",
+          "instruction_count": 8,
+          "qualified_name": "<module>.Context.check_package_dir"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 327,
+          "flags": 67,
+          "id": "21/41",
+          "instruction_count": 89,
+          "qualified_name": "<module>.Context.c_file_out_of_date"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 347,
+          "flags": 67,
+          "id": "21/43",
+          "instruction_count": 10,
+          "qualified_name": "<module>.Context.find_cimported_module_names"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 348,
+          "flags": 83,
+          "id": "21/43/1",
+          "instruction_count": 14,
+          "qualified_name": "<module>.Context.find_cimported_module_names.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 351,
+          "flags": 67,
+          "id": "21/45",
+          "instruction_count": 5,
+          "qualified_name": "<module>.Context.is_package_dir"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 354,
+          "flags": 67,
+          "id": "21/47",
+          "instruction_count": 49,
+          "qualified_name": "<module>.Context.read_dependency_file"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 358,
+          "flags": 83,
+          "id": "21/47/2",
+          "instruction_count": 16,
+          "qualified_name": "<module>.Context.read_dependency_file.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 359,
+          "flags": 115,
+          "id": "21/47/4",
+          "instruction_count": 12,
+          "qualified_name": "<module>.Context.read_dependency_file.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 365,
+          "flags": 67,
+          "id": "21/49",
+          "instruction_count": 7,
+          "qualified_name": "<module>.Context.lookup_submodule"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 369,
+          "flags": 67,
+          "id": "21/51",
+          "instruction_count": 22,
+          "qualified_name": "<module>.Context.find_submodule"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 378,
+          "flags": 67,
+          "id": "21/53",
+          "instruction_count": 122,
+          "qualified_name": "<module>.Context.parse"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 406,
+          "flags": 67,
+          "id": "21/55",
+          "instruction_count": 89,
+          "qualified_name": "<module>.Context._report_decode_error"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 424,
+          "flags": 67,
+          "id": "21/57",
+          "instruction_count": 64,
+          "qualified_name": "<module>.Context.extract_module_name"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 441,
+          "flags": 67,
+          "id": "21/59",
+          "instruction_count": 30,
+          "qualified_name": "<module>.Context.setup_errors"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 449,
+          "flags": 67,
+          "id": "21/61",
+          "instruction_count": 66,
+          "qualified_name": "<module>.Context.teardown_errors"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 465,
+          "flags": 67,
+          "id": "23",
+          "instruction_count": 46,
+          "qualified_name": "<module>.get_output_filename"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 481,
+          "flags": 67,
+          "id": "25",
+          "instruction_count": 29,
+          "qualified_name": "<module>.create_default_resultobj"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 492,
+          "flags": 67,
+          "id": "27",
+          "instruction_count": 60,
+          "qualified_name": "<module>.setup_source_object"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 510,
+          "flags": 67,
+          "id": "29",
+          "instruction_count": 72,
+          "qualified_name": "<module>.run_cached_pipeline"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 530,
+          "flags": 67,
+          "id": "31",
+          "instruction_count": 243,
+          "qualified_name": "<module>.run_pipeline"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 587,
+          "flags": 67,
+          "id": "33/2",
+          "instruction_count": 11,
+          "qualified_name": "<module>.CompilationSource.__init__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 618,
+          "flags": 67,
+          "id": "35/4",
+          "instruction_count": 15,
+          "qualified_name": "<module>.CompilationResult.get_generated_source_files"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 619,
+          "flags": 83,
+          "id": "35/4/1",
+          "instruction_count": 10,
+          "qualified_name": "<module>.CompilationResult.get_generated_source_files.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 636,
+          "flags": 67,
+          "id": "37/3",
+          "instruction_count": 14,
+          "qualified_name": "<module>.CompilationResultSet.add"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 641,
+          "flags": 67,
+          "id": "39",
+          "instruction_count": 42,
+          "qualified_name": "<module>.get_fingerprint"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 655,
+          "flags": 67,
+          "id": "41",
+          "instruction_count": 35,
+          "qualified_name": "<module>.compile_single"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 674,
+          "flags": 67,
+          "id": "43",
+          "instruction_count": 100,
+          "qualified_name": "<module>.compile_multiple"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 687,
+          "flags": 83,
+          "id": "43/3",
+          "instruction_count": 12,
+          "qualified_name": "<module>.compile_multiple.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 711,
+          "flags": 75,
+          "id": "45",
+          "instruction_count": 74,
+          "qualified_name": "<module>.compile"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 744,
+          "flags": 67,
+          "id": "49",
+          "instruction_count": 149,
+          "qualified_name": "<module>.search_include_directories"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 803,
+          "flags": 67,
+          "id": "51",
+          "instruction_count": 25,
+          "qualified_name": "<module>.search_module_in_dir"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 821,
+          "flags": 67,
+          "id": "53",
+          "instruction_count": 5,
+          "qualified_name": "<module>.setuptools_main"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 825,
+          "flags": 67,
+          "id": "55",
+          "instruction_count": 156,
+          "qualified_name": "<module>.main"
+        }
+      ],
+      "package": "cpython-3.13/distribution-shift-perception/0.1.7",
+      "path": "benchmarks/packages/cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/.eggs/cython-3.2.0-py3.10-linux-x86_64.egg/Cython/Compiler/__pycache__/Main.cpython-310.pyc",
+      "python_version": "3.10",
+      "relative_path": "cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/.eggs/cython-3.2.0-py3.10-linux-x86_64.egg/Cython/Compiler/__pycache__/Main.cpython-310.pyc",
+      "sha256": "6a44da2a8aa3427028fd978a11c2343d555059707ff4b8fbfd4aff57b98fa598",
+      "size_bytes": 23722
+    }
+  ],
+  "id": "sample-01",
+  "inventory_counts": {
+    "artifacts": 10,
+    "async_functions": 0,
+    "functions": 174,
+    "packages": 5,
+    "synchronous_functions": 174
+  },
+  "packages": [
+    "cpython-3.12/zxbasic/1.18.7",
+    "cpython-3.10/httpx-socks/0.13.1",
+    "cpython-3.11/airo-planner/0.0.6",
+    "cpython-3.12/pyyaml/6.0.3",
+    "cpython-3.13/distribution-shift-perception/0.1.7"
+  ],
+  "status": "selection_fixed"
+}

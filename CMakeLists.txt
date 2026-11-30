@@ -10,11 +10,11 @@ find_package(Threads REQUIRED)
 
 option(CPYGRAPH_BUILD_TOOLS "Build CPyGraph diagnostic tools" OFF)
 set(CPYGRAPH_ABLATION "none" CACHE STRING
-    "Controlled evaluation ablation: none, field-model, bound-method, exception-flow, or interprocedural-ddg")
+    "Controlled evaluation ablation (see CPYGRAPH_VALID_ABLATIONS)")
 set_property(CACHE CPYGRAPH_ABLATION PROPERTY STRINGS
-    none field-model bound-method exception-flow interprocedural-ddg)
+    none field-model bound-method exception-flow interprocedural-ddg call-layout closure-attachment)
 set(CPYGRAPH_VALID_ABLATIONS
-    none field-model bound-method exception-flow interprocedural-ddg)
+    none field-model bound-method exception-flow interprocedural-ddg call-layout closure-attachment)
 if(NOT CPYGRAPH_ABLATION IN_LIST CPYGRAPH_VALID_ABLATIONS)
     message(FATAL_ERROR "Unsupported CPYGRAPH_ABLATION: ${CPYGRAPH_ABLATION}")
 endif()
@@ -82,6 +82,8 @@ set(CPYGRAPH_SOURCES
     cpygraph/analysis/argument_binding.cpp
     cpygraph/analysis/python/language_features.cpp
     cpygraph/analysis/python/protocol.cpp
+    cpygraph/analysis/python/runtime_models.cpp
+    cpygraph/analysis/python/external_summary.cpp
     cpygraph/analysis/ddg/data_dependency_graph.cpp
     cpygraph/analysis/ddg/ddg_builder.cpp
     cpygraph/analysis/ddg/interprocedural.cpp
@@ -118,6 +120,10 @@ elseif(CPYGRAPH_ABLATION STREQUAL "exception-flow")
 elseif(CPYGRAPH_ABLATION STREQUAL "interprocedural-ddg")
     target_compile_definitions(cpygraph_objects PRIVATE
         CPYGRAPH_ABLATE_INTERPROCEDURAL_DDG)
+elseif(CPYGRAPH_ABLATION STREQUAL "call-layout")
+    target_compile_definitions(cpygraph_objects PRIVATE CPYGRAPH_ABLATE_CALL_LAYOUT)
+elseif(CPYGRAPH_ABLATION STREQUAL "closure-attachment")
+    target_compile_definitions(cpygraph_objects PRIVATE CPYGRAPH_ABLATE_CLOSURE_ATTACHMENT)
 endif()
 target_compile_options(cpygraph_objects PRIVATE -Wall -Wextra -Wpedantic)
 set_target_properties(cpygraph_objects PROPERTIES POSITION_INDEPENDENT_CODE ON)
@@ -173,8 +179,14 @@ if(BUILD_TESTING)
     add_cpygraph_unit_test(unit_cg_on_the_fly cg
         tests/unit/cg/test_on_the_fly.cpp)
     add_cpygraph_unit_test(unit_ddg ddg tests/unit/ddg/test_ddg.cpp)
+    add_cpygraph_unit_test(unit_ddg_instruction_ports ddg tests/unit/ddg/test_instruction_ports.cpp)
+    set_tests_properties(unit_ddg_instruction_ports PROPERTIES TIMEOUT 30)
 
     add_cpygraph_unit_test(unit_package package tests/unit/package/test_package.cpp)
+    add_cpygraph_unit_test(unit_call_propagation package tests/unit/package/test_call_propagation.cpp)
+    add_cpygraph_unit_test(unit_attribute_access package tests/unit/package/test_attribute_access.cpp)
+    add_cpygraph_unit_test(unit_external_summary package tests/unit/package/test_external_summary.cpp)
+    add_cpygraph_unit_test(unit_stdlib_models package tests/unit/package/test_stdlib_models.cpp)
     target_compile_definitions(unit_package PRIVATE
         CPYGRAPH_TEST_PACKAGE_PATH="${CMAKE_SOURCE_DIR}/tests/fixtures/sample_package"
     )
@@ -207,6 +219,14 @@ if(BUILD_TESTING)
                 "${CMAKE_SOURCE_DIR}/tests/experiments/test_campaign.py"
     )
     set_tests_properties(experiment_campaign_plan PROPERTIES
+        LABELS "unit;experiments")
+
+    add_test(
+        NAME experiment_rq_entry_points
+        COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_SOURCE_DIR}/tests/experiments/test_rq_layout.py"
+    )
+    set_tests_properties(experiment_rq_entry_points PROPERTIES
         LABELS "unit;experiments")
 
     add_test(

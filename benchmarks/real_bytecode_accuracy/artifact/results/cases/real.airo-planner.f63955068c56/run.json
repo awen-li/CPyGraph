@@ -1,0 +1,27 @@
+{
+  "binary_sha256": "308ef6561307fce69c0431c215976945b4993e8e29cbde502023730c83124c6a",
+  "case": "real.airo-planner.f63955068c56",
+  "command": [
+    "/home/assl/git/CPyGraph/builds/cpython-3.10/pygbench_case_analysis",
+    "--dump-observations",
+    "--sensitivity",
+    "insensitive",
+    "/home/assl/git/CPyGraph/benchmarks/packages/cpython-3.11/airo-planner/0.0.6/source/airo_planner/__pycache__/function_conversions.cpython-310.pyc",
+    "code:9",
+    "code:11"
+  ],
+  "input_sha256": "f63955068c562c22cda00a07762aba9e80585fbb12bbb70ca7cad196435b68d7",
+  "label_swap_checks": 26,
+  "outcome": "completed",
+  "resources": {
+    "cpu_seconds": 0.018657,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 11317248,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.023966331034898758
+  },
+  "returncode": 0,
+  "sample": "sample-01",
+  "unmapped_candidates": 0
+}

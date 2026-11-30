@@ -1,0 +1,31 @@
+{
+  "binary_sha256": "d72f4ac63b6c2598dca0d524364f918814c21d3a86177e77c7253b60b3568575",
+  "case": "real.metaloci.9c416b808707",
+  "command": [
+    "/home/assl/git/CPyGraph/builds/cpython-3.12/pygbench_case_analysis",
+    "--dump-observations",
+    "--sensitivity",
+    "insensitive",
+    "/home/assl/git/CPyGraph/benchmarks/packages/cpython-3.13/metaloci/1.3.6/source/metaloci/tools/__pycache__/figure.cpython-312.pyc",
+    "code:12",
+    "code:12/1",
+    "code:17",
+    "code:17/74",
+    "code:17/94",
+    "code:19"
+  ],
+  "input_sha256": "9c416b8087077246367833e37a7cc35ffb5e8ec3201349ba46f5754af920697c",
+  "label_swap_checks": 816,
+  "outcome": "completed",
+  "resources": {
+    "cpu_seconds": 0.253736,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 19988480,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.2609582918230444
+  },
+  "returncode": 0,
+  "sample": "sample-02",
+  "unmapped_candidates": 0
+}

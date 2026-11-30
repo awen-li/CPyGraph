@@ -120,6 +120,10 @@ public:
     // compilation occurs, and the file must match the linked CPython runtime.
     LoadedPackage loadBytecode(
         const std::filesystem::path& bytecode_path) const;
+    // Load one source-free program with explicit import identities. Paths to
+    // source files are diagnostic metadata and are never opened.
+    LoadedPackage loadBytecode(const std::vector<CompiledModule>& modules,
+                              const std::filesystem::path& source_root = {}) const;
 };
 
 }  // namespace cpygraph::package

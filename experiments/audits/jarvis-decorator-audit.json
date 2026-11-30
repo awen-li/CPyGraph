@@ -1,0 +1,63 @@
+{
+  "scope": "Decorator treatment in the pinned JARVIS artifact; source inspection and archived diagnostic tests",
+  "commit": "8871b86494a1aec0095686ffa543994a7361af88",
+  "source_url": "https://github.com/pythonJaRvis/pythonJaRvis.github.io/blob/8871b86494a1aec0095686ffa543994a7361af88/Jarvis/tool/Jarvis/processing/extProcessor.py#L848",
+  "source_sha256": "efc97dbb46545d8edcd9d05d398fd6fca4c64cbaeba9a2b0f7b9dc0792530028",
+  "function_rule": "visit_FunctionDef binds fn_def to node.name, visits decorator calls, and does not rebind node.name to the final decorator return.",
+  "class_rule": "visit_ClassDef binds cls_def to node.name, records bases and MRO, and does not apply node.decorator_list.",
+  "interpretation": "An approximation retaining original callable identities; not a model of arbitrary object replacement.",
+  "production_cpygraph": "Unresolved-decorator identity approximation is excluded.",
+  "archived_diagnostic_findings": {
+    "scope": "External decorator handling in the pinned upstream revision; no production, paper, reference, or reported configuration edits",
+    "upstream_commit": "8871b86494a1aec0095686ffa543994a7361af88",
+    "upstream_tracked_changes": "",
+    "configuration_inventory": {
+      "CLI": {
+        "module": "Ordered input source paths",
+        "--package": "Package root used for module naming and external boundary",
+        "--precision": "Flow sensitivity; default false",
+        "--decy": "Traverse resolvable external Python source dependencies; default false",
+        "--entry_point": "Explicit qualified roots; absent means collect local method entries",
+        "-o/--output": "Output destination"
+      },
+      "API": "CallGraphGenerator exposes the same analysis controls. ExtProcessor decy=True constructor default is overridden by generator configuration.",
+      "auxiliary_settings": "precision is the sole semantic switch stored in gol; cnt is bookkeeping. No six/Click model selection or external-summary configuration loader found in tool source. Website _config.yml and root packaging pyproject.toml are not analyzer semantic configuration.",
+      "reported_rerun": "CPython 3.10, --precision enabled, --decy absent, explicit matched roots, corrected actual package root; unchanged",
+      "upstream_script_difference": "The three shipped macro jarvis scripts omit --precision; micro test_All.sh supplies it. Macro scripts contain inconsistent package/output paths for furl/rich-cli. Exact commands retained separately; no blind rerun of those path errors.",
+      "environments": "Baseline interpreter has pip and setuptools but no six/Click. Isolated dependency path supplies six 1.17.0, orderedmultidict 1.0.2 and Click 8.1.3; Click wheel matches published lock hash. This is not an installation of every transitive dependency of both apps."
+    },
+    "tests": {
+      "real_package_runs": 32,
+      "description": "Two packages x two dependency-availability environments x flow on/off x dependency traversal on/off x explicit/automatic roots",
+      "all_runs_succeeded": true,
+      "target_edge_counts_stable": {
+        "furl": 14,
+        "rich-cli": 1
+      },
+      "independent_probe_runs": 32,
+      "probe_description": "Identity and replacement decorators for functions and classes, across all eight switch combinations",
+      "replacement_result": "All eight settings retain run->original target for both replacement probes; actual execution calls replacement. With dependency traversal enabled, trace confirms extdep body was analyzed.",
+      "tracing_validated": "Reported configurations reproduce exact projected edge sets; traced replacement probes reproduce uninstrumented raw graphs."
+    },
+    "mechanisms": {
+      "six.add_metaclass": "ExtProcessor.visit_ClassDef binds original class, records bases/MRO, and visits class body; it does not apply node.decorator_list. All five decorated class names remain CLASSDEF in actual traces, including dependency-enabled runs that load six.",
+      "click": "ExtProcessor.visit_FunctionDef binds original fn_def and visits decorator calls but does not rebind the name to their return. The actual run lookup resolves main to rich_cli.__main__.main FUNCTIONDEF with and without loaded Click.",
+      "consequence": "These 15 JARVIS-only reference-positive edges do not establish faithful external metaclass or command-wrapper semantics. Preserving the original binding recovers them in these benchmarks; replacement probes demonstrate where this approximation reports a wrong target."
+    },
+    "source_hashes": {
+      "jarvis_cli.py": "9f8c3b6500a2db2ce9aaf6439ecc63a5c64d5991ef723a3830a31de365e4e0e6",
+      "jarvis.py": "60babdb33b86e7b093de29e782ac852d5ddc708abc46d98e0792af8f15ead10b",
+      "processing/extProcessor.py": "efc97dbb46545d8edcd9d05d398fd6fca4c64cbaeba9a2b0f7b9dc0792530028",
+      "machinery/definitions.py": "7e2e4f1c5f65522a0394edb62059bfe21318b16416415437f4006db8159135e0",
+      "machinery/imports.py": "6639ce63dccae2be5e2ff92eec46a534ffd5c7e60e4d6dd6098384a15e27904c",
+      "machinery/scopes.py": "79c71dce8de5bdb85f022a81688b25df8ec59e77bfe417976d7de8d6f98242e8"
+    },
+    "evidence_files": [
+      "matrix.json",
+      "available-dependencies/matrix.json",
+      "probe-results.json",
+      "dependencies/manifest.json"
+    ],
+    "interpretation_limits": "Do not generalize to every decorator or every external library, and do not use diagnostic configurations to replace reported flow-sensitive results."
+  }
+}

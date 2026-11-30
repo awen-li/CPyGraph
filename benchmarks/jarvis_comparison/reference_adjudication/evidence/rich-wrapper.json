@@ -1,0 +1,60 @@
+{
+  "click_source_sha256": {
+    "click/__init__.py": "ad004bbadaa0fb3ea6f273b38af21f8a00e7fde9a28c1fdd2aff4167614d8b9b",
+    "click/_compat.py": "2481cb62cec9cf3e0a4fdb7e76ce28e230732e39f00a22502aababfb98b008a2",
+    "click/_termui_impl.py": "a8ae827f2e26445c6fc44f1dc9af110612e9482f078c5fa5bc173a68dacf7708",
+    "click/_textwrap.py": "d747d0eb839c05432e2bb985be1f37eb7feea0ec4f95122d64198acd12438286",
+    "click/_winconsole.py": "e63bb78d091c643d16dbb584306aa610fe32fdcad45733c2aac5ff1586fb04ed",
+    "click/core.py": "9b3f3b6d810acc8a0d6046b9e8114088e267bedd58d0bfa2ef00f8fd979c89e1",
+    "click/decorators.py": "ca8df3bf38149b9abb8790978f257aab787f3c902251a7a6d7bf335f07565052",
+    "click/exceptions.py": "ee00da2c6b8564178237063d11132c176f99dd1f45bead3d65ce886522a3b1ea",
+    "click/formatting.py": "16b7f4fb95b7dfe968c98fe2f6aaf05d1f3e4939d6de6e60bf2c4b554772c729",
+    "click/globals.py": "4cffaa33cf124f373b7f5dbb877e530ffbfddb41607ce0f6130cea034a04f175",
+    "click/parser.py": "70012dd6e411f20ab7f92f72b2a6d553e7dd01936f8a5c70e11789fd3d4e40c9",
+    "click/shell_completion.py": "a8ea7f05e0bd7ac10e4992b2bb91bb448c4451a2ec5d45fe9936fb841d6be106",
+    "click/termui.py": "00205054ebc50934aab43e5544478201d46d94777e22695af8bb5ee3049f3230",
+    "click/testing.py": "a6da4c620458edd55f1375038248306b2bbd78fc3df2c408dc3ef3657882a63e",
+    "click/types.py": "ac46f56994902aaddc8823268e91b652f6bdbe4e3df1744bed386b70ad8646cb",
+    "click/utils.py": "df70fa13ba681ff9eb281fb1afe5320c45e7c4e702890ab1b912edaea795bfaa"
+  },
+  "click_version": "8.1.3",
+  "events": [
+    {
+      "caller": "rich_witness",
+      "caller_file": "/home/assl/git/CPyGraph/experiments/audits/adjudicate_jarvis_reference.py",
+      "caller_line": 89,
+      "caller_module": "__main__",
+      "caller_offset": 400,
+      "target": "run",
+      "target_file": "/home/assl/git/CPyGraph/benchmarks/jarvis_comparison/artifact/inputs/rich-cli/rich_cli/__main__.py",
+      "target_line": 934,
+      "target_module": "rich_cli.__main__"
+    },
+    {
+      "caller": "run",
+      "caller_file": "/home/assl/git/CPyGraph/benchmarks/jarvis_comparison/artifact/inputs/rich-cli/rich_cli/__main__.py",
+      "caller_line": 935,
+      "caller_module": "rich_cli.__main__",
+      "caller_offset": 2,
+      "target": "__call__",
+      "target_file": "/home/assl/git/CPyGraph/builds/jarvis-diagnosis/jarvis-external-config/dependencies/click/core.py",
+      "target_line": 1128,
+      "target_module": "click.core"
+    },
+    {
+      "caller": "invoke",
+      "caller_file": "/home/assl/git/CPyGraph/builds/jarvis-diagnosis/jarvis-external-config/dependencies/click/core.py",
+      "caller_line": 760,
+      "caller_module": "click.core",
+      "caller_offset": 144,
+      "target": "main",
+      "target_file": "/home/assl/git/CPyGraph/benchmarks/jarvis_comparison/artifact/inputs/rich-cli/rich_cli/__main__.py",
+      "target_line": 247,
+      "target_module": "rich_cli.__main__"
+    }
+  ],
+  "finding": "run invokes an external Click Command.__call__; Click later invokes the original main callback. The latter is not a direct run-to-main edge.",
+  "setup": "Original class and function bodies, annotations, and decorator expressions extracted without edits; original --version path executed using Click 8.1.3. Other application paths not exercised.",
+  "source_sha256": "a2c77492def4871b341d10901aebfe465265625a4bb67dea7a51ef6bcff3f005",
+  "stdout": "1.8.0\n"
+}

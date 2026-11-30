@@ -1,0 +1,9 @@
+{
+  "changes": "Updated preparation-status metadata and removed pending annotation flags from function inventories; selections and inventory facts are unchanged.",
+  "sha256": {
+    "sampling/sample-01.json": "23b2eb366b1170309706c911b54c1172be0cd3324927a86dfbebbbdb8536e5e7",
+    "sampling/sample-02.json": "4c7434c28eb88bd84cebaaf18ce6ec52e35a16c12825e81153af74e494fbddad",
+    "sampling/sample-03.json": "64bedabf39f78ba5a2b58634eb46edcc1c07ffef5d3c331942e67bc37f45ddb4",
+    "sampling/selection.json": "c50219afadbf1da54551ad4ffacc5dcc8fbff9cf0e82d6480e1a5ebc3f5ce5f2"
+  }
+}

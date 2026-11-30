@@ -1,0 +1,18 @@
+{
+  "bpytop": {
+    "bpytop.CpuCOllector._collect_temps": {
+      "canonical": "bpytop.CpuCollector._collect_temps",
+      "evidence_file": "bpytop.py",
+      "evidence_line": 3099,
+      "reason": "The method at this line is defined in class CpuCollector; CpuCOllector is not declared. Only capitalization of the class name changes."
+    }
+  },
+  "sqlparse": {
+    "sqlparse.sql.TokenList.get_alias,": {
+      "canonical": "sqlparse.sql.TokenList.get_alias",
+      "evidence_file": "sqlparse/sql.py",
+      "evidence_line": 359,
+      "reason": "TokenList defines get_alias at this line. The trailing comma is not part of the Python identifier."
+    }
+  }
+}

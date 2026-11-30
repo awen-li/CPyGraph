@@ -42,6 +42,18 @@ SemanticProgram CPythonAdapter::lift(const std::vector<std::uint8_t>& bytes,
                 semantic.import_fromlist = !semantic.import_from_names.empty();
             }
         }
+#ifdef CPYGRAPH_ABLATE_CALL_LAYOUT
+        if (semantic.opcode == SemanticOpcode::Call &&
+            semantic.call_protocol_input_count == 2U)
+            semantic.call_protocol_roles = false;
+#endif
+#ifdef CPYGRAPH_ABLATE_CLOSURE_ATTACHMENT
+        if (semantic.opcode == SemanticOpcode::SetFunctionAttribute &&
+            (semantic.function_attribute_flags & 0x08U) != 0U) {
+            semantic.function_attribute_flags &= ~0x08U;
+            semantic.operand &= ~0x08U;
+        }
+#endif
         result.push_back(std::move(semantic));
     }
     return result;

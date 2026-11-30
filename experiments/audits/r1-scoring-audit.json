@@ -1,0 +1,914 @@
+{
+  "adapter_revision_used_for_replay": "cc8e9c074892324db4e65a6a54217dfc88045dc8",
+  "adapter_sha256": "092db6c2506fb7c4191b1307e12fab1f115c4a49b66742c0ad2940a557f71c47",
+  "analyzer_revision_recorded_by_archive": "cc8e9c074892324db4e65a6a54217dfc88045dc8",
+  "catalog": {
+    "path": "PYGBench/groundtruths/oracle.json",
+    "sha256": "3029b7c6264ce6481de3c812f90205471a2ab7d6f2ff97dfe30daf7685afdc29"
+  },
+  "checklist_items": [
+    "R1-01",
+    "R1-02",
+    "R1-03",
+    "R1-04",
+    "R1-05",
+    "R1-06"
+  ],
+  "method": "Archived-observation rescoring and archived-adapter replay; no analyzer rerun.",
+  "policies": {
+    "complete": {
+      "candidate_universe": {
+        "all_scored_candidates": {
+          "expected": 998,
+          "negative": 694,
+          "total": 1692
+        },
+        "graph_paths": {
+          "all": {
+            "expected": 867,
+            "negative": 558,
+            "total": 1425
+          },
+          "by_component": {
+            "cdg": {
+              "all": {
+                "expected": 153,
+                "negative": 212,
+                "total": 365
+              },
+              "direct": {
+                "expected": 76,
+                "negative": 210,
+                "total": 286
+              },
+              "multi_hop": {
+                "expected": 77,
+                "negative": 2,
+                "total": 79
+              }
+            },
+            "cfg": {
+              "all": {
+                "expected": 277,
+                "negative": 59,
+                "total": 336
+              },
+              "direct": {
+                "expected": 235,
+                "negative": 36,
+                "total": 271
+              },
+              "multi_hop": {
+                "expected": 42,
+                "negative": 23,
+                "total": 65
+              }
+            },
+            "cg": {
+              "all": {
+                "expected": 177,
+                "negative": 224,
+                "total": 401
+              },
+              "direct": {
+                "expected": 150,
+                "negative": 203,
+                "total": 353
+              },
+              "multi_hop": {
+                "expected": 27,
+                "negative": 21,
+                "total": 48
+              }
+            },
+            "ddg": {
+              "all": {
+                "expected": 260,
+                "negative": 63,
+                "total": 323
+              },
+              "direct": {
+                "expected": 225,
+                "negative": 42,
+                "total": 267
+              },
+              "multi_hop": {
+                "expected": 35,
+                "negative": 21,
+                "total": 56
+              }
+            }
+          },
+          "direct": {
+            "expected": 686,
+            "negative": 491,
+            "total": 1177
+          },
+          "multi_hop": {
+            "expected": 181,
+            "negative": 67,
+            "total": 248
+          }
+        },
+        "pta_memberships": {
+          "expected": 131,
+          "negative": 136,
+          "total": 267
+        }
+      },
+      "counts": {
+        "all": {
+          "abstract_false_positives": 24,
+          "abstract_true_positives": 77,
+          "concrete_false_positives": 29,
+          "concrete_true_positives": 921,
+          "false_negatives": 0,
+          "false_positives": 53,
+          "true_negatives": 641,
+          "true_positives": 998
+        },
+        "cdg": {
+          "abstract_false_positives": 0,
+          "abstract_true_positives": 0,
+          "concrete_false_positives": 0,
+          "concrete_true_positives": 153,
+          "false_negatives": 0,
+          "false_positives": 0,
+          "true_negatives": 212,
+          "true_positives": 153
+        },
+        "cfg": {
+          "abstract_false_positives": 10,
+          "abstract_true_positives": 25,
+          "concrete_false_positives": 6,
+          "concrete_true_positives": 252,
+          "false_negatives": 0,
+          "false_positives": 16,
+          "true_negatives": 43,
+          "true_positives": 277
+        },
+        "cg": {
+          "abstract_false_positives": 0,
+          "abstract_true_positives": 20,
+          "concrete_false_positives": 2,
+          "concrete_true_positives": 157,
+          "false_negatives": 0,
+          "false_positives": 2,
+          "true_negatives": 222,
+          "true_positives": 177
+        },
+        "ddg": {
+          "abstract_false_positives": 2,
+          "abstract_true_positives": 26,
+          "concrete_false_positives": 4,
+          "concrete_true_positives": 234,
+          "false_negatives": 0,
+          "false_positives": 6,
+          "true_negatives": 57,
+          "true_positives": 260
+        },
+        "pta": {
+          "abstract_false_positives": 12,
+          "abstract_true_positives": 6,
+          "concrete_false_positives": 17,
+          "concrete_true_positives": 125,
+          "false_negatives": 0,
+          "false_positives": 29,
+          "true_negatives": 107,
+          "true_positives": 131
+        }
+      },
+      "examples": {
+        "negative.unused_protocol": {
+          "product_coverage": {
+            "cdg": 2,
+            "cfg": 2,
+            "cg": 1,
+            "ddg": 2,
+            "pta": 1
+          },
+          "queries": [
+            {
+              "abstract_objects": [
+                "Value.__add__"
+              ],
+              "actual_objects": [],
+              "case": "negative.unused_protocol",
+              "component": "cg",
+              "coverage": "typed-unresolved",
+              "detail": "",
+              "expected_objects": [
+                "Value.__add__"
+              ],
+              "id": "negative.unused_protocol:cg:query:78e53d063aa44fc2",
+              "missing_objects": [],
+              "negative_hits": [],
+              "passed": true,
+              "predicted_objects": [
+                "Value.__add__"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "Value.__add__"
+              ],
+              "unexpected_objects": []
+            },
+            {
+              "abstract_objects": [],
+              "actual_objects": [
+                "run parameter left"
+              ],
+              "case": "negative.unused_protocol",
+              "component": "pta",
+              "coverage": "concrete-only",
+              "detail": "",
+              "expected_objects": [
+                "run parameter left"
+              ],
+              "id": "negative.unused_protocol:pta:query:587bf14f6a81e3e9",
+              "missing_objects": [],
+              "negative_hits": [],
+              "passed": true,
+              "predicted_objects": [
+                "run parameter left"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "run parameter left"
+              ],
+              "unexpected_objects": []
+            }
+          ],
+          "source": "benchmarks/negative/unused_protocol.py"
+        },
+        "pta.class_instance_fields": {
+          "product_coverage": {
+            "cdg": 2,
+            "cfg": 2,
+            "cg": 1,
+            "ddg": 2,
+            "pta": 1
+          },
+          "queries": [
+            {
+              "abstract_objects": [],
+              "actual_objects": [],
+              "case": "pta.class_instance_fields",
+              "component": "cg",
+              "coverage": "typed-unresolved",
+              "detail": "",
+              "expected_objects": [],
+              "id": "pta.class_instance_fields:cg:query:f4f63ad415d277d5",
+              "missing_objects": [],
+              "negative_hits": [],
+              "passed": true,
+              "predicted_objects": [],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [],
+              "unexpected_objects": []
+            },
+            {
+              "abstract_objects": [
+                "instance_value"
+              ],
+              "actual_objects": [
+                "class_value"
+              ],
+              "case": "pta.class_instance_fields",
+              "component": "pta",
+              "coverage": "conservative-top",
+              "detail": "",
+              "expected_objects": [
+                "class_value"
+              ],
+              "id": "pta.class_instance_fields:pta:query:3652125f2caa81a2",
+              "missing_objects": [],
+              "negative_hits": [
+                "instance_value"
+              ],
+              "passed": false,
+              "predicted_objects": [
+                "class_value",
+                "instance_value"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "class_value",
+                "instance_value"
+              ],
+              "unexpected_objects": [
+                "instance_value"
+              ]
+            },
+            {
+              "abstract_objects": [],
+              "actual_objects": [
+                "instance_value"
+              ],
+              "case": "pta.class_instance_fields",
+              "component": "pta",
+              "coverage": "concrete-only",
+              "detail": "",
+              "expected_objects": [
+                "instance_value"
+              ],
+              "id": "pta.class_instance_fields:pta:query:775072ee8d4a9ba5",
+              "missing_objects": [],
+              "negative_hits": [],
+              "passed": true,
+              "predicted_objects": [
+                "instance_value"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "instance_value"
+              ],
+              "unexpected_objects": []
+            }
+          ],
+          "source": "benchmarks/pta/class_instance_fields.py"
+        },
+        "pta.context_receiver_value": {
+          "product_coverage": {
+            "cdg": 2,
+            "cfg": 2,
+            "cg": 1,
+            "ddg": 2,
+            "pta": 1
+          },
+          "queries": [
+            {
+              "abstract_objects": [],
+              "actual_objects": [
+                "read"
+              ],
+              "case": "pta.context_receiver_value",
+              "component": "cg",
+              "coverage": "typed-unresolved",
+              "detail": "",
+              "expected_objects": [
+                "read"
+              ],
+              "id": "pta.context_receiver_value:cg:query:c20491e334c4b7e1",
+              "missing_objects": [],
+              "negative_hits": [],
+              "passed": true,
+              "predicted_objects": [
+                "read"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "read"
+              ],
+              "unexpected_objects": []
+            },
+            {
+              "abstract_objects": [
+                "Left instance",
+                "Right instance"
+              ],
+              "actual_objects": [],
+              "case": "pta.context_receiver_value",
+              "component": "pta",
+              "coverage": "conservative-top",
+              "detail": "",
+              "expected_objects": [
+                "Left instance"
+              ],
+              "id": "pta.context_receiver_value:pta:query:c5115fe40845a36f",
+              "missing_objects": [],
+              "negative_hits": [
+                "Right instance"
+              ],
+              "passed": false,
+              "predicted_objects": [
+                "Left instance",
+                "Right instance"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "Left instance",
+                "Right instance"
+              ],
+              "unexpected_objects": [
+                "Right instance"
+              ]
+            },
+            {
+              "abstract_objects": [
+                "Left instance",
+                "Right instance"
+              ],
+              "actual_objects": [],
+              "case": "pta.context_receiver_value",
+              "component": "pta",
+              "coverage": "conservative-top",
+              "detail": "",
+              "expected_objects": [
+                "Right instance"
+              ],
+              "id": "pta.context_receiver_value:pta:query:5080a63bb0184d9b",
+              "missing_objects": [],
+              "negative_hits": [
+                "Left instance"
+              ],
+              "passed": false,
+              "predicted_objects": [
+                "Left instance",
+                "Right instance"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "Left instance",
+                "Right instance"
+              ],
+              "unexpected_objects": [
+                "Left instance"
+              ]
+            }
+          ],
+          "source": "benchmarks/pta/context_receiver_value.py"
+        }
+      },
+      "label_swap_checks": 1305,
+      "observations": "experiments/results/rq3-cc8e9c0/none/complete-observations.json",
+      "observations_sha256": "5a8583b6fec11c1daf8ed36a96a8aeb9c01ee887e28a4eeae22084f333280ff0",
+      "python_version": "3.10",
+      "raw_artifact_manifest_sha256": "614d081525c70b3d53a79de3902dfbc6e1049fcdaeb17e649742709a5e189032",
+      "replayed_queries": 1305,
+      "scope": {
+        "excluded_case_ids": [
+          "cfg.async_exception",
+          "cfg.async_for_else",
+          "cfg.async_suspend",
+          "protocol.async_context",
+          "protocol.async_iteration",
+          "protocol.awaitable"
+        ],
+        "excluded_cases": 6,
+        "excluded_limitations": [
+          "async-requires-dedicated-model"
+        ],
+        "scored_cases": 195
+      }
+    },
+    "insensitive": {
+      "candidate_universe": {
+        "all_scored_candidates": {
+          "expected": 998,
+          "negative": 694,
+          "total": 1692
+        },
+        "graph_paths": {
+          "all": {
+            "expected": 867,
+            "negative": 558,
+            "total": 1425
+          },
+          "by_component": {
+            "cdg": {
+              "all": {
+                "expected": 153,
+                "negative": 212,
+                "total": 365
+              },
+              "direct": {
+                "expected": 76,
+                "negative": 210,
+                "total": 286
+              },
+              "multi_hop": {
+                "expected": 77,
+                "negative": 2,
+                "total": 79
+              }
+            },
+            "cfg": {
+              "all": {
+                "expected": 277,
+                "negative": 59,
+                "total": 336
+              },
+              "direct": {
+                "expected": 235,
+                "negative": 36,
+                "total": 271
+              },
+              "multi_hop": {
+                "expected": 42,
+                "negative": 23,
+                "total": 65
+              }
+            },
+            "cg": {
+              "all": {
+                "expected": 177,
+                "negative": 224,
+                "total": 401
+              },
+              "direct": {
+                "expected": 150,
+                "negative": 203,
+                "total": 353
+              },
+              "multi_hop": {
+                "expected": 27,
+                "negative": 21,
+                "total": 48
+              }
+            },
+            "ddg": {
+              "all": {
+                "expected": 260,
+                "negative": 63,
+                "total": 323
+              },
+              "direct": {
+                "expected": 225,
+                "negative": 42,
+                "total": 267
+              },
+              "multi_hop": {
+                "expected": 35,
+                "negative": 21,
+                "total": 56
+              }
+            }
+          },
+          "direct": {
+            "expected": 686,
+            "negative": 491,
+            "total": 1177
+          },
+          "multi_hop": {
+            "expected": 181,
+            "negative": 67,
+            "total": 248
+          }
+        },
+        "pta_memberships": {
+          "expected": 131,
+          "negative": 136,
+          "total": 267
+        }
+      },
+      "counts": {
+        "all": {
+          "abstract_false_positives": 37,
+          "abstract_true_positives": 75,
+          "concrete_false_positives": 58,
+          "concrete_true_positives": 923,
+          "false_negatives": 0,
+          "false_positives": 95,
+          "true_negatives": 599,
+          "true_positives": 998
+        },
+        "cdg": {
+          "abstract_false_positives": 0,
+          "abstract_true_positives": 0,
+          "concrete_false_positives": 0,
+          "concrete_true_positives": 153,
+          "false_negatives": 0,
+          "false_positives": 0,
+          "true_negatives": 212,
+          "true_positives": 153
+        },
+        "cfg": {
+          "abstract_false_positives": 10,
+          "abstract_true_positives": 25,
+          "concrete_false_positives": 6,
+          "concrete_true_positives": 252,
+          "false_negatives": 0,
+          "false_positives": 16,
+          "true_negatives": 43,
+          "true_positives": 277
+        },
+        "cg": {
+          "abstract_false_positives": 2,
+          "abstract_true_positives": 20,
+          "concrete_false_positives": 21,
+          "concrete_true_positives": 157,
+          "false_negatives": 0,
+          "false_positives": 23,
+          "true_negatives": 201,
+          "true_positives": 177
+        },
+        "ddg": {
+          "abstract_false_positives": 2,
+          "abstract_true_positives": 26,
+          "concrete_false_positives": 5,
+          "concrete_true_positives": 234,
+          "false_negatives": 0,
+          "false_positives": 7,
+          "true_negatives": 56,
+          "true_positives": 260
+        },
+        "pta": {
+          "abstract_false_positives": 23,
+          "abstract_true_positives": 4,
+          "concrete_false_positives": 26,
+          "concrete_true_positives": 127,
+          "false_negatives": 0,
+          "false_positives": 49,
+          "true_negatives": 87,
+          "true_positives": 131
+        }
+      },
+      "examples": {
+        "negative.unused_protocol": {
+          "product_coverage": {
+            "cdg": 2,
+            "cfg": 2,
+            "cg": 1,
+            "ddg": 2,
+            "pta": 1
+          },
+          "queries": [
+            {
+              "abstract_objects": [
+                "Value.__add__"
+              ],
+              "actual_objects": [],
+              "case": "negative.unused_protocol",
+              "component": "cg",
+              "coverage": "typed-unresolved",
+              "detail": "",
+              "expected_objects": [
+                "Value.__add__"
+              ],
+              "id": "negative.unused_protocol:cg:query:78e53d063aa44fc2",
+              "missing_objects": [],
+              "negative_hits": [],
+              "passed": true,
+              "predicted_objects": [
+                "Value.__add__"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "Value.__add__"
+              ],
+              "unexpected_objects": []
+            },
+            {
+              "abstract_objects": [],
+              "actual_objects": [
+                "run parameter left"
+              ],
+              "case": "negative.unused_protocol",
+              "component": "pta",
+              "coverage": "concrete-only",
+              "detail": "",
+              "expected_objects": [
+                "run parameter left"
+              ],
+              "id": "negative.unused_protocol:pta:query:587bf14f6a81e3e9",
+              "missing_objects": [],
+              "negative_hits": [],
+              "passed": true,
+              "predicted_objects": [
+                "run parameter left"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "run parameter left"
+              ],
+              "unexpected_objects": []
+            }
+          ],
+          "source": "benchmarks/negative/unused_protocol.py"
+        },
+        "pta.class_instance_fields": {
+          "product_coverage": {
+            "cdg": 2,
+            "cfg": 2,
+            "cg": 1,
+            "ddg": 2,
+            "pta": 1
+          },
+          "queries": [
+            {
+              "abstract_objects": [],
+              "actual_objects": [],
+              "case": "pta.class_instance_fields",
+              "component": "cg",
+              "coverage": "typed-unresolved",
+              "detail": "",
+              "expected_objects": [],
+              "id": "pta.class_instance_fields:cg:query:f4f63ad415d277d5",
+              "missing_objects": [],
+              "negative_hits": [],
+              "passed": true,
+              "predicted_objects": [],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [],
+              "unexpected_objects": []
+            },
+            {
+              "abstract_objects": [
+                "instance_value"
+              ],
+              "actual_objects": [
+                "class_value"
+              ],
+              "case": "pta.class_instance_fields",
+              "component": "pta",
+              "coverage": "conservative-top",
+              "detail": "",
+              "expected_objects": [
+                "class_value"
+              ],
+              "id": "pta.class_instance_fields:pta:query:3652125f2caa81a2",
+              "missing_objects": [],
+              "negative_hits": [
+                "instance_value"
+              ],
+              "passed": false,
+              "predicted_objects": [
+                "class_value",
+                "instance_value"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "class_value",
+                "instance_value"
+              ],
+              "unexpected_objects": [
+                "instance_value"
+              ]
+            },
+            {
+              "abstract_objects": [],
+              "actual_objects": [
+                "instance_value"
+              ],
+              "case": "pta.class_instance_fields",
+              "component": "pta",
+              "coverage": "conservative-top",
+              "detail": "",
+              "expected_objects": [
+                "instance_value"
+              ],
+              "id": "pta.class_instance_fields:pta:query:775072ee8d4a9ba5",
+              "missing_objects": [],
+              "negative_hits": [],
+              "passed": true,
+              "predicted_objects": [
+                "instance_value"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "instance_value"
+              ],
+              "unexpected_objects": []
+            }
+          ],
+          "source": "benchmarks/pta/class_instance_fields.py"
+        },
+        "pta.context_receiver_value": {
+          "product_coverage": {
+            "cdg": 2,
+            "cfg": 2,
+            "cg": 1,
+            "ddg": 2,
+            "pta": 1
+          },
+          "queries": [
+            {
+              "abstract_objects": [],
+              "actual_objects": [
+                "read"
+              ],
+              "case": "pta.context_receiver_value",
+              "component": "cg",
+              "coverage": "typed-unresolved",
+              "detail": "",
+              "expected_objects": [
+                "read"
+              ],
+              "id": "pta.context_receiver_value:cg:query:c20491e334c4b7e1",
+              "missing_objects": [],
+              "negative_hits": [],
+              "passed": true,
+              "predicted_objects": [
+                "read"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "read"
+              ],
+              "unexpected_objects": []
+            },
+            {
+              "abstract_objects": [],
+              "actual_objects": [
+                "Left instance",
+                "Right instance"
+              ],
+              "case": "pta.context_receiver_value",
+              "component": "pta",
+              "coverage": "conservative-top",
+              "detail": "",
+              "expected_objects": [
+                "Left instance"
+              ],
+              "id": "pta.context_receiver_value:pta:query:c5115fe40845a36f",
+              "missing_objects": [],
+              "negative_hits": [
+                "Right instance"
+              ],
+              "passed": false,
+              "predicted_objects": [
+                "Left instance",
+                "Right instance"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "Left instance",
+                "Right instance"
+              ],
+              "unexpected_objects": [
+                "Right instance"
+              ]
+            },
+            {
+              "abstract_objects": [],
+              "actual_objects": [
+                "Left instance",
+                "Right instance"
+              ],
+              "case": "pta.context_receiver_value",
+              "component": "pta",
+              "coverage": "conservative-top",
+              "detail": "",
+              "expected_objects": [
+                "Right instance"
+              ],
+              "id": "pta.context_receiver_value:pta:query:5080a63bb0184d9b",
+              "missing_objects": [],
+              "negative_hits": [
+                "Left instance"
+              ],
+              "passed": false,
+              "predicted_objects": [
+                "Left instance",
+                "Right instance"
+              ],
+              "sound": true,
+              "status": "measured",
+              "summary_coverage_objects": [
+                "Left instance",
+                "Right instance"
+              ],
+              "unexpected_objects": [
+                "Left instance"
+              ]
+            }
+          ],
+          "source": "benchmarks/pta/context_receiver_value.py"
+        }
+      },
+      "label_swap_checks": 1305,
+      "observations": "experiments/results/rq3-cc8e9c0/none/insensitive-observations.json",
+      "observations_sha256": "0a24518a4c971b7c866bc280b066356b73dd5db1ce876e0f1ef6e615bf88f028",
+      "python_version": "3.10",
+      "raw_artifact_manifest_sha256": "ae113e15ab83bc22b1ff4ceaef03627eb0a404d3f8495993e2aa688365965650",
+      "replayed_queries": 1305,
+      "scope": {
+        "excluded_case_ids": [
+          "cfg.async_exception",
+          "cfg.async_for_else",
+          "cfg.async_suspend",
+          "protocol.async_context",
+          "protocol.async_iteration",
+          "protocol.awaitable"
+        ],
+        "excluded_cases": 6,
+        "excluded_limitations": [
+          "async-requires-dedicated-model"
+        ],
+        "scored_cases": 195
+      }
+    }
+  },
+  "review_comment": "R1.C1",
+  "scorer": {
+    "path": "PYGBench/groundtruths/score.py",
+    "sha256": "940f51630c20446b1ba7e7308d8ea0a74bbb08cbcebe6c355dcb6acee47afb2b"
+  },
+  "scoring_revision": "b947ac76f5ba493b14944165288cfa6bc124ee45"
+}

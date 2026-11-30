@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/home/assl/git/CPyGraph/builds/dataset-callgraph/3.10/matched_cg",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-default-32/inputs/rich-cli",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-default-32/inputs/rich-cli/analysis-roots.txt"
+  ],
+  "exit_code": 0,
+  "project": "rich-cli",
+  "repetition": 4,
+  "resources": {
+    "cpu_seconds": 0.6058449999999973,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 28721152,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.6078881260473281
+  },
+  "tool": "cpygraph",
+  "valid_json": true
+}

@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace cpygraph::bytecode {
@@ -64,13 +65,39 @@ enum class LexicalAccessKind : std::uint8_t {
     CellCreation,
 };
 
-// Numeric identities for constants whose singleton semantics affect Python
+enum class ExceptionStateOperation : std::uint8_t {
+    None, Enter, Restore
+};
+
+enum class BranchPredicate : std::uint8_t { Truth, IsNone };
+
+// Numeric identities for constants whose semantics affect Python
 // protocol dispatch.  Analyses use this metadata instead of debug strings.
 enum class PythonConstantKind : std::uint8_t {
     Other,
     None,
     NotImplemented,
     Boolean,
+    Slice,
+};
+
+// Members of immutable tuples. Unsupported objects stay Other;
+// this metadata does not change opcode, CFG, stack, or DDG behavior.
+struct LiteralConstant {
+    PythonConstantKind kind{PythonConstantKind::Other};
+    std::optional<std::string> string;
+    std::optional<std::int64_t> integer;
+    std::optional<std::vector<LiteralConstant>> elements;
+};
+
+// Additive shape metadata for collection construction. The normalized opcode
+// and stack effects remain unchanged for existing CPyGraph clients.
+enum class CollectionKind : std::uint8_t {
+    Unknown,
+    Tuple,
+    List,
+    Set,
+    Map,
 };
 
 enum class PythonComparisonKind : std::uint8_t {
@@ -115,6 +142,9 @@ struct SemanticInstruction {
     std::uint32_t operand{};
     std::string symbol;
     std::optional<std::uint32_t> jump_target;
+    // None-check branches use the predicate "operand is None": IF_NONE
+    // jumps on true and IF_NOT_NONE jumps on false. Other truth tests retain
+    // their decoded boolean polarity. CFG and CDG share these outcomes.
     bool jump_on_true{false};
     std::uint32_t discarded_stack_values{};
     std::uint32_t auxiliary_input_count{};
@@ -125,6 +155,12 @@ struct SemanticInstruction {
     bool fresh_result{false};
     bool provenance_preserving{false};
     bool positional_collection{false};
+    CollectionKind collection_kind{CollectionKind::Unknown};
+    // True for BUILD_CONST_KEY_MAP, whose stack layout differs from BUILD_MAP.
+    bool constant_key_map{false};
+    bool mutable_sequence{false};
+    bool slice_creation{false};
+    bool collection_copy{false};
     std::string secondary_symbol;
     // Conditional branches can have distinct effects on the explicit jump
     // and fallthrough edges.  The ordinary stack counts describe the
@@ -136,6 +172,9 @@ struct SemanticInstruction {
     bool push_call_receiver{false};
     bool super_attribute{false};
     std::uint32_t call_protocol_input_count{1};
+    // If roles are unavailable, retain both protocol inputs as possible
+    // callees without selecting an implicit receiver argument.
+    bool call_protocol_roles{true};
     bool keyword_arguments{false};
     bool expanded_arguments{false};
     std::vector<std::string> keyword_names;
@@ -162,6 +201,8 @@ struct SemanticInstruction {
     // not need to know version-specific opcode numbers.
     bool clear_local_after_load{false};
     LexicalAccessKind lexical_access{LexicalAccessKind::FastLocal};
+    // NAME operations use the execution namespace; GLOBAL operations bypass it.
+    bool namespace_local{false};
     // Additive metadata for clients that need annotation-aware bytecode.
     // These fields do not participate in CFG construction or stack effects.
     bool setup_annotations{false};
@@ -170,6 +211,32 @@ struct SemanticInstruction {
     // order; frozensets are normalized to lexical order by the loader.
     std::vector<std::string> constant_string_tuple;
     SourcePosition source_position;
+    // Additive view of heterogeneous tuple constants. Clients can recover
+    // structural string keys without requiring every tuple value to be a
+    // string. This metadata does not affect opcode or stack semantics.
+    std::optional<std::size_t> constant_tuple_size;
+    std::vector<std::pair<std::size_t, std::string>> constant_tuple_strings;
+    // Describes handler matching without changing opcode or stack effects.
+    bool exception_match{false};
+    // CHECK_EG_MATCH uses exception-group semantics, unlike an ordinary handler.
+    bool exception_group_match{false};
+    // RERAISE and bare RAISE_VARARGS reuse the currently handled exception.
+    bool reraises_active_exception{false};
+    // Depth of an in-place mapping updated by DICT_MERGE/DICT_UPDATE after
+    // their input mapping is popped. Zero means no mapping update.
+    // In-place mapping or set update: depth of the mutated collection after
+    // consuming the update operand. Kept under the existing field name for
+    // adapter/API compatibility.
+    std::uint32_t mapping_update_depth{};
+    // DICT_MERGE rejects an existing key; DICT_UPDATE replaces it.
+    bool mapping_reject_duplicates{false};
+    // Additive metadata: BUILD_STRING joins formatted text. It does not
+    // change CFG, stack, or DDG semantics, but lets clients distinguish it
+    // from other fresh generic results such as BUILD_SLICE.
+    bool string_build{false};
+    std::vector<LiteralConstant> constant_tuple_values;
+    ExceptionStateOperation exception_state_operation{ExceptionStateOperation::None};
+    BranchPredicate branch_predicate{BranchPredicate::Truth};
 };
 
 inline std::uint32_t conditionalStackInputs(const SemanticInstruction& instruction,
@@ -208,6 +275,12 @@ struct CodeMetadata {
     // One entry per two-byte code unit. Missing interpreter position data is
     // represented by an entry whose availability flags are false.
     std::vector<SourcePosition> source_positions;
+    // Indexed like co_consts. These entries describe heterogeneous tuples
+    // without changing the historical all-string tuple representation.
+    std::vector<std::optional<std::size_t>> constant_tuple_sizes;
+    std::vector<std::vector<std::pair<std::size_t, std::string>>>
+        constant_tuple_strings;
+    std::vector<std::vector<LiteralConstant>> constant_tuple_values;
 };
 
 using SemanticProgram = std::vector<SemanticInstruction>;

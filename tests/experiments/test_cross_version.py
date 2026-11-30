@@ -13,7 +13,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from experiments.run_cross_version import (
+from experiments.rq2.run import (
     POLICIES,
     adapter_metrics,
     semantic_consistency,

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/home/assl/git/CPyGraph/builds/dataset-callgraph/3.10/matched_cg",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-default-32/inputs/bpytop",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-default-32/inputs/bpytop/analysis-roots.txt"
+  ],
+  "exit_code": 0,
+  "project": "bpytop",
+  "repetition": 1,
+  "resources": {
+    "cpu_seconds": 5.854629,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 114061312,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 5.817359064007178
+  },
+  "tool": "cpygraph",
+  "valid_json": true
+}

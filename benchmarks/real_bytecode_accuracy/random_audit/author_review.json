@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "authors": 2,
+  "agreement": "reached",
+  "confirmation_date": "2026-11-29",
+  "confirmation_basis": "User confirmed both reviewers after being asked to have both authors manually check the 150-candidate evidence sheet and confirm agreement or corrections.",
+  "user_confirmation": "both reviewers confirmed",
+  "scope": "All 150 population-sampled candidate occurrences; existing 31 targeted facts retain their separate prior approval.",
+  "random_candidates": 150,
+  "previously_reviewed_targeted_facts": 31,
+  "total_review_items": 181,
+  "corrections_reported": 0,
+  "independent_adjudication_sha256_at_confirmation": "37f3de4cb8e1031c143b732a0cb23709ba5ffdd2b985a4a544a2b8ca8a6f76e6",
+  "review_sheet_sha256_at_confirmation": "80378da069cf9a85267ba2d35f803cecc74909d6ea58baeaf9d27df512df514d",
+  "blind_candidates_sha256": "245f1f066f61fcba2cef553eee8c030f4d534fd0ad1d4aefa57549b6a72aade0"
+}

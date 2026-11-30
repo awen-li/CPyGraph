@@ -1,0 +1,384 @@
+{
+  "audit": [
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__",
+        "rich_cli.__main__.run"
+      ],
+      "raw": [
+        "rich_cli.__main__",
+        "rich_cli.__main__.run"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.RichCommand.format_help",
+        "rich_cli.__main__.blend_text"
+      ],
+      "raw": [
+        "rich_cli.__main__.RichCommand.format_help",
+        "rich_cli.__main__.blend_text"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__._line_range",
+        "rich_cli.__main__.on_error"
+      ],
+      "raw": [
+        "rich_cli.__main__._line_range",
+        "rich_cli.__main__.on_error"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.ForceWidth.__init__"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.ForceWidth.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__._line_range"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__._line_range"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.main.print_usage"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.main.print_usage"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.on_error"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.on_error"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.read_resource"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.read_resource"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.render_csv"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.render_csv"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.render_ipynb"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.render_ipynb"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.pager.PagerRenderable.__init__"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.pager.PagerRenderable.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.read_resource",
+        "rich_cli.__main__.on_error"
+      ],
+      "raw": [
+        "rich_cli.__main__.read_resource",
+        "rich_cli.__main__.on_error"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.render_csv",
+        "rich_cli.__main__.on_error"
+      ],
+      "raw": [
+        "rich_cli.__main__.render_csv",
+        "rich_cli.__main__.on_error"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.render_csv",
+        "rich_cli.__main__.read_resource"
+      ],
+      "raw": [
+        "rich_cli.__main__.render_csv",
+        "rich_cli.__main__.read_resource"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.render_ipynb",
+        "rich_cli.__main__._line_range"
+      ],
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "rich_cli.__main__._line_range"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.render_ipynb",
+        "rich_cli.__main__.read_resource"
+      ],
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "rich_cli.__main__.read_resource"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.win_vt.enable_windows_virtual_terminal_processing",
+        "rich_cli.win_vt._get_console_mode"
+      ],
+      "raw": [
+        "rich_cli.win_vt.enable_windows_virtual_terminal_processing",
+        "rich_cli.win_vt._get_console_mode"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.win_vt.enable_windows_virtual_terminal_processing",
+        "rich_cli.win_vt._set_console_mode"
+      ],
+      "raw": [
+        "rich_cli.win_vt.enable_windows_virtual_terminal_processing",
+        "rich_cli.win_vt._set_console_mode"
+      ]
+    }
+  ],
+  "fn": [
+    [
+      "rich_cli.__main__",
+      "rich_cli.__main__.ForceWidth.__init__"
+    ],
+    [
+      "rich_cli.__main__.run",
+      "rich_cli.__main__.main"
+    ],
+    [
+      "rich_cli.markdown.CodeBlock.create",
+      "rich_cli.markdown.CodeBlock.__init__"
+    ]
+  ],
+  "fp": [
+    [
+      "rich_cli.win_vt.enable_windows_virtual_terminal_processing",
+      "rich_cli.win_vt._get_console_mode"
+    ],
+    [
+      "rich_cli.win_vt.enable_windows_virtual_terminal_processing",
+      "rich_cli.win_vt._set_console_mode"
+    ]
+  ],
+  "predictions": [
+    [
+      "rich_cli.__main__",
+      "rich_cli.__main__.run"
+    ],
+    [
+      "rich_cli.__main__.RichCommand.format_help",
+      "rich_cli.__main__.blend_text"
+    ],
+    [
+      "rich_cli.__main__._line_range",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.ForceWidth.__init__"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__._line_range"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.main.print_usage"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.render_csv"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.render_ipynb"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.pager.PagerRenderable.__init__"
+    ],
+    [
+      "rich_cli.__main__.read_resource",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.render_csv",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.render_csv",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.__main__.render_ipynb",
+      "rich_cli.__main__._line_range"
+    ],
+    [
+      "rich_cli.__main__.render_ipynb",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.win_vt.enable_windows_virtual_terminal_processing",
+      "rich_cli.win_vt._get_console_mode"
+    ],
+    [
+      "rich_cli.win_vt.enable_windows_virtual_terminal_processing",
+      "rich_cli.win_vt._set_console_mode"
+    ]
+  ],
+  "tp": [
+    [
+      "rich_cli.__main__",
+      "rich_cli.__main__.run"
+    ],
+    [
+      "rich_cli.__main__.RichCommand.format_help",
+      "rich_cli.__main__.blend_text"
+    ],
+    [
+      "rich_cli.__main__._line_range",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.ForceWidth.__init__"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__._line_range"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.main.print_usage"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.render_csv"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.render_ipynb"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.pager.PagerRenderable.__init__"
+    ],
+    [
+      "rich_cli.__main__.read_resource",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.render_csv",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.render_csv",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.__main__.render_ipynb",
+      "rich_cli.__main__._line_range"
+    ],
+    [
+      "rich_cli.__main__.render_ipynb",
+      "rich_cli.__main__.read_resource"
+    ]
+  ]
+}

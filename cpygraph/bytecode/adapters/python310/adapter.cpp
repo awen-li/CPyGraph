@@ -28,6 +28,7 @@ OpcodeSemantics inplaceProtocol(P operation, M inplace, M direct, M reflected) {
 AdapterFeatures features() {
     AdapterFeatures result;
     result.comparison_opcode = CPYGRAPH_PY310_COMPARE_OP;
+    result.receiver_opcodes = {CPYGRAPH_PY310_LOAD_METHOD};
     result.preserve_argument_opcodes = {CPYGRAPH_PY310_ROT_N};
     result.conditional_stack_rules = {
         {CPYGRAPH_PY310_FOR_ITER, 0, 1, 1, 0, 1},
@@ -206,10 +207,10 @@ Python310Adapter::Python310Adapter()
           {CPYGRAPH_PY310_BINARY_OR, binaryProtocol(P::Or, M::Or, M::ReflectedOr)},
           {CPYGRAPH_PY310_INPLACE_POWER, inplaceProtocol(P::InplacePower, M::InplacePower, M::Power, M::ReflectedPower)},
           {CPYGRAPH_PY310_GET_ITER, iterationProtocol()},
-          {CPYGRAPH_PY310_GET_YIELD_FROM_ITER, fixedStack(O::Generic, 1, 1)},
+          {CPYGRAPH_PY310_GET_YIELD_FROM_ITER, unaryProtocol(P::Iteration, M::Iter)},
           {CPYGRAPH_PY310_PRINT_EXPR, fixedStack(O::Generic, 1, 0)},    // PRINT_EXPR
           {CPYGRAPH_PY310_LOAD_BUILD_CLASS, fixedStack(O::Generic, 0, 1)},    // LOAD_BUILD_CLASS
-          {CPYGRAPH_PY310_YIELD_FROM, fixedStack(O::Yield, 2, 1)},    // YIELD_FROM
+          {CPYGRAPH_PY310_YIELD_FROM, delegatedYieldProtocol()},    // YIELD_FROM
           {CPYGRAPH_PY310_GET_AWAITABLE, unaryProtocol(P::DynamicProtocol, M::Await)},
           {CPYGRAPH_PY310_LOAD_ASSERTION_ERROR, {O::LoadLiteral}},                // LOAD_ASSERTION_ERROR
           {CPYGRAPH_PY310_INPLACE_LSHIFT, inplaceProtocol(P::InplaceLeftShift, M::InplaceLeftShift, M::LeftShift, M::ReflectedLeftShift)},
@@ -217,15 +218,15 @@ Python310Adapter::Python310Adapter()
           {CPYGRAPH_PY310_INPLACE_AND, inplaceProtocol(P::InplaceAnd, M::InplaceAnd, M::And, M::ReflectedAnd)},
           {CPYGRAPH_PY310_INPLACE_XOR, inplaceProtocol(P::InplaceXor, M::InplaceXor, M::Xor, M::ReflectedXor)},
           {CPYGRAPH_PY310_INPLACE_OR, inplaceProtocol(P::InplaceOr, M::InplaceOr, M::Or, M::ReflectedOr)},
-          {CPYGRAPH_PY310_LIST_TO_TUPLE, fixedStack(O::Generic, 1, 1, 0, true)},
+          {CPYGRAPH_PY310_LIST_TO_TUPLE, copyCollection()},
           {CPYGRAPH_PY310_RETURN_VALUE, {O::Return}},
           {CPYGRAPH_PY310_IMPORT_STAR, protocolStack(1U, 0U, P::Import, {})},
           {CPYGRAPH_PY310_SETUP_ANNOTATIONS, setupAnnotations()},            // SETUP_ANNOTATIONS
           {CPYGRAPH_PY310_YIELD_VALUE, fixedStack(O::Yield, 1, 1)},    // YIELD_VALUE
           {CPYGRAPH_PY310_POP_BLOCK, {O::Nop}},                       // POP_BLOCK
           {CPYGRAPH_PY310_POP_EXCEPT, fixedStack(O::Generic, 3, 0)},    // POP_EXCEPT restores previous exception triple
-          {CPYGRAPH_PY310_STORE_NAME, {O::StoreGlobal, S::Name}},       // STORE_NAME
-          {CPYGRAPH_PY310_DELETE_NAME, {O::DeleteGlobal, S::Name}},      // DELETE_NAME
+          {CPYGRAPH_PY310_STORE_NAME, namespaceAccess(O::StoreGlobal)},       // STORE_NAME
+          {CPYGRAPH_PY310_DELETE_NAME, namespaceAccess(O::DeleteGlobal)},      // DELETE_NAME
           {CPYGRAPH_PY310_UNPACK_SEQUENCE, collectionUnpack(StackEffect::Unpack)},
           {CPYGRAPH_PY310_FOR_ITER, iterationNextProtocol()},
           {CPYGRAPH_PY310_UNPACK_EX, collectionUnpack(StackEffect::UnpackEx)},
@@ -235,11 +236,11 @@ Python310Adapter::Python310Adapter()
           {CPYGRAPH_PY310_DELETE_GLOBAL, {O::DeleteGlobal, S::Name}},
           {CPYGRAPH_PY310_ROT_N, {O::StackRotate}},                // ROT_N
           {CPYGRAPH_PY310_LOAD_CONST, {O::LoadConst, S::Constant}},
-          {CPYGRAPH_PY310_LOAD_NAME, {O::LoadGlobal, S::Name}},       // LOAD_NAME
-          {CPYGRAPH_PY310_BUILD_TUPLE, positionalCollectionResult(StackEffect::CountToOne)},
-          {CPYGRAPH_PY310_BUILD_LIST, positionalCollectionResult(StackEffect::CountToOne)},
-          {CPYGRAPH_PY310_BUILD_SET, collectionResult(StackEffect::CountToOne)},
-          {CPYGRAPH_PY310_BUILD_MAP, collectionResult(StackEffect::MapToOne)},
+          {CPYGRAPH_PY310_LOAD_NAME, namespaceAccess(O::LoadGlobal)},       // LOAD_NAME
+          {CPYGRAPH_PY310_BUILD_TUPLE, positionalCollectionResult(StackEffect::CountToOne, CollectionKind::Tuple)},
+          {CPYGRAPH_PY310_BUILD_LIST, listCollectionResult(StackEffect::CountToOne)},
+          {CPYGRAPH_PY310_BUILD_SET, collectionResult(StackEffect::CountToOne, CollectionKind::Set)},
+          {CPYGRAPH_PY310_BUILD_MAP, collectionResult(StackEffect::MapToOne, CollectionKind::Map)},
           {CPYGRAPH_PY310_LOAD_ATTR, {O::LoadAttribute, S::Name}},
           {CPYGRAPH_PY310_COMPARE_OP, fixedStack(O::Generic, 2, 1)},   // COMPARE_OP
           {CPYGRAPH_PY310_IMPORT_NAME, {O::ImportModule, S::Name}},
@@ -253,8 +254,9 @@ Python310Adapter::Python310Adapter()
           {CPYGRAPH_PY310_LOAD_GLOBAL, {O::LoadGlobal, S::Name}},
           {CPYGRAPH_PY310_IS_OP, fixedStack(O::Generic, 2, 1)},
           {CPYGRAPH_PY310_CONTAINS_OP, protocolStack(2U, 1U, P::DynamicProtocol, pythonMethod(M::Contains))},
-          {CPYGRAPH_PY310_RERAISE, fixedStack(O::Raise, 3, 0)},     // RERAISE consumes the exception triple
-          {CPYGRAPH_PY310_JUMP_IF_NOT_EXC_MATCH, {O::ConditionalBranch, S::None, J::Absolute, false}},
+          {CPYGRAPH_PY310_RERAISE, activeExceptionReraise(fixedStack(O::Raise, 3, 0))}, // RERAISE consumes the exception triple
+          {CPYGRAPH_PY310_JUMP_IF_NOT_EXC_MATCH,
+           exceptionMatchBranch({O::ConditionalBranch, S::None, J::Absolute, false})},
           {CPYGRAPH_PY310_SETUP_FINALLY, {O::Nop}},                       // SETUP_FINALLY
           {CPYGRAPH_PY310_LOAD_FAST, {O::LoadLocal, S::Local}},
           {CPYGRAPH_PY310_STORE_FAST, {O::StoreLocal, S::Local}},
@@ -263,7 +265,7 @@ Python310Adapter::Python310Adapter()
           {CPYGRAPH_PY310_RAISE_VARARGS, dynamicStack(O::Raise, StackEffect::RaiseArguments)},
           {CPYGRAPH_PY310_CALL_FUNCTION, {O::Call, S::Count}},
           {CPYGRAPH_PY310_MAKE_FUNCTION, {O::CreateFunction, S::Count}},
-          {CPYGRAPH_PY310_BUILD_SLICE, dynamicStack(O::Generic, StackEffect::CountToOne, true)},
+          {CPYGRAPH_PY310_BUILD_SLICE, buildSlice()},
           {CPYGRAPH_PY310_LOAD_CLOSURE,
            lexicalAccess(O::LoadLocal, LexicalAccessKind::CellReference)},
           {CPYGRAPH_PY310_LOAD_DEREF,
@@ -286,20 +288,22 @@ Python310Adapter::Python310Adapter()
           {CPYGRAPH_PY310_MATCH_CLASS, fixedStack(O::Generic, 3, 2)},   // MATCH_CLASS
           {CPYGRAPH_PY310_SETUP_ASYNC_WITH, {O::Nop}},                       // SETUP_ASYNC_WITH
           {CPYGRAPH_PY310_FORMAT_VALUE, dynamicProtocol(StackEffect::FormatValue, P::DynamicProtocol, pythonMethod(M::Format))},
-          {CPYGRAPH_PY310_BUILD_CONST_KEY_MAP, collectionResult(StackEffect::ConstKeyMapToOne)},
-          {CPYGRAPH_PY310_BUILD_STRING, dynamicStack(O::Generic, StackEffect::CountToOne, true)},
+          {CPYGRAPH_PY310_BUILD_CONST_KEY_MAP, collectionResult(StackEffect::ConstKeyMapToOne, CollectionKind::Map)},
+          {CPYGRAPH_PY310_BUILD_STRING, stringBuild()},
           {CPYGRAPH_PY310_LOAD_METHOD, {O::LoadAttribute, S::Name}},    // LOAD_METHOD
           {CPYGRAPH_PY310_CALL_METHOD, {O::Call, S::Count}},            // CALL_METHOD
           {CPYGRAPH_PY310_LIST_EXTEND, fixedStack(O::Generic, 1, 0)},
-          {CPYGRAPH_PY310_SET_UPDATE, fixedStack(O::Generic, 1, 0)},
-          {CPYGRAPH_PY310_DICT_MERGE, fixedStack(O::Generic, 1, 0)},
-          {CPYGRAPH_PY310_DICT_UPDATE, fixedStack(O::Generic, 1, 0)},
+          {CPYGRAPH_PY310_SET_UPDATE, collectionUpdate()},
+          {CPYGRAPH_PY310_DICT_MERGE, mappingUpdate(true)},
+          {CPYGRAPH_PY310_DICT_UPDATE, mappingUpdate()},
       }, CPYGRAPH_PY310_EXTENDED_ARG, false, CPYGRAPH_NO_CACHE_OPCODE,
          false, features()) {}
 
 SemanticInstruction Python310Adapter::lift(const RawInstruction& instruction,
                                             const CodeMetadata& metadata) const {
     auto result = TableDrivenCPythonAdapter::lift(instruction, metadata);
+    if (instruction.opcode == CPYGRAPH_PY310_CALL_METHOD)
+        result.call_protocol_input_count = 2U;
     if (instruction.opcode == CPYGRAPH_PY310_ROT_TWO ||
         instruction.opcode == CPYGRAPH_PY310_ROT_THREE ||
         instruction.opcode == CPYGRAPH_PY310_ROT_FOUR)

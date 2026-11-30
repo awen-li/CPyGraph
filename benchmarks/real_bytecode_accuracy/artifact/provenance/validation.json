@@ -1,0 +1,35 @@
+{
+  "artifact_checks": {
+    "native_reproduction_files": 30,
+    "pipeline_tests_passed": 9,
+    "reconstructed_query_labels_bindings_and_entries": "unchanged",
+    "standalone_verification": "passed"
+  },
+  "author_annotation_review": "complete",
+  "candidate_occurrences": 99747,
+  "candidate_predictions_unchanged_by_predicate_identity_fix": true,
+  "cpp_unit_tests": [
+    "unit_adapters",
+    "unit_cfg",
+    "unit_cdg",
+    "unit_pta_sensitivity",
+    "unit_ddg",
+    "unit_cg_on_the_fly"
+  ],
+  "microbenchmark_case_regression": {
+    "3.10": {
+      "failed": 0,
+      "passed": 201
+    },
+    "3.14": {
+      "failed": 0,
+      "passed": 201
+    }
+  },
+  "note": "Microbenchmark case regression is not a recomputation of paper precision/recall tables.",
+  "pipeline_tests": 9,
+  "queries": 21682,
+  "reference": "reference/oracle.json.gz",
+  "runs": 30,
+  "status": "passed"
+}

@@ -23,7 +23,9 @@ std::vector<std::string> parameterNames(const CodeObjectAnalysis& code) {
             static_cast<std::size_t>(code.keyword_only_argument_count) +
             static_cast<std::size_t>(code.has_var_arguments) +
             static_cast<std::size_t>(code.has_var_keywords));
-    return {code.local_names.begin(), code.local_names.begin() + count};
+    const auto end = code.local_names.begin() +
+        static_cast<std::vector<std::string>::difference_type>(count);
+    return {code.local_names.begin(), end};
 }
 
 bool isClassBody(const CodeObjectAnalysis& code) {
@@ -137,8 +139,11 @@ PackageControlFlowGraphResult GraphBuilder::buildControlFlowGraphs(
                 static_cast<std::size_t>(code.keyword_only_argument_count) +
                 static_cast<std::size_t>(code.has_var_arguments) +
                 static_cast<std::size_t>(code.has_var_keywords));
+        const auto parameter_end = code.local_names.begin() +
+            static_cast<std::vector<std::string>::difference_type>(
+                parameter_count);
         std::vector<std::string> parameters(
-            code.local_names.begin(), code.local_names.begin() + parameter_count);
+            code.local_names.begin(), parameter_end);
         graphs.push_back({code.id,
                           cfg::CFGRefiner().refine(code.cfg, parameters)});
     }
@@ -198,11 +203,31 @@ PackageDataDependencyGraphResult GraphBuilder::buildDataDependencyGraph(
         collection_boundaries;
     std::vector<ddg::DDGHeapAccess> heap_accesses;
     std::vector<ddg::DDGGlobalAccess> global_accesses;
+    std::vector<ddg::DDGInstructionBoundary> instruction_boundaries;
+    std::vector<PackageDataDependencyGraphResult::BranchBoundary> branch_boundaries;
+    std::vector<ddg::DDGExceptionBoundary> exception_boundaries;
     boundaries.reserve(package.codeObjects().size());
     for (const auto& code : package.codeObjects()) {
         auto fragment = ddg::DDGBuilder().buildWithBoundaries(
             code.cfg, code.id, parameterNames(code));
         const auto remap = graph.append(fragment.graph);
+        for (auto boundary : fragment.exception_boundaries) {
+            boundary.inputs = remapNodes(boundary.inputs, remap);
+            exception_boundaries.push_back(std::move(boundary));
+        }
+        for (auto port : fragment.instruction_boundaries) {
+            for (auto& operand : port.operands) {
+                operand.target = remap.at(operand.target);
+                operand.definitions = remapNodes(operand.definitions, remap);
+            }
+            for (auto& output : port.results)
+                output.definition = remap.at(output.definition);
+            instruction_boundaries.push_back(std::move(port));
+        }
+        for (auto branch : fragment.branch_boundaries) {
+            branch.predicate_definitions = remapNodes(branch.predicate_definitions, remap);
+            branch_boundaries.push_back({code.id, std::move(branch)});
+        }
         DDGBoundaryIndex boundary{
             remapNodes(fragment.formal_parameters, remap),
             remapNodes(fragment.return_values, remap),
@@ -494,7 +519,8 @@ PackageDataDependencyGraphResult GraphBuilder::buildDataDependencyGraph(
             std::move(collection_boundaries),
             std::move(context_transitions),
             std::move(heap_accesses),
-            coverage};
+            coverage, std::move(instruction_boundaries),
+            std::move(branch_boundaries), std::move(exception_boundaries)};
 }
 
 PackageControlDependencyGraphResult GraphBuilder::controlDependencyGraphs(

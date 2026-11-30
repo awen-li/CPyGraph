@@ -1,0 +1,2930 @@
+{
+  "source": "benchmarks/real_bytecode_accuracy/artifact/samples/disassembly/real.vyrii.d68a2204d989.json.gz",
+  "sha256": "200a1175ce6c144d4ecfa3e68473b47ec3a627a5f26fc0418e1e9fadf42be5be",
+  "purpose": "Additional module-binding context for the two CG candidates; no reference labels or predictions.",
+  "codes": [
+    {
+      "argcount": 0,
+      "cellvars": [],
+      "exception_entries": [],
+      "filename": "vyrii/flows/history.py",
+      "first_line": 1,
+      "flags": 0,
+      "freevars": [],
+      "id": "root",
+      "instruction_count": 246,
+      "instructions": [
+        {
+          "arg": 0,
+          "argrepr": "",
+          "argval": 0,
+          "is_jump_target": false,
+          "offset": 0,
+          "opname": "RESUME",
+          "starts_line": 0
+        },
+        {
+          "arg": 0,
+          "argrepr": "'history \u2014 conceptual \"blame\" for 1bcoder.\\n\\nWalks every exported task, extracts candidate keywords, fuzzy-matches them\\nagainst an existing glossary (built by /flow glossary), structurally chunks\\nthe task\\'s associated commit diffs (by FILE:/@@ boundaries), and asks the\\nLLM what changed regarding each matched term \u2014 appending the answer to a new\\nHISTORY: section in the matched term\\'s glossary article, tagged [file: ...].\\n\\nNot \"who last touched this line\" (git blame) but \"how did this business\\nconcept evolve across the whole project, over time, across files\" \u2014 a\\ndifferent question needing a different mechanism. See\\nconcepts/HISTORY_FLOW.md for the full design rationale, including the\\nempirically-measured KV-cache behavior this flow depends on.\\n\\nSelf-contained (stdlib only: os, re, json, urllib.request) \u2014 same\\nportability philosophy as glossary.py. Small helpers (term.md read/write,\\nfuzzy phrase matching, source tags, path helpers) are duplicated from\\nglossary.py rather than imported, since /flow files are meant to be\\nstandalone/portable (see concepts/GLOSSARY.md).\\n\\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\\nUsage:\\n  /flow history index --glossary <dir> --tasks <dir> [--host H] [--model M]\\n\\nindex:\\n  --glossary <dir>   glossary directory (e.g. .1bcoder/glossary/myproject) \u2014\\n                     must already exist, built by /flow glossary index first.\\n  --tasks <dir>      tasks/ folder from `simargl export --all`. The sibling\\n                     commits/ folder (same parent directory) is located\\n                     automatically \u2014 simargl always exports them as siblings.\\n  --host / --model   Ollama host:port and model, e.g.\\n                     --host panteon.local:11434 --model gemma3:4b-it-q4_K_M\\n                     Overrides ~/.1bcoder/history.json if both are set there.\\n                     If neither the flags nor the config file supply a value,\\n                     the command refuses to run rather than silently falling\\n                     back to some default host.\\n\\nProgress and incremental state:\\n  A JSON registry (<glossary>/_history/registry.json, {task_name: true})\\n  tracks fully-processed tasks. Once a task is done, it is never revisited \u2014\\n  the registry entry is written immediately after each task (not batched at\\n  the end), so Ctrl+C loses at most the in-progress task.\\n\\nExamples:\\n  /flow history index --glossary .1bcoder/glossary/sqlfluff --tasks .simargl/sqlfluff/glossary_export/tasks\\n  /flow history index --glossary .1bcoder/glossary/sqlfluff --tasks .simargl/sqlfluff/glossary_export/tasks --host localhost:11434 --model gemma3:1b\\n'",
+          "argval": "history \u2014 conceptual \"blame\" for 1bcoder.\n\nWalks every exported task, extracts candidate keywords, fuzzy-matches them\nagainst an existing glossary (built by /flow glossary), structurally chunks\nthe task's associated commit diffs (by FILE:/@@ boundaries), and asks the\nLLM what changed regarding each matched term \u2014 appending the answer to a new\nHISTORY: section in the matched term's glossary article, tagged [file: ...].\n\nNot \"who last touched this line\" (git blame) but \"how did this business\nconcept evolve across the whole project, over time, across files\" \u2014 a\ndifferent question needing a different mechanism. See\nconcepts/HISTORY_FLOW.md for the full design rationale, including the\nempirically-measured KV-cache behavior this flow depends on.\n\nSelf-contained (stdlib only: os, re, json, urllib.request) \u2014 same\nportability philosophy as glossary.py. Small helpers (term.md read/write,\nfuzzy phrase matching, source tags, path helpers) are duplicated from\nglossary.py rather than imported, since /flow files are meant to be\nstandalone/portable (see concepts/GLOSSARY.md).\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nUsage:\n  /flow history index --glossary <dir> --tasks <dir> [--host H] [--model M]\n\nindex:\n  --glossary <dir>   glossary directory (e.g. .1bcoder/glossary/myproject) \u2014\n                     must already exist, built by /flow glossary index first.\n  --tasks <dir>      tasks/ folder from `simargl export --all`. The sibling\n                     commits/ folder (same parent directory) is located\n                     automatically \u2014 simargl always exports them as siblings.\n  --host / --model   Ollama host:port and model, e.g.\n                     --host panteon.local:11434 --model gemma3:4b-it-q4_K_M\n                     Overrides ~/.1bcoder/history.json if both are set there.\n                     If neither the flags nor the config file supply a value,\n                     the command refuses to run rather than silently falling\n                     back to some default host.\n\nProgress and incremental state:\n  A JSON registry (<glossary>/_history/registry.json, {task_name: true})\n  tracks fully-processed tasks. Once a task is done, it is never revisited \u2014\n  the registry entry is written immediately after each task (not batched at\n  the end), so Ctrl+C loses at most the in-progress task.\n\nExamples:\n  /flow history index --glossary .1bcoder/glossary/sqlfluff --tasks .simargl/sqlfluff/glossary_export/tasks\n  /flow history index --glossary .1bcoder/glossary/sqlfluff --tasks .simargl/sqlfluff/glossary_export/tasks --host localhost:11434 --model gemma3:1b\n",
+          "is_jump_target": false,
+          "offset": 2,
+          "opname": "LOAD_CONST",
+          "starts_line": 1
+        },
+        {
+          "arg": 0,
+          "argrepr": "__doc__",
+          "argval": "__doc__",
+          "is_jump_target": false,
+          "offset": 4,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "0",
+          "argval": 0,
+          "is_jump_target": false,
+          "offset": 6,
+          "opname": "LOAD_CONST",
+          "starts_line": 48
+        },
+        {
+          "arg": 2,
+          "argrepr": "None",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 8,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "os",
+          "argval": "os",
+          "is_jump_target": false,
+          "offset": 10,
+          "opname": "IMPORT_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "_os",
+          "argval": "_os",
+          "is_jump_target": false,
+          "offset": 12,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "0",
+          "argval": 0,
+          "is_jump_target": false,
+          "offset": 14,
+          "opname": "LOAD_CONST",
+          "starts_line": 49
+        },
+        {
+          "arg": 2,
+          "argrepr": "None",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 16,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 3,
+          "argrepr": "re",
+          "argval": "re",
+          "is_jump_target": false,
+          "offset": 18,
+          "opname": "IMPORT_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "_re",
+          "argval": "_re",
+          "is_jump_target": false,
+          "offset": 20,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "0",
+          "argval": 0,
+          "is_jump_target": false,
+          "offset": 22,
+          "opname": "LOAD_CONST",
+          "starts_line": 50
+        },
+        {
+          "arg": 2,
+          "argrepr": "None",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 24,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 5,
+          "argrepr": "json",
+          "argval": "json",
+          "is_jump_target": false,
+          "offset": 26,
+          "opname": "IMPORT_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 6,
+          "argrepr": "_json",
+          "argval": "_json",
+          "is_jump_target": false,
+          "offset": 28,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "0",
+          "argval": 0,
+          "is_jump_target": false,
+          "offset": 30,
+          "opname": "LOAD_CONST",
+          "starts_line": 51
+        },
+        {
+          "arg": 2,
+          "argrepr": "None",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 32,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 7,
+          "argrepr": "urllib.request",
+          "argval": "urllib.request",
+          "is_jump_target": false,
+          "offset": 34,
+          "opname": "IMPORT_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 8,
+          "argrepr": "request",
+          "argval": "request",
+          "is_jump_target": false,
+          "offset": 36,
+          "opname": "IMPORT_FROM",
+          "starts_line": null
+        },
+        {
+          "arg": 9,
+          "argrepr": "_urlreq",
+          "argval": "_urlreq",
+          "is_jump_target": false,
+          "offset": 38,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": null,
+          "argrepr": "",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 40,
+          "opname": "POP_TOP",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "0",
+          "argval": 0,
+          "is_jump_target": false,
+          "offset": 42,
+          "opname": "LOAD_CONST",
+          "starts_line": 52
+        },
+        {
+          "arg": 2,
+          "argrepr": "None",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 44,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 10,
+          "argrepr": "urllib.error",
+          "argval": "urllib.error",
+          "is_jump_target": false,
+          "offset": 46,
+          "opname": "IMPORT_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 11,
+          "argrepr": "error",
+          "argval": "error",
+          "is_jump_target": false,
+          "offset": 48,
+          "opname": "IMPORT_FROM",
+          "starts_line": null
+        },
+        {
+          "arg": 12,
+          "argrepr": "_urlerr",
+          "argval": "_urlerr",
+          "is_jump_target": false,
+          "offset": 50,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": null,
+          "argrepr": "",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 52,
+          "opname": "POP_TOP",
+          "starts_line": null
+        },
+        {
+          "arg": 3,
+          "argrepr": "300",
+          "argval": 300,
+          "is_jump_target": false,
+          "offset": 54,
+          "opname": "LOAD_CONST",
+          "starts_line": 54
+        },
+        {
+          "arg": 13,
+          "argrepr": "_DEFAULT_TIMEOUT",
+          "argval": "_DEFAULT_TIMEOUT",
+          "is_jump_target": false,
+          "offset": 56,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 58,
+          "opname": "LOAD_CONST",
+          "starts_line": 63
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 60,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "",
+          "argval": 2,
+          "is_jump_target": false,
+          "offset": 62,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 5,
+          "argrepr": "code:_config_path",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 64,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 66,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 15,
+          "argrepr": "_config_path",
+          "argval": "_config_path",
+          "is_jump_target": false,
+          "offset": 68,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 70,
+          "opname": "LOAD_CONST",
+          "starts_line": 67
+        },
+        {
+          "arg": 16,
+          "argrepr": "dict",
+          "argval": "dict",
+          "is_jump_target": false,
+          "offset": 72,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "",
+          "argval": 2,
+          "is_jump_target": false,
+          "offset": 74,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 6,
+          "argrepr": "code:_load_config",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 76,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 78,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 17,
+          "argrepr": "_load_config",
+          "argval": "_load_config",
+          "is_jump_target": false,
+          "offset": 80,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 7,
+          "argrepr": "'term'",
+          "argval": "term",
+          "is_jump_target": false,
+          "offset": 82,
+          "opname": "LOAD_CONST",
+          "starts_line": 82
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 84,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 86,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 88,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 90,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 8,
+          "argrepr": "code:_kebab",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 92,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 94,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 18,
+          "argrepr": "_kebab",
+          "argval": "_kebab",
+          "is_jump_target": false,
+          "offset": 96,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 9,
+          "argrepr": "'glossary_dir'",
+          "argval": "glossary_dir",
+          "is_jump_target": false,
+          "offset": 98,
+          "opname": "LOAD_CONST",
+          "starts_line": 89
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 100,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 7,
+          "argrepr": "'term'",
+          "argval": "term",
+          "is_jump_target": false,
+          "offset": 102,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 104,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 106,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 108,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 6,
+          "argrepr": "",
+          "argval": 6,
+          "is_jump_target": false,
+          "offset": 110,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 10,
+          "argrepr": "code:_term_path",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 112,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 114,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 19,
+          "argrepr": "_term_path",
+          "argval": "_term_path",
+          "is_jump_target": false,
+          "offset": 116,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 9,
+          "argrepr": "'glossary_dir'",
+          "argval": "glossary_dir",
+          "is_jump_target": false,
+          "offset": 118,
+          "opname": "LOAD_CONST",
+          "starts_line": 93
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 120,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 122,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 20,
+          "argrepr": "list",
+          "argval": "list",
+          "is_jump_target": false,
+          "offset": 124,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 126,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 11,
+          "argrepr": "code:_load_terms",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 128,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 130,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 21,
+          "argrepr": "_load_terms",
+          "argval": "_load_terms",
+          "is_jump_target": false,
+          "offset": 132,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 9,
+          "argrepr": "'glossary_dir'",
+          "argval": "glossary_dir",
+          "is_jump_target": false,
+          "offset": 134,
+          "opname": "LOAD_CONST",
+          "starts_line": 101
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 136,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 7,
+          "argrepr": "'term'",
+          "argval": "term",
+          "is_jump_target": false,
+          "offset": 138,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 140,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 142,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 16,
+          "argrepr": "dict",
+          "argval": "dict",
+          "is_jump_target": false,
+          "offset": 144,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 6,
+          "argrepr": "",
+          "argval": 6,
+          "is_jump_target": false,
+          "offset": 146,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 12,
+          "argrepr": "code:_read_term_file",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 148,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 150,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 22,
+          "argrepr": "_read_term_file",
+          "argval": "_read_term_file",
+          "is_jump_target": false,
+          "offset": 152,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 9,
+          "argrepr": "'glossary_dir'",
+          "argval": "glossary_dir",
+          "is_jump_target": false,
+          "offset": 154,
+          "opname": "LOAD_CONST",
+          "starts_line": 137
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 156,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 7,
+          "argrepr": "'term'",
+          "argval": "term",
+          "is_jump_target": false,
+          "offset": 158,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 160,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 13,
+          "argrepr": "'data'",
+          "argval": "data",
+          "is_jump_target": false,
+          "offset": 162,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 16,
+          "argrepr": "dict",
+          "argval": "dict",
+          "is_jump_target": false,
+          "offset": 164,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 166,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "None",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 168,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 8,
+          "argrepr": "",
+          "argval": 8,
+          "is_jump_target": false,
+          "offset": 170,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "code:_write_term_file",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 172,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 174,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 23,
+          "argrepr": "_write_term_file",
+          "argval": "_write_term_file",
+          "is_jump_target": false,
+          "offset": 176,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 15,
+          "argrepr": "'source_path'",
+          "argval": "source_path",
+          "is_jump_target": false,
+          "offset": 178,
+          "opname": "LOAD_CONST",
+          "starts_line": 161
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 180,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 182,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 184,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 186,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 16,
+          "argrepr": "code:_source_tag",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 188,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 190,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 24,
+          "argrepr": "_source_tag",
+          "argval": "_source_tag",
+          "is_jump_target": false,
+          "offset": 192,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 17,
+          "argrepr": "'name'",
+          "argval": "name",
+          "is_jump_target": false,
+          "offset": 194,
+          "opname": "LOAD_CONST",
+          "starts_line": 180
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 196,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 198,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 20,
+          "argrepr": "list",
+          "argval": "list",
+          "is_jump_target": false,
+          "offset": 200,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 202,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 18,
+          "argrepr": "code:_split_identifier",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 204,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 206,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 25,
+          "argrepr": "_split_identifier",
+          "argval": "_split_identifier",
+          "is_jump_target": false,
+          "offset": 208,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 7,
+          "argrepr": "'term'",
+          "argval": "term",
+          "is_jump_target": false,
+          "offset": 210,
+          "opname": "LOAD_CONST",
+          "starts_line": 195
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 212,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 19,
+          "argrepr": "'text_lower'",
+          "argval": "text_lower",
+          "is_jump_target": false,
+          "offset": 214,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 216,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 218,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 26,
+          "argrepr": "bool",
+          "argval": "bool",
+          "is_jump_target": false,
+          "offset": 220,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 6,
+          "argrepr": "",
+          "argval": 6,
+          "is_jump_target": false,
+          "offset": 222,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 20,
+          "argrepr": "code:_phrase_in_text",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 224,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 226,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 27,
+          "argrepr": "_phrase_in_text",
+          "argval": "_phrase_in_text",
+          "is_jump_target": false,
+          "offset": 228,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 21,
+          "argrepr": "'keyword'",
+          "argval": "keyword",
+          "is_jump_target": false,
+          "offset": 230,
+          "opname": "LOAD_CONST",
+          "starts_line": 201
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 232,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 22,
+          "argrepr": "'known_terms'",
+          "argval": "known_terms",
+          "is_jump_target": false,
+          "offset": 234,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 20,
+          "argrepr": "list",
+          "argval": "list",
+          "is_jump_target": false,
+          "offset": 236,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 238,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 20,
+          "argrepr": "list",
+          "argval": "list",
+          "is_jump_target": false,
+          "offset": 240,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 6,
+          "argrepr": "",
+          "argval": 6,
+          "is_jump_target": false,
+          "offset": 242,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 23,
+          "argrepr": "code:_terms_matching",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 244,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 246,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 28,
+          "argrepr": "_terms_matching",
+          "argval": "_terms_matching",
+          "is_jump_target": false,
+          "offset": 248,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 52,
+          "argrepr": "(0,)",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 250,
+          "opname": "LOAD_CONST",
+          "starts_line": 225
+        },
+        {
+          "arg": 24,
+          "argrepr": "'text'",
+          "argval": "text",
+          "is_jump_target": false,
+          "offset": 252,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 254,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 25,
+          "argrepr": "'chunk_chars'",
+          "argval": "chunk_chars",
+          "is_jump_target": false,
+          "offset": 256,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 29,
+          "argrepr": "int",
+          "argval": "int",
+          "is_jump_target": false,
+          "offset": 258,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 26,
+          "argrepr": "'overlap_chars'",
+          "argval": "overlap_chars",
+          "is_jump_target": false,
+          "offset": 260,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 29,
+          "argrepr": "int",
+          "argval": "int",
+          "is_jump_target": false,
+          "offset": 262,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 264,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 20,
+          "argrepr": "list",
+          "argval": "list",
+          "is_jump_target": false,
+          "offset": 266,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 8,
+          "argrepr": "",
+          "argval": 8,
+          "is_jump_target": false,
+          "offset": 268,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 27,
+          "argrepr": "code:_char_chunks",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 270,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 5,
+          "argrepr": "defaults, annotations",
+          "argval": 5,
+          "is_jump_target": false,
+          "offset": 272,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 30,
+          "argrepr": "_char_chunks",
+          "argval": "_char_chunks",
+          "is_jump_target": false,
+          "offset": 274,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 53,
+          "argrepr": "(4000,)",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 276,
+          "opname": "LOAD_CONST",
+          "starts_line": 240
+        },
+        {
+          "arg": 24,
+          "argrepr": "'text'",
+          "argval": "text",
+          "is_jump_target": false,
+          "offset": 278,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 280,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 25,
+          "argrepr": "'chunk_chars'",
+          "argval": "chunk_chars",
+          "is_jump_target": false,
+          "offset": 282,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 29,
+          "argrepr": "int",
+          "argval": "int",
+          "is_jump_target": false,
+          "offset": 284,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 286,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 20,
+          "argrepr": "list",
+          "argval": "list",
+          "is_jump_target": false,
+          "offset": 288,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 6,
+          "argrepr": "",
+          "argval": 6,
+          "is_jump_target": false,
+          "offset": 290,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 29,
+          "argrepr": "code:_diff_chunks",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 292,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 5,
+          "argrepr": "defaults, annotations",
+          "argval": 5,
+          "is_jump_target": false,
+          "offset": 294,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 31,
+          "argrepr": "_diff_chunks",
+          "argval": "_diff_chunks",
+          "is_jump_target": false,
+          "offset": 296,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 9,
+          "argrepr": "'glossary_dir'",
+          "argval": "glossary_dir",
+          "is_jump_target": false,
+          "offset": 298,
+          "opname": "LOAD_CONST",
+          "starts_line": 293
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 300,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 302,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 304,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 306,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 30,
+          "argrepr": "code:_registry_path",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 308,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 310,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 32,
+          "argrepr": "_registry_path",
+          "argval": "_registry_path",
+          "is_jump_target": false,
+          "offset": 312,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 9,
+          "argrepr": "'glossary_dir'",
+          "argval": "glossary_dir",
+          "is_jump_target": false,
+          "offset": 314,
+          "opname": "LOAD_CONST",
+          "starts_line": 299
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 316,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 318,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 16,
+          "argrepr": "dict",
+          "argval": "dict",
+          "is_jump_target": false,
+          "offset": 320,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 322,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 31,
+          "argrepr": "code:_load_registry",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 324,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 326,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 33,
+          "argrepr": "_load_registry",
+          "argval": "_load_registry",
+          "is_jump_target": false,
+          "offset": 328,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 9,
+          "argrepr": "'glossary_dir'",
+          "argval": "glossary_dir",
+          "is_jump_target": false,
+          "offset": 330,
+          "opname": "LOAD_CONST",
+          "starts_line": 310
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 332,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 32,
+          "argrepr": "'task_name'",
+          "argval": "task_name",
+          "is_jump_target": false,
+          "offset": 334,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 336,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 338,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "None",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 340,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 6,
+          "argrepr": "",
+          "argval": 6,
+          "is_jump_target": false,
+          "offset": 342,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 33,
+          "argrepr": "code:_mark_done",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 344,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 346,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 34,
+          "argrepr": "_mark_done",
+          "argval": "_mark_done",
+          "is_jump_target": false,
+          "offset": 348,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 13,
+          "argrepr": "_DEFAULT_TIMEOUT",
+          "argval": "_DEFAULT_TIMEOUT",
+          "is_jump_target": false,
+          "offset": 350,
+          "opname": "LOAD_NAME",
+          "starts_line": 326
+        },
+        {
+          "arg": 1,
+          "argrepr": "",
+          "argval": 1,
+          "is_jump_target": false,
+          "offset": 352,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 34,
+          "argrepr": "'host'",
+          "argval": "host",
+          "is_jump_target": false,
+          "offset": 354,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 356,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 35,
+          "argrepr": "'model'",
+          "argval": "model",
+          "is_jump_target": false,
+          "offset": 358,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 360,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 36,
+          "argrepr": "'prompt'",
+          "argval": "prompt",
+          "is_jump_target": false,
+          "offset": 362,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 364,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 37,
+          "argrepr": "'timeout'",
+          "argval": "timeout",
+          "is_jump_target": false,
+          "offset": 366,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 29,
+          "argrepr": "int",
+          "argval": "int",
+          "is_jump_target": false,
+          "offset": 368,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 370,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 372,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 10,
+          "argrepr": "",
+          "argval": 10,
+          "is_jump_target": false,
+          "offset": 374,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 38,
+          "argrepr": "code:_raw_generate",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 376,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 5,
+          "argrepr": "defaults, annotations",
+          "argval": 5,
+          "is_jump_target": false,
+          "offset": 378,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 35,
+          "argrepr": "_raw_generate",
+          "argval": "_raw_generate",
+          "is_jump_target": false,
+          "offset": 380,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 39,
+          "argrepr": "'You extract glossary terms from text.\\nOutput EXACTLY one line starting with TERMS: followed by a comma-separated list of the important terms, entities, and identifiers in the text below, ordered from MOST important to LEAST important.\\nSkip trivial words. Do not explain your answer. Do not add any other text.\\n\\nText:\\n{text}'",
+          "argval": "You extract glossary terms from text.\nOutput EXACTLY one line starting with TERMS: followed by a comma-separated list of the important terms, entities, and identifiers in the text below, ordered from MOST important to LEAST important.\nSkip trivial words. Do not explain your answer. Do not add any other text.\n\nText:\n{text}",
+          "is_jump_target": false,
+          "offset": 382,
+          "opname": "LOAD_CONST",
+          "starts_line": 347
+        },
+        {
+          "arg": 36,
+          "argrepr": "_KEYWORDS_PROMPT",
+          "argval": "_KEYWORDS_PROMPT",
+          "is_jump_target": false,
+          "offset": 384,
+          "opname": "STORE_NAME",
+          "starts_line": 346
+        },
+        {
+          "arg": 40,
+          "argrepr": "\"You are reading a code change (unified diff format).\\nA line starting with '-' means that code was REMOVED.\\nA line starting with '+' means that code was ADDED.\\nA line starting with '@@' marks a hunk boundary and may show the enclosing function or class.\\nBase your answer only on what is shown below \u2014 do not guess at code you cannot see, and do not invent details.\\n\\n\"",
+          "argval": "You are reading a code change (unified diff format).\nA line starting with '-' means that code was REMOVED.\nA line starting with '+' means that code was ADDED.\nA line starting with '@@' marks a hunk boundary and may show the enclosing function or class.\nBase your answer only on what is shown below \u2014 do not guess at code you cannot see, and do not invent details.\n\n",
+          "is_jump_target": false,
+          "offset": 386,
+          "opname": "LOAD_CONST",
+          "starts_line": 356
+        },
+        {
+          "arg": 37,
+          "argrepr": "_DIFF_FRAMING",
+          "argval": "_DIFF_FRAMING",
+          "is_jump_target": false,
+          "offset": 388,
+          "opname": "STORE_NAME",
+          "starts_line": 355
+        },
+        {
+          "arg": 34,
+          "argrepr": "'host'",
+          "argval": "host",
+          "is_jump_target": false,
+          "offset": 390,
+          "opname": "LOAD_CONST",
+          "starts_line": 366
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 392,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 35,
+          "argrepr": "'model'",
+          "argval": "model",
+          "is_jump_target": false,
+          "offset": 394,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 396,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 41,
+          "argrepr": "'task_text'",
+          "argval": "task_text",
+          "is_jump_target": false,
+          "offset": 398,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 400,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 402,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 20,
+          "argrepr": "list",
+          "argval": "list",
+          "is_jump_target": false,
+          "offset": 404,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 8,
+          "argrepr": "",
+          "argval": 8,
+          "is_jump_target": false,
+          "offset": 406,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 42,
+          "argrepr": "code:_extract_keywords",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 408,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 410,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 38,
+          "argrepr": "_extract_keywords",
+          "argval": "_extract_keywords",
+          "is_jump_target": false,
+          "offset": 412,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 54,
+          "argrepr": "(None,)",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 414,
+          "opname": "LOAD_CONST",
+          "starts_line": 379
+        },
+        {
+          "arg": 43,
+          "argrepr": "'chunk_text'",
+          "argval": "chunk_text",
+          "is_jump_target": false,
+          "offset": 416,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 418,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 7,
+          "argrepr": "'term'",
+          "argval": "term",
+          "is_jump_target": false,
+          "offset": 420,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 422,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 44,
+          "argrepr": "'unmatched'",
+          "argval": "unmatched",
+          "is_jump_target": false,
+          "offset": 424,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 20,
+          "argrepr": "list",
+          "argval": "list",
+          "is_jump_target": false,
+          "offset": 426,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 428,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 430,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 8,
+          "argrepr": "",
+          "argval": 8,
+          "is_jump_target": false,
+          "offset": 432,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 45,
+          "argrepr": "code:_term_question_prompt",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 434,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 5,
+          "argrepr": "defaults, annotations",
+          "argval": 5,
+          "is_jump_target": false,
+          "offset": 436,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 39,
+          "argrepr": "_term_question_prompt",
+          "argval": "_term_question_prompt",
+          "is_jump_target": false,
+          "offset": 438,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 46,
+          "argrepr": "'rest'",
+          "argval": "rest",
+          "is_jump_target": false,
+          "offset": 440,
+          "opname": "LOAD_CONST",
+          "starts_line": 388
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 442,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 47,
+          "argrepr": "'pattern'",
+          "argval": "pattern",
+          "is_jump_target": false,
+          "offset": 444,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 446,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 448,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 48,
+          "argrepr": "code:_pop_value",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 450,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 452,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 40,
+          "argrepr": "_pop_value",
+          "argval": "_pop_value",
+          "is_jump_target": false,
+          "offset": 454,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 46,
+          "argrepr": "'rest'",
+          "argval": "rest",
+          "is_jump_target": false,
+          "offset": 456,
+          "opname": "LOAD_CONST",
+          "starts_line": 395
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 458,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 460,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "None",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 462,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 464,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 49,
+          "argrepr": "code:_cmd_index",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 466,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 468,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 41,
+          "argrepr": "_cmd_index",
+          "argval": "_cmd_index",
+          "is_jump_target": false,
+          "offset": 470,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 50,
+          "argrepr": "'args'",
+          "argval": "args",
+          "is_jump_target": false,
+          "offset": 472,
+          "opname": "LOAD_CONST",
+          "starts_line": 500
+        },
+        {
+          "arg": 14,
+          "argrepr": "str",
+          "argval": "str",
+          "is_jump_target": false,
+          "offset": 474,
+          "opname": "LOAD_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'return'",
+          "argval": "return",
+          "is_jump_target": false,
+          "offset": 476,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "None",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 478,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 480,
+          "opname": "BUILD_TUPLE",
+          "starts_line": null
+        },
+        {
+          "arg": 51,
+          "argrepr": "code:run",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 482,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "annotations",
+          "argval": 4,
+          "is_jump_target": false,
+          "offset": 484,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 42,
+          "argrepr": "run",
+          "argval": "run",
+          "is_jump_target": false,
+          "offset": 486,
+          "opname": "STORE_NAME",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "None",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 488,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": null,
+          "argrepr": "",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 490,
+          "opname": "RETURN_VALUE",
+          "starts_line": null
+        }
+      ],
+      "kwonlyargcount": 0,
+      "name": "<module>",
+      "names": [
+        "__doc__",
+        "os",
+        "_os",
+        "re",
+        "_re",
+        "json",
+        "_json",
+        "urllib.request",
+        "request",
+        "_urlreq",
+        "urllib.error",
+        "error",
+        "_urlerr",
+        "_DEFAULT_TIMEOUT",
+        "str",
+        "_config_path",
+        "dict",
+        "_load_config",
+        "_kebab",
+        "_term_path",
+        "list",
+        "_load_terms",
+        "_read_term_file",
+        "_write_term_file",
+        "_source_tag",
+        "_split_identifier",
+        "bool",
+        "_phrase_in_text",
+        "_terms_matching",
+        "int",
+        "_char_chunks",
+        "_diff_chunks",
+        "_registry_path",
+        "_load_registry",
+        "_mark_done",
+        "_raw_generate",
+        "_KEYWORDS_PROMPT",
+        "_DIFF_FRAMING",
+        "_extract_keywords",
+        "_term_question_prompt",
+        "_pop_value",
+        "_cmd_index",
+        "run"
+      ],
+      "posonlyargcount": 0,
+      "qualified_name": "<module>",
+      "varnames": []
+    },
+    {
+      "argcount": 1,
+      "cellvars": [],
+      "exception_entries": [],
+      "filename": "vyrii/flows/history.py",
+      "first_line": 180,
+      "flags": 3,
+      "freevars": [],
+      "id": "18",
+      "instruction_count": 68,
+      "instructions": [
+        {
+          "arg": 0,
+          "argrepr": "",
+          "argval": 0,
+          "is_jump_target": false,
+          "offset": 0,
+          "opname": "RESUME",
+          "starts_line": 180
+        },
+        {
+          "arg": 1,
+          "argrepr": "NULL + _re",
+          "argval": "_re",
+          "is_jump_target": false,
+          "offset": 2,
+          "opname": "LOAD_GLOBAL",
+          "starts_line": 181
+        },
+        {
+          "arg": 1,
+          "argrepr": "split",
+          "argval": "split",
+          "is_jump_target": false,
+          "offset": 14,
+          "opname": "LOAD_ATTR",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "'[_\\\\-]+'",
+          "argval": "[_\\-]+",
+          "is_jump_target": false,
+          "offset": 24,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 0,
+          "argrepr": "name",
+          "argval": "name",
+          "is_jump_target": false,
+          "offset": 26,
+          "opname": "LOAD_FAST",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "",
+          "argval": 2,
+          "is_jump_target": false,
+          "offset": 28,
+          "opname": "PRECALL",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "",
+          "argval": 2,
+          "is_jump_target": false,
+          "offset": 32,
+          "opname": "CALL",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "parts",
+          "argval": "parts",
+          "is_jump_target": false,
+          "offset": 42,
+          "opname": "STORE_FAST",
+          "starts_line": null
+        },
+        {
+          "arg": 0,
+          "argrepr": "",
+          "argval": 0,
+          "is_jump_target": false,
+          "offset": 44,
+          "opname": "BUILD_LIST",
+          "starts_line": 182
+        },
+        {
+          "arg": 2,
+          "argrepr": "result",
+          "argval": "result",
+          "is_jump_target": false,
+          "offset": 46,
+          "opname": "STORE_FAST",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "parts",
+          "argval": "parts",
+          "is_jump_target": false,
+          "offset": 48,
+          "opname": "LOAD_FAST",
+          "starts_line": 183
+        },
+        {
+          "arg": null,
+          "argrepr": "",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 50,
+          "opname": "GET_ITER",
+          "starts_line": null
+        },
+        {
+          "arg": 99,
+          "argrepr": "to 252",
+          "argval": 252,
+          "is_jump_target": true,
+          "offset": 52,
+          "opname": "FOR_ITER",
+          "starts_line": null
+        },
+        {
+          "arg": 3,
+          "argrepr": "part",
+          "argval": "part",
+          "is_jump_target": false,
+          "offset": 54,
+          "opname": "STORE_FAST",
+          "starts_line": null
+        },
+        {
+          "arg": 3,
+          "argrepr": "part",
+          "argval": "part",
+          "is_jump_target": false,
+          "offset": 56,
+          "opname": "LOAD_FAST",
+          "starts_line": 184
+        },
+        {
+          "arg": 1,
+          "argrepr": "to 62",
+          "argval": 62,
+          "is_jump_target": false,
+          "offset": 58,
+          "opname": "POP_JUMP_FORWARD_IF_TRUE",
+          "starts_line": null
+        },
+        {
+          "arg": 5,
+          "argrepr": "to 52",
+          "argval": 52,
+          "is_jump_target": false,
+          "offset": 60,
+          "opname": "JUMP_BACKWARD",
+          "starts_line": 185
+        },
+        {
+          "arg": 1,
+          "argrepr": "NULL + _re",
+          "argval": "_re",
+          "is_jump_target": true,
+          "offset": 62,
+          "opname": "LOAD_GLOBAL",
+          "starts_line": 186
+        },
+        {
+          "arg": 2,
+          "argrepr": "sub",
+          "argval": "sub",
+          "is_jump_target": false,
+          "offset": 74,
+          "opname": "LOAD_ATTR",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "'([A-Z]+)([A-Z][a-z])'",
+          "argval": "([A-Z]+)([A-Z][a-z])",
+          "is_jump_target": false,
+          "offset": 84,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 3,
+          "argrepr": "'\\\\1_\\\\2'",
+          "argval": "\\1_\\2",
+          "is_jump_target": false,
+          "offset": 86,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 3,
+          "argrepr": "part",
+          "argval": "part",
+          "is_jump_target": false,
+          "offset": 88,
+          "opname": "LOAD_FAST",
+          "starts_line": null
+        },
+        {
+          "arg": 3,
+          "argrepr": "",
+          "argval": 3,
+          "is_jump_target": false,
+          "offset": 90,
+          "opname": "PRECALL",
+          "starts_line": null
+        },
+        {
+          "arg": 3,
+          "argrepr": "",
+          "argval": 3,
+          "is_jump_target": false,
+          "offset": 94,
+          "opname": "CALL",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "s",
+          "argval": "s",
+          "is_jump_target": false,
+          "offset": 104,
+          "opname": "STORE_FAST",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "NULL + _re",
+          "argval": "_re",
+          "is_jump_target": false,
+          "offset": 106,
+          "opname": "LOAD_GLOBAL",
+          "starts_line": 187
+        },
+        {
+          "arg": 2,
+          "argrepr": "sub",
+          "argval": "sub",
+          "is_jump_target": false,
+          "offset": 118,
+          "opname": "LOAD_ATTR",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "'([a-z\\\\d])([A-Z])'",
+          "argval": "([a-z\\d])([A-Z])",
+          "is_jump_target": false,
+          "offset": 128,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 3,
+          "argrepr": "'\\\\1_\\\\2'",
+          "argval": "\\1_\\2",
+          "is_jump_target": false,
+          "offset": 130,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "s",
+          "argval": "s",
+          "is_jump_target": false,
+          "offset": 132,
+          "opname": "LOAD_FAST",
+          "starts_line": null
+        },
+        {
+          "arg": 3,
+          "argrepr": "",
+          "argval": 3,
+          "is_jump_target": false,
+          "offset": 134,
+          "opname": "PRECALL",
+          "starts_line": null
+        },
+        {
+          "arg": 3,
+          "argrepr": "",
+          "argval": 3,
+          "is_jump_target": false,
+          "offset": 138,
+          "opname": "CALL",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "s",
+          "argval": "s",
+          "is_jump_target": false,
+          "offset": 148,
+          "opname": "STORE_FAST",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "result",
+          "argval": "result",
+          "is_jump_target": false,
+          "offset": 150,
+          "opname": "LOAD_FAST",
+          "starts_line": 188
+        },
+        {
+          "arg": 3,
+          "argrepr": "extend",
+          "argval": "extend",
+          "is_jump_target": false,
+          "offset": 152,
+          "opname": "LOAD_METHOD",
+          "starts_line": null
+        },
+        {
+          "arg": 5,
+          "argrepr": "code:<genexpr>",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 174,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 0,
+          "argrepr": "",
+          "argval": 0,
+          "is_jump_target": false,
+          "offset": 176,
+          "opname": "MAKE_FUNCTION",
+          "starts_line": null
+        },
+        {
+          "arg": 4,
+          "argrepr": "s",
+          "argval": "s",
+          "is_jump_target": false,
+          "offset": 178,
+          "opname": "LOAD_FAST",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "split",
+          "argval": "split",
+          "is_jump_target": false,
+          "offset": 180,
+          "opname": "LOAD_METHOD",
+          "starts_line": null
+        },
+        {
+          "arg": 6,
+          "argrepr": "'_'",
+          "argval": "_",
+          "is_jump_target": false,
+          "offset": 202,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "",
+          "argval": 1,
+          "is_jump_target": false,
+          "offset": 204,
+          "opname": "PRECALL",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "",
+          "argval": 1,
+          "is_jump_target": false,
+          "offset": 208,
+          "opname": "CALL",
+          "starts_line": null
+        },
+        {
+          "arg": null,
+          "argrepr": "",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 218,
+          "opname": "GET_ITER",
+          "starts_line": null
+        },
+        {
+          "arg": 0,
+          "argrepr": "",
+          "argval": 0,
+          "is_jump_target": false,
+          "offset": 220,
+          "opname": "PRECALL",
+          "starts_line": null
+        },
+        {
+          "arg": 0,
+          "argrepr": "",
+          "argval": 0,
+          "is_jump_target": false,
+          "offset": 224,
+          "opname": "CALL",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "",
+          "argval": 1,
+          "is_jump_target": false,
+          "offset": 234,
+          "opname": "PRECALL",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "",
+          "argval": 1,
+          "is_jump_target": false,
+          "offset": 238,
+          "opname": "CALL",
+          "starts_line": null
+        },
+        {
+          "arg": null,
+          "argrepr": "",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 248,
+          "opname": "POP_TOP",
+          "starts_line": null
+        },
+        {
+          "arg": 100,
+          "argrepr": "to 52",
+          "argval": 52,
+          "is_jump_target": false,
+          "offset": 250,
+          "opname": "JUMP_BACKWARD",
+          "starts_line": null
+        },
+        {
+          "arg": 0,
+          "argrepr": "",
+          "argval": 0,
+          "is_jump_target": true,
+          "offset": 252,
+          "opname": "BUILD_MAP",
+          "starts_line": 189
+        },
+        {
+          "arg": 5,
+          "argrepr": "seen",
+          "argval": "seen",
+          "is_jump_target": false,
+          "offset": 254,
+          "opname": "STORE_FAST",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "result",
+          "argval": "result",
+          "is_jump_target": false,
+          "offset": 256,
+          "opname": "LOAD_FAST",
+          "starts_line": 190
+        },
+        {
+          "arg": null,
+          "argrepr": "",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 258,
+          "opname": "GET_ITER",
+          "starts_line": null
+        },
+        {
+          "arg": 24,
+          "argrepr": "to 310",
+          "argval": 310,
+          "is_jump_target": true,
+          "offset": 260,
+          "opname": "FOR_ITER",
+          "starts_line": null
+        },
+        {
+          "arg": 6,
+          "argrepr": "w",
+          "argval": "w",
+          "is_jump_target": false,
+          "offset": 262,
+          "opname": "STORE_FAST",
+          "starts_line": null
+        },
+        {
+          "arg": 5,
+          "argrepr": "seen",
+          "argval": "seen",
+          "is_jump_target": false,
+          "offset": 264,
+          "opname": "LOAD_FAST",
+          "starts_line": 191
+        },
+        {
+          "arg": 4,
+          "argrepr": "setdefault",
+          "argval": "setdefault",
+          "is_jump_target": false,
+          "offset": 266,
+          "opname": "LOAD_METHOD",
+          "starts_line": null
+        },
+        {
+          "arg": 6,
+          "argrepr": "w",
+          "argval": "w",
+          "is_jump_target": false,
+          "offset": 288,
+          "opname": "LOAD_FAST",
+          "starts_line": null
+        },
+        {
+          "arg": 0,
+          "argrepr": "None",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 290,
+          "opname": "LOAD_CONST",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "",
+          "argval": 2,
+          "is_jump_target": false,
+          "offset": 292,
+          "opname": "PRECALL",
+          "starts_line": null
+        },
+        {
+          "arg": 2,
+          "argrepr": "",
+          "argval": 2,
+          "is_jump_target": false,
+          "offset": 296,
+          "opname": "CALL",
+          "starts_line": null
+        },
+        {
+          "arg": null,
+          "argrepr": "",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 306,
+          "opname": "POP_TOP",
+          "starts_line": null
+        },
+        {
+          "arg": 25,
+          "argrepr": "to 260",
+          "argval": 260,
+          "is_jump_target": false,
+          "offset": 308,
+          "opname": "JUMP_BACKWARD",
+          "starts_line": null
+        },
+        {
+          "arg": 11,
+          "argrepr": "NULL + list",
+          "argval": "list",
+          "is_jump_target": true,
+          "offset": 310,
+          "opname": "LOAD_GLOBAL",
+          "starts_line": 192
+        },
+        {
+          "arg": 5,
+          "argrepr": "seen",
+          "argval": "seen",
+          "is_jump_target": false,
+          "offset": 322,
+          "opname": "LOAD_FAST",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "",
+          "argval": 1,
+          "is_jump_target": false,
+          "offset": 324,
+          "opname": "PRECALL",
+          "starts_line": null
+        },
+        {
+          "arg": 1,
+          "argrepr": "",
+          "argval": 1,
+          "is_jump_target": false,
+          "offset": 328,
+          "opname": "CALL",
+          "starts_line": null
+        },
+        {
+          "arg": null,
+          "argrepr": "",
+          "argval": null,
+          "is_jump_target": false,
+          "offset": 338,
+          "opname": "RETURN_VALUE",
+          "starts_line": null
+        }
+      ],
+      "kwonlyargcount": 0,
+      "name": "_split_identifier",
+      "names": [
+        "_re",
+        "split",
+        "sub",
+        "extend",
+        "setdefault",
+        "list"
+      ],
+      "posonlyargcount": 0,
+      "qualified_name": "<module>._split_identifier",
+      "varnames": [
+        "name",
+        "parts",
+        "result",
+        "part",
+        "s",
+        "seen",
+        "w"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/home/assl/git/CPyGraph/builds/dataset-callgraph/3.10/matched_cg",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-default-32/inputs/sshtunnel",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-default-32/inputs/sshtunnel/analysis-roots.txt"
+  ],
+  "exit_code": 0,
+  "project": "sshtunnel",
+  "repetition": 2,
+  "resources": {
+    "cpu_seconds": 0.2575799999999989,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 27303936,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.26550984592176974
+  },
+  "tool": "cpygraph",
+  "valid_json": true
+}

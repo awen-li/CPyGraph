@@ -1,0 +1,1726 @@
+[
+  {
+    "caller": "sshtunnel",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.__del__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._cli_main",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__del__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.is_active",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__del__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.stop",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__enter__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.__exit__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__enter__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.start",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__exit__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.stop",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__init__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._consolidate_auth",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__init__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._consolidate_binds",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__init__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._get_binds",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__init__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._process_deprecated",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__init__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._read_ssh_config",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__init__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._check_paramiko_handlers",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__init__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.check_address",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__init__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.check_host",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__init__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.check_port",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__init__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.create_logger",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__repr__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.__str__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.__str__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._remove_none_values",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_is_started",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.BaseSSHTunnelForwarderError.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_is_started",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.is_active",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 797,
+            "caller_offset": 46,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 408
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 805,
+            "caller_offset": 124,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 408
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 807,
+            "caller_offset": 160,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 408
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "TCP and Unix server receivers are both produced by _make_ssh_forward_server. The body reads the recorded properties; _StreamForwardServer.local_host returns None. Socket stubs affect connection outcome, not these property dispatches.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.local_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 805,
+            "caller_offset": 104,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 412
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "TCP and Unix server receivers are both produced by _make_ssh_forward_server. The body reads the recorded properties; _StreamForwardServer.local_host returns None. Socket stubs affect connection outcome, not these property dispatches.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.local_host",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.local_port",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 796,
+            "caller_offset": 34,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 420
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 811,
+            "caller_offset": 176,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 420
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "TCP and Unix server receivers are both produced by _make_ssh_forward_server. The body reads the recorded properties; _StreamForwardServer.local_host returns None. Socket stubs affect connection outcome, not these property dispatches.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.remote_address",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 797,
+            "caller_offset": 46,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 452
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 805,
+            "caller_offset": 124,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 452
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 807,
+            "caller_offset": 160,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 452
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "TCP and Unix server receivers are both produced by _make_ssh_forward_server. The body reads the recorded properties; _StreamForwardServer.local_host returns None. Socket stubs affect connection outcome, not these property dispatches.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 805,
+            "caller_offset": 104,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 456
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "TCP and Unix server receivers are both produced by _make_ssh_forward_server. The body reads the recorded properties; _StreamForwardServer.local_host returns None. Socket stubs affect connection outcome, not these property dispatches.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_host",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_port",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 796,
+            "caller_offset": 34,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 464
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 811,
+            "caller_offset": 176,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 464
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "TCP and Unix server receivers are both produced by _make_ssh_forward_server. The body reads the recorded properties; _StreamForwardServer.local_host returns None. Socket stubs affect connection outcome, not these property dispatches.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.remote_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._connect_to_gateway",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._get_transport",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._connect_to_gateway",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._stop_transport",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._consolidate_auth",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.get_keys",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._consolidate_auth",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.read_private_key_file",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._create_tunnels",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._connect_to_gateway",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._create_tunnels",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._create_tunnels",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.is_active",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._get_binds",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.check_addresses",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 848,
+            "caller_offset": 6,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 827
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "A string local_bind_address selects the stream factory. With _threaded=False it returns _StreamForwardServer, whose constructor is then invoked. Entry to the package constructor precedes its external superclass initialization.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_handler_class",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server_class",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 853,
+            "caller_offset": 38,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 840
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "A string local_bind_address selects the stream factory. With _threaded=False it returns _StreamForwardServer, whose constructor is then invoked. Entry to the package constructor precedes its external superclass initialization.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._make_stream_ssh_forward_server_class",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._raise",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 854,
+            "caller_offset": 54,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 447
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "A string local_bind_address selects the stream factory. With _threaded=False it returns _StreamForwardServer, whose constructor is then invoked. Entry to the package constructor precedes its external superclass initialization.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.__init__",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.address_to_str",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._raise",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.BaseSSHTunnelForwarderError.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._serve_forever_wrapper",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.local_address",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._serve_forever_wrapper",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.remote_address",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._serve_forever_wrapper",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.address_to_str",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1450,
+            "caller_offset": 6,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 1557
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "The package appends constructed Unix servers to _server_list. The loop reads local_address and remote_address before shutting each server down. Stubbing shutdown and transport operations does not create these attribute accesses.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1476,
+            "caller_offset": 288,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 1547
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "The package appends constructed Unix servers to _server_list. The loop reads local_address and remote_address before shutting each server down. Stubbing shutdown and transport operations does not create these attribute accesses.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.is_active",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1460,
+            "caller_offset": 124,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 408
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1462,
+            "caller_offset": 152,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 408
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "The package appends constructed Unix servers to _server_list. The loop reads local_address and remote_address before shutting each server down. Stubbing shutdown and transport operations does not create these attribute accesses.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.local_address",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1463,
+            "caller_offset": 160,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 420
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "The package appends constructed Unix servers to _server_list. The loop reads local_address and remote_address before shutting each server down. Stubbing shutdown and transport operations does not create these attribute accesses.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.remote_address",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1460,
+            "caller_offset": 124,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 452
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1462,
+            "caller_offset": 152,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 452
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1471,
+            "caller_offset": 206,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 452
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "The package appends constructed Unix servers to _server_list. The loop reads local_address and remote_address before shutting each server down. Stubbing shutdown and transport operations does not create these attribute accesses.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1463,
+            "caller_offset": 160,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 464
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "The package appends constructed Unix servers to _server_list. The loop reads local_address and remote_address before shutting each server down. Stubbing shutdown and transport operations does not create these attribute accesses.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.remote_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder._stop_transport",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1462,
+            "caller_offset": 154,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 251
+          },
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1463,
+            "caller_offset": 162,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 251
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "The package appends constructed Unix servers to _server_list. The loop reads local_address and remote_address before shutting each server down. Stubbing shutdown and transport operations does not create these attribute accesses.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.address_to_str",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.check_tunnels",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.close",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.stop",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.get_keys",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.get_agent_keys",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.get_keys",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.read_private_key_file",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_address",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.BaseSSHTunnelForwarderError.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_address",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1505,
+            "caller_offset": 4,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 1557
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "With one started tunnel, the original property directly reads self.local_bind_addresses. The receiver class defines that property.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_address",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1510,
+            "caller_offset": 32,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 1530
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "With one started tunnel, the original property directly reads self.local_bind_addresses. The receiver class defines that property.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.local_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_host",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.BaseSSHTunnelForwarderError.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_host",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1495,
+            "caller_offset": 4,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 1557
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "With one started tunnel, the original property directly reads self.local_bind_hosts. The receiver class defines that property.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_host",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1500,
+            "caller_offset": 32,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 1521
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "With one started tunnel, the original property directly reads self.local_bind_hosts. The receiver class defines that property.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.local_host",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_host",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_port",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.BaseSSHTunnelForwarderError.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_port",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1485,
+            "caller_offset": 4,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 1557
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "With one started tunnel, the original property directly reads self.local_bind_ports. The receiver class defines that property.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_port",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1490,
+            "caller_offset": 32,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 1512
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "With one started tunnel, the original property directly reads self.local_bind_ports. The receiver class defines that property.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._check_is_started",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.local_port",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_port",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_is_up",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.check_tunnels",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.local_is_up",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.check_address",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.restart",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.start",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.restart",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.stop",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.start",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1344,
+            "caller_offset": 114,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 791
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "After successful _create_tunnels, _server_list can contain a Unix server. The thread-name expression reads its local_port property. The fixture replaces tunnel creation and thread startup, but the string-address branch of _make_ssh_forward_server supplies this receiver state.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._check_tunnel",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.start",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._create_tunnels",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.start",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._raise",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.start",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1333,
+            "caller_offset": 32,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 1547
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "After successful _create_tunnels, _server_list can contain a Unix server. The thread-name expression reads its local_port property. The fixture replaces tunnel creation and thread startup, but the string-address branch of _make_ssh_forward_server supplies this receiver state.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.is_active",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.start",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.stop",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.start",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.local_port",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.start",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1340,
+            "caller_offset": 80,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 460
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "After successful _create_tunnels, _server_list can contain a Unix server. The thread-name expression reads its local_port property. The fixture replaces tunnel creation and thread startup, but the string-address branch of _make_ssh_forward_server supplies this receiver state.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_port",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.start",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 1340,
+            "caller_offset": 82,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 251
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "After successful _create_tunnels, _server_list can contain a Unix server. The thread-name expression reads its local_port property. The fixture replaces tunnel creation and thread startup, but the string-address branch of _make_ssh_forward_server supplies this receiver state.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.address_to_str",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.stop",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._stop_transport",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.stop",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.local_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.stop",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.stop",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.address_to_str",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.local_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.remote_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.local_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._StreamForwardServer.remote_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel._ForwardHandler.handle",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.BaseSSHTunnelForwarderError.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel._ForwardHandler.handle",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardHandler._redirect",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel._ForwardHandler.handle",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.get_connection_id",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel._ForwardServer.__init__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.create_logger",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel._ForwardServer.handle_error",
+    "evidence": [
+      {
+        "file": "../reference_validation/evidence/sshtunnel.json",
+        "scope": "direct_entry_in_isolated_fixture",
+        "sites": [
+          {
+            "caller_file": "sshtunnel.py",
+            "caller_line": 396,
+            "caller_offset": 24,
+            "target_file": "sshtunnel.py",
+            "target_first_line": 420
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "sshtunnel",
+    "rationale": "A constructed TCP server retains RequestHandlerClass with remote_address. The original error handler reads self.remote_address, invoking the package property before logging.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._ForwardServer.remote_address",
+    "upstream_present": false
+  },
+  {
+    "caller": "sshtunnel._StreamForwardServer.__init__",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.create_logger",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel._cli_main",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.__enter__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel._cli_main",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.__exit__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel._cli_main",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._parse_arguments",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel._cli_main",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._remove_none_values",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel._cli_main",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.open_tunnel",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.check_address",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.check_host",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.check_address",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.check_port",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.check_addresses",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.check_address",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.create_logger",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._add_handler",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.create_logger",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel._check_paramiko_handlers",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.open_tunnel",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.open_tunnel",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.SSHTunnelForwarder._process_deprecated",
+    "upstream_present": true
+  },
+  {
+    "caller": "sshtunnel.open_tunnel",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "sshtunnel",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "sshtunnel.create_logger",
+    "upstream_present": true
+  }
+]

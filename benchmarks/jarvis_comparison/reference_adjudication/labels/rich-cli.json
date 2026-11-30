@@ -1,0 +1,969 @@
+[
+  {
+    "caller": "rich_cli.__main__",
+    "evidence": [
+      {
+        "file": "evidence/static-negative-checks.json"
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "absent",
+    "project": "rich-cli",
+    "rationale": "The module defines and stores the ForceWidth class but does not instantiate it. The constructor invocation is inside main at line 688. Class-body execution is not instance initialization, and a module-to-run-to-callback path is not a direct module-to-constructor edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.ForceWidth.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__",
+    "evidence": [
+      {
+        "caller_definitions": [],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 935,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 934
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.run",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.RichCommand.format_help",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [],
+            "end_line": 244,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 168
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 160,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 145
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.blend_text",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__._line_range",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [],
+            "end_line": 931,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 918
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 67,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 55
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.on_error",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.main",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [
+              "click.command(cls=RichCommand)",
+              "click.argument('resource', metavar=\"<PATH or TEXT or '-'>\", default='')",
+              "click.option('--print', '-p', '_print', is_flag=True, help='Print [u]console markup[/u]. [dim]See https://rich.readthedocs.io/en/latest/markup.html')",
+              "click.option('--rule', '-u', is_flag=True, help='Display a horizontal [u]rule[/u].')",
+              "click.option('--json', '-j', is_flag=True, help='Display as [u]JSON[/u].')",
+              "click.option('--markdown', '-m', is_flag=True, help='Display as [u]markdown[/u].')",
+              "click.option('--rst', is_flag=True, help='Display [u]restructured text[/u].')",
+              "click.option('--csv', is_flag=True, help='Display [u]CSV[/u] as a table.')",
+              "click.option('--ipynb', is_flag=True, help='Display [u]Jupyter notebook[/u].')",
+              "click.option('--syntax', is_flag=True, help='[u]Syntax[/u] highlighting.')",
+              "click.option('--inspect', is_flag=True, help='[u]Inspect[/u] a python object.')",
+              "click.option('--head', '-h', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display first [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--tail', '-t', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display last [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--emoji', '-j', is_flag=True, help='Enable emoji code. [dim]e.g. :sparkle:')",
+              "click.option('--left', '-l', is_flag=True, help='Align to left.')",
+              "click.option('--right', '-r', is_flag=True, help='Align to right.')",
+              "click.option('--center', '-c', is_flag=True, help='Align to center.')",
+              "click.option('--text-left', '-L', is_flag=True, help='Justify text to left.')",
+              "click.option('--text-right', '-R', is_flag=True, help='Justify text to right.')",
+              "click.option('--text-center', '-C', is_flag=True, help='Justify text to center.')",
+              "click.option('--text-full', '-F', is_flag=True, help='Justify text to both left and right edges.')",
+              "click.option('--soft', is_flag=True, help='Enable soft wrapping of text (requires --print).')",
+              "click.option('--expand', '-e', is_flag=True, help='Expand to full width (requires --panel).')",
+              "click.option('--width', '-w', metavar='SIZE', type=int, help='Fit output to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--max-width', '-W', metavar='SIZE', type=int, help='Set maximum width to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--style', '-s', metavar='STYLE', help='Set text style to [b]STYLE[/b].', default='')",
+              "click.option('--rule-style', metavar='STYLE', help='Set rule style to [b]STYLE[/b].', default='bright_green')",
+              "click.option('--rule-char', metavar='CHARACTER', default='\u2500', help='Use [b]CHARACTER[/b] to generate a line with --rule.')",
+              "click.option('--padding', '-d', metavar='TOP,RIGHT,BOTTOM,LEFT', help='Padding around output. [dim]1, 2 or 4 comma separated integers, e.g. 2,4')",
+              "click.option('--panel', '-a', default='none', type=click.Choice(BOXES), metavar='BOX', help=f'Set panel type to [b]BOX[/b]. [dim]{BOX_TEXT}')",
+              "click.option('--panel-style', '-S', default='', metavar='STYLE', help='Set the panel style to [b]STYLE[/b] (requires --panel).')",
+              "click.option('--theme', metavar='THEME', help='Set syntax theme to [b]THEME[/b]. [dim]See https://pygments.org/styles/', default='ansi_dark', envvar='RICH_THEME')",
+              "click.option('--line-numbers', '-n', is_flag=True, help='Enable line number in syntax.')",
+              "click.option('--guides', '-g', is_flag=True, help='Enable indentation guides in syntax highlighting')",
+              "click.option('--lexer', '-x', metavar='LEXER', default=None, help='Use [b]LEXER[/b] for syntax highlighting. [dim]See https://pygments.org/docs/lexers/')",
+              "click.option('--hyperlinks', '-y', is_flag=True, help='Render hyperlinks in markdown.')",
+              "click.option('--no-wrap', is_flag=True, help=\"Don't word wrap syntax highlighted files.\")",
+              "click.option('--title', metavar='TEXT', default='', help='Set panel title to [b]TEXT[/].')",
+              "click.option('--caption', metavar='TEXT', default='', help='Set panel caption to [b]TEXT[/].')",
+              "click.option('--force-terminal', is_flag=True, help='Force terminal output when not writing to a terminal.')",
+              "click.option('--export-html', '-o', metavar='PATH', default='', help='Write HTML to [b]PATH[/b].')",
+              "click.option('--export-svg', metavar='PATH', default='', help='Write SVG to [b]PATH[/b].')",
+              "click.option('--pager', is_flag=True, help='Display in an interactive pager.')",
+              "click.option('--version', '-v', is_flag=True, help='Print version and exit.')"
+            ],
+            "end_line": 733,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 400
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 129,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 127
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.ForceWidth.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.main",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [
+              "click.command(cls=RichCommand)",
+              "click.argument('resource', metavar=\"<PATH or TEXT or '-'>\", default='')",
+              "click.option('--print', '-p', '_print', is_flag=True, help='Print [u]console markup[/u]. [dim]See https://rich.readthedocs.io/en/latest/markup.html')",
+              "click.option('--rule', '-u', is_flag=True, help='Display a horizontal [u]rule[/u].')",
+              "click.option('--json', '-j', is_flag=True, help='Display as [u]JSON[/u].')",
+              "click.option('--markdown', '-m', is_flag=True, help='Display as [u]markdown[/u].')",
+              "click.option('--rst', is_flag=True, help='Display [u]restructured text[/u].')",
+              "click.option('--csv', is_flag=True, help='Display [u]CSV[/u] as a table.')",
+              "click.option('--ipynb', is_flag=True, help='Display [u]Jupyter notebook[/u].')",
+              "click.option('--syntax', is_flag=True, help='[u]Syntax[/u] highlighting.')",
+              "click.option('--inspect', is_flag=True, help='[u]Inspect[/u] a python object.')",
+              "click.option('--head', '-h', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display first [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--tail', '-t', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display last [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--emoji', '-j', is_flag=True, help='Enable emoji code. [dim]e.g. :sparkle:')",
+              "click.option('--left', '-l', is_flag=True, help='Align to left.')",
+              "click.option('--right', '-r', is_flag=True, help='Align to right.')",
+              "click.option('--center', '-c', is_flag=True, help='Align to center.')",
+              "click.option('--text-left', '-L', is_flag=True, help='Justify text to left.')",
+              "click.option('--text-right', '-R', is_flag=True, help='Justify text to right.')",
+              "click.option('--text-center', '-C', is_flag=True, help='Justify text to center.')",
+              "click.option('--text-full', '-F', is_flag=True, help='Justify text to both left and right edges.')",
+              "click.option('--soft', is_flag=True, help='Enable soft wrapping of text (requires --print).')",
+              "click.option('--expand', '-e', is_flag=True, help='Expand to full width (requires --panel).')",
+              "click.option('--width', '-w', metavar='SIZE', type=int, help='Fit output to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--max-width', '-W', metavar='SIZE', type=int, help='Set maximum width to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--style', '-s', metavar='STYLE', help='Set text style to [b]STYLE[/b].', default='')",
+              "click.option('--rule-style', metavar='STYLE', help='Set rule style to [b]STYLE[/b].', default='bright_green')",
+              "click.option('--rule-char', metavar='CHARACTER', default='\u2500', help='Use [b]CHARACTER[/b] to generate a line with --rule.')",
+              "click.option('--padding', '-d', metavar='TOP,RIGHT,BOTTOM,LEFT', help='Padding around output. [dim]1, 2 or 4 comma separated integers, e.g. 2,4')",
+              "click.option('--panel', '-a', default='none', type=click.Choice(BOXES), metavar='BOX', help=f'Set panel type to [b]BOX[/b]. [dim]{BOX_TEXT}')",
+              "click.option('--panel-style', '-S', default='', metavar='STYLE', help='Set the panel style to [b]STYLE[/b] (requires --panel).')",
+              "click.option('--theme', metavar='THEME', help='Set syntax theme to [b]THEME[/b]. [dim]See https://pygments.org/styles/', default='ansi_dark', envvar='RICH_THEME')",
+              "click.option('--line-numbers', '-n', is_flag=True, help='Enable line number in syntax.')",
+              "click.option('--guides', '-g', is_flag=True, help='Enable indentation guides in syntax highlighting')",
+              "click.option('--lexer', '-x', metavar='LEXER', default=None, help='Use [b]LEXER[/b] for syntax highlighting. [dim]See https://pygments.org/docs/lexers/')",
+              "click.option('--hyperlinks', '-y', is_flag=True, help='Render hyperlinks in markdown.')",
+              "click.option('--no-wrap', is_flag=True, help=\"Don't word wrap syntax highlighted files.\")",
+              "click.option('--title', metavar='TEXT', default='', help='Set panel title to [b]TEXT[/].')",
+              "click.option('--caption', metavar='TEXT', default='', help='Set panel caption to [b]TEXT[/].')",
+              "click.option('--force-terminal', is_flag=True, help='Force terminal output when not writing to a terminal.')",
+              "click.option('--export-html', '-o', metavar='PATH', default='', help='Write HTML to [b]PATH[/b].')",
+              "click.option('--export-svg', metavar='PATH', default='', help='Write SVG to [b]PATH[/b].')",
+              "click.option('--pager', is_flag=True, help='Display in an interactive pager.')",
+              "click.option('--version', '-v', is_flag=True, help='Print version and exit.')"
+            ],
+            "end_line": 733,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 400
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 931,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 918
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__._line_range",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.main",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [
+              "click.command(cls=RichCommand)",
+              "click.argument('resource', metavar=\"<PATH or TEXT or '-'>\", default='')",
+              "click.option('--print', '-p', '_print', is_flag=True, help='Print [u]console markup[/u]. [dim]See https://rich.readthedocs.io/en/latest/markup.html')",
+              "click.option('--rule', '-u', is_flag=True, help='Display a horizontal [u]rule[/u].')",
+              "click.option('--json', '-j', is_flag=True, help='Display as [u]JSON[/u].')",
+              "click.option('--markdown', '-m', is_flag=True, help='Display as [u]markdown[/u].')",
+              "click.option('--rst', is_flag=True, help='Display [u]restructured text[/u].')",
+              "click.option('--csv', is_flag=True, help='Display [u]CSV[/u] as a table.')",
+              "click.option('--ipynb', is_flag=True, help='Display [u]Jupyter notebook[/u].')",
+              "click.option('--syntax', is_flag=True, help='[u]Syntax[/u] highlighting.')",
+              "click.option('--inspect', is_flag=True, help='[u]Inspect[/u] a python object.')",
+              "click.option('--head', '-h', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display first [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--tail', '-t', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display last [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--emoji', '-j', is_flag=True, help='Enable emoji code. [dim]e.g. :sparkle:')",
+              "click.option('--left', '-l', is_flag=True, help='Align to left.')",
+              "click.option('--right', '-r', is_flag=True, help='Align to right.')",
+              "click.option('--center', '-c', is_flag=True, help='Align to center.')",
+              "click.option('--text-left', '-L', is_flag=True, help='Justify text to left.')",
+              "click.option('--text-right', '-R', is_flag=True, help='Justify text to right.')",
+              "click.option('--text-center', '-C', is_flag=True, help='Justify text to center.')",
+              "click.option('--text-full', '-F', is_flag=True, help='Justify text to both left and right edges.')",
+              "click.option('--soft', is_flag=True, help='Enable soft wrapping of text (requires --print).')",
+              "click.option('--expand', '-e', is_flag=True, help='Expand to full width (requires --panel).')",
+              "click.option('--width', '-w', metavar='SIZE', type=int, help='Fit output to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--max-width', '-W', metavar='SIZE', type=int, help='Set maximum width to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--style', '-s', metavar='STYLE', help='Set text style to [b]STYLE[/b].', default='')",
+              "click.option('--rule-style', metavar='STYLE', help='Set rule style to [b]STYLE[/b].', default='bright_green')",
+              "click.option('--rule-char', metavar='CHARACTER', default='\u2500', help='Use [b]CHARACTER[/b] to generate a line with --rule.')",
+              "click.option('--padding', '-d', metavar='TOP,RIGHT,BOTTOM,LEFT', help='Padding around output. [dim]1, 2 or 4 comma separated integers, e.g. 2,4')",
+              "click.option('--panel', '-a', default='none', type=click.Choice(BOXES), metavar='BOX', help=f'Set panel type to [b]BOX[/b]. [dim]{BOX_TEXT}')",
+              "click.option('--panel-style', '-S', default='', metavar='STYLE', help='Set the panel style to [b]STYLE[/b] (requires --panel).')",
+              "click.option('--theme', metavar='THEME', help='Set syntax theme to [b]THEME[/b]. [dim]See https://pygments.org/styles/', default='ansi_dark', envvar='RICH_THEME')",
+              "click.option('--line-numbers', '-n', is_flag=True, help='Enable line number in syntax.')",
+              "click.option('--guides', '-g', is_flag=True, help='Enable indentation guides in syntax highlighting')",
+              "click.option('--lexer', '-x', metavar='LEXER', default=None, help='Use [b]LEXER[/b] for syntax highlighting. [dim]See https://pygments.org/docs/lexers/')",
+              "click.option('--hyperlinks', '-y', is_flag=True, help='Render hyperlinks in markdown.')",
+              "click.option('--no-wrap', is_flag=True, help=\"Don't word wrap syntax highlighted files.\")",
+              "click.option('--title', metavar='TEXT', default='', help='Set panel title to [b]TEXT[/].')",
+              "click.option('--caption', metavar='TEXT', default='', help='Set panel caption to [b]TEXT[/].')",
+              "click.option('--force-terminal', is_flag=True, help='Force terminal output when not writing to a terminal.')",
+              "click.option('--export-html', '-o', metavar='PATH', default='', help='Write HTML to [b]PATH[/b].')",
+              "click.option('--export-svg', metavar='PATH', default='', help='Write SVG to [b]PATH[/b].')",
+              "click.option('--pager', is_flag=True, help='Display in an interactive pager.')",
+              "click.option('--version', '-v', is_flag=True, help='Print version and exit.')"
+            ],
+            "end_line": 733,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 400
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 461,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 455
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.main.print_usage",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.main",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [
+              "click.command(cls=RichCommand)",
+              "click.argument('resource', metavar=\"<PATH or TEXT or '-'>\", default='')",
+              "click.option('--print', '-p', '_print', is_flag=True, help='Print [u]console markup[/u]. [dim]See https://rich.readthedocs.io/en/latest/markup.html')",
+              "click.option('--rule', '-u', is_flag=True, help='Display a horizontal [u]rule[/u].')",
+              "click.option('--json', '-j', is_flag=True, help='Display as [u]JSON[/u].')",
+              "click.option('--markdown', '-m', is_flag=True, help='Display as [u]markdown[/u].')",
+              "click.option('--rst', is_flag=True, help='Display [u]restructured text[/u].')",
+              "click.option('--csv', is_flag=True, help='Display [u]CSV[/u] as a table.')",
+              "click.option('--ipynb', is_flag=True, help='Display [u]Jupyter notebook[/u].')",
+              "click.option('--syntax', is_flag=True, help='[u]Syntax[/u] highlighting.')",
+              "click.option('--inspect', is_flag=True, help='[u]Inspect[/u] a python object.')",
+              "click.option('--head', '-h', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display first [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--tail', '-t', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display last [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--emoji', '-j', is_flag=True, help='Enable emoji code. [dim]e.g. :sparkle:')",
+              "click.option('--left', '-l', is_flag=True, help='Align to left.')",
+              "click.option('--right', '-r', is_flag=True, help='Align to right.')",
+              "click.option('--center', '-c', is_flag=True, help='Align to center.')",
+              "click.option('--text-left', '-L', is_flag=True, help='Justify text to left.')",
+              "click.option('--text-right', '-R', is_flag=True, help='Justify text to right.')",
+              "click.option('--text-center', '-C', is_flag=True, help='Justify text to center.')",
+              "click.option('--text-full', '-F', is_flag=True, help='Justify text to both left and right edges.')",
+              "click.option('--soft', is_flag=True, help='Enable soft wrapping of text (requires --print).')",
+              "click.option('--expand', '-e', is_flag=True, help='Expand to full width (requires --panel).')",
+              "click.option('--width', '-w', metavar='SIZE', type=int, help='Fit output to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--max-width', '-W', metavar='SIZE', type=int, help='Set maximum width to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--style', '-s', metavar='STYLE', help='Set text style to [b]STYLE[/b].', default='')",
+              "click.option('--rule-style', metavar='STYLE', help='Set rule style to [b]STYLE[/b].', default='bright_green')",
+              "click.option('--rule-char', metavar='CHARACTER', default='\u2500', help='Use [b]CHARACTER[/b] to generate a line with --rule.')",
+              "click.option('--padding', '-d', metavar='TOP,RIGHT,BOTTOM,LEFT', help='Padding around output. [dim]1, 2 or 4 comma separated integers, e.g. 2,4')",
+              "click.option('--panel', '-a', default='none', type=click.Choice(BOXES), metavar='BOX', help=f'Set panel type to [b]BOX[/b]. [dim]{BOX_TEXT}')",
+              "click.option('--panel-style', '-S', default='', metavar='STYLE', help='Set the panel style to [b]STYLE[/b] (requires --panel).')",
+              "click.option('--theme', metavar='THEME', help='Set syntax theme to [b]THEME[/b]. [dim]See https://pygments.org/styles/', default='ansi_dark', envvar='RICH_THEME')",
+              "click.option('--line-numbers', '-n', is_flag=True, help='Enable line number in syntax.')",
+              "click.option('--guides', '-g', is_flag=True, help='Enable indentation guides in syntax highlighting')",
+              "click.option('--lexer', '-x', metavar='LEXER', default=None, help='Use [b]LEXER[/b] for syntax highlighting. [dim]See https://pygments.org/docs/lexers/')",
+              "click.option('--hyperlinks', '-y', is_flag=True, help='Render hyperlinks in markdown.')",
+              "click.option('--no-wrap', is_flag=True, help=\"Don't word wrap syntax highlighted files.\")",
+              "click.option('--title', metavar='TEXT', default='', help='Set panel title to [b]TEXT[/].')",
+              "click.option('--caption', metavar='TEXT', default='', help='Set panel caption to [b]TEXT[/].')",
+              "click.option('--force-terminal', is_flag=True, help='Force terminal output when not writing to a terminal.')",
+              "click.option('--export-html', '-o', metavar='PATH', default='', help='Write HTML to [b]PATH[/b].')",
+              "click.option('--export-svg', metavar='PATH', default='', help='Write SVG to [b]PATH[/b].')",
+              "click.option('--pager', is_flag=True, help='Display in an interactive pager.')",
+              "click.option('--version', '-v', is_flag=True, help='Print version and exit.')"
+            ],
+            "end_line": 733,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 400
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 67,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 55
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.on_error",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.main",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [
+              "click.command(cls=RichCommand)",
+              "click.argument('resource', metavar=\"<PATH or TEXT or '-'>\", default='')",
+              "click.option('--print', '-p', '_print', is_flag=True, help='Print [u]console markup[/u]. [dim]See https://rich.readthedocs.io/en/latest/markup.html')",
+              "click.option('--rule', '-u', is_flag=True, help='Display a horizontal [u]rule[/u].')",
+              "click.option('--json', '-j', is_flag=True, help='Display as [u]JSON[/u].')",
+              "click.option('--markdown', '-m', is_flag=True, help='Display as [u]markdown[/u].')",
+              "click.option('--rst', is_flag=True, help='Display [u]restructured text[/u].')",
+              "click.option('--csv', is_flag=True, help='Display [u]CSV[/u] as a table.')",
+              "click.option('--ipynb', is_flag=True, help='Display [u]Jupyter notebook[/u].')",
+              "click.option('--syntax', is_flag=True, help='[u]Syntax[/u] highlighting.')",
+              "click.option('--inspect', is_flag=True, help='[u]Inspect[/u] a python object.')",
+              "click.option('--head', '-h', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display first [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--tail', '-t', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display last [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--emoji', '-j', is_flag=True, help='Enable emoji code. [dim]e.g. :sparkle:')",
+              "click.option('--left', '-l', is_flag=True, help='Align to left.')",
+              "click.option('--right', '-r', is_flag=True, help='Align to right.')",
+              "click.option('--center', '-c', is_flag=True, help='Align to center.')",
+              "click.option('--text-left', '-L', is_flag=True, help='Justify text to left.')",
+              "click.option('--text-right', '-R', is_flag=True, help='Justify text to right.')",
+              "click.option('--text-center', '-C', is_flag=True, help='Justify text to center.')",
+              "click.option('--text-full', '-F', is_flag=True, help='Justify text to both left and right edges.')",
+              "click.option('--soft', is_flag=True, help='Enable soft wrapping of text (requires --print).')",
+              "click.option('--expand', '-e', is_flag=True, help='Expand to full width (requires --panel).')",
+              "click.option('--width', '-w', metavar='SIZE', type=int, help='Fit output to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--max-width', '-W', metavar='SIZE', type=int, help='Set maximum width to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--style', '-s', metavar='STYLE', help='Set text style to [b]STYLE[/b].', default='')",
+              "click.option('--rule-style', metavar='STYLE', help='Set rule style to [b]STYLE[/b].', default='bright_green')",
+              "click.option('--rule-char', metavar='CHARACTER', default='\u2500', help='Use [b]CHARACTER[/b] to generate a line with --rule.')",
+              "click.option('--padding', '-d', metavar='TOP,RIGHT,BOTTOM,LEFT', help='Padding around output. [dim]1, 2 or 4 comma separated integers, e.g. 2,4')",
+              "click.option('--panel', '-a', default='none', type=click.Choice(BOXES), metavar='BOX', help=f'Set panel type to [b]BOX[/b]. [dim]{BOX_TEXT}')",
+              "click.option('--panel-style', '-S', default='', metavar='STYLE', help='Set the panel style to [b]STYLE[/b] (requires --panel).')",
+              "click.option('--theme', metavar='THEME', help='Set syntax theme to [b]THEME[/b]. [dim]See https://pygments.org/styles/', default='ansi_dark', envvar='RICH_THEME')",
+              "click.option('--line-numbers', '-n', is_flag=True, help='Enable line number in syntax.')",
+              "click.option('--guides', '-g', is_flag=True, help='Enable indentation guides in syntax highlighting')",
+              "click.option('--lexer', '-x', metavar='LEXER', default=None, help='Use [b]LEXER[/b] for syntax highlighting. [dim]See https://pygments.org/docs/lexers/')",
+              "click.option('--hyperlinks', '-y', is_flag=True, help='Render hyperlinks in markdown.')",
+              "click.option('--no-wrap', is_flag=True, help=\"Don't word wrap syntax highlighted files.\")",
+              "click.option('--title', metavar='TEXT', default='', help='Set panel title to [b]TEXT[/].')",
+              "click.option('--caption', metavar='TEXT', default='', help='Set panel caption to [b]TEXT[/].')",
+              "click.option('--force-terminal', is_flag=True, help='Force terminal output when not writing to a terminal.')",
+              "click.option('--export-html', '-o', metavar='PATH', default='', help='Write HTML to [b]PATH[/b].')",
+              "click.option('--export-svg', metavar='PATH', default='', help='Write SVG to [b]PATH[/b].')",
+              "click.option('--pager', is_flag=True, help='Display in an interactive pager.')",
+              "click.option('--version', '-v', is_flag=True, help='Print version and exit.')"
+            ],
+            "end_line": 733,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 400
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 121,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 70
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.read_resource",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.main",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [
+              "click.command(cls=RichCommand)",
+              "click.argument('resource', metavar=\"<PATH or TEXT or '-'>\", default='')",
+              "click.option('--print', '-p', '_print', is_flag=True, help='Print [u]console markup[/u]. [dim]See https://rich.readthedocs.io/en/latest/markup.html')",
+              "click.option('--rule', '-u', is_flag=True, help='Display a horizontal [u]rule[/u].')",
+              "click.option('--json', '-j', is_flag=True, help='Display as [u]JSON[/u].')",
+              "click.option('--markdown', '-m', is_flag=True, help='Display as [u]markdown[/u].')",
+              "click.option('--rst', is_flag=True, help='Display [u]restructured text[/u].')",
+              "click.option('--csv', is_flag=True, help='Display [u]CSV[/u] as a table.')",
+              "click.option('--ipynb', is_flag=True, help='Display [u]Jupyter notebook[/u].')",
+              "click.option('--syntax', is_flag=True, help='[u]Syntax[/u] highlighting.')",
+              "click.option('--inspect', is_flag=True, help='[u]Inspect[/u] a python object.')",
+              "click.option('--head', '-h', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display first [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--tail', '-t', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display last [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--emoji', '-j', is_flag=True, help='Enable emoji code. [dim]e.g. :sparkle:')",
+              "click.option('--left', '-l', is_flag=True, help='Align to left.')",
+              "click.option('--right', '-r', is_flag=True, help='Align to right.')",
+              "click.option('--center', '-c', is_flag=True, help='Align to center.')",
+              "click.option('--text-left', '-L', is_flag=True, help='Justify text to left.')",
+              "click.option('--text-right', '-R', is_flag=True, help='Justify text to right.')",
+              "click.option('--text-center', '-C', is_flag=True, help='Justify text to center.')",
+              "click.option('--text-full', '-F', is_flag=True, help='Justify text to both left and right edges.')",
+              "click.option('--soft', is_flag=True, help='Enable soft wrapping of text (requires --print).')",
+              "click.option('--expand', '-e', is_flag=True, help='Expand to full width (requires --panel).')",
+              "click.option('--width', '-w', metavar='SIZE', type=int, help='Fit output to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--max-width', '-W', metavar='SIZE', type=int, help='Set maximum width to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--style', '-s', metavar='STYLE', help='Set text style to [b]STYLE[/b].', default='')",
+              "click.option('--rule-style', metavar='STYLE', help='Set rule style to [b]STYLE[/b].', default='bright_green')",
+              "click.option('--rule-char', metavar='CHARACTER', default='\u2500', help='Use [b]CHARACTER[/b] to generate a line with --rule.')",
+              "click.option('--padding', '-d', metavar='TOP,RIGHT,BOTTOM,LEFT', help='Padding around output. [dim]1, 2 or 4 comma separated integers, e.g. 2,4')",
+              "click.option('--panel', '-a', default='none', type=click.Choice(BOXES), metavar='BOX', help=f'Set panel type to [b]BOX[/b]. [dim]{BOX_TEXT}')",
+              "click.option('--panel-style', '-S', default='', metavar='STYLE', help='Set the panel style to [b]STYLE[/b] (requires --panel).')",
+              "click.option('--theme', metavar='THEME', help='Set syntax theme to [b]THEME[/b]. [dim]See https://pygments.org/styles/', default='ansi_dark', envvar='RICH_THEME')",
+              "click.option('--line-numbers', '-n', is_flag=True, help='Enable line number in syntax.')",
+              "click.option('--guides', '-g', is_flag=True, help='Enable indentation guides in syntax highlighting')",
+              "click.option('--lexer', '-x', metavar='LEXER', default=None, help='Use [b]LEXER[/b] for syntax highlighting. [dim]See https://pygments.org/docs/lexers/')",
+              "click.option('--hyperlinks', '-y', is_flag=True, help='Render hyperlinks in markdown.')",
+              "click.option('--no-wrap', is_flag=True, help=\"Don't word wrap syntax highlighted files.\")",
+              "click.option('--title', metavar='TEXT', default='', help='Set panel title to [b]TEXT[/].')",
+              "click.option('--caption', metavar='TEXT', default='', help='Set panel caption to [b]TEXT[/].')",
+              "click.option('--force-terminal', is_flag=True, help='Force terminal output when not writing to a terminal.')",
+              "click.option('--export-html', '-o', metavar='PATH', default='', help='Write HTML to [b]PATH[/b].')",
+              "click.option('--export-svg', metavar='PATH', default='', help='Write SVG to [b]PATH[/b].')",
+              "click.option('--pager', is_flag=True, help='Display in an interactive pager.')",
+              "click.option('--version', '-v', is_flag=True, help='Print version and exit.')"
+            ],
+            "end_line": 733,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 400
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 816,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 736
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.render_csv",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.main",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [
+              "click.command(cls=RichCommand)",
+              "click.argument('resource', metavar=\"<PATH or TEXT or '-'>\", default='')",
+              "click.option('--print', '-p', '_print', is_flag=True, help='Print [u]console markup[/u]. [dim]See https://rich.readthedocs.io/en/latest/markup.html')",
+              "click.option('--rule', '-u', is_flag=True, help='Display a horizontal [u]rule[/u].')",
+              "click.option('--json', '-j', is_flag=True, help='Display as [u]JSON[/u].')",
+              "click.option('--markdown', '-m', is_flag=True, help='Display as [u]markdown[/u].')",
+              "click.option('--rst', is_flag=True, help='Display [u]restructured text[/u].')",
+              "click.option('--csv', is_flag=True, help='Display [u]CSV[/u] as a table.')",
+              "click.option('--ipynb', is_flag=True, help='Display [u]Jupyter notebook[/u].')",
+              "click.option('--syntax', is_flag=True, help='[u]Syntax[/u] highlighting.')",
+              "click.option('--inspect', is_flag=True, help='[u]Inspect[/u] a python object.')",
+              "click.option('--head', '-h', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display first [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--tail', '-t', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display last [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--emoji', '-j', is_flag=True, help='Enable emoji code. [dim]e.g. :sparkle:')",
+              "click.option('--left', '-l', is_flag=True, help='Align to left.')",
+              "click.option('--right', '-r', is_flag=True, help='Align to right.')",
+              "click.option('--center', '-c', is_flag=True, help='Align to center.')",
+              "click.option('--text-left', '-L', is_flag=True, help='Justify text to left.')",
+              "click.option('--text-right', '-R', is_flag=True, help='Justify text to right.')",
+              "click.option('--text-center', '-C', is_flag=True, help='Justify text to center.')",
+              "click.option('--text-full', '-F', is_flag=True, help='Justify text to both left and right edges.')",
+              "click.option('--soft', is_flag=True, help='Enable soft wrapping of text (requires --print).')",
+              "click.option('--expand', '-e', is_flag=True, help='Expand to full width (requires --panel).')",
+              "click.option('--width', '-w', metavar='SIZE', type=int, help='Fit output to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--max-width', '-W', metavar='SIZE', type=int, help='Set maximum width to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--style', '-s', metavar='STYLE', help='Set text style to [b]STYLE[/b].', default='')",
+              "click.option('--rule-style', metavar='STYLE', help='Set rule style to [b]STYLE[/b].', default='bright_green')",
+              "click.option('--rule-char', metavar='CHARACTER', default='\u2500', help='Use [b]CHARACTER[/b] to generate a line with --rule.')",
+              "click.option('--padding', '-d', metavar='TOP,RIGHT,BOTTOM,LEFT', help='Padding around output. [dim]1, 2 or 4 comma separated integers, e.g. 2,4')",
+              "click.option('--panel', '-a', default='none', type=click.Choice(BOXES), metavar='BOX', help=f'Set panel type to [b]BOX[/b]. [dim]{BOX_TEXT}')",
+              "click.option('--panel-style', '-S', default='', metavar='STYLE', help='Set the panel style to [b]STYLE[/b] (requires --panel).')",
+              "click.option('--theme', metavar='THEME', help='Set syntax theme to [b]THEME[/b]. [dim]See https://pygments.org/styles/', default='ansi_dark', envvar='RICH_THEME')",
+              "click.option('--line-numbers', '-n', is_flag=True, help='Enable line number in syntax.')",
+              "click.option('--guides', '-g', is_flag=True, help='Enable indentation guides in syntax highlighting')",
+              "click.option('--lexer', '-x', metavar='LEXER', default=None, help='Use [b]LEXER[/b] for syntax highlighting. [dim]See https://pygments.org/docs/lexers/')",
+              "click.option('--hyperlinks', '-y', is_flag=True, help='Render hyperlinks in markdown.')",
+              "click.option('--no-wrap', is_flag=True, help=\"Don't word wrap syntax highlighted files.\")",
+              "click.option('--title', metavar='TEXT', default='', help='Set panel title to [b]TEXT[/].')",
+              "click.option('--caption', metavar='TEXT', default='', help='Set panel caption to [b]TEXT[/].')",
+              "click.option('--force-terminal', is_flag=True, help='Force terminal output when not writing to a terminal.')",
+              "click.option('--export-html', '-o', metavar='PATH', default='', help='Write HTML to [b]PATH[/b].')",
+              "click.option('--export-svg', metavar='PATH', default='', help='Write SVG to [b]PATH[/b].')",
+              "click.option('--pager', is_flag=True, help='Display in an interactive pager.')",
+              "click.option('--version', '-v', is_flag=True, help='Print version and exit.')"
+            ],
+            "end_line": 733,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 400
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 915,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 819
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.render_ipynb",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.main",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [
+              "click.command(cls=RichCommand)",
+              "click.argument('resource', metavar=\"<PATH or TEXT or '-'>\", default='')",
+              "click.option('--print', '-p', '_print', is_flag=True, help='Print [u]console markup[/u]. [dim]See https://rich.readthedocs.io/en/latest/markup.html')",
+              "click.option('--rule', '-u', is_flag=True, help='Display a horizontal [u]rule[/u].')",
+              "click.option('--json', '-j', is_flag=True, help='Display as [u]JSON[/u].')",
+              "click.option('--markdown', '-m', is_flag=True, help='Display as [u]markdown[/u].')",
+              "click.option('--rst', is_flag=True, help='Display [u]restructured text[/u].')",
+              "click.option('--csv', is_flag=True, help='Display [u]CSV[/u] as a table.')",
+              "click.option('--ipynb', is_flag=True, help='Display [u]Jupyter notebook[/u].')",
+              "click.option('--syntax', is_flag=True, help='[u]Syntax[/u] highlighting.')",
+              "click.option('--inspect', is_flag=True, help='[u]Inspect[/u] a python object.')",
+              "click.option('--head', '-h', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display first [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--tail', '-t', type=click.IntRange(min=1), metavar='LINES', default=None, help='Display last [b]LINES[/] of the file (requires --syntax or --csv).')",
+              "click.option('--emoji', '-j', is_flag=True, help='Enable emoji code. [dim]e.g. :sparkle:')",
+              "click.option('--left', '-l', is_flag=True, help='Align to left.')",
+              "click.option('--right', '-r', is_flag=True, help='Align to right.')",
+              "click.option('--center', '-c', is_flag=True, help='Align to center.')",
+              "click.option('--text-left', '-L', is_flag=True, help='Justify text to left.')",
+              "click.option('--text-right', '-R', is_flag=True, help='Justify text to right.')",
+              "click.option('--text-center', '-C', is_flag=True, help='Justify text to center.')",
+              "click.option('--text-full', '-F', is_flag=True, help='Justify text to both left and right edges.')",
+              "click.option('--soft', is_flag=True, help='Enable soft wrapping of text (requires --print).')",
+              "click.option('--expand', '-e', is_flag=True, help='Expand to full width (requires --panel).')",
+              "click.option('--width', '-w', metavar='SIZE', type=int, help='Fit output to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--max-width', '-W', metavar='SIZE', type=int, help='Set maximum width to [b]SIZE[/] characters.', default=-1)",
+              "click.option('--style', '-s', metavar='STYLE', help='Set text style to [b]STYLE[/b].', default='')",
+              "click.option('--rule-style', metavar='STYLE', help='Set rule style to [b]STYLE[/b].', default='bright_green')",
+              "click.option('--rule-char', metavar='CHARACTER', default='\u2500', help='Use [b]CHARACTER[/b] to generate a line with --rule.')",
+              "click.option('--padding', '-d', metavar='TOP,RIGHT,BOTTOM,LEFT', help='Padding around output. [dim]1, 2 or 4 comma separated integers, e.g. 2,4')",
+              "click.option('--panel', '-a', default='none', type=click.Choice(BOXES), metavar='BOX', help=f'Set panel type to [b]BOX[/b]. [dim]{BOX_TEXT}')",
+              "click.option('--panel-style', '-S', default='', metavar='STYLE', help='Set the panel style to [b]STYLE[/b] (requires --panel).')",
+              "click.option('--theme', metavar='THEME', help='Set syntax theme to [b]THEME[/b]. [dim]See https://pygments.org/styles/', default='ansi_dark', envvar='RICH_THEME')",
+              "click.option('--line-numbers', '-n', is_flag=True, help='Enable line number in syntax.')",
+              "click.option('--guides', '-g', is_flag=True, help='Enable indentation guides in syntax highlighting')",
+              "click.option('--lexer', '-x', metavar='LEXER', default=None, help='Use [b]LEXER[/b] for syntax highlighting. [dim]See https://pygments.org/docs/lexers/')",
+              "click.option('--hyperlinks', '-y', is_flag=True, help='Render hyperlinks in markdown.')",
+              "click.option('--no-wrap', is_flag=True, help=\"Don't word wrap syntax highlighted files.\")",
+              "click.option('--title', metavar='TEXT', default='', help='Set panel title to [b]TEXT[/].')",
+              "click.option('--caption', metavar='TEXT', default='', help='Set panel caption to [b]TEXT[/].')",
+              "click.option('--force-terminal', is_flag=True, help='Force terminal output when not writing to a terminal.')",
+              "click.option('--export-html', '-o', metavar='PATH', default='', help='Write HTML to [b]PATH[/b].')",
+              "click.option('--export-svg', metavar='PATH', default='', help='Write SVG to [b]PATH[/b].')",
+              "click.option('--pager', is_flag=True, help='Display in an interactive pager.')",
+              "click.option('--version', '-v', is_flag=True, help='Print version and exit.')"
+            ],
+            "end_line": 733,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 400
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 26,
+            "file": "rich_cli/pager.py",
+            "kind": "FunctionDef",
+            "line": 14
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.pager.PagerRenderable.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.read_resource",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [],
+            "end_line": 121,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 70
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 67,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 55
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.on_error",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.render_csv",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [],
+            "end_line": 816,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 736
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 67,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 55
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.on_error",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.render_csv",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [],
+            "end_line": 816,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 736
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 121,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 70
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.read_resource",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.render_ipynb",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [],
+            "end_line": 915,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 819
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 931,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 918
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__._line_range",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.render_ipynb",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [],
+            "end_line": 915,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 819
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 121,
+            "file": "rich_cli/__main__.py",
+            "kind": "FunctionDef",
+            "line": 70
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.read_resource",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.__main__.run",
+    "evidence": [
+      {
+        "file": "evidence/rich-wrapper.json"
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "absent",
+    "project": "rich-cli",
+    "rationale": "The original click.command decorator binds main to a RichCommand instance. run invokes external Click Command.__call__; Click later calls the original callback. No direct run-to-original-main edge exists under the direct-call contract. This rejects the direct edge, not callback reachability.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.__main__.main",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.markdown.CodeBlock.create",
+    "evidence": [
+      {
+        "caller_definitions": [
+          {
+            "decorators": [
+              "classmethod"
+            ],
+            "end_line": 18,
+            "file": "rich_cli/markdown.py",
+            "kind": "FunctionDef",
+            "line": 15
+          }
+        ],
+        "file": "../reference_validation/inventory/rich-cli.json",
+        "target_definitions": [
+          {
+            "decorators": [],
+            "end_line": 22,
+            "file": "rich_cli/markdown.py",
+            "kind": "FunctionDef",
+            "line": 20
+          }
+        ]
+      }
+    ],
+    "human_author_review": "not claimed",
+    "label": "present",
+    "project": "rich-cli",
+    "rationale": "Source inspection: the caller contains the call or constructor invocation. TextRank receiver fields seg, ws and ss are initialized to the corresponding package classes; sort_sentences defaults sim_func to get_similarity. Rich CLI calls occur in its original callback body; nested print_usage belongs to main, and CodeBlock.create constructs cls. These are may-call edges for the named-function-root comparison.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.markdown.CodeBlock.__init__",
+    "upstream_present": true
+  },
+  {
+    "caller": "rich_cli.win_vt.enable_windows_virtual_terminal_processing",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "rich-cli",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.win_vt._get_console_mode",
+    "upstream_present": false
+  },
+  {
+    "caller": "rich_cli.win_vt.enable_windows_virtual_terminal_processing",
+    "evidence": [],
+    "human_author_review": "not claimed",
+    "label": "unresolved",
+    "project": "rich-cli",
+    "rationale": "No sufficient positive or negative evidence adjudicated for this edge.",
+    "reviewer": "Codex technical adjudication",
+    "target": "rich_cli.win_vt._set_console_mode",
+    "upstream_present": false
+  }
+]

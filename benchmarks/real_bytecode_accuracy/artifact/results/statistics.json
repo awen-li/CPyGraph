@@ -1,0 +1,122 @@
+{
+  "cdg": {
+    "precision": {
+      "mean_percent": 100.0,
+      "n": 3,
+      "sample_percentages": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "sample_sd_percentage_points": 0.0,
+      "sd_denominator": "n-1"
+    },
+    "recall": {
+      "mean_percent": 100.0,
+      "n": 3,
+      "sample_percentages": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "sample_sd_percentage_points": 0.0,
+      "sd_denominator": "n-1"
+    }
+  },
+  "cfg": {
+    "precision": {
+      "mean_percent": 100.0,
+      "n": 3,
+      "sample_percentages": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "sample_sd_percentage_points": 0.0,
+      "sd_denominator": "n-1"
+    },
+    "recall": {
+      "mean_percent": 100.0,
+      "n": 3,
+      "sample_percentages": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "sample_sd_percentage_points": 0.0,
+      "sd_denominator": "n-1"
+    }
+  },
+  "cg": {
+    "precision": {
+      "mean_percent": 100.0,
+      "n": 3,
+      "sample_percentages": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "sample_sd_percentage_points": 0.0,
+      "sd_denominator": "n-1"
+    },
+    "recall": {
+      "mean_percent": 100.0,
+      "n": 3,
+      "sample_percentages": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "sample_sd_percentage_points": 0.0,
+      "sd_denominator": "n-1"
+    }
+  },
+  "ddg": {
+    "precision": {
+      "mean_percent": 100.0,
+      "n": 3,
+      "sample_percentages": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "sample_sd_percentage_points": 0.0,
+      "sd_denominator": "n-1"
+    },
+    "recall": {
+      "mean_percent": 100.0,
+      "n": 3,
+      "sample_percentages": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "sample_sd_percentage_points": 0.0,
+      "sd_denominator": "n-1"
+    }
+  },
+  "pta": {
+    "precision": {
+      "mean_percent": 94.68405180964405,
+      "n": 3,
+      "sample_percentages": [
+        99.70930232558139,
+        99.58527734577501,
+        84.75757575757575
+      ],
+      "sample_sd_percentage_points": 8.596804095599602,
+      "sd_denominator": "n-1"
+    },
+    "recall": {
+      "mean_percent": 100.0,
+      "n": 3,
+      "sample_percentages": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "sample_sd_percentage_points": 0.0,
+      "sd_denominator": "n-1"
+    }
+  }
+}

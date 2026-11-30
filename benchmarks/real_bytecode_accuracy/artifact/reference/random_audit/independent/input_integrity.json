@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "candidate_occurrences": 150,
+  "native_files": 17,
+  "checks": [
+    "Sampling-input SHA-256 hashes match frozen files",
+    "All selected native-file hashes match manifest and evidence",
+    "Every attached code context exactly matches frozen native disassembly",
+    "All binding offsets exist in selected native code objects"
+  ],
+  "scope": "Integrity and evidence provenance only; not semantic label validation or author review."
+}

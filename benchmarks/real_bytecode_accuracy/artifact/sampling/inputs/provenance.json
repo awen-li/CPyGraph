@@ -1,0 +1,8 @@
+{
+  "original_inventory": "experiments/results/rq5-8cd215e/inventory.jsonl",
+  "original_inventory_sha256": "36338963b04d69c2b8872b76360e2ad81533ad203f2e869edcac4207e4c20a0e",
+  "portable_inventory_sha256": "1fa2803064340a09406017bd3cb7cffd11e1880ee32be5d0ced9892f4efda754",
+  "transformation": "Only path was rebased to the CPyGraph repository root; all other fields unchanged.",
+  "package_manifest": "benchmarks/package-list.json",
+  "package_manifest_sha256": "569ff5a58ef3e46978560d96aabf2af46d1b05175bce67e9dc9c79ca77f95008"
+}

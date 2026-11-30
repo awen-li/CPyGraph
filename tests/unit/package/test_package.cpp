@@ -108,6 +108,18 @@ int main() {
                     loaded.modules().front().code.module_name ==
                         kDirectBytecodeModuleName,
                 "direct bytecode loading derives a stable module identity");
+        const std::vector<cpygraph::package::CompiledModule> modules{
+            {"explicit", source, bytecode, true},
+            {"explicit.child", source, bytecode, false}};
+        const auto module_program = cpygraph::package::PackageLoader().loadBytecode(modules);
+        require(module_program.modules().size() == 2 && module_program.modules()[0].is_package &&
+                    module_program.modules()[1].name == "explicit.child" &&
+                    module_program.modules()[1].code.module_name == "explicit.child",
+                "source-free module lists preserve explicit package and import identities");
+        bool duplicate = false;
+        try { cpygraph::package::PackageLoader().loadBytecode(std::vector{modules[0], modules[0]}); }
+        catch (const std::invalid_argument&) { duplicate = true; }
+        require(duplicate, "duplicate bytecode import identities are rejected");
         const auto analysis =
             cpygraph::package::PackageAnalyzer().analyze(loaded);
         require(analysis.moduleCount() == kExpectedSingleModuleCount,
@@ -1217,4 +1229,55 @@ int main() {
                 pipeline.call_graph.points_to_statistics.constraint_count != 0U &&
                 pipeline.call_graph.points_to_statistics.solver_iteration_count != 0U,
             "coupled package API retains PTA scale measurements");
+
+    {
+        TemporaryPackageTree tree;
+        const auto source = tree.root() / "method_root.py";
+        std::ofstream(source)
+            << "class Resolver:\n"
+               "    def inner(self, value):\n"
+               "        return value\n"
+               "    def outer(self, value):\n"
+               "        return self.inner(value)\n"
+               "class Other:\n"
+               "    def inner(self, value):\n"
+               "        return value\n";
+        const auto compiled =
+            cpygraph::package::PackageCompiler().compile(source);
+        const auto loaded =
+            cpygraph::package::PackageLoader().load(compiled);
+        const auto method_package =
+            cpygraph::package::PackageAnalyzer().analyze(loaded);
+        cpygraph::CodeObjectId outer{};
+        cpygraph::CodeObjectId inner{};
+        cpygraph::CodeObjectId unrelated_inner{};
+        for (const auto& code : method_package.codeObjects()) {
+            // CPython 3.10 has no co_qualname; lexical parents identify
+            // the declaring class on every supported release.
+            if (code.parent == 0U) continue;
+            const auto& parent = method_package.codeObject(code.parent);
+            if (parent.name == "Resolver" && code.name == "outer") outer = code.id;
+            if (parent.name == "Resolver" && code.name == "inner") inner = code.id;
+            if (parent.name == "Other" && code.name == "inner")
+                unrelated_inner = code.id;
+        }
+        require(outer != 0U && inner != 0U && unrelated_inner != 0U,
+                "method-root control contains both method bodies");
+        const auto graph = cpygraph::package::GraphBuilder().callGraph(
+            method_package, {outer});
+        require(std::any_of(
+                    graph.graph.edges().begin(), graph.graph.edges().end(),
+                    [outer, inner](const auto& edge) {
+                        return edge.caller == outer && edge.target &&
+                            edge.target->code == inner;
+                    }),
+                "a rooted method retains its lexical class receiver");
+        require(std::none_of(
+                    graph.graph.edges().begin(), graph.graph.edges().end(),
+                    [outer, unrelated_inner](const auto& edge) {
+                        return edge.caller == outer && edge.target &&
+                            edge.target->code == unrelated_inner;
+                    }),
+                "same-named methods in unrelated classes stay distinct");
+    }
 }

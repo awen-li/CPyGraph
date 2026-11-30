@@ -1,0 +1,2140 @@
+{
+  "artifacts": [
+    {
+      "case": "real.distribution-shift-perception.a8e9cf85c2b3",
+      "disassembly": "disassembly/real.distribution-shift-perception.a8e9cf85c2b3.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 6,
+          "flags": 67,
+          "id": "3",
+          "instruction_count": 20,
+          "qualified_name": "<module>.__getattr__"
+        }
+      ],
+      "package": "cpython-3.13/distribution-shift-perception/0.1.7",
+      "path": "benchmarks/packages/cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/.eggs/cython-3.2.0-py3.10-linux-x86_64.egg/Cython/Build/__pycache__/__init__.cpython-310.pyc",
+      "python_version": "3.10",
+      "relative_path": "cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/.eggs/cython-3.2.0-py3.10-linux-x86_64.egg/Cython/Build/__pycache__/__init__.cpython-310.pyc",
+      "sha256": "a8e9cf85c2b327a4d56a390d36709679fe361266ac143baceff4c24a955a79dc",
+      "size_bytes": 551
+    },
+    {
+      "case": "real.distribution-shift-perception.0a4f62b0990d",
+      "disassembly": "disassembly/real.distribution-shift-perception.0a4f62b0990d.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 17,
+          "flags": 3,
+          "id": "12/2",
+          "instruction_count": 10,
+          "qualified_name": "<module>.TypedExprNode.__init__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 32,
+          "flags": 3,
+          "id": "14/2",
+          "instruction_count": 11,
+          "qualified_name": "<module>.MarkParallelAssignments.__init__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 37,
+          "flags": 67,
+          "id": "14/5",
+          "instruction_count": 119,
+          "qualified_name": "<module>.MarkParallelAssignments.mark_assignment"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 76,
+          "flags": 67,
+          "id": "14/7",
+          "instruction_count": 16,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_WithTargetAssignmentStatNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 81,
+          "flags": 67,
+          "id": "14/9",
+          "instruction_count": 21,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_SingleAssignmentNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 88,
+          "flags": 67,
+          "id": "14/11",
+          "instruction_count": 20,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_CascadedAssignmentNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 94,
+          "flags": 67,
+          "id": "14/13",
+          "instruction_count": 18,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_InPlaceAssignmentNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 99,
+          "flags": 67,
+          "id": "14/15",
+          "instruction_count": 241,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_ForInStatNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 155,
+          "flags": 67,
+          "id": "14/17",
+          "instruction_count": 36,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_ForFromStatNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 166,
+          "flags": 67,
+          "id": "14/19",
+          "instruction_count": 7,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_WhileStatNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 170,
+          "flags": 67,
+          "id": "14/21",
+          "instruction_count": 20,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_ExceptClauseNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 176,
+          "flags": 67,
+          "id": "14/23",
+          "instruction_count": 2,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_FromCImportStatNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 179,
+          "flags": 67,
+          "id": "14/25",
+          "instruction_count": 25,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_FromImportStatNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 186,
+          "flags": 67,
+          "id": "14/27",
+          "instruction_count": 38,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_DefNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 197,
+          "flags": 67,
+          "id": "14/29",
+          "instruction_count": 19,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_DelStatNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 203,
+          "flags": 67,
+          "id": "14/31",
+          "instruction_count": 123,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_ParallelStatNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 244,
+          "flags": 67,
+          "id": "14/33",
+          "instruction_count": 14,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_YieldExprNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 249,
+          "flags": 67,
+          "id": "14/35",
+          "instruction_count": 8,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_ReturnStatNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 253,
+          "flags": 67,
+          "id": "14/37",
+          "instruction_count": 13,
+          "qualified_name": "<module>.MarkParallelAssignments.visit_ExprNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 267,
+          "flags": 3,
+          "id": "16/2",
+          "instruction_count": 13,
+          "qualified_name": "<module>.MarkOverflowingArithmetic.__call__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 272,
+          "flags": 67,
+          "id": "16/4",
+          "instruction_count": 17,
+          "qualified_name": "<module>.MarkOverflowingArithmetic.visit_safe_node"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 278,
+          "flags": 67,
+          "id": "16/6",
+          "instruction_count": 7,
+          "qualified_name": "<module>.MarkOverflowingArithmetic.visit_neutral_node"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 282,
+          "flags": 67,
+          "id": "16/8",
+          "instruction_count": 17,
+          "qualified_name": "<module>.MarkOverflowingArithmetic.visit_dangerous_node"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 288,
+          "flags": 67,
+          "id": "16/10",
+          "instruction_count": 24,
+          "qualified_name": "<module>.MarkOverflowingArithmetic.visit_FuncDefNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 295,
+          "flags": 67,
+          "id": "16/12",
+          "instruction_count": 20,
+          "qualified_name": "<module>.MarkOverflowingArithmetic.visit_NameNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 302,
+          "flags": 67,
+          "id": "16/14",
+          "instruction_count": 15,
+          "qualified_name": "<module>.MarkOverflowingArithmetic.visit_BinopNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 308,
+          "flags": 67,
+          "id": "16/16",
+          "instruction_count": 20,
+          "qualified_name": "<module>.MarkOverflowingArithmetic.visit_SimpleCallNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 323,
+          "flags": 67,
+          "id": "16/18",
+          "instruction_count": 43,
+          "qualified_name": "<module>.MarkOverflowingArithmetic.visit_assignment"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 331,
+          "flags": 67,
+          "id": "16/20",
+          "instruction_count": 15,
+          "qualified_name": "<module>.MarkOverflowingArithmetic.visit_SingleAssignmentNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 336,
+          "flags": 67,
+          "id": "16/22",
+          "instruction_count": 20,
+          "qualified_name": "<module>.MarkOverflowingArithmetic.visit_CascadedAssignmentNode"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 346,
+          "flags": 67,
+          "id": "18/2",
+          "instruction_count": 20,
+          "qualified_name": "<module>.PyObjectTypeInferer.infer_types"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 361,
+          "flags": 67,
+          "id": "20/2",
+          "instruction_count": 42,
+          "qualified_name": "<module>.SimpleAssignmentTypeInferer.set_entry_type"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 373,
+          "flags": 3,
+          "id": "20/4",
+          "instruction_count": 267,
+          "qualified_name": "<module>.SimpleAssignmentTypeInferer.infer_types"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 406,
+          "flags": 19,
+          "id": "20/4/4",
+          "instruction_count": 28,
+          "qualified_name": "<module>.SimpleAssignmentTypeInferer.infer_types.infer_name_node_type"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 407,
+          "flags": 83,
+          "id": "20/4/4/1",
+          "instruction_count": 9,
+          "qualified_name": "<module>.SimpleAssignmentTypeInferer.infer_types.infer_name_node_type.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 416,
+          "flags": 19,
+          "id": "20/4/6",
+          "instruction_count": 22,
+          "qualified_name": "<module>.SimpleAssignmentTypeInferer.infer_types.infer_name_node_type_partial"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 417,
+          "flags": 83,
+          "id": "20/4/6/1",
+          "instruction_count": 14,
+          "qualified_name": "<module>.SimpleAssignmentTypeInferer.infer_types.infer_name_node_type_partial.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 424,
+          "flags": 83,
+          "id": "20/4/8",
+          "instruction_count": 45,
+          "qualified_name": "<module>.SimpleAssignmentTypeInferer.infer_types.inferred_types"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 442,
+          "flags": 19,
+          "id": "20/4/10",
+          "instruction_count": 49,
+          "qualified_name": "<module>.SimpleAssignmentTypeInferer.infer_types.resolve_assignments"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 457,
+          "flags": 19,
+          "id": "20/4/12",
+          "instruction_count": 43,
+          "qualified_name": "<module>.SimpleAssignmentTypeInferer.infer_types.partial_infer"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 470,
+          "flags": 19,
+          "id": "20/4/14",
+          "instruction_count": 34,
+          "qualified_name": "<module>.SimpleAssignmentTypeInferer.infer_types.resolve_partial"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 501,
+          "flags": 19,
+          "id": "20/4/16",
+          "instruction_count": 44,
+          "qualified_name": "<module>.SimpleAssignmentTypeInferer.infer_types.reinfer"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 523,
+          "flags": 67,
+          "id": "22",
+          "instruction_count": 40,
+          "qualified_name": "<module>.find_spanning_type"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 539,
+          "flags": 67,
+          "id": "24",
+          "instruction_count": 18,
+          "qualified_name": "<module>.simply_type"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 545,
+          "flags": 67,
+          "id": "26",
+          "instruction_count": 7,
+          "qualified_name": "<module>.aggressive_spanning_type"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 548,
+          "flags": 67,
+          "id": "28",
+          "instruction_count": 92,
+          "qualified_name": "<module>.safe_spanning_type"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 590,
+          "flags": 67,
+          "id": "30",
+          "instruction_count": 3,
+          "qualified_name": "<module>.get_type_inferer"
+        }
+      ],
+      "package": "cpython-3.13/distribution-shift-perception/0.1.7",
+      "path": "benchmarks/packages/cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/.eggs/cython-3.2.0-py3.10-linux-x86_64.egg/Cython/Compiler/__pycache__/TypeInference.cpython-310.pyc",
+      "python_version": "3.10",
+      "relative_path": "cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/.eggs/cython-3.2.0-py3.10-linux-x86_64.egg/Cython/Compiler/__pycache__/TypeInference.cpython-310.pyc",
+      "sha256": "0a4f62b0990d33b9f768f8ceeda78419f167e7ec902b0246c8f72b181fc932a6",
+      "size_bytes": 16327
+    },
+    {
+      "case": "real.distribution-shift-perception.f47a31bb4466",
+      "disassembly": "disassembly/real.distribution-shift-perception.f47a31bb4466.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 57,
+          "flags": 3,
+          "id": "7/13",
+          "instruction_count": 37,
+          "qualified_name": "<module>.build_ext.initialize_options"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 70,
+          "flags": 3,
+          "id": "7/15",
+          "instruction_count": 40,
+          "qualified_name": "<module>.build_ext.finalize_options"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 80,
+          "flags": 67,
+          "id": "7/18",
+          "instruction_count": 11,
+          "qualified_name": "<module>.build_ext.get_extension_attr"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 83,
+          "flags": 3,
+          "id": "7/20",
+          "instruction_count": 171,
+          "qualified_name": "<module>.build_ext.build_extension"
+        }
+      ],
+      "package": "cpython-3.13/distribution-shift-perception/0.1.7",
+      "path": "benchmarks/packages/cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/.eggs/cython-3.2.0-py3.10-linux-x86_64.egg/Cython/Distutils/__pycache__/build_ext.cpython-310.pyc",
+      "python_version": "3.10",
+      "relative_path": "cpython-3.13/distribution-shift-perception/0.1.7/source/distribution_shift_perception/torch-two-sample/.eggs/cython-3.2.0-py3.10-linux-x86_64.egg/Cython/Distutils/__pycache__/build_ext.cpython-310.pyc",
+      "sha256": "f47a31bb446664f3698cc3c0ede1760341da4e33ca38b5733653299032395722",
+      "size_bytes": 3558
+    },
+    {
+      "case": "real.metaloci.9c416b808707",
+      "disassembly": "disassembly/real.metaloci.9c416b808707.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 43,
+          "flags": 3,
+          "id": "12",
+          "instruction_count": 197,
+          "qualified_name": "<module>.populate_args"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 53,
+          "flags": 19,
+          "id": "12/1",
+          "instruction_count": 8,
+          "qualified_name": "<module>.populate_args.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 210,
+          "flags": 3,
+          "id": "17",
+          "instruction_count": 1409,
+          "qualified_name": "<module>.get_figures"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 385,
+          "flags": 51,
+          "id": "17/74",
+          "instruction_count": 19,
+          "qualified_name": "<module>.get_figures.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 422,
+          "flags": 51,
+          "id": "17/94",
+          "instruction_count": 19,
+          "qualified_name": "<module>.get_figures.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 487,
+          "flags": 51,
+          "id": "17/114",
+          "instruction_count": 18,
+          "qualified_name": "<module>.get_figures.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 511,
+          "flags": 3,
+          "id": "19",
+          "instruction_count": 546,
+          "qualified_name": "<module>.run"
+        }
+      ],
+      "package": "cpython-3.13/metaloci/1.3.6",
+      "path": "benchmarks/packages/cpython-3.13/metaloci/1.3.6/source/metaloci/tools/__pycache__/figure.cpython-312.pyc",
+      "python_version": "3.12",
+      "relative_path": "cpython-3.13/metaloci/1.3.6/source/metaloci/tools/__pycache__/figure.cpython-312.pyc",
+      "sha256": "9c416b8087077246367833e37a7cc35ffb5e8ec3201349ba46f5754af920697c",
+      "size_bytes": 27632
+    },
+    {
+      "case": "real.metaloci.0fd929da4b67",
+      "disassembly": "disassembly/real.metaloci.0fd929da4b67.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 28,
+          "flags": 3,
+          "id": "21",
+          "instruction_count": 231,
+          "qualified_name": "<module>.construct_voronoi"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 79,
+          "flags": 19,
+          "id": "21/10",
+          "instruction_count": 5,
+          "qualified_name": "<module>.construct_voronoi.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 92,
+          "flags": 19,
+          "id": "21/17",
+          "instruction_count": 14,
+          "qualified_name": "<module>.construct_voronoi.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 97,
+          "flags": 3,
+          "id": "23",
+          "instruction_count": 39,
+          "qualified_name": "<module>.coord_to_id"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 136,
+          "flags": 3,
+          "id": "26",
+          "instruction_count": 139,
+          "qualified_name": "<module>.load_region_signals"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 158,
+          "flags": 51,
+          "id": "26/1",
+          "instruction_count": 19,
+          "qualified_name": "<module>.load_region_signals.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 193,
+          "flags": 3,
+          "id": "32",
+          "instruction_count": 603,
+          "qualified_name": "<module>.compute_lmi"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 226,
+          "flags": 19,
+          "id": "32/1",
+          "instruction_count": 8,
+          "qualified_name": "<module>.compute_lmi.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 344,
+          "flags": 3,
+          "id": "33",
+          "instruction_count": 55,
+          "qualified_name": "<module>.aggregate_signals"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 365,
+          "flags": 3,
+          "id": "37",
+          "instruction_count": 108,
+          "qualified_name": "<module>.get_bed"
+        }
+      ],
+      "package": "cpython-3.13/metaloci/1.3.6",
+      "path": "benchmarks/packages/cpython-3.13/metaloci/1.3.6/source/metaloci/spatial_stats/__pycache__/lmi.cpython-312.pyc",
+      "python_version": "3.12",
+      "relative_path": "cpython-3.13/metaloci/1.3.6/source/metaloci/spatial_stats/__pycache__/lmi.cpython-312.pyc",
+      "sha256": "0fd929da4b67a79ef34caa9206aac12e91d421e17a91ee4252acbd26eaaba652",
+      "size_bytes": 20394
+    },
+    {
+      "case": "real.ulwazi.070d532bc8f5",
+      "disassembly": "disassembly/real.ulwazi.070d532bc8f5.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 25,
+          "flags": 3,
+          "id": "4",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 25,
+          "flags": 67108867,
+          "id": "5",
+          "instruction_count": 877,
+          "qualified_name": "<module>.convert_tabs"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 54,
+          "flags": 51,
+          "id": "5/18",
+          "instruction_count": 25,
+          "qualified_name": "<module>.convert_tabs.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 97,
+          "flags": 51,
+          "id": "5/31",
+          "instruction_count": 19,
+          "qualified_name": "<module>.convert_tabs.<genexpr>"
+        }
+      ],
+      "package": "cpython-3.11/ulwazi/0.6",
+      "path": "benchmarks/packages/cpython-3.11/ulwazi/0.6/source/ulwazi/__pycache__/tabs.cpython-314.pyc",
+      "python_version": "3.14",
+      "relative_path": "cpython-3.11/ulwazi/0.6/source/ulwazi/__pycache__/tabs.cpython-314.pyc",
+      "sha256": "070d532bc8f575cce7277063d040315cff3dc4f2a3b3b09a0e2f7566e5216595",
+      "size_bytes": 8041
+    },
+    {
+      "case": "real.ulwazi.408f7f913397",
+      "disassembly": "disassembly/real.ulwazi.408f7f913397.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 36,
+          "flags": 3,
+          "id": "12",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 36,
+          "flags": 67108867,
+          "id": "13",
+          "instruction_count": 41,
+          "qualified_name": "<module>.setup"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 58,
+          "flags": 3,
+          "id": "14",
+          "instruction_count": 16,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 58,
+          "flags": 67108867,
+          "id": "15",
+          "instruction_count": 95,
+          "qualified_name": "<module>.config_inited"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 108,
+          "flags": 3,
+          "id": "16",
+          "instruction_count": 18,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 108,
+          "flags": 3,
+          "id": "17",
+          "instruction_count": 25,
+          "qualified_name": "<module>._compute_navigation_tree"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 123,
+          "flags": 3,
+          "id": "18",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 123,
+          "flags": 67108867,
+          "id": "19",
+          "instruction_count": 79,
+          "qualified_name": "<module>.apply_heading_classes"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 153,
+          "flags": 3,
+          "id": "20",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 153,
+          "flags": 67108867,
+          "id": "21",
+          "instruction_count": 86,
+          "qualified_name": "<module>.apply_list_classes"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 183,
+          "flags": 3,
+          "id": "22",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 183,
+          "flags": 67108867,
+          "id": "23",
+          "instruction_count": 196,
+          "qualified_name": "<module>.apply_admonition_classes"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 242,
+          "flags": 3,
+          "id": "24",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 242,
+          "flags": 67108867,
+          "id": "25",
+          "instruction_count": 67,
+          "qualified_name": "<module>.modify_inline_code"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 263,
+          "flags": 3,
+          "id": "26",
+          "instruction_count": 14,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 263,
+          "flags": 67108867,
+          "id": "27",
+          "instruction_count": 108,
+          "qualified_name": "<module>.modify_local_toc"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 307,
+          "flags": 3,
+          "id": "28",
+          "instruction_count": 16,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 307,
+          "flags": 67108867,
+          "id": "29",
+          "instruction_count": 41,
+          "qualified_name": "<module>.truncate_local_toc"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 316,
+          "flags": 19,
+          "id": "29/2",
+          "instruction_count": 16,
+          "qualified_name": "<module>.truncate_local_toc.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 316,
+          "flags": 19,
+          "id": "29/3",
+          "instruction_count": 70,
+          "qualified_name": "<module>.truncate_local_toc.trim_ul"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 335,
+          "flags": 3,
+          "id": "30",
+          "instruction_count": 20,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 335,
+          "flags": 67108867,
+          "id": "31",
+          "instruction_count": 90,
+          "qualified_name": "<module>._build_breadcrumb_map"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 339,
+          "flags": 19,
+          "id": "31/1",
+          "instruction_count": 26,
+          "qualified_name": "<module>._build_breadcrumb_map.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 339,
+          "flags": 67108883,
+          "id": "31/2",
+          "instruction_count": 167,
+          "qualified_name": "<module>._build_breadcrumb_map.process_list_items"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 415,
+          "flags": 3,
+          "id": "32",
+          "instruction_count": 29,
+          "qualified_name": "<module>.__annotate__"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 415,
+          "flags": 3,
+          "id": "33",
+          "instruction_count": 94,
+          "qualified_name": "<module>._html_page_context"
+        }
+      ],
+      "package": "cpython-3.11/ulwazi/0.6",
+      "path": "benchmarks/packages/cpython-3.11/ulwazi/0.6/source/ulwazi/__pycache__/__init__.cpython-314.pyc",
+      "python_version": "3.14",
+      "relative_path": "cpython-3.11/ulwazi/0.6/source/ulwazi/__pycache__/__init__.cpython-314.pyc",
+      "sha256": "408f7f9133974d967bbcb4919aafb977ec9063119ae47c46b625b045cd58bef7",
+      "size_bytes": 17083
+    },
+    {
+      "case": "real.agt-agent.c13615471a49",
+      "disassembly": "disassembly/real.agt-agent.c13615471a49.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 9,
+          "flags": 3,
+          "id": "5",
+          "instruction_count": 14,
+          "qualified_name": "<module>._timestamp"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 13,
+          "flags": 3,
+          "id": "6",
+          "instruction_count": 7,
+          "qualified_name": "<module>.agt_node"
+        }
+      ],
+      "package": "cpython-3.11/agt-agent/0.25.0",
+      "path": "benchmarks/packages/cpython-3.11/agt-agent/0.25.0/source/.agent/nodes/__pycache__/timestamp.cpython-313.pyc",
+      "python_version": "3.13",
+      "relative_path": "cpython-3.11/agt-agent/0.25.0/source/.agent/nodes/__pycache__/timestamp.cpython-313.pyc",
+      "sha256": "c13615471a491655cf4a0d7cb58c548ca20a076b9540f96a81762694cda3b11d",
+      "size_bytes": 985
+    },
+    {
+      "case": "real.vyrii.e08580958cbc",
+      "disassembly": "disassembly/real.vyrii.e08580958cbc.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 38,
+          "flags": 3,
+          "id": "6",
+          "instruction_count": 11,
+          "qualified_name": "<module>._stars"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 42,
+          "flags": 3,
+          "id": "8",
+          "instruction_count": 635,
+          "qualified_name": "<module>.run"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 92,
+          "flags": 19,
+          "id": "8/17",
+          "instruction_count": 7,
+          "qualified_name": "<module>.run._apply"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 94,
+          "flags": 19,
+          "id": "8/19",
+          "instruction_count": 32,
+          "qualified_name": "<module>.run._fetch"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 152,
+          "flags": 19,
+          "id": "8/43",
+          "instruction_count": 5,
+          "qualified_name": "<module>.run.<lambda>"
+        }
+      ],
+      "package": "cpython-3.13/vyrii/0.1.23",
+      "path": "benchmarks/packages/cpython-3.13/vyrii/0.1.23/source/vyrii/flows/__pycache__/webanalys.cpython-311.pyc",
+      "python_version": "3.11",
+      "relative_path": "cpython-3.13/vyrii/0.1.23/source/vyrii/flows/__pycache__/webanalys.cpython-311.pyc",
+      "sha256": "e08580958cbce0cb41ce223144711e069baee902f02e375cbc42a9b1792482ec",
+      "size_bytes": 8527
+    },
+    {
+      "case": "real.vyrii.227a42a1ae83",
+      "disassembly": "disassembly/real.vyrii.227a42a1ae83.json",
+      "function_inventory": [
+        {
+          "async_limitation": false,
+          "first_line": 42,
+          "flags": 16777219,
+          "id": "11",
+          "instruction_count": 213,
+          "qualified_name": "<module>._parse_interview_questions"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 54,
+          "flags": 16777235,
+          "id": "11/9",
+          "instruction_count": 45,
+          "qualified_name": "<module>._parse_interview_questions.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 55,
+          "flags": 16777235,
+          "id": "11/9/2",
+          "instruction_count": 15,
+          "qualified_name": "<module>._parse_interview_questions.<listcomp>.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 64,
+          "flags": 16777235,
+          "id": "11/11",
+          "instruction_count": 45,
+          "qualified_name": "<module>._parse_interview_questions.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 65,
+          "flags": 16777235,
+          "id": "11/11/2",
+          "instruction_count": 15,
+          "qualified_name": "<module>._parse_interview_questions.<listcomp>.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 74,
+          "flags": 16777235,
+          "id": "11/14",
+          "instruction_count": 13,
+          "qualified_name": "<module>._parse_interview_questions.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 82,
+          "flags": 16777219,
+          "id": "19",
+          "instruction_count": 1596,
+          "qualified_name": "<module>.create_app"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 105,
+          "flags": 16777235,
+          "id": "19/16",
+          "instruction_count": 52,
+          "qualified_name": "<module>.create_app._read_auth_cfg"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 113,
+          "flags": 16777235,
+          "id": "19/17",
+          "instruction_count": 108,
+          "qualified_name": "<module>.create_app._basic_auth"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 131,
+          "flags": 16777235,
+          "id": "19/19",
+          "instruction_count": 16,
+          "qualified_name": "<module>.create_app._default_model"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 137,
+          "flags": 16777235,
+          "id": "19/21",
+          "instruction_count": 41,
+          "qualified_name": "<module>.create_app._active_profile_workers"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 146,
+          "flags": 16777235,
+          "id": "19/25",
+          "instruction_count": 121,
+          "qualified_name": "<module>.create_app.get_models"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 150,
+          "flags": 16777235,
+          "id": "19/25/4",
+          "instruction_count": 22,
+          "qualified_name": "<module>.create_app.get_models.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 171,
+          "flags": 16777235,
+          "id": "19/30",
+          "instruction_count": 290,
+          "qualified_name": "<module>.create_app.chat_completions"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 200,
+          "flags": 16777267,
+          "id": "19/30/25",
+          "instruction_count": 149,
+          "qualified_name": "<module>.create_app.chat_completions._gen"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 251,
+          "flags": 16777235,
+          "id": "19/45",
+          "instruction_count": 673,
+          "qualified_name": "<module>.create_app.translate"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 272,
+          "flags": 16777235,
+          "id": "19/45/15",
+          "instruction_count": 23,
+          "qualified_name": "<module>.create_app.translate._stash"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 275,
+          "flags": 16777235,
+          "id": "19/45/17",
+          "instruction_count": 25,
+          "qualified_name": "<module>.create_app.translate._restore"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 308,
+          "flags": 16777235,
+          "id": "19/45/44",
+          "instruction_count": 45,
+          "qualified_name": "<module>.create_app.translate._chunk"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 316,
+          "flags": 16777235,
+          "id": "19/45/45",
+          "instruction_count": 23,
+          "qualified_name": "<module>.create_app.translate._stash2"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 319,
+          "flags": 16777235,
+          "id": "19/45/46",
+          "instruction_count": 25,
+          "qualified_name": "<module>.create_app.translate._restore2"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 373,
+          "flags": 16777235,
+          "id": "19/47",
+          "instruction_count": 178,
+          "qualified_name": "<module>.create_app.webask"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 402,
+          "flags": 16777235,
+          "id": "19/49",
+          "instruction_count": 388,
+          "qualified_name": "<module>.create_app.webcrawl"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 472,
+          "flags": 16777235,
+          "id": "19/51",
+          "instruction_count": 169,
+          "qualified_name": "<module>.create_app.deepagent"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 500,
+          "flags": 16777235,
+          "id": "19/53",
+          "instruction_count": 94,
+          "qualified_name": "<module>.create_app.webanalys"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 516,
+          "flags": 16777235,
+          "id": "19/55",
+          "instruction_count": 170,
+          "qualified_name": "<module>.create_app.scan_compact"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 543,
+          "flags": 16777235,
+          "id": "19/57",
+          "instruction_count": 156,
+          "qualified_name": "<module>.create_app.webindex"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 568,
+          "flags": 16777235,
+          "id": "19/59",
+          "instruction_count": 25,
+          "qualified_name": "<module>.create_app._dict_tmp"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 576,
+          "flags": 16777235,
+          "id": "19/61",
+          "instruction_count": 156,
+          "qualified_name": "<module>.create_app.obfuscate"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 600,
+          "flags": 16777235,
+          "id": "19/63",
+          "instruction_count": 156,
+          "qualified_name": "<module>.create_app.deobfuscate"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 624,
+          "flags": 16777235,
+          "id": "19/65",
+          "instruction_count": 158,
+          "qualified_name": "<module>.create_app.interview"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 653,
+          "flags": 16777235,
+          "id": "19/67",
+          "instruction_count": 49,
+          "qualified_name": "<module>.create_app.list_themes"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 658,
+          "flags": 16777267,
+          "id": "19/67/4",
+          "instruction_count": 19,
+          "qualified_name": "<module>.create_app.list_themes.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 665,
+          "flags": 16777235,
+          "id": "19/69",
+          "instruction_count": 34,
+          "qualified_name": "<module>.create_app._read_cfg"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 671,
+          "flags": 16777235,
+          "id": "19/71",
+          "instruction_count": 47,
+          "qualified_name": "<module>.create_app._write_cfg"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 673,
+          "flags": 16777235,
+          "id": "19/71/1",
+          "instruction_count": 14,
+          "qualified_name": "<module>.create_app._write_cfg.<dictcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 677,
+          "flags": 16777235,
+          "id": "19/73",
+          "instruction_count": 25,
+          "qualified_name": "<module>.create_app.settings_get"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 684,
+          "flags": 16777235,
+          "id": "19/74",
+          "instruction_count": 74,
+          "qualified_name": "<module>.create_app.settings_save"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 695,
+          "flags": 16777235,
+          "id": "19/74/4",
+          "instruction_count": 19,
+          "qualified_name": "<module>.create_app.settings_save.<dictcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 712,
+          "flags": 16777235,
+          "id": "19/80",
+          "instruction_count": 55,
+          "qualified_name": "<module>.create_app._valid_tool"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 722,
+          "flags": 16777235,
+          "id": "19/82",
+          "instruction_count": 22,
+          "qualified_name": "<module>.create_app.tools_get"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 727,
+          "flags": 16777235,
+          "id": "19/83",
+          "instruction_count": 87,
+          "qualified_name": "<module>.create_app.tools_save"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 741,
+          "flags": 16777235,
+          "id": "19/85",
+          "instruction_count": 87,
+          "qualified_name": "<module>.create_app.tools_add"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 749,
+          "flags": 16777267,
+          "id": "19/85/9",
+          "instruction_count": 20,
+          "qualified_name": "<module>.create_app.tools_add.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 754,
+          "flags": 16777235,
+          "id": "19/87",
+          "instruction_count": 24,
+          "qualified_name": "<module>.create_app.tools_reset"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 759,
+          "flags": 16777235,
+          "id": "19/89",
+          "instruction_count": 15,
+          "qualified_name": "<module>.create_app.vyrii_stats"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 763,
+          "flags": 16777235,
+          "id": "19/91",
+          "instruction_count": 11,
+          "qualified_name": "<module>.create_app.vyrii_lock_info"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 767,
+          "flags": 16777235,
+          "id": "19/92",
+          "instruction_count": 93,
+          "qualified_name": "<module>.create_app.vyrii_lock"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 783,
+          "flags": 16777235,
+          "id": "19/94",
+          "instruction_count": 55,
+          "qualified_name": "<module>.create_app.auth_change_password"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 795,
+          "flags": 16777235,
+          "id": "19/96",
+          "instruction_count": 20,
+          "qualified_name": "<module>.create_app.hist_list_chats"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 798,
+          "flags": 16777235,
+          "id": "19/96/3",
+          "instruction_count": 16,
+          "qualified_name": "<module>.create_app.hist_list_chats.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 801,
+          "flags": 16777235,
+          "id": "19/97",
+          "instruction_count": 39,
+          "qualified_name": "<module>.create_app.hist_create_chat"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 808,
+          "flags": 16777235,
+          "id": "19/99",
+          "instruction_count": 41,
+          "qualified_name": "<module>.create_app.hist_add_message"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 815,
+          "flags": 16777235,
+          "id": "19/101",
+          "instruction_count": 75,
+          "qualified_name": "<module>.create_app.hist_get_chat"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 828,
+          "flags": 16777235,
+          "id": "19/103",
+          "instruction_count": 85,
+          "qualified_name": "<module>.create_app.compact_chat"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 836,
+          "flags": 16777267,
+          "id": "19/103/9",
+          "instruction_count": 37,
+          "qualified_name": "<module>.create_app.compact_chat.<genexpr>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 848,
+          "flags": 16777235,
+          "id": "19/105",
+          "instruction_count": 29,
+          "qualified_name": "<module>.create_app.hist_search"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 852,
+          "flags": 16777235,
+          "id": "19/105/5",
+          "instruction_count": 16,
+          "qualified_name": "<module>.create_app.hist_search.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 855,
+          "flags": 16777235,
+          "id": "19/107",
+          "instruction_count": 20,
+          "qualified_name": "<module>.create_app.hist_delete_chat"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 865,
+          "flags": 16777235,
+          "id": "19/109",
+          "instruction_count": 52,
+          "qualified_name": "<module>.create_app.rag_projects"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 875,
+          "flags": 16777235,
+          "id": "19/111",
+          "instruction_count": 418,
+          "qualified_name": "<module>.create_app.rag_search"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 905,
+          "flags": 16777235,
+          "id": "19/111/24",
+          "instruction_count": 34,
+          "qualified_name": "<module>.create_app.rag_search.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 917,
+          "flags": 16777235,
+          "id": "19/111/28",
+          "instruction_count": 22,
+          "qualified_name": "<module>.create_app.rag_search.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 951,
+          "flags": 16777235,
+          "id": "19/113",
+          "instruction_count": 123,
+          "qualified_name": "<module>.create_app.rag_ask"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 977,
+          "flags": 16777235,
+          "id": "19/116",
+          "instruction_count": 35,
+          "qualified_name": "<module>.create_app._fsafe"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 983,
+          "flags": 16777235,
+          "id": "19/122",
+          "instruction_count": 62,
+          "qualified_name": "<module>.create_app._flist"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 987,
+          "flags": 16777235,
+          "id": "19/122/1",
+          "instruction_count": 9,
+          "qualified_name": "<module>.create_app._flist.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 992,
+          "flags": 16777235,
+          "id": "19/124",
+          "instruction_count": 164,
+          "qualified_name": "<module>.create_app.files_read"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1016,
+          "flags": 16777235,
+          "id": "19/126",
+          "instruction_count": 84,
+          "qualified_name": "<module>.create_app.files_list"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1027,
+          "flags": 16777235,
+          "id": "19/128",
+          "instruction_count": 95,
+          "qualified_name": "<module>.create_app.files_mkdir"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1038,
+          "flags": 16777235,
+          "id": "19/130",
+          "instruction_count": 158,
+          "qualified_name": "<module>.create_app.files_upload"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1058,
+          "flags": 16777235,
+          "id": "19/132",
+          "instruction_count": 121,
+          "qualified_name": "<module>.create_app.files_delete"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1075,
+          "flags": 16777235,
+          "id": "19/134",
+          "instruction_count": 160,
+          "qualified_name": "<module>.create_app.files_index"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1104,
+          "flags": 16777235,
+          "id": "19/136",
+          "instruction_count": 68,
+          "qualified_name": "<module>.create_app._glossary_index_args"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1121,
+          "flags": 16777235,
+          "id": "19/138",
+          "instruction_count": 177,
+          "qualified_name": "<module>.create_app.glossary_index"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1140,
+          "flags": 16777235,
+          "id": "19/138/17",
+          "instruction_count": 6,
+          "qualified_name": "<module>.create_app.glossary_index.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1142,
+          "flags": 16777267,
+          "id": "19/138/18",
+          "instruction_count": 82,
+          "qualified_name": "<module>.create_app.glossary_index._gen"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1143,
+          "flags": 16777235,
+          "id": "19/138/18/1",
+          "instruction_count": 20,
+          "qualified_name": "<module>.create_app.glossary_index._gen._run"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1156,
+          "flags": 16777235,
+          "id": "19/140",
+          "instruction_count": 35,
+          "qualified_name": "<module>.create_app.glossary_index_cancel"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1164,
+          "flags": 16777235,
+          "id": "19/142",
+          "instruction_count": 58,
+          "qualified_name": "<module>.create_app.glossary_projects"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1175,
+          "flags": 16777235,
+          "id": "19/144",
+          "instruction_count": 59,
+          "qualified_name": "<module>.create_app.glossary_terms"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1182,
+          "flags": 16777235,
+          "id": "19/144/7",
+          "instruction_count": 14,
+          "qualified_name": "<module>.create_app.glossary_terms.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1185,
+          "flags": 16777235,
+          "id": "19/146",
+          "instruction_count": 80,
+          "qualified_name": "<module>.create_app.glossary_term"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1204,
+          "flags": 16777235,
+          "id": "19/149",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app.roles_list"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1208,
+          "flags": 16777235,
+          "id": "19/151",
+          "instruction_count": 28,
+          "qualified_name": "<module>.create_app.roles_get"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1215,
+          "flags": 16777235,
+          "id": "19/152",
+          "instruction_count": 57,
+          "qualified_name": "<module>.create_app.roles_save"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1224,
+          "flags": 16777235,
+          "id": "19/153",
+          "instruction_count": 15,
+          "qualified_name": "<module>.create_app.roles_delete"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1234,
+          "flags": 16777235,
+          "id": "19/156",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app.team_profiles"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1238,
+          "flags": 16777235,
+          "id": "19/158",
+          "instruction_count": 28,
+          "qualified_name": "<module>.create_app.team_profile_get"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1245,
+          "flags": 16777235,
+          "id": "19/160",
+          "instruction_count": 24,
+          "qualified_name": "<module>.create_app.team_profile_save"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1251,
+          "flags": 16777235,
+          "id": "19/161",
+          "instruction_count": 15,
+          "qualified_name": "<module>.create_app.team_profile_delete"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1256,
+          "flags": 16777235,
+          "id": "19/163",
+          "instruction_count": 194,
+          "qualified_name": "<module>.create_app.team_run"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1272,
+          "flags": 16777267,
+          "id": "19/163/18",
+          "instruction_count": 24,
+          "qualified_name": "<module>.create_app.team_run._e"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1278,
+          "flags": 16777267,
+          "id": "19/163/22",
+          "instruction_count": 20,
+          "qualified_name": "<module>.create_app.team_run._e2"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1284,
+          "flags": 16777235,
+          "id": "19/163/23",
+          "instruction_count": 84,
+          "qualified_name": "<module>.create_app.team_run._run"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1288,
+          "flags": 16777235,
+          "id": "19/163/23/1",
+          "instruction_count": 11,
+          "qualified_name": "<module>.create_app.team_run._run.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1303,
+          "flags": 16777267,
+          "id": "19/163/25",
+          "instruction_count": 31,
+          "qualified_name": "<module>.create_app.team_run._gen"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1316,
+          "flags": 16777235,
+          "id": "19/165",
+          "instruction_count": 233,
+          "qualified_name": "<module>.create_app.ctxtimer_run"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1334,
+          "flags": 16777267,
+          "id": "19/165/18",
+          "instruction_count": 20,
+          "qualified_name": "<module>.create_app.ctxtimer_run._e"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1348,
+          "flags": 16777235,
+          "id": "19/165/23",
+          "instruction_count": 85,
+          "qualified_name": "<module>.create_app.ctxtimer_run._run"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1352,
+          "flags": 16777235,
+          "id": "19/165/23/1",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app.ctxtimer_run._run.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1353,
+          "flags": 16777235,
+          "id": "19/165/23/2",
+          "instruction_count": 6,
+          "qualified_name": "<module>.create_app.ctxtimer_run._run.<lambda>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1363,
+          "flags": 16777267,
+          "id": "19/165/25",
+          "instruction_count": 46,
+          "qualified_name": "<module>.create_app.ctxtimer_run._gen"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1373,
+          "flags": 16777235,
+          "id": "19/167",
+          "instruction_count": 35,
+          "qualified_name": "<module>.create_app.ctxtimer_cancel"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1381,
+          "flags": 16777235,
+          "id": "19/169",
+          "instruction_count": 27,
+          "qualified_name": "<module>.create_app.ctxtimer_report"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1387,
+          "flags": 16777235,
+          "id": "19/170",
+          "instruction_count": 17,
+          "qualified_name": "<module>.create_app.ctxtimer_report_clear"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1396,
+          "flags": 16777235,
+          "id": "19/172",
+          "instruction_count": 26,
+          "qualified_name": "<module>.create_app.system_restart"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1398,
+          "flags": 16777235,
+          "id": "19/172/1",
+          "instruction_count": 89,
+          "qualified_name": "<module>.create_app.system_restart._do"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1418,
+          "flags": 16777235,
+          "id": "19/174",
+          "instruction_count": 63,
+          "qualified_name": "<module>.create_app.system_restart_cmd"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1424,
+          "flags": 16777235,
+          "id": "19/174/6",
+          "instruction_count": 32,
+          "qualified_name": "<module>.create_app.system_restart_cmd._do"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1432,
+          "flags": 16777235,
+          "id": "19/175",
+          "instruction_count": 116,
+          "qualified_name": "<module>.create_app._ollama_env"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1448,
+          "flags": 16777235,
+          "id": "19/178",
+          "instruction_count": 72,
+          "qualified_name": "<module>.create_app._ollama_persist_windows"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1464,
+          "flags": 16777235,
+          "id": "19/180",
+          "instruction_count": 188,
+          "qualified_name": "<module>.create_app.ollama_restart"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1498,
+          "flags": 16777235,
+          "id": "19/182",
+          "instruction_count": 69,
+          "qualified_name": "<module>.create_app.system_reboot"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1510,
+          "flags": 16777235,
+          "id": "19/184",
+          "instruction_count": 69,
+          "qualified_name": "<module>.create_app.system_shutdown"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1526,
+          "flags": 16777235,
+          "id": "19/187",
+          "instruction_count": 33,
+          "qualified_name": "<module>.create_app._load_projects"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1534,
+          "flags": 16777235,
+          "id": "19/189",
+          "instruction_count": 27,
+          "qualified_name": "<module>.create_app._save_projects"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1540,
+          "flags": 16777235,
+          "id": "19/192",
+          "instruction_count": 29,
+          "qualified_name": "<module>.create_app._resolve_project_cwd"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1546,
+          "flags": 16777235,
+          "id": "19/194",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app.projects_list"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1550,
+          "flags": 16777235,
+          "id": "19/195",
+          "instruction_count": 82,
+          "qualified_name": "<module>.create_app.projects_add"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1557,
+          "flags": 16777235,
+          "id": "19/195/7",
+          "instruction_count": 18,
+          "qualified_name": "<module>.create_app.projects_add.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1563,
+          "flags": 16777235,
+          "id": "19/197",
+          "instruction_count": 29,
+          "qualified_name": "<module>.create_app.projects_delete"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1565,
+          "flags": 16777235,
+          "id": "19/197/1",
+          "instruction_count": 18,
+          "qualified_name": "<module>.create_app.projects_delete.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1571,
+          "flags": 16777235,
+          "id": "19/199",
+          "instruction_count": 181,
+          "qualified_name": "<module>.create_app.run_command"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1611,
+          "flags": 16777235,
+          "id": "19/201",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app.sch_tasks_list"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1615,
+          "flags": 16777235,
+          "id": "19/202",
+          "instruction_count": 88,
+          "qualified_name": "<module>.create_app.sch_tasks_create"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1632,
+          "flags": 16777235,
+          "id": "19/204",
+          "instruction_count": 15,
+          "qualified_name": "<module>.create_app.sch_tasks_delete"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1637,
+          "flags": 16777235,
+          "id": "19/206",
+          "instruction_count": 16,
+          "qualified_name": "<module>.create_app.sch_tasks_toggle"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1642,
+          "flags": 16777235,
+          "id": "19/208",
+          "instruction_count": 15,
+          "qualified_name": "<module>.create_app.sch_tasks_run_now"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1647,
+          "flags": 16777235,
+          "id": "19/210",
+          "instruction_count": 20,
+          "qualified_name": "<module>.create_app.sch_task_logs"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1650,
+          "flags": 16777235,
+          "id": "19/210/2",
+          "instruction_count": 22,
+          "qualified_name": "<module>.create_app.sch_task_logs.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1653,
+          "flags": 16777235,
+          "id": "19/212",
+          "instruction_count": 83,
+          "qualified_name": "<module>.create_app.sch_log_read"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1669,
+          "flags": 16777235,
+          "id": "19/213",
+          "instruction_count": 11,
+          "qualified_name": "<module>.create_app._prm_path"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1672,
+          "flags": 16777235,
+          "id": "19/214",
+          "instruction_count": 39,
+          "qualified_name": "<module>.create_app._load_prompts"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1681,
+          "flags": 16777235,
+          "id": "19/216",
+          "instruction_count": 34,
+          "qualified_name": "<module>.create_app._save_prompts"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1687,
+          "flags": 16777235,
+          "id": "19/218",
+          "instruction_count": 12,
+          "qualified_name": "<module>.create_app.prompts_list"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1691,
+          "flags": 16777235,
+          "id": "19/219",
+          "instruction_count": 120,
+          "qualified_name": "<module>.create_app.prompts_save"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1699,
+          "flags": 16777235,
+          "id": "19/219/10",
+          "instruction_count": 18,
+          "qualified_name": "<module>.create_app.prompts_save.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1709,
+          "flags": 16777235,
+          "id": "19/221",
+          "instruction_count": 28,
+          "qualified_name": "<module>.create_app.prompts_delete"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1711,
+          "flags": 16777235,
+          "id": "19/221/1",
+          "instruction_count": 18,
+          "qualified_name": "<module>.create_app.prompts_delete.<listcomp>"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1720,
+          "flags": 16777235,
+          "id": "19/224",
+          "instruction_count": 6,
+          "qualified_name": "<module>.create_app._ui_root"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1724,
+          "flags": 16777235,
+          "id": "19/226",
+          "instruction_count": 8,
+          "qualified_name": "<module>.create_app._ui_index"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1728,
+          "flags": 16777235,
+          "id": "19/228",
+          "instruction_count": 8,
+          "qualified_name": "<module>.create_app._ui_static"
+        },
+        {
+          "async_limitation": false,
+          "first_line": 1735,
+          "flags": 16777219,
+          "id": "26",
+          "instruction_count": 60,
+          "qualified_name": "<module>.main"
+        }
+      ],
+      "package": "cpython-3.13/vyrii/0.1.23",
+      "path": "benchmarks/packages/cpython-3.13/vyrii/0.1.23/source/vyrii/__pycache__/flask_api.cpython-311.pyc",
+      "python_version": "3.11",
+      "relative_path": "cpython-3.13/vyrii/0.1.23/source/vyrii/__pycache__/flask_api.cpython-311.pyc",
+      "sha256": "227a42a1ae837d9fa999613789bd463b014e986624bab5f6fb8d7446d803a443",
+      "size_bytes": 131185
+    }
+  ],
+  "id": "sample-02",
+  "inventory_counts": {
+    "artifacts": 10,
+    "async_functions": 0,
+    "functions": 250,
+    "packages": 5,
+    "synchronous_functions": 250
+  },
+  "packages": [
+    "cpython-3.13/distribution-shift-perception/0.1.7",
+    "cpython-3.13/metaloci/1.3.6",
+    "cpython-3.11/ulwazi/0.6",
+    "cpython-3.11/agt-agent/0.25.0",
+    "cpython-3.13/vyrii/0.1.23"
+  ],
+  "status": "selection_fixed"
+}

@@ -1,0 +1,768 @@
+{
+  "reviewer": "B",
+  "methods": {
+    "input": "blind_candidates.json",
+    "input_sha256": "245f1f066f61fcba2cef553eee8c030f4d534fd0ad1d4aefa57549b6a72aade0",
+    "independence": "Only blind native context/bindings and supplemental native CG module context read; project.py lines 115-185 inspected solely to confirm relation direction and projection contract. No reference oracle/generator/scores or other reviewer output read.",
+    "graph_method": "Independently reconstructed basic blocks from jumps, exits, yields, and exception boundaries. CFG BFS is reflexive and includes native exception-table transfers; CDG uses fixed-point postdominance with one synthetic exit and outcome-labelled successor edges. Compared normal flow against explicit exception-table handler edges; conflicting labels remain unresolved. Targets mapped to their containing blocks.",
+    "supplemental_context": {
+      "file": "cg_module_context.json",
+      "sha256": "1b29fbc762a302b33723e33dfe012b775ef2f82a30190cf6aac50727de49ba39",
+      "purpose": "Native module binding provenance only; no labels supplied"
+    },
+    "contract_clarifications": "Parent supplied semantic contract: PTA observes returned constants as instruction values; IF_NONE branches on is-None=true, IF_NOT_NONE target=false. No expected labels supplied.",
+    "data_method": "LLM local def-use reasoning, stack producer/consumer, literal identity, and callsite producer reasoning. RETURN_CONST follows the clarified returned-value observation contract."
+  },
+  "entries": [
+    {
+      "audit_id": "random-001",
+      "label": "negative",
+      "evidence": "code 87/186, block 178, terminator 204 STORE_FAST terms. No requested direct control edge to block 82; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-002",
+      "label": "negative",
+      "evidence": "code 12/29, block 450, terminator 532 POP_JUMP_IF_FALSE to 716. No requested direct control edge to block 450; examined successors [(716, 'false')]; target strictly postdominates source=False; successor postdom membership=[(716, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-003",
+      "label": "negative",
+      "evidence": "code 14/5, block 228, terminator 230 RETURN_VALUE . No requested direct control edge to block 182; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-004",
+      "label": "negative",
+      "evidence": "code 14/5, block 78, terminator 80 POP_JUMP_IF_FALSE to 114. No requested direct control edge to block 66; examined successors [(82, 'true')]; target strictly postdominates source=False; successor postdom membership=[(82, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-005",
+      "label": "negative",
+      "evidence": "code 12/35, block 1270, terminator 1292 POP_JUMP_IF_NONE to 1360. No requested direct control edge to block 756; examined successors [(1294, 'false')]; target strictly postdominates source=False; successor postdom membership=[(1294, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-006",
+      "label": "negative",
+      "evidence": "code 12/34, block 168, terminator 224 POP_JUMP_IF_FALSE to 258. No requested direct control edge to block 258; examined successors [(226, 'true')]; target strictly postdominates source=True; successor postdom membership=[(226, True)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-007",
+      "label": "negative",
+      "evidence": "code 23, block 280, terminator 322 JUMP_BACKWARD to 192. No requested direct control edge to block 194; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-008",
+      "label": "negative",
+      "evidence": "code 20/4, block 486, terminator 490 POP_JUMP_IF_FALSE to 526. No requested direct control edge to block 360; examined successors [(526, 'false')]; target strictly postdominates source=False; successor postdom membership=[(526, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-009",
+      "label": "negative",
+      "evidence": "code 13/1, block 870, terminator 910 POP_JUMP_IF_FALSE to 954. No requested direct control edge to block 1574; examined successors [(954, 'false')]; target strictly postdominates source=False; successor postdom membership=[(954, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-010",
+      "label": "negative",
+      "evidence": "code 49, block 100, terminator 102 GET_ITER . No requested direct control edge to block 8; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-011",
+      "label": "negative",
+      "evidence": "code 12, block 734, terminator 800 POP_JUMP_FORWARD_IF_FALSE to 1044. No requested direct control edge to block 562; examined successors [(1044, 'false')]; target strictly postdominates source=False; successor postdom membership=[(1044, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-012",
+      "label": "negative",
+      "evidence": "code 20/4, block 530, terminator 532 RETURN_VALUE . No requested direct control edge to block 48; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-013",
+      "label": "negative",
+      "evidence": "code 14/31, block 6, terminator 18 JUMP_FORWARD to 26. No requested direct control edge to block 116; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-014",
+      "label": "negative",
+      "evidence": "code 13/1, block 1270, terminator 1310 POP_JUMP_IF_FALSE to 1354. No requested direct control edge to block 18; examined successors [(1354, 'false')]; target strictly postdominates source=False; successor postdom membership=[(1354, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-015",
+      "label": "negative",
+      "evidence": "code 19/136, block 310, terminator 324 STORE_FAST args. No requested direct control edge to block 82; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-016",
+      "label": "negative",
+      "evidence": "code 23/29, block 250, terminator 464 RETURN_VALUE . No requested direct control edge to block 116; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-017",
+      "label": "negative",
+      "evidence": "code 12/38, block 806, terminator 876 STORE_ATTR scope_owner. No requested direct control edge to block 160; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-018",
+      "label": "negative",
+      "evidence": "code 19, block 154, terminator 188 POP_JUMP_IF_NONE to L4. No requested direct control edge to block 334; examined successors [(192, 'false')]; target strictly postdominates source=True; successor postdom membership=[(192, True)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-019",
+      "label": "negative",
+      "evidence": "code 12/35, block 1360, terminator 1416 POP_JUMP_IF_FALSE to 1568. No requested direct control edge to block 544; examined successors [(1568, 'false')]; target strictly postdominates source=False; successor postdom membership=[(1568, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-020",
+      "label": "negative",
+      "evidence": "code 22, block 8, terminator 8 FOR_ITER to 104. No requested direct control edge to block 42; examined successors [(10, 'true')]; target strictly postdominates source=False; successor postdom membership=[(10, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-021",
+      "label": "negative",
+      "evidence": "code 19/2, block 432, terminator 480 POP_JUMP_IF_FALSE to 532. No requested direct control edge to block 302; examined successors [(532, 'false')]; target strictly postdominates source=False; successor postdom membership=[(532, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-022",
+      "label": "negative",
+      "evidence": "code 12/33, block 196, terminator 220 RETURN_CONST None. No requested direct control edge to block 226; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-023",
+      "label": "negative",
+      "evidence": "code 13/1, block 0, terminator 16 POP_JUMP_IF_TRUE to 324. No requested direct control edge to block 720; examined successors [(18, 'false')]; target strictly postdominates source=False; successor postdom membership=[(18, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-024",
+      "label": "negative",
+      "evidence": "code 51, block 204, terminator 218 POP_JUMP_FORWARD_IF_FALSE to 254. No requested direct control edge to block 204; examined successors [(254, 'false')]; target strictly postdominates source=False; successor postdom membership=[(254, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-025",
+      "label": "negative",
+      "evidence": "code 12/35, block 398, terminator 480 RETURN_CONST None. No requested direct control edge to block 314; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-026",
+      "label": "negative",
+      "evidence": "code 12/42, block 822, terminator 850 POP_JUMP_IF_FALSE to 928. No requested direct control edge to block 264; examined successors [(852, 'true')]; target strictly postdominates source=False; successor postdom membership=[(852, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-027",
+      "label": "negative",
+      "evidence": "code 30, block 14, terminator 18 RAISE_VARARGS . No requested direct control edge to block 0; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-028",
+      "label": "negative",
+      "evidence": "code 11/9, block 6, terminator 6 FOR_ITER to 268. No requested direct control edge to block 268; examined successors [(8, 'true')]; target strictly postdominates source=True; successor postdom membership=[(8, True)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-029",
+      "label": "negative",
+      "evidence": "code 20/4, block 194, terminator 202 POP_JUMP_IF_FALSE to 218. No requested direct control edge to block 28; examined successors [(204, 'true')]; target strictly postdominates source=False; successor postdom membership=[(204, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-030",
+      "label": "negative",
+      "evidence": "code 87/219, block 0, terminator 58 RETURN_VALUE . No requested direct control edge to block 0; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-031",
+      "label": "negative",
+      "evidence": "code 21, block 304, terminator 314 CALL . No requested direct control edge to block 334; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-032",
+      "label": "negative",
+      "evidence": "code 16/18, block 36, terminator 40 JUMP_IF_TRUE_OR_POP to 54. No requested direct control edge to block 36; examined successors [(42, 'false')]; target strictly postdominates source=False; successor postdom membership=[(42, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-033",
+      "label": "negative",
+      "evidence": "code 20/4, block 436, terminator 450 JUMP_ABSOLUTE to 360. No requested direct control edge to block 166; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-034",
+      "label": "negative",
+      "evidence": "code 14/31, block 20, terminator 24 STORE_ATTR parent. No requested direct control edge to block 100; examined successors []; target strictly postdominates source=True; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-035",
+      "label": "negative",
+      "evidence": "code 29, block 426, terminator 558 POP_JUMP_FORWARD_IF_FALSE to 612. No requested direct control edge to block 1016; examined successors [(560, 'true')]; target strictly postdominates source=False; successor postdom membership=[(560, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-036",
+      "label": "negative",
+      "evidence": "code 49, block 68, terminator 82 STORE_FAST dirs. No requested direct control edge to block 260; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-037",
+      "label": "negative",
+      "evidence": "code 13/1, block 1972, terminator 2066 POP_JUMP_IF_TRUE to 2110. No requested direct control edge to block 1920; examined successors [(2068, 'false')]; target strictly postdominates source=False; successor postdom membership=[(2068, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-038",
+      "label": "negative",
+      "evidence": "code 43, block 86, terminator 104 POP_JUMP_IF_FALSE to 116. No requested direct control edge to block 74; examined successors [(106, 'true')]; target strictly postdominates source=True; successor postdom membership=[(106, True)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-039",
+      "label": "negative",
+      "evidence": "code 13/1, block 912, terminator 952 JUMP_FORWARD to 956. No requested direct control edge to block 1270; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-040",
+      "label": "negative",
+      "evidence": "code 19/2, block 256, terminator 256 LOAD_CONST 'isinstance'. No requested direct control edge to block 0; examined successors [(258, 'normal')]; target strictly postdominates source=False; successor postdom membership=[(258, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-041",
+      "label": "negative",
+      "evidence": "code 51, block 0, terminator 16 POP_JUMP_IF_TRUE to 46. No requested direct control edge to block 22; examined successors [(18, 'false')]; target strictly postdominates source=False; successor postdom membership=[(18, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-042",
+      "label": "negative",
+      "evidence": "code 49, block 144, terminator 146 POP_JUMP_IF_TRUE to 294. No requested direct control edge to block 92; examined successors [(294, 'true')]; target strictly postdominates source=False; successor postdom membership=[(294, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-043",
+      "label": "negative",
+      "evidence": "code 17/6, block 944, terminator 992 JUMP_FORWARD to 996. No requested direct control edge to block 944; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-044",
+      "label": "negative",
+      "evidence": "code 38, block 366, terminator 552 RAISE_VARARGS . No requested direct control edge to block 320; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-045",
+      "label": "negative",
+      "evidence": "code 17/6, block 894, terminator 942 POP_JUMP_IF_FALSE to 994. No requested direct control edge to block 1082; examined successors [(994, 'false')]; target strictly postdominates source=False; successor postdom membership=[(994, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-046",
+      "label": "negative",
+      "evidence": "code 23/14, block 302, terminator 338 POP_JUMP_IF_FALSE to 342. No requested direct control edge to block 366; examined successors [(340, 'true')]; target strictly postdominates source=False; successor postdom membership=[(340, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-047",
+      "label": "negative",
+      "evidence": "code 19, block 16, terminator 20 RETURN_VALUE . No requested direct control edge to block 274; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-048",
+      "label": "negative",
+      "evidence": "code 19/182, block 180, terminator 250 RETURN_VALUE . No requested direct control edge to block 100; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-049",
+      "label": "negative",
+      "evidence": "code 14/15, block 334, terminator 350 GET_ITER . No requested direct control edge to block 114; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-050",
+      "label": "negative",
+      "evidence": "code 12/34, block 226, terminator 256 POP_TOP . No requested direct control edge to block 0; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-051",
+      "label": "negative",
+      "evidence": "code 20/4, block 184, terminator 192 JUMP_ABSOLUTE to 136. No requested direct control edge to block 34; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-052",
+      "label": "negative",
+      "evidence": "code 20/4, block 122, terminator 122 FOR_ITER to 232. No requested direct control edge to block 526; examined successors [(232, 'false')]; target strictly postdominates source=False; successor postdom membership=[(232, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-053",
+      "label": "negative",
+      "evidence": "code 23, block 84, terminator 86 RETURN_VALUE . No requested direct control edge to block 12; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-054",
+      "label": "negative",
+      "evidence": "code 29, block 808, terminator 874 JUMP_BACKWARD to 806. No requested direct control edge to block 190; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-055",
+      "label": "negative",
+      "evidence": "code 25, block 130, terminator 130 FOR_ITER to L4. No requested direct control edge to block 16; examined successors [(134, 'true')]; target strictly postdominates source=False; successor postdom membership=[(134, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-056",
+      "label": "negative",
+      "evidence": "code 28, block 98, terminator 100 RETURN_VALUE . No requested direct control edge to block 24; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-057",
+      "label": "negative",
+      "evidence": "code 49, block 258, terminator 258 JUMP_ABSOLUTE to 190. No requested direct control edge to block 266; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-058",
+      "label": "negative",
+      "evidence": "code 49, block 48, terminator 66 JUMP_FORWARD to 84. No requested direct control edge to block 100; examined successors []; target strictly postdominates source=True; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-059",
+      "label": "negative",
+      "evidence": "code 12/40, block 366, terminator 464 POP_JUMP_IF_FALSE to 492. No requested direct control edge to block 68; examined successors [(492, 'false')]; target strictly postdominates source=False; successor postdom membership=[(492, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-060",
+      "label": "negative",
+      "evidence": "code 12, block 302, terminator 382 POP_JUMP_FORWARD_IF_FALSE to 568. No requested direct control edge to block 126; examined successors [(568, 'false')]; target strictly postdominates source=False; successor postdom membership=[(568, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-061",
+      "label": "negative",
+      "evidence": "code 12/41, block 204, terminator 204 RETURN_CONST None. No requested direct control edge to block 1142; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-062",
+      "label": "negative",
+      "evidence": "code 21/41, block 92, terminator 92 FOR_ITER to 174. No requested direct control edge to block 166; examined successors [(94, 'true')]; target strictly postdominates source=False; successor postdom membership=[(94, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-063",
+      "label": "negative",
+      "evidence": "code 12/35, block 1090, terminator 1092 RAISE_VARARGS . No requested direct control edge to block 1756; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-064",
+      "label": "negative",
+      "evidence": "code 12/13, block 382, terminator 382 RETURN_CONST None. No requested direct control edge to block 52; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-065",
+      "label": "negative",
+      "evidence": "code 13/1, block 912, terminator 952 JUMP_FORWARD to 956. No requested direct control edge to block 870; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-066",
+      "label": "negative",
+      "evidence": "code 33, block 360, terminator 360 LOAD_CONST 'res'. No requested direct control edge to block 362; examined successors []; target strictly postdominates source=True; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-067",
+      "label": "negative",
+      "evidence": "code 12/11, block 0, terminator 18 RETURN_VALUE . No requested direct control edge to block 0; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-068",
+      "label": "negative",
+      "evidence": "code 12/41, block 266, terminator 350 POP_JUMP_IF_NOT_NONE to 356. No requested direct control edge to block 1000; examined successors [(356, 'false'), (352, 'true')]; target strictly postdominates source=False; successor postdom membership=[(356, False), (352, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-069",
+      "label": "negative",
+      "evidence": "code 28, block 78, terminator 80 RETURN_VALUE . No requested direct control edge to block 68; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-070",
+      "label": "negative",
+      "evidence": "code 49, block 250, terminator 256 RETURN_VALUE . No requested direct control edge to block 218; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-071",
+      "label": "negative",
+      "evidence": "code 51, block 46, terminator 48 RETURN_VALUE . No requested direct control edge to block 18; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-072",
+      "label": "negative",
+      "evidence": "code 12/35, block 794, terminator 828 JUMP_FORWARD to 902. No requested direct control edge to block 544; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-073",
+      "label": "negative",
+      "evidence": "code 49, block 190, terminator 190 FOR_ITER to 260. No requested direct control edge to block 234; examined successors [(192, 'true')]; target strictly postdominates source=False; successor postdom membership=[(192, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-074",
+      "label": "negative",
+      "evidence": "code 13/1, block 470, terminator 510 POP_JUMP_IF_FALSE to 554. No requested direct control edge to block 1712; examined successors [(554, 'false')]; target strictly postdominates source=False; successor postdom membership=[(554, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-075",
+      "label": "negative",
+      "evidence": "code 20/4, block 342, terminator 342 JUMP_ABSOLUTE to 324. No requested direct control edge to block 412; examined successors []; target strictly postdominates source=False; successor postdom membership=[]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-076",
+      "label": "negative",
+      "evidence": "code 21/43/1, block 4, terminator 4 FOR_ITER to 26. No requested direct control edge to block 20; examined successors [(6, 'true')]; target strictly postdominates source=False; successor postdom membership=[(6, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-077",
+      "label": "negative",
+      "evidence": "code 12/41, block 714, terminator 742 POP_JUMP_IF_FALSE to 892. No requested direct control edge to block 714; examined successors [(744, 'true')]; target strictly postdominates source=False; successor postdom membership=[(744, False)]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-078",
+      "label": "positive",
+      "evidence": "code 21/41, block 42, terminator 64 POP_JUMP_IF_FALSE to 82. Direct [(82, 'false')] control edge to block 92: target postdominates that successor and does not strictly postdominate controller. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-079",
+      "label": "positive",
+      "evidence": "code 9, block 0, terminator 52 POP_JUMP_IF_FALSE to L3. Direct [(274, 'false')] control edge to block 274: target postdominates that successor and does not strictly postdominate controller. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-080",
+      "label": "positive",
+      "evidence": "code 14/9, block 0, terminator 4 POP_JUMP_IF_FALSE to 12. Direct [(6, 'true')] control edge to block 6: target postdominates that successor and does not strictly postdominate controller. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-081",
+      "label": "negative",
+      "evidence": "code 14/15, block 150, terminator 154 POP_JUMP_IF_FALSE to 256. No path to block 100; reachable blocks [150, 156, 170, 186, 202, 256, 268, 284, 290, 300, 316, 322, 334, 352, 354, 370, 384, 422, 426, 468]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-082",
+      "label": "negative",
+      "evidence": "code 14/5, block 214, terminator 226 JUMP_ABSOLUTE to 180. No path to block 66; reachable blocks [180, 182, 192, 198, 204, 214, 228]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-083",
+      "label": "negative",
+      "evidence": "code 29, block 808, terminator 874 JUMP_BACKWARD to 806. No path to block 234; reachable blocks [666, 668, 714, 718, 774, 806, 808, 876, 878, 882, 952, 1008, 1012, 1016, 1028, 1032, 1078]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-084",
+      "label": "negative",
+      "evidence": "code 39, block 12, terminator 14 RETURN_VALUE . No path to block 36; reachable blocks [12]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-085",
+      "label": "negative",
+      "evidence": "code 20/4, block 412, terminator 434 POP_TOP . No path to block 88; reachable blocks [360, 362, 374, 376, 392, 404, 412, 436, 452, 478, 486, 492, 496, 498, 526, 530]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-086",
+      "label": "negative",
+      "evidence": "code 19/2, block 532, terminator 532 LOAD_CONST 'str'. No path to block 110; reachable blocks [532, 534]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-087",
+      "label": "negative",
+      "evidence": "code 27, block 258, terminator 290 POP_TOP . No path to block 176; reachable blocks [258, 292, 340, 374, 408, 412, 476, 482, 496]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-088",
+      "label": "negative",
+      "evidence": "code 14/31, block 42, terminator 48 JUMP_FORWARD to 100. No path to block 50; reachable blocks [42, 100, 116, 128, 136, 140, 146, 164, 170, 200, 214, 216, 236]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-089",
+      "label": "negative",
+      "evidence": "code 16/3, block 342, terminator 464 RETURN_CONST None. No path to block 170; reachable blocks [342]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-090",
+      "label": "negative",
+      "evidence": "code 12/7, block 58, terminator 58 RETURN_VALUE . No path to block 0; reachable blocks [58]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-091",
+      "label": "negative",
+      "evidence": "code 12/27, block 144, terminator 146 RAISE_VARARGS . No path to block 456; reachable blocks [144]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-092",
+      "label": "negative",
+      "evidence": "code 28, block 170, terminator 174 POP_JUMP_IF_TRUE to 180. No path to block 98; reachable blocks [170, 176, 180]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-093",
+      "label": "negative",
+      "evidence": "code 51, block 46, terminator 48 RETURN_VALUE . No path to block 0; reachable blocks [46]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-094",
+      "label": "negative",
+      "evidence": "code 20/4, block 498, terminator 524 JUMP_ABSOLUTE to 496. No path to block 88; reachable blocks [496, 498, 530]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-095",
+      "label": "negative",
+      "evidence": "code 27, block 338, terminator 340 RETURN_VALUE . No path to block 0; reachable blocks [338]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-096",
+      "label": "negative",
+      "evidence": "code 12/41, block 110, terminator 112 RAISE_VARARGS . No path to block 916; reachable blocks [110]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-097",
+      "label": "negative",
+      "evidence": "code 11/9/2, block 78, terminator 78 RETURN_VALUE . No path to block 6; reachable blocks [78]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-098",
+      "label": "negative",
+      "evidence": "code 12/29, block 254, terminator 354 STORE_FAST default_type. No path to block 716; reachable blocks [254, 356]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-099",
+      "label": "negative",
+      "evidence": "code 27, block 408, terminator 408 FOR_ITER to L8. No path to block 374; reachable blocks [408, 412, 476, 482, 496]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-100",
+      "label": "negative",
+      "evidence": "code 12/40, block 100, terminator 250 JUMP_FORWARD to 366. No path to block 72; reachable blocks [100, 366, 466, 492]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-101",
+      "label": "negative",
+      "evidence": "code 87/265, block 260, terminator 266 RETURN_VALUE . No path to block 50; reachable blocks [260]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-102",
+      "label": "negative",
+      "evidence": "code 29, block 668, terminator 712 POP_JUMP_FORWARD_IF_FALSE to 878. No path to block 0; reachable blocks [666, 668, 714, 718, 774, 806, 808, 876, 878, 882, 952, 1008, 1012, 1016, 1028, 1032, 1078]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-103",
+      "label": "positive",
+      "evidence": "code 23, block 132, terminator 316 GET_ITER . Reachable block witness [132, 318, 804, 822]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-104",
+      "label": "positive",
+      "evidence": "code 45, block 82, terminator 84 JUMP_FORWARD to 90. Reachable block witness [82, 90, 100, 110]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-105",
+      "label": "positive",
+      "evidence": "code 23/93, block 88, terminator 116 POP_JUMP_IF_FALSE to 120. Reachable block witness [88, 120, 150, 174, 178, 212, 220]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-106",
+      "label": "positive",
+      "evidence": "code 49: CALL 2464 can raise within protected range [1140,2646), whose handler target is 2648 PUSH_EXC_INFO. Thus a native exceptional CFG edge witnesses 2464 -> 2648."
+    },
+    {
+      "audit_id": "random-107",
+      "label": "positive",
+      "evidence": "code 45, block 130, terminator 134 STORE_FAST source. Reachable block witness [130]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-108",
+      "label": "positive",
+      "evidence": "code 23/91, block 1190, terminator 1208 JUMP_BACKWARD to 1186. Reachable block witness [1190, 1186]. code 23/91, block 1186, terminator 1186 FOR_ITER to 1210. Reachable block witness [1186, 1210, 1212]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-109",
+      "label": "positive",
+      "evidence": "code 27, block 338, terminator 340 RETURN_VALUE . Reachable block witness [338]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-110",
+      "label": "positive",
+      "evidence": "code 12, block 568, terminator 634 POP_JUMP_FORWARD_IF_FALSE to 734. Reachable block witness [568, 734]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-111",
+      "label": "positive",
+      "evidence": "code 23/33: CALL 1318 can raise within protected range [4,1990), whose handler target is 1990 CALL_INTRINSIC_1 INTRINSIC_STOPITERATION_ERROR. Native exceptional control therefore reaches 1990."
+    },
+    {
+      "audit_id": "random-112",
+      "label": "positive",
+      "evidence": "code 23/91, block 368, terminator 438 POP_JUMP_IF_FALSE to 516. Reachable block witness [368, 440]. code 23/91, block 440, terminator 488 POP_JUMP_IF_FALSE to 504. Reachable block witness [440, 490]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-113",
+      "label": "positive",
+      "evidence": "code 19/71/1, block 6, terminator 6 FOR_ITER to 28. Reachable block witness [6, 8]. code 19/71/1, block 8, terminator 18 POP_JUMP_BACKWARD_IF_NONE to 6. Reachable block witness [8, 20]. code 19/71/1, block 20, terminator 26 JUMP_BACKWARD to 6. Reachable block witness [20, 6, 28]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-114",
+      "label": "positive",
+      "evidence": "code 12/35, block 1572, terminator 1620 POP_JUMP_IF_FALSE to 1846. Reachable block witness [1572, 1846]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-115",
+      "label": "positive",
+      "evidence": "code 16/18, block 0, terminator 10 POP_JUMP_IF_FALSE to 70. Reachable block witness [0, 12]. code 16/18, block 12, terminator 22 POP_JUMP_IF_FALSE to 74. Reachable block witness [12, 24]. code 16/18, block 24, terminator 34 POP_JUMP_IF_FALSE to 78. Reachable block witness [24, 36]. code 16/18, block 36, terminator 40 JUMP_IF_TRUE_OR_POP to 54. Reachable block witness [36, 42]. code 16/18, block 42, terminator 52 CALL_METHOD . Reachable block witness [42, 54]. code 16/18, block 54, terminator 58 POP_JUMP_IF_FALSE to 82. Reachable block witness [54, 60]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-116",
+      "label": "positive",
+      "evidence": "code 23/26: CALL 2428 can raise within protected range [4,2478), whose handler target is 2478 CALL_INTRINSIC_1 INTRINSIC_STOPITERATION_ERROR. Native exceptional control therefore reaches 2478."
+    },
+    {
+      "audit_id": "random-117",
+      "label": "positive",
+      "evidence": "code 12/29, block 250, terminator 252 POP_JUMP_IF_NOT_NONE to 356. Reachable block witness [250, 356]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-118",
+      "label": "positive",
+      "evidence": "code 15/1, block 74, terminator 118 POP_JUMP_IF_TRUE to 170. Reachable block witness [74, 170, 222, 266]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-119",
+      "label": "positive",
+      "evidence": "code 17/2, block 64, terminator 158 POP_JUMP_IF_TRUE to 202. Reachable block witness [64]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-120",
+      "label": "positive",
+      "evidence": "code 19/6, block 100, terminator 194 POP_JUMP_IF_TRUE to 238. Reachable block witness [100, 196, 280]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-121",
+      "label": "positive",
+      "evidence": "code 39, block 0, terminator 64 POP_JUMP_IF_FALSE to 70. Reachable block witness [0, 66]. code 39, block 66, terminator 68 JUMP_FORWARD to 72. Reachable block witness [66, 72]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-122",
+      "label": "positive",
+      "evidence": "code 10, block 10, terminator 10 FOR_ITER to 38. Reachable block witness [10, 12, 22]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-123",
+      "label": "positive",
+      "evidence": "code 14/31, block 116, terminator 126 COMPARE_OP >. Reachable block witness [116, 128, 164, 170, 200]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-124",
+      "label": "positive",
+      "evidence": "code 49, block 0, terminator 160 POP_JUMP_FORWARD_IF_FALSE to 166. Reachable block witness [0, 166]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-125",
+      "label": "positive",
+      "evidence": "code 21, block 244, terminator 256 POP_JUMP_IF_TRUE to L1. Reachable block witness [244, 264, 266]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-126",
+      "label": "positive",
+      "evidence": "code 13/1, block 114, terminator 154 POP_JUMP_IF_FALSE to 198. Reachable block witness [114]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-127",
+      "label": "positive",
+      "evidence": "code 43, block 510, terminator 524 POP_TOP . Reachable block witness [510, 526]. code 43, block 526, terminator 540 POP_TOP . Reachable block witness [526, 542]. code 43, block 542, terminator 556 POP_TOP . Reachable block witness [542, 558]. Normal-flow and exception-table-aware reconstructions agree."
+    },
+    {
+      "audit_id": "random-128",
+      "label": "negative",
+      "evidence": "Module context root 204 LOAD_CONST code:_split_identifier, 206 MAKE_FUNCTION, 208 STORE_NAME _split_identifier establishes the separate function binding; root 112/114/116 binds _term_path. CALL 142 in code 23 consumes LOAD_GLOBAL _split_identifier at 124, argument keyword at 136. Candidate code 10 is _term_path, a different function; this call site does not select it."
+    },
+    {
+      "audit_id": "random-129",
+      "label": "positive",
+      "evidence": "Module context root 148 LOAD_CONST code:_read_term_file, 150 MAKE_FUNCTION, 152 STORE_NAME _read_term_file establishes the binding. CALL 2496 in code 49 consumes LOAD_GLOBAL _read_term_file at 2476 and arguments glossary_dir 2488, term 2490. Candidate code 12 is named _read_term_file."
+    },
+    {
+      "audit_id": "random-130",
+      "label": "negative",
+      "evidence": "code 19/212: source 384 is RETURN_VALUE after CALL 374; it terminates that branch and has no produced local/stack value. Candidate 46 LOAD_CONST filename precedes it and there is no backward jump or def-use return to 46."
+    },
+    {
+      "audit_id": "random-131",
+      "label": "positive",
+      "evidence": "code 15/5: STORE_FAST @py_assert2 at 274 reaches LOAD_FAST @py_assert2 at 312 on assertion failure via 276,278(false),280,290,310. There is no intervening store to that local."
+    },
+    {
+      "audit_id": "random-132",
+      "label": "positive",
+      "evidence": "code 42: STORE_FAST url at 12 is the definition used by LOAD_FAST_BORROW url at 300 inside the nested contexts; url is not reassigned along this path."
+    },
+    {
+      "audit_id": "random-133",
+      "label": "positive",
+      "evidence": "code 17: STORE_FAST i at 4452 defines the local loaded by LOAD_FAST i at 4464, with only LOAD_GLOBAL round at 4454 intervening."
+    },
+    {
+      "audit_id": "random-134",
+      "label": "positive",
+      "evidence": "code 10: LOAD_CONST True at 32 pushes the value immediately consumed by RETURN_VALUE at 34; direct forward def-use edge."
+    },
+    {
+      "audit_id": "random-135",
+      "label": "positive",
+      "evidence": "code 87/139/19: STORE_FAST m at 8 defines the local loaded by LOAD_FAST m at 52 on the same loop iteration; the get call at 42 does not reassign m."
+    },
+    {
+      "audit_id": "random-136",
+      "label": "negative",
+      "evidence": "code 13/1: LOAD_FAST @py_assert2 at 230 precedes BUILD_MAP at 1452; that map is created only during a later assertion error rendering, not assigned to @py_assert2 or carried backward to 230."
+    },
+    {
+      "audit_id": "random-137",
+      "label": "negative",
+      "evidence": "code 5: LOAD_CONST at 144 yields 'urdf'; candidate LOAD_CONST at 20 yields distinct string 'arms'."
+    },
+    {
+      "audit_id": "random-138",
+      "label": "negative",
+      "evidence": "code 16/18: LOAD_CONST 78 yields None; candidate LOAD_CONST 60 yields True. The constants have distinct identity."
+    },
+    {
+      "audit_id": "random-139",
+      "label": "negative",
+      "evidence": "code 15: LOAD_CONST 986 yields string 'py7'; candidate LOAD_CONST 14 yields tuple ('ca',). Different objects and types."
+    },
+    {
+      "audit_id": "random-140",
+      "label": "negative",
+      "evidence": "code 17/7: LOAD_FAST @py_assert11 at 246 receives constant 'b' stored at 240 from 238. Candidate map at BUILD_MAP 842 is a later assertion formatting object, not that local's value."
+    },
+    {
+      "audit_id": "random-141",
+      "label": "negative",
+      "evidence": "code 51: LOAD_CONST 176 yields integer 1, whereas candidate LOAD_CONST 86 yields None; distinct identities."
+    },
+    {
+      "audit_id": "random-142",
+      "label": "negative",
+      "evidence": "code 8/3: LOAD_CONST 140 yields 'my-run', whereas RETURN_CONST 156 refers to None; distinct identities regardless of return-constant output convention."
+    },
+    {
+      "audit_id": "random-143",
+      "label": "positive",
+      "evidence": "code 12/37: RETURN_CONST 232 directly returns None from the constant pool. Per clarified semantic instruction-value contract, returned values count as PTA observations; its constant object identity is object:12/37@232."
+    },
+    {
+      "audit_id": "random-144",
+      "label": "positive",
+      "evidence": "code 34: instruction 46 is LOAD_CONST 'transmission'; its produced constant has the same allocation-site identity object:34@46."
+    },
+    {
+      "audit_id": "random-145",
+      "label": "positive",
+      "evidence": "code 39: instruction 66 is LOAD_CONST 'c++'; its produced constant has same allocation-site identity object:39@66."
+    },
+    {
+      "audit_id": "random-146",
+      "label": "positive",
+      "evidence": "code 87: instruction 5936 LOAD_CONST ('name', 'str') pushes exactly the constant represented at object:87@5936."
+    },
+    {
+      "audit_id": "random-147",
+      "label": "positive",
+      "evidence": "code 17/6: instruction 318 LOAD_CONST 'llm' pushes the constant at that same instruction identity."
+    },
+    {
+      "audit_id": "random-148",
+      "label": "positive",
+      "evidence": "code 21/15: instruction 142 LOAD_CONST ('before',) pushes the constant at that same instruction identity."
+    },
+    {
+      "audit_id": "random-149",
+      "label": "positive",
+      "evidence": "code 23/31: RETURN_CONST 1752 returns None from the constant pool. Per clarified semantic instruction-value contract, returned values count as PTA observations; this is the constant identity object:23/31@1752."
+    },
+    {
+      "audit_id": "random-150",
+      "label": "positive",
+      "evidence": "code 23: BUILD_MAP 2 creates map stored to coord_id_dict at 4; LOAD_FAST coord_id_dict at 168 returns the same map after loops. STORE_SUBSCR 154 mutates contents but does not replace the local or map identity."
+    }
+  ]
+}

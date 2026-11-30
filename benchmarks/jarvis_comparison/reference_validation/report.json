@@ -1,0 +1,818 @@
+{
+  "comparison_projection_note": "The current CPyGraph experiment driver folds comprehension caller frames into their enclosing function. This audit retains those events separately and does not use them in its direct-entry counts. Generator execution is also separate.",
+  "limitations": [
+    "This is not an exhaustive independent reconstruction of all six call graphs.",
+    "Runtime evidence proves only observed behavior. Unobserved and unresolved candidates remain unlabeled.",
+    "Fixture evidence requires manual validation of receiver states and external stubs.",
+    "Anonymous and generator events are retained separately rather than silently projected.",
+    "Existing scores are preserved; no adjusted accuracy claim is produced."
+  ],
+  "projects": {
+    "TextRank4ZH": {
+      "author_review_complete": false,
+      "current_cpygraph_fp_with_direct_entry_evidence": 0,
+      "direct_entries_missing_from_reference": [],
+      "direct_entry_edges": 0,
+      "duplicate_declaration_names": {
+        "textrank4zh.util.as_text": [
+          {
+            "decorators": [],
+            "end_line": 40,
+            "file": "textrank4zh/util.py",
+            "kind": "FunctionDef",
+            "line": 32
+          },
+          {
+            "decorators": [],
+            "end_line": 59,
+            "file": "textrank4zh/util.py",
+            "kind": "FunctionDef",
+            "line": 51
+          }
+        ],
+        "textrank4zh.util.is_text": [
+          {
+            "decorators": [],
+            "end_line": 43,
+            "file": "textrank4zh/util.py",
+            "kind": "FunctionDef",
+            "line": 42
+          },
+          {
+            "decorators": [],
+            "end_line": 62,
+            "file": "textrank4zh/util.py",
+            "kind": "FunctionDef",
+            "line": 61
+          }
+        ]
+      },
+      "other_runtime_events": 0,
+      "projected_reference_edges": 26,
+      "projection_matches_existing": true,
+      "raw_reference_edges": 78,
+      "reference_matches_upstream": true,
+      "reference_sha256": "27c25214da06e611bd2ef95589635ed3a5912b475c160f634694800b17db0968",
+      "runtime_scope": null,
+      "source_files": 5,
+      "sources_match_upstream": true
+    },
+    "bpytop": {
+      "author_review_complete": false,
+      "current_cpygraph_fp_with_direct_entry_evidence": 1,
+      "direct_entries_missing_from_reference": [
+        [
+          "bpytop.Init.draw_bg",
+          "bpytop.Graph.__call__"
+        ]
+      ],
+      "direct_entry_edges": 2,
+      "duplicate_declaration_names": {},
+      "other_runtime_events": 0,
+      "projected_reference_edges": 293,
+      "projection_matches_existing": true,
+      "raw_reference_edges": 618,
+      "reference_matches_upstream": true,
+      "reference_sha256": "be422ae8bf74c087b8dcbc39e324a9ff3cb462f2cbe658bd3dd2098b3306580e",
+      "runtime_scope": "isolated_fixture",
+      "shipped_jarvis_projected_counts": {
+        "fn": 28,
+        "fp": 0,
+        "tp": 265
+      },
+      "source_files": 1,
+      "sources_match_upstream": true
+    },
+    "furl": {
+      "author_review_complete": false,
+      "current_cpygraph_fp_with_direct_entry_evidence": 36,
+      "direct_entries_missing_from_reference": [
+        [
+          "furl.furl.Fragment.__eq__",
+          "furl.furl.Fragment.__str__"
+        ],
+        [
+          "furl.furl.Fragment.__init__",
+          "furl.furl.Fragment.__setattr__"
+        ],
+        [
+          "furl.furl.Fragment.__ne__",
+          "furl.furl.Fragment.__eq__"
+        ],
+        [
+          "furl.furl.Fragment.__repr__",
+          "furl.furl.Fragment.__str__"
+        ],
+        [
+          "furl.furl.Fragment.set",
+          "furl.furl.Fragment.__setattr__"
+        ],
+        [
+          "furl.furl.Fragment.set",
+          "furl.furl.Path.load"
+        ],
+        [
+          "furl.furl.Fragment.set",
+          "furl.furl.PathCompositionInterface.path"
+        ],
+        [
+          "furl.furl.Fragment.set",
+          "furl.furl.Query.load"
+        ],
+        [
+          "furl.furl.Fragment.set",
+          "furl.furl.QueryCompositionInterface.query"
+        ],
+        [
+          "furl.furl.FragmentCompositionInterface.__init__",
+          "furl.furl.FragmentCompositionInterface.__setattr__"
+        ],
+        [
+          "furl.furl.FragmentCompositionInterface.__init__",
+          "furl.furl.furl.__setattr__"
+        ],
+        [
+          "furl.furl.FragmentCompositionInterface.__setattr__",
+          "furl.furl.Fragment.load"
+        ],
+        [
+          "furl.furl.FragmentCompositionInterface.__setattr__",
+          "furl.furl.FragmentCompositionInterface.fragment"
+        ],
+        [
+          "furl.furl.FragmentCompositionInterface.fragmentstr",
+          "furl.furl.Fragment.__str__"
+        ],
+        [
+          "furl.furl.Path.__eq__",
+          "furl.furl.Path.__str__"
+        ],
+        [
+          "furl.furl.Path.__ne__",
+          "furl.furl.Path.__eq__"
+        ],
+        [
+          "furl.furl.Path.__repr__",
+          "furl.furl.Path.__str__"
+        ],
+        [
+          "furl.furl.Path.load",
+          "furl.furl.Path.__bool__"
+        ],
+        [
+          "furl.furl.PathCompositionInterface.__init__",
+          "furl.furl.Fragment.__setattr__"
+        ],
+        [
+          "furl.furl.PathCompositionInterface.__init__",
+          "furl.furl.furl.__setattr__"
+        ],
+        [
+          "furl.furl.PathCompositionInterface.pathstr",
+          "furl.furl.Path.__str__"
+        ],
+        [
+          "furl.furl.Query.__bool__",
+          "furl.furl.Query.params"
+        ],
+        [
+          "furl.furl.Query.__eq__",
+          "furl.furl.Query.__str__"
+        ],
+        [
+          "furl.furl.Query.__ne__",
+          "furl.furl.Query.__eq__"
+        ],
+        [
+          "furl.furl.Query.__repr__",
+          "furl.furl.Query.__str__"
+        ],
+        [
+          "furl.furl.Query._items",
+          "furl.furl.Query.__bool__"
+        ],
+        [
+          "furl.furl.Query.add",
+          "furl.furl.Query.params"
+        ],
+        [
+          "furl.furl.Query.asdict",
+          "furl.furl.Query.params"
+        ],
+        [
+          "furl.furl.Query.encode",
+          "furl.furl.Query.params"
+        ],
+        [
+          "furl.furl.Query.load",
+          "furl.furl.Query.params"
+        ],
+        [
+          "furl.furl.Query.remove",
+          "furl.furl.Query.params"
+        ],
+        [
+          "furl.furl.Query.set",
+          "furl.furl.Query.params"
+        ],
+        [
+          "furl.furl.QueryCompositionInterface.__init__",
+          "furl.furl.Fragment.__setattr__"
+        ],
+        [
+          "furl.furl.QueryCompositionInterface.__init__",
+          "furl.furl.QueryCompositionInterface.__setattr__"
+        ],
+        [
+          "furl.furl.QueryCompositionInterface.__init__",
+          "furl.furl.furl.__setattr__"
+        ],
+        [
+          "furl.furl.QueryCompositionInterface.args",
+          "furl.furl.Query.params"
+        ],
+        [
+          "furl.furl.QueryCompositionInterface.querystr",
+          "furl.furl.Query.__str__"
+        ],
+        [
+          "furl.furl.furl.__eq__",
+          "furl.furl.furl.url"
+        ],
+        [
+          "furl.furl.furl.__init__",
+          "furl.furl.furl.__setattr__"
+        ],
+        [
+          "furl.furl.furl.__ne__",
+          "furl.furl.furl.__eq__"
+        ],
+        [
+          "furl.furl.furl.__repr__",
+          "furl.compat.UnicodeMixin.__str__"
+        ],
+        [
+          "furl.furl.furl.__setattr__",
+          "furl.furl.furl.origin"
+        ],
+        [
+          "furl.furl.furl.__setattr__",
+          "furl.furl.furl.url"
+        ],
+        [
+          "furl.furl.furl.load",
+          "furl.furl.FragmentCompositionInterface.fragment"
+        ],
+        [
+          "furl.furl.furl.load",
+          "furl.furl.PathCompositionInterface.path"
+        ],
+        [
+          "furl.furl.furl.load",
+          "furl.furl.QueryCompositionInterface.query"
+        ],
+        [
+          "furl.furl.furl.origin",
+          "furl.furl.furl.__setattr__"
+        ],
+        [
+          "furl.furl.furl.remove",
+          "furl.furl.FragmentCompositionInterface.fragment"
+        ],
+        [
+          "furl.furl.furl.remove",
+          "furl.furl.QueryCompositionInterface.query"
+        ],
+        [
+          "furl.furl.furl.scheme",
+          "furl.furl.furl.__setattr__"
+        ],
+        [
+          "furl.furl.furl.tostr",
+          "furl.furl.FragmentCompositionInterface.fragment"
+        ],
+        [
+          "furl.furl.furl.tostr",
+          "furl.furl.PathCompositionInterface.path"
+        ],
+        [
+          "furl.furl.furl.tostr",
+          "furl.furl.QueryCompositionInterface.query"
+        ]
+      ],
+      "direct_entry_edges": 178,
+      "duplicate_declaration_names": {
+        "furl.compat.UnicodeMixin.__str__": [
+          {
+            "decorators": [],
+            "end_line": 34,
+            "file": "furl/compat.py",
+            "kind": "FunctionDef",
+            "line": 33
+          },
+          {
+            "decorators": [],
+            "end_line": 37,
+            "file": "furl/compat.py",
+            "kind": "FunctionDef",
+            "line": 36
+          }
+        ],
+        "furl.furl.Path.isabsolute": [
+          {
+            "decorators": [
+              "property"
+            ],
+            "end_line": 599,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 596
+          },
+          {
+            "decorators": [
+              "isabsolute.setter"
+            ],
+            "end_line": 611,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 602
+          }
+        ],
+        "furl.furl.Query.params": [
+          {
+            "decorators": [
+              "property"
+            ],
+            "end_line": 965,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 964
+          },
+          {
+            "decorators": [
+              "params.setter"
+            ],
+            "end_line": 973,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 968
+          }
+        ],
+        "furl.furl.furl.host": [
+          {
+            "decorators": [
+              "property"
+            ],
+            "end_line": 1429,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 1428
+          },
+          {
+            "decorators": [
+              "host.setter"
+            ],
+            "end_line": 1455,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 1432
+          }
+        ],
+        "furl.furl.furl.netloc": [
+          {
+            "decorators": [
+              "property"
+            ],
+            "end_line": 1492,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 1478
+          },
+          {
+            "decorators": [
+              "netloc.setter"
+            ],
+            "end_line": 1536,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 1495
+          }
+        ],
+        "furl.furl.furl.origin": [
+          {
+            "decorators": [
+              "property"
+            ],
+            "end_line": 1547,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 1539
+          },
+          {
+            "decorators": [
+              "origin.setter"
+            ],
+            "end_line": 1563,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 1550
+          }
+        ],
+        "furl.furl.furl.port": [
+          {
+            "decorators": [
+              "property"
+            ],
+            "end_line": 1459,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 1458
+          },
+          {
+            "decorators": [
+              "port.setter"
+            ],
+            "end_line": 1475,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 1462
+          }
+        ],
+        "furl.furl.furl.scheme": [
+          {
+            "decorators": [
+              "property"
+            ],
+            "end_line": 1419,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 1418
+          },
+          {
+            "decorators": [
+              "scheme.setter"
+            ],
+            "end_line": 1425,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 1422
+          }
+        ],
+        "furl.furl.furl.url": [
+          {
+            "decorators": [
+              "property"
+            ],
+            "end_line": 1567,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 1566
+          },
+          {
+            "decorators": [
+              "url.setter"
+            ],
+            "end_line": 1571,
+            "file": "furl/furl.py",
+            "kind": "FunctionDef",
+            "line": 1570
+          }
+        ]
+      },
+      "other_runtime_events": 26,
+      "projected_reference_edges": 191,
+      "projection_matches_existing": true,
+      "raw_reference_edges": 319,
+      "reference_matches_upstream": true,
+      "reference_sha256": "de2e4a01c439a924f7fdb780f927e4983e48afacd1e73aa5a8634f8451d92b02",
+      "runtime_scope": "package_workload",
+      "shipped_jarvis_projected_counts": {
+        "fn": 94,
+        "fp": 0,
+        "tp": 97
+      },
+      "source_files": 6,
+      "sources_match_upstream": true
+    },
+    "rich-cli": {
+      "author_review_complete": false,
+      "current_cpygraph_fp_with_direct_entry_evidence": 0,
+      "direct_entries_missing_from_reference": [],
+      "direct_entry_edges": 0,
+      "duplicate_declaration_names": {
+        "rich_cli.win_vt.enable_windows_virtual_terminal_processing": [
+          {
+            "decorators": [
+              "contextmanager"
+            ],
+            "end_line": 50,
+            "file": "rich_cli/win_vt.py",
+            "kind": "FunctionDef",
+            "line": 38
+          },
+          {
+            "decorators": [
+              "contextmanager"
+            ],
+            "end_line": 61,
+            "file": "rich_cli/win_vt.py",
+            "kind": "FunctionDef",
+            "line": 55
+          }
+        ]
+      },
+      "other_runtime_events": 0,
+      "projected_reference_edges": 19,
+      "projection_matches_existing": true,
+      "raw_reference_edges": 61,
+      "reference_matches_upstream": true,
+      "reference_sha256": "7fc64b06d7fbc0258551281912cd03059e684aad2b4673699b62d5e1871809aa",
+      "runtime_scope": null,
+      "shipped_jarvis_projected_counts": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 18
+      },
+      "source_files": 5,
+      "sources_match_upstream": true
+    },
+    "sqlparse": {
+      "author_review_complete": false,
+      "current_cpygraph_fp_with_direct_entry_evidence": 33,
+      "direct_entries_missing_from_reference": [
+        [
+          "sqlparse.engine.filter_stack.FilterStack.run",
+          "sqlparse.filters.others.SerializerUnicode.process"
+        ],
+        [
+          "sqlparse.engine.grouping",
+          "sqlparse.tokens._TokenType.__getattr__"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_arrays"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_as"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_assignment"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_begin"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_brackets"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_case"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_comparison"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_for"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_identifier_list"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_if"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_operator"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_order"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_parenthesis"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_period"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_typecasts"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_typed_literal"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_tzcasts"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.engine.grouping.group_values"
+        ],
+        [
+          "sqlparse.engine.grouping.group",
+          "sqlparse.utils.recurse.wrap.wrapped_f"
+        ],
+        [
+          "sqlparse.engine.grouping.group_operator.post",
+          "sqlparse.sql.TokenList.__getitem__"
+        ],
+        [
+          "sqlparse.engine.grouping.group_where",
+          "sqlparse.sql.Parenthesis._groupable_tokens"
+        ],
+        [
+          "sqlparse.engine.grouping.group_where",
+          "sqlparse.sql.TokenList._groupable_tokens"
+        ],
+        [
+          "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel",
+          "sqlparse.tokens._TokenType.__contains__"
+        ],
+        [
+          "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+          "sqlparse.sql.Token.__str__"
+        ],
+        [
+          "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+          "sqlparse.sql.TokenList.__getitem__"
+        ],
+        [
+          "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds",
+          "sqlparse.sql.Token.__str__"
+        ],
+        [
+          "sqlparse.filters.others.StripWhitespaceFilter._stripws",
+          "sqlparse.filters.others.StripWhitespaceFilter._stripws_default"
+        ],
+        [
+          "sqlparse.filters.reindent.ReindentFilter._get_offset",
+          "sqlparse.filters.reindent.ReindentFilter.leading_ws"
+        ],
+        [
+          "sqlparse.filters.reindent.ReindentFilter.nl",
+          "sqlparse.filters.reindent.ReindentFilter.leading_ws"
+        ],
+        [
+          "sqlparse.filters.tokens._CaseFilter.process",
+          "sqlparse.tokens._TokenType.__contains__"
+        ],
+        [
+          "sqlparse.formatter.build_filter_stack",
+          "sqlparse.filters.tokens._CaseFilter.__init__"
+        ],
+        [
+          "sqlparse.lexer.Lexer.get_tokens",
+          "sqlparse.keywords.is_keyword"
+        ]
+      ],
+      "direct_entry_edges": 255,
+      "duplicate_declaration_names": {},
+      "other_runtime_events": 137,
+      "projected_reference_edges": 357,
+      "projection_matches_existing": true,
+      "raw_reference_edges": 612,
+      "reference_matches_upstream": true,
+      "reference_sha256": "8648edbba6454f498514c95c63d60bbb67ab1e0d43afdc40e352a1b948aa6816",
+      "runtime_scope": "package_workload",
+      "shipped_jarvis_projected_counts": {
+        "fn": 179,
+        "fp": 0,
+        "tp": 178
+      },
+      "source_files": 21,
+      "sources_match_upstream": true
+    },
+    "sshtunnel": {
+      "author_review_complete": false,
+      "current_cpygraph_fp_with_direct_entry_evidence": 13,
+      "direct_entries_missing_from_reference": [
+        [
+          "sshtunnel.SSHTunnelForwarder._check_tunnel",
+          "sshtunnel._ForwardServer.local_address"
+        ],
+        [
+          "sshtunnel.SSHTunnelForwarder._check_tunnel",
+          "sshtunnel._StreamForwardServer.local_address"
+        ],
+        [
+          "sshtunnel.SSHTunnelForwarder._check_tunnel",
+          "sshtunnel._StreamForwardServer.local_host"
+        ],
+        [
+          "sshtunnel.SSHTunnelForwarder._check_tunnel",
+          "sshtunnel._StreamForwardServer.remote_address"
+        ],
+        [
+          "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+          "sshtunnel.SSHTunnelForwarder._make_stream_ssh_forward_server_class"
+        ],
+        [
+          "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+          "sshtunnel._StreamForwardServer.__init__"
+        ],
+        [
+          "sshtunnel.SSHTunnelForwarder._stop_transport",
+          "sshtunnel._StreamForwardServer.local_address"
+        ],
+        [
+          "sshtunnel.SSHTunnelForwarder._stop_transport",
+          "sshtunnel._StreamForwardServer.remote_address"
+        ],
+        [
+          "sshtunnel.SSHTunnelForwarder.local_bind_address",
+          "sshtunnel.SSHTunnelForwarder.local_bind_addresses"
+        ],
+        [
+          "sshtunnel.SSHTunnelForwarder.local_bind_host",
+          "sshtunnel.SSHTunnelForwarder.local_bind_hosts"
+        ],
+        [
+          "sshtunnel.SSHTunnelForwarder.local_bind_port",
+          "sshtunnel.SSHTunnelForwarder.local_bind_ports"
+        ],
+        [
+          "sshtunnel.SSHTunnelForwarder.start",
+          "sshtunnel._StreamForwardServer.local_port"
+        ],
+        [
+          "sshtunnel._ForwardServer.handle_error",
+          "sshtunnel._ForwardServer.remote_address"
+        ]
+      ],
+      "direct_entry_edges": 34,
+      "duplicate_declaration_names": {},
+      "other_runtime_events": 27,
+      "projected_reference_edges": 90,
+      "projection_matches_existing": true,
+      "raw_reference_edges": 171,
+      "reference_matches_upstream": true,
+      "reference_sha256": "cc16e33c6ecd8056d017456a0bcebe95978005078e100b956a703927cd73eb33",
+      "runtime_scope": "isolated_fixture",
+      "shipped_jarvis_projected_counts": {
+        "fn": 20,
+        "fp": 0,
+        "tp": 70
+      },
+      "source_files": 1,
+      "sources_match_upstream": true
+    }
+  },
+  "reference_method": "Authors describe execution traces followed by manual inspection; implicit interpreter calls are filtered. The text does not precisely enumerate which package-defined implicit calls are included.",
+  "reference_method_source": "https://arxiv.org/html/2305.05949v5#S4.SS1",
+  "scope": "Strict direct-frame evidence subset of the existing named synchronous application comparison. No external-frame skipping; no constructor/__call__ substitution.",
+  "specific_findings": [
+    {
+      "action": "Propose additions after author review; leave the upstream file unchanged.",
+      "caller": "sqlparse.engine.grouping.group",
+      "evidence": "The function list at grouping.py:398-437 includes these functions and invokes func(stmt). Unchanged-package execution enters their code objects from group. Native caller offsets and source lines are recorded per event.",
+      "project": "sqlparse",
+      "status": "confirmed ordinary-call omissions under the application edge relation",
+      "targets": [
+        "sqlparse.engine.grouping.group_arrays",
+        "sqlparse.engine.grouping.group_as",
+        "sqlparse.engine.grouping.group_assignment"
+      ]
+    },
+    {
+      "action": "Review the constructor label separately from adding the observed callable-instance edge.",
+      "caller": "bpytop.Init.draw_bg",
+      "evidence": "Init.start creates Graph instances at bpytop.py:5070-5071. Init.draw_bg invokes those instances at line 5092. The original native bodies enter Graph.__call__ in the fixture.",
+      "observed_target": "bpytop.Graph.__call__",
+      "project": "bpytop",
+      "qualification": "The fixture uses initialized Graph instances and stubbed terminal operations. This is not a proof of impossibility under arbitrary external reassignment.",
+      "status": "constructor/callable-instance discrepancy supported by source and fixture",
+      "upstream_target": "bpytop.Graph.__init__"
+    },
+    {
+      "action": "Do not label platform-dependent helpers or collapse external callbacks without a scope decision.",
+      "evidence": "win_vt.py has different Windows and non-Windows definitions of the same function. The Windows body calls two helpers absent from the reference. __main__.main is decorated by Click, so run-to-main must distinguish a direct call from a callback reached through external wrapper frames.",
+      "project": "rich-cli",
+      "status": "platform and external-wrapper boundary require adjudication"
+    },
+    {
+      "action": "Review at native code-object/line granularity before projecting to the shared qualified-name relation.",
+      "evidence": "Property getters/setters and platform/version alternatives can share a qualified name. The inventory retains all declaration lines instead of selecting only the last declaration.",
+      "project": "all",
+      "status": "qualified-name ambiguity recorded"
+    }
+  ],
+  "status": "reference validation; no labels changed; author review pending",
+  "totals": {
+    "author_reviewed_edges": 0,
+    "candidate_edges": 1197,
+    "projected_reference_edges": 976
+  },
+  "upstream_commit": "8871b86494a1aec0095686ffa543994a7361af88"
+}

@@ -1,0 +1,35 @@
+{
+  "graph_instance_assignments": [
+    {
+      "line": 5070,
+      "target": "cls.initbg_up",
+      "value": "Graph(Term.width, Term.height // 2, cls.initbg_colors, cls.initbg_data, invert=True)"
+    },
+    {
+      "line": 5071,
+      "target": "cls.initbg_down",
+      "value": "Graph(Term.width, Term.height // 2, cls.initbg_colors, cls.initbg_data, invert=False)"
+    }
+  ],
+  "module_ForceWidth_name_operations": [
+    {
+      "offset": 312,
+      "opcode": "LOAD_CONST",
+      "operand": "'ForceWidth'"
+    },
+    {
+      "offset": 316,
+      "opcode": "LOAD_CONST",
+      "operand": "'ForceWidth'"
+    },
+    {
+      "offset": 320,
+      "opcode": "STORE_NAME",
+      "operand": "ForceWidth"
+    }
+  ],
+  "source_sha256": {
+    "benchmarks/jarvis_comparison/artifact/inputs/bpytop/bpytop.py": "cfe04e128f64dac9b9454840936ff20cdf0b07054ac6c3ca8437073727ba7141",
+    "benchmarks/jarvis_comparison/artifact/inputs/rich-cli/rich_cli/__main__.py": "a2c77492def4871b341d10901aebfe465265625a4bb67dea7a51ef6bcff3f005"
+  }
+}

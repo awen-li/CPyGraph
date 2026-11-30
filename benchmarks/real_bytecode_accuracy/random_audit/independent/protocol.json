@@ -1,0 +1,36 @@
+{
+  "status": "independent_and_author_reviews_complete",
+  "role": "Preparatory automated/LLM semantic audit; not author review.",
+  "inputs": "Blind candidates plus native module context; proposed labels and analyzer outputs excluded from initial reviews.",
+  "reviewers": [
+    "reviewer_a",
+    "reviewer_b"
+  ],
+  "adjudication": "Compare independently recorded decisions after both reviews finish; recheck disagreements against native evidence. Agreement is not forced; unresolved facts remain flagged for authors.",
+  "relations": {
+    "cfg": "Reflexive transitive reachability including native exception-region transfers, not normal flow only.",
+    "cdg": "Direct control-dependence edge with the requested branch outcome; unlabelled path links accept any outcome.",
+    "ddg": "Forward definition-to-use reachability, excluding address/callee-only dependence as in the declared benchmark projection.",
+    "pta": "Objects denoted by the instruction semantic value, including a return instruction\u2019s returned value, matched against allocation/constant origin.",
+    "cg": "Direct package-function call at the selected native call site.",
+    "paths": "Each consecutive pair must satisfy the product relation; not an additional execution-feasibility check."
+  },
+  "clarifications": [
+    {
+      "topic": "RETURN_CONST",
+      "meaning": "Semantic instruction value includes the returned constant even though no value is pushed to the operand stack.",
+      "evidence": [
+        "PYGBench/adapters/cpygraph.py return-site query mapping",
+        "cpygraph/package/call_graph.h PTAValueObservation"
+      ]
+    },
+    {
+      "topic": "None branch outcomes",
+      "meaning": "The predicate is is None. IF_NONE jump is true; IF_NOT_NONE jump is false. Do not identify this with truthiness.",
+      "evidence": [
+        "benchmarks/real_bytecode_accuracy/artifact/provenance/source-snapshots/cpygraph/bytecode/adapters/table_adapter.h noneBranch"
+      ]
+    }
+  ],
+  "human_review": "User confirmed both authors completed the evidence review and agreed on all150 labels; see ../author_review.json."
+}

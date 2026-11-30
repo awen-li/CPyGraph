@@ -1,0 +1,29 @@
+{
+  "after": "real-bytecode-accuracy-v5-fixed",
+  "before": "real-bytecode-accuracy-v5",
+  "changes": [
+    {
+      "after": {
+        "abstract_objects": [],
+        "actual_objects": [
+          "block:20/4@484"
+        ],
+        "coverage": "concrete-only",
+        "id": "real.distribution-shift-perception.0a4f62b0990d:cdg:query:09c7cbfaced85fd8",
+        "status": "measured",
+        "unmapped_candidates": []
+      },
+      "before": {
+        "abstract_objects": [],
+        "actual_objects": [],
+        "coverage": "concrete-only",
+        "id": "real.distribution-shift-perception.0a4f62b0990d:cdg:query:09c7cbfaced85fd8",
+        "status": "measured",
+        "unmapped_candidates": []
+      },
+      "case": "real.distribution-shift-perception.0a4f62b0990d",
+      "id": "real.distribution-shift-perception.0a4f62b0990d:cdg:query:09c7cbfaced85fd8"
+    }
+  ],
+  "reference": "reference-v5"
+}

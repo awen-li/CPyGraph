@@ -1,0 +1,1107 @@
+{
+  "fn": [],
+  "fp": [
+    [
+      "rich_cli.__main__.run",
+      "rich_cli.__main__.main"
+    ]
+  ],
+  "predictions": [
+    [
+      "rich_cli.__main__",
+      "rich_cli.__main__.run"
+    ],
+    [
+      "rich_cli.__main__.RichCommand.format_help",
+      "rich_cli.__main__.blend_text"
+    ],
+    [
+      "rich_cli.__main__._line_range",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.ForceWidth.__init__"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__._line_range"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.main.print_usage"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.render_csv"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.render_ipynb"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.pager.PagerRenderable.__init__"
+    ],
+    [
+      "rich_cli.__main__.read_resource",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.render_csv",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.render_csv",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.__main__.render_ipynb",
+      "rich_cli.__main__._line_range"
+    ],
+    [
+      "rich_cli.__main__.render_ipynb",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.__main__.run",
+      "rich_cli.__main__.main"
+    ],
+    [
+      "rich_cli.markdown.CodeBlock.create",
+      "rich_cli.markdown.CodeBlock.__init__"
+    ]
+  ],
+  "projection": [
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__",
+        "<builtin>.sorted"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__",
+        "<str>.join"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__",
+        "rich.console.Console"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__",
+        "rich_cli.__main__.ForceWidth"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__",
+        "rich_cli.__main__.RichCommand"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__",
+        "rich_cli.__main__.run"
+      ],
+      "raw": [
+        "rich_cli.__main__",
+        "rich_cli.__main__.run"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.ForceWidth.__rich_measure__",
+        "rich.measure.Measurement"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.RichCommand.format_help",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.RichCommand.format_help",
+        "<builtin>.reversed"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.RichCommand.format_help",
+        "rich.console.Console"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.RichCommand.format_help",
+        "rich.panel.Panel"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.RichCommand.format_help",
+        "rich.table.Table"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.RichCommand.format_help",
+        "rich.text.Text"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.RichCommand.format_help",
+        "rich.theme.Theme"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.RichCommand.format_help",
+        "rich_cli.__main__.RichCommand.format_help.OptionHighlighter"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.RichCommand.format_help",
+        "rich_cli.__main__.blend_text"
+      ],
+      "raw": [
+        "rich_cli.__main__.RichCommand.format_help",
+        "rich_cli.__main__.blend_text"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__._line_range",
+        "rich_cli.__main__.on_error"
+      ],
+      "raw": [
+        "rich_cli.__main__._line_range",
+        "rich_cli.__main__.on_error"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.blend_text",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.blend_text",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.blend_text",
+        "<builtin>.range"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.blend_text",
+        "rich.text.Text"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "<builtin>.bool"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "<builtin>.eval"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "<builtin>.tuple"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "<str>.split"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "<str>.upper"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich._inspect.Inspect"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich.align.Align"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich.console.Console"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich.json.JSON"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich.markdown.Markdown"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich.padding.Padding"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich.panel.Panel"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich.rule.Rule"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich.syntax.Syntax"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.ForceWidth.__init__"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.ForceWidth.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__._line_range"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__._line_range"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.main.print_usage"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.main.print_usage"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.on_error"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.on_error"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.read_resource"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.read_resource"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.render_csv"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.render_csv"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.render_ipynb"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.__main__.render_ipynb"
+      ]
+    },
+    {
+      "callee_reason": "module_import_target",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.markdown"
+      ]
+    },
+    {
+      "callee_reason": "module_import_target",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.pager"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.main",
+        "rich_cli.pager.PagerRenderable.__init__"
+      ],
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_cli.pager.PagerRenderable.__init__"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "rich_rst.RestructuredText"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.main",
+        "urllib.parse.urlparse"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.on_error",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.on_error",
+        "rich.text.Text"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.read_resource",
+        "<builtin>.open"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.read_resource",
+        "<map>.get"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.read_resource",
+        "pygments.lexers.guess_lexer_for_filename"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.read_resource",
+        "rich.markup.escape"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.read_resource",
+        "rich_cli.__main__.on_error"
+      ],
+      "raw": [
+        "rich_cli.__main__.read_resource",
+        "rich_cli.__main__.on_error"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_csv",
+        "<builtin>.enumerate"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_csv",
+        "<builtin>.iter"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_csv",
+        "<builtin>.next"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_csv",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_csv",
+        "operator.itemgetter"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_csv",
+        "rich.table.Table"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.render_csv",
+        "rich_cli.__main__.on_error"
+      ],
+      "raw": [
+        "rich_cli.__main__.render_csv",
+        "rich_cli.__main__.on_error"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.render_csv",
+        "rich_cli.__main__.read_resource"
+      ],
+      "raw": [
+        "rich_cli.__main__.render_csv",
+        "rich_cli.__main__.read_resource"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "<str>.rstrip"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "<str>.splitlines"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "rich.console.Group"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "rich.markdown.Markdown"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "rich.panel.Panel"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "rich.syntax.Syntax"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "rich.text.Text"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.render_ipynb",
+        "rich_cli.__main__._line_range"
+      ],
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "rich_cli.__main__._line_range"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.render_ipynb",
+        "rich_cli.__main__.read_resource"
+      ],
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "rich_cli.__main__.read_resource"
+      ]
+    },
+    {
+      "callee_reason": "module_import_target",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.__main__.render_ipynb",
+        "rich_cli.markdown"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.__main__.run",
+        "rich_cli.__main__.main"
+      ],
+      "raw": [
+        "rich_cli.__main__.run",
+        "rich_cli.__main__.main"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.markdown",
+        "rich_cli.markdown.CodeBlock"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "rich_cli.markdown.CodeBlock",
+        "<builtin>.classmethod"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.markdown.CodeBlock.__rich_console__",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.markdown.CodeBlock.__rich_console__",
+        "rich.padding.Padding"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.markdown.CodeBlock.__rich_console__",
+        "rich.syntax.Syntax"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "rich_cli.markdown.CodeBlock.create",
+        "rich_cli.markdown.CodeBlock.__init__"
+      ],
+      "raw": [
+        "rich_cli.markdown.CodeBlock.create",
+        "rich_cli.markdown.CodeBlock.__init__"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.pager",
+        "rich_cli.pager.PagerApp"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.pager",
+        "rich_cli.pager.PagerRenderable"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.pager.PagerApp.__init__",
+        "<builtin>.super"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.pager.PagerRenderable.__init__",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.pager.PagerRenderable.__rich_measure__",
+        "rich.measure.Measurement"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.win_vt",
+        "contextlib.contextmanager"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.win_vt._get_console_mode",
+        "ctypes.wintypes.DWORD"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "rich_cli.win_vt._get_console_mode",
+        "ctypes.wintypes.byref"
+      ]
+    }
+  ],
+  "reference": [
+    [
+      "rich_cli.__main__",
+      "rich_cli.__main__.run"
+    ],
+    [
+      "rich_cli.__main__.RichCommand.format_help",
+      "rich_cli.__main__.blend_text"
+    ],
+    [
+      "rich_cli.__main__._line_range",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.ForceWidth.__init__"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__._line_range"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.main.print_usage"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.render_csv"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.render_ipynb"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.pager.PagerRenderable.__init__"
+    ],
+    [
+      "rich_cli.__main__.read_resource",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.render_csv",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.render_csv",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.__main__.render_ipynb",
+      "rich_cli.__main__._line_range"
+    ],
+    [
+      "rich_cli.__main__.render_ipynb",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.markdown.CodeBlock.create",
+      "rich_cli.markdown.CodeBlock.__init__"
+    ]
+  ],
+  "tp": [
+    [
+      "rich_cli.__main__",
+      "rich_cli.__main__.run"
+    ],
+    [
+      "rich_cli.__main__.RichCommand.format_help",
+      "rich_cli.__main__.blend_text"
+    ],
+    [
+      "rich_cli.__main__._line_range",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.ForceWidth.__init__"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__._line_range"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.main.print_usage"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.render_csv"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.__main__.render_ipynb"
+    ],
+    [
+      "rich_cli.__main__.main",
+      "rich_cli.pager.PagerRenderable.__init__"
+    ],
+    [
+      "rich_cli.__main__.read_resource",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.render_csv",
+      "rich_cli.__main__.on_error"
+    ],
+    [
+      "rich_cli.__main__.render_csv",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.__main__.render_ipynb",
+      "rich_cli.__main__._line_range"
+    ],
+    [
+      "rich_cli.__main__.render_ipynb",
+      "rich_cli.__main__.read_resource"
+    ],
+    [
+      "rich_cli.markdown.CodeBlock.create",
+      "rich_cli.markdown.CodeBlock.__init__"
+    ]
+  ]
+}

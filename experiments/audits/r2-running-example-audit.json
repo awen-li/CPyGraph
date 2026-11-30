@@ -1,0 +1,3431 @@
+{
+  "analysis": {
+    "binary_sha256": "d72f4ac63b6c2598dca0d524364f918814c21d3a86177e77c7253b60b3568575",
+    "callback_calls": [
+      {
+        "context": 4,
+        "offset": 10,
+        "target": "left_callback"
+      },
+      {
+        "context": 5,
+        "offset": 10,
+        "target": "right_callback"
+      }
+    ],
+    "callback_cells": [
+      {
+        "base": 44,
+        "field": 1,
+        "object": 15
+      },
+      {
+        "base": 48,
+        "field": 1,
+        "object": 17
+      }
+    ],
+    "callback_load_points_to": [
+      {
+        "code": 8,
+        "context": 4,
+        "instruction": 3,
+        "objects": [
+          15
+        ],
+        "output_index": 0,
+        "value": 191
+      },
+      {
+        "code": 8,
+        "context": 5,
+        "instruction": 3,
+        "objects": [
+          17
+        ],
+        "output_index": 0,
+        "value": 204
+      }
+    ],
+    "command": [
+      "builds/cpython-3.12/pygbench_case_analysis",
+      "--dump-observations",
+      "--sensitivity",
+      "selective-context",
+      "<figure-plus-harness.py>",
+      "entry"
+    ],
+    "concrete_edges": [
+      [
+        "Guard.__enter__",
+        "source"
+      ],
+      [
+        "Guard.__exit__",
+        "audit"
+      ],
+      [
+        "bind.<locals>.invoke",
+        "left_callback"
+      ],
+      [
+        "bind.<locals>.invoke",
+        "right_callback"
+      ],
+      [
+        "entry",
+        "run"
+      ],
+      [
+        "run",
+        "Guard.__enter__"
+      ],
+      [
+        "run",
+        "Guard.__exit__"
+      ],
+      [
+        "run",
+        "bind"
+      ],
+      [
+        "run",
+        "bind.<locals>.invoke"
+      ]
+    ],
+    "note": "Assertions cover concrete callbacks and normal context calls; unresolved alternatives are retained.",
+    "policy": "selective-context (Context enabled for all functions)",
+    "python_version": "3.12",
+    "raw_output_sha256": "02506543d32c516ecc6414a03962c1f1c6b7e2b4409b4bc8ebb4d815cfcc144d",
+    "unresolved_edges": 18
+  },
+  "entry": "entry",
+  "entry_arguments": "unknown flag; known package-defined left_callback and right_callback passed to run",
+  "figure_sha256": "0386fe74ca96628352a22e9bac435d9b7d81cf62c22fb2129fe3aafb1206d080",
+  "figure_source": "def source(): ...\ndef audit(value): ...\n\nclass Guard:\n    def __enter__(self):\n        return source()\n    def __exit__(self, kind, value, trace):\n        audit(value)\n\ndef bind(callback):\n    def invoke(value):\n        return callback(value)\n    return invoke\n\ndef run(flag, left, right):\n    primary = bind(left)\n    fallback = bind(right)\n    with Guard() as value:\n        if flag:\n            return primary(value)\n        return fallback(value)\n",
+  "harness": "\ndef left_callback(value):\n    return value\n\ndef right_callback(value):\n    return value\n\ndef entry(flag):\n    return run(flag, left_callback, right_callback)\n",
+  "native": {
+    "3.10": {
+      "code": {
+        "Guard": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "__name__",
+              "offset": 0,
+              "opname": "LOAD_NAME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "__module__",
+              "offset": 2,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "'Guard'",
+              "offset": 4,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 2,
+              "argrepr": "__qualname__",
+              "offset": 6,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "<code object __enter__ at 0x75ab52c659a0, file \"figure.py\", line 5>",
+              "offset": 8,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 2,
+              "argrepr": "'Guard.__enter__'",
+              "offset": 10,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 12,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 3,
+              "argrepr": "__enter__",
+              "offset": 14,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 3,
+              "argrepr": "<code object __exit__ at 0x75ab52c65a50, file \"figure.py\", line 7>",
+              "offset": 16,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 4,
+              "argrepr": "'Guard.__exit__'",
+              "offset": 18,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 20,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 4,
+              "argrepr": "__exit__",
+              "offset": 22,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 5,
+              "argrepr": "None",
+              "offset": 24,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 26,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "Guard.__enter__": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "source",
+              "offset": 0,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 2,
+              "opname": "CALL_FUNCTION"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 4,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "Guard.__exit__": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "audit",
+              "offset": 0,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "value",
+              "offset": 2,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 4,
+              "opname": "CALL_FUNCTION"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 6,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 8,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 10,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "audit": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 0,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 2,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "bind": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "callback",
+              "offset": 0,
+              "opname": "LOAD_CLOSURE"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 2,
+              "opname": "BUILD_TUPLE"
+            },
+            {
+              "arg": 1,
+              "argrepr": "<code object invoke at 0x75ab52c65bb0, file \"figure.py\", line 11>",
+              "offset": 4,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 2,
+              "argrepr": "'bind.<locals>.invoke'",
+              "offset": 6,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 8,
+              "argrepr": "closure",
+              "offset": 8,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 1,
+              "argrepr": "invoke",
+              "offset": 10,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "invoke",
+              "offset": 12,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 14,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "bind.invoke": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "callback",
+              "offset": 0,
+              "opname": "LOAD_DEREF"
+            },
+            {
+              "arg": 0,
+              "argrepr": "value",
+              "offset": 2,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 4,
+              "opname": "CALL_FUNCTION"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 6,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "run": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "bind",
+              "offset": 0,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "left",
+              "offset": 2,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 4,
+              "opname": "CALL_FUNCTION"
+            },
+            {
+              "arg": 3,
+              "argrepr": "primary",
+              "offset": 6,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "bind",
+              "offset": 8,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "right",
+              "offset": 10,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 12,
+              "opname": "CALL_FUNCTION"
+            },
+            {
+              "arg": 4,
+              "argrepr": "fallback",
+              "offset": 14,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "Guard",
+              "offset": 16,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 18,
+              "opname": "CALL_FUNCTION"
+            },
+            {
+              "arg": 25,
+              "argrepr": "to 72",
+              "offset": 20,
+              "opname": "SETUP_WITH"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 22,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "flag",
+              "offset": 24,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 25,
+              "argrepr": "to 50",
+              "offset": 26,
+              "opname": "POP_JUMP_IF_FALSE"
+            },
+            {
+              "arg": 3,
+              "argrepr": "primary",
+              "offset": 28,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 30,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 32,
+              "opname": "CALL_FUNCTION"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 34,
+              "opname": "POP_BLOCK"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 36,
+              "opname": "ROT_TWO"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 38,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 40,
+              "opname": "DUP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 42,
+              "opname": "DUP_TOP"
+            },
+            {
+              "arg": 3,
+              "argrepr": "",
+              "offset": 44,
+              "opname": "CALL_FUNCTION"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 46,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 48,
+              "opname": "RETURN_VALUE"
+            },
+            {
+              "arg": 4,
+              "argrepr": "fallback",
+              "offset": 50,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 52,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 54,
+              "opname": "CALL_FUNCTION"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 56,
+              "opname": "POP_BLOCK"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 58,
+              "opname": "ROT_TWO"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 60,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 62,
+              "opname": "DUP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 64,
+              "opname": "DUP_TOP"
+            },
+            {
+              "arg": 3,
+              "argrepr": "",
+              "offset": 66,
+              "opname": "CALL_FUNCTION"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 68,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 70,
+              "opname": "RETURN_VALUE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 72,
+              "opname": "WITH_EXCEPT_START"
+            },
+            {
+              "arg": 39,
+              "argrepr": "to 78",
+              "offset": 74,
+              "opname": "POP_JUMP_IF_TRUE"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 76,
+              "opname": "RERAISE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 78,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 80,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 82,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 84,
+              "opname": "POP_EXCEPT"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 86,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 88,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 90,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "source": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 0,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 2,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        }
+      },
+      "harness_preserves_existing_instructions": true,
+      "interpreter_sha256": "9145ca072b7aedad604058ed5cb9d69401594e007a26446a5516b5cd40515e7f"
+    },
+    "3.11": {
+      "code": {
+        "Guard": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "__name__",
+              "offset": 2,
+              "opname": "LOAD_NAME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "__module__",
+              "offset": 4,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "'Guard'",
+              "offset": 6,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 2,
+              "argrepr": "__qualname__",
+              "offset": 8,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "<code object __enter__ at 0x7021deb8af70, file \"figure.py\", line 5>",
+              "offset": 10,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 12,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 3,
+              "argrepr": "__enter__",
+              "offset": 14,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 2,
+              "argrepr": "<code object __exit__ at 0x7021deb8adb0, file \"figure.py\", line 7>",
+              "offset": 16,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 18,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 4,
+              "argrepr": "__exit__",
+              "offset": 20,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 3,
+              "argrepr": "None",
+              "offset": 22,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 24,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "Guard.__enter__": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "NULL + source",
+              "offset": 2,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 14,
+              "opname": "PRECALL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 18,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 28,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "Guard.__exit__": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "NULL + audit",
+              "offset": 2,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "value",
+              "offset": 14,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 16,
+              "opname": "PRECALL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 20,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 30,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 32,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 34,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "audit": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 2,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 4,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "bind": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "callback",
+              "offset": 0,
+              "opname": "MAKE_CELL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 2,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "callback",
+              "offset": 4,
+              "opname": "LOAD_CLOSURE"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 6,
+              "opname": "BUILD_TUPLE"
+            },
+            {
+              "arg": 1,
+              "argrepr": "<code object invoke at 0x7021deb8b210, file \"figure.py\", line 11>",
+              "offset": 8,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 8,
+              "argrepr": "closure",
+              "offset": 10,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 1,
+              "argrepr": "invoke",
+              "offset": 12,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "invoke",
+              "offset": 14,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 16,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "bind.invoke": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "COPY_FREE_VARS"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 2,
+              "opname": "RESUME"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 4,
+              "opname": "PUSH_NULL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "callback",
+              "offset": 6,
+              "opname": "LOAD_DEREF"
+            },
+            {
+              "arg": 0,
+              "argrepr": "value",
+              "offset": 8,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 10,
+              "opname": "PRECALL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 14,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 24,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "run": {
+          "exceptions": [
+            [
+              90,
+              116,
+              188,
+              1,
+              true
+            ],
+            [
+              142,
+              162,
+              188,
+              1,
+              true
+            ],
+            [
+              188,
+              196,
+              196,
+              3,
+              true
+            ],
+            [
+              202,
+              204,
+              196,
+              3,
+              true
+            ]
+          ],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "NULL + bind",
+              "offset": 2,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "left",
+              "offset": 14,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 16,
+              "opname": "PRECALL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 20,
+              "opname": "CALL"
+            },
+            {
+              "arg": 3,
+              "argrepr": "primary",
+              "offset": 30,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "NULL + bind",
+              "offset": 32,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "right",
+              "offset": 44,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 46,
+              "opname": "PRECALL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 50,
+              "opname": "CALL"
+            },
+            {
+              "arg": 4,
+              "argrepr": "fallback",
+              "offset": 60,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 3,
+              "argrepr": "NULL + Guard",
+              "offset": 62,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 74,
+              "opname": "PRECALL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 78,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 88,
+              "opname": "BEFORE_WITH"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 90,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "flag",
+              "offset": 92,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 23,
+              "argrepr": "to 142",
+              "offset": 94,
+              "opname": "POP_JUMP_FORWARD_IF_FALSE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 96,
+              "opname": "PUSH_NULL"
+            },
+            {
+              "arg": 3,
+              "argrepr": "primary",
+              "offset": 98,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 100,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 102,
+              "opname": "PRECALL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 106,
+              "opname": "CALL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 116,
+              "opname": "SWAP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 118,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 120,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 122,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 124,
+              "opname": "PRECALL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 128,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 138,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 140,
+              "opname": "RETURN_VALUE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 142,
+              "opname": "PUSH_NULL"
+            },
+            {
+              "arg": 4,
+              "argrepr": "fallback",
+              "offset": 144,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 146,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 148,
+              "opname": "PRECALL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 152,
+              "opname": "CALL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 162,
+              "opname": "SWAP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 164,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 166,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 168,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 170,
+              "opname": "PRECALL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 174,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 184,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 186,
+              "opname": "RETURN_VALUE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 188,
+              "opname": "PUSH_EXC_INFO"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 190,
+              "opname": "WITH_EXCEPT_START"
+            },
+            {
+              "arg": 4,
+              "argrepr": "to 202",
+              "offset": 192,
+              "opname": "POP_JUMP_FORWARD_IF_TRUE"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 194,
+              "opname": "RERAISE"
+            },
+            {
+              "arg": 3,
+              "argrepr": "",
+              "offset": 196,
+              "opname": "COPY"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 198,
+              "opname": "POP_EXCEPT"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 200,
+              "opname": "RERAISE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 202,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 204,
+              "opname": "POP_EXCEPT"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 206,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 208,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 210,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 212,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "source": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 2,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 4,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        }
+      },
+      "harness_preserves_existing_instructions": true,
+      "interpreter_sha256": "27d91491e797f3a3cb986076df22d5c04ef53a4e866d137d41bbcd956444c457"
+    },
+    "3.12": {
+      "code": {
+        "Guard": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "__name__",
+              "offset": 2,
+              "opname": "LOAD_NAME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "__module__",
+              "offset": 4,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "'Guard'",
+              "offset": 6,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 2,
+              "argrepr": "__qualname__",
+              "offset": 8,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "<code object __enter__ at 0x7ddb1820bc90, file \"figure.py\", line 5>",
+              "offset": 10,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 12,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 3,
+              "argrepr": "__enter__",
+              "offset": 14,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 2,
+              "argrepr": "<code object __exit__ at 0x7ddb18286170, file \"figure.py\", line 7>",
+              "offset": 16,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 18,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 4,
+              "argrepr": "__exit__",
+              "offset": 20,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 3,
+              "argrepr": "None",
+              "offset": 22,
+              "opname": "RETURN_CONST"
+            }
+          ]
+        },
+        "Guard.__enter__": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "NULL + source",
+              "offset": 2,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 12,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 20,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "Guard.__exit__": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "NULL + audit",
+              "offset": 2,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "value",
+              "offset": 12,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 14,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 22,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 24,
+              "opname": "RETURN_CONST"
+            }
+          ]
+        },
+        "audit": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 2,
+              "opname": "RETURN_CONST"
+            }
+          ]
+        },
+        "bind": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "callback",
+              "offset": 0,
+              "opname": "MAKE_CELL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 2,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "callback",
+              "offset": 4,
+              "opname": "LOAD_CLOSURE"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 6,
+              "opname": "BUILD_TUPLE"
+            },
+            {
+              "arg": 1,
+              "argrepr": "<code object invoke at 0x7ddb18286950, file \"figure.py\", line 11>",
+              "offset": 8,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 8,
+              "argrepr": "closure",
+              "offset": 10,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 1,
+              "argrepr": "invoke",
+              "offset": 12,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "invoke",
+              "offset": 14,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 16,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "bind.invoke": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "COPY_FREE_VARS"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 2,
+              "opname": "RESUME"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 4,
+              "opname": "PUSH_NULL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "callback",
+              "offset": 6,
+              "opname": "LOAD_DEREF"
+            },
+            {
+              "arg": 0,
+              "argrepr": "value",
+              "offset": 8,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 10,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 18,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "run": {
+          "exceptions": [
+            [
+              66,
+              86,
+              140,
+              1,
+              true
+            ],
+            [
+              106,
+              120,
+              140,
+              1,
+              true
+            ],
+            [
+              140,
+              150,
+              158,
+              3,
+              true
+            ]
+          ],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "NULL + bind",
+              "offset": 2,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "left",
+              "offset": 12,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 14,
+              "opname": "CALL"
+            },
+            {
+              "arg": 3,
+              "argrepr": "primary",
+              "offset": 22,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "NULL + bind",
+              "offset": 24,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "right",
+              "offset": 34,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 36,
+              "opname": "CALL"
+            },
+            {
+              "arg": 4,
+              "argrepr": "fallback",
+              "offset": 44,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 3,
+              "argrepr": "NULL + Guard",
+              "offset": 46,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 56,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 64,
+              "opname": "BEFORE_WITH"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 66,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "flag",
+              "offset": 68,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 17,
+              "argrepr": "to 106",
+              "offset": 70,
+              "opname": "POP_JUMP_IF_FALSE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 72,
+              "opname": "PUSH_NULL"
+            },
+            {
+              "arg": 3,
+              "argrepr": "primary",
+              "offset": 74,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 76,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 78,
+              "opname": "CALL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 86,
+              "opname": "SWAP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 88,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 90,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 92,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 94,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 102,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 104,
+              "opname": "RETURN_VALUE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 106,
+              "opname": "PUSH_NULL"
+            },
+            {
+              "arg": 4,
+              "argrepr": "fallback",
+              "offset": 108,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 110,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 112,
+              "opname": "CALL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 120,
+              "opname": "SWAP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 122,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 124,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 126,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 128,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 136,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 138,
+              "opname": "RETURN_VALUE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 140,
+              "opname": "PUSH_EXC_INFO"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 142,
+              "opname": "WITH_EXCEPT_START"
+            },
+            {
+              "arg": 1,
+              "argrepr": "to 148",
+              "offset": 144,
+              "opname": "POP_JUMP_IF_TRUE"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 146,
+              "opname": "RERAISE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 148,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 150,
+              "opname": "POP_EXCEPT"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 152,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 154,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 156,
+              "opname": "RETURN_CONST"
+            },
+            {
+              "arg": 3,
+              "argrepr": "",
+              "offset": 158,
+              "opname": "COPY"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 160,
+              "opname": "POP_EXCEPT"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 162,
+              "opname": "RERAISE"
+            }
+          ]
+        },
+        "source": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 2,
+              "opname": "RETURN_CONST"
+            }
+          ]
+        }
+      },
+      "harness_preserves_existing_instructions": true,
+      "interpreter_sha256": "7c09790325f5879cc52a56773a881cd374969b54ca1be8d1aef443ecdc73f0b6"
+    },
+    "3.13": {
+      "code": {
+        "Guard": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "__name__",
+              "offset": 2,
+              "opname": "LOAD_NAME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "__module__",
+              "offset": 4,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "'Guard'",
+              "offset": 6,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 2,
+              "argrepr": "__qualname__",
+              "offset": 8,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "4",
+              "offset": 10,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 3,
+              "argrepr": "__firstlineno__",
+              "offset": 12,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 2,
+              "argrepr": "<code object __enter__ at 0x7e944b7e5df0, file \"figure.py\", line 5>",
+              "offset": 14,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 16,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 4,
+              "argrepr": "__enter__",
+              "offset": 18,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 3,
+              "argrepr": "<code object __exit__ at 0x7e944b7531e0, file \"figure.py\", line 7>",
+              "offset": 20,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 22,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 5,
+              "argrepr": "__exit__",
+              "offset": 24,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 4,
+              "argrepr": "()",
+              "offset": 26,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 6,
+              "argrepr": "__static_attributes__",
+              "offset": 28,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 5,
+              "argrepr": "None",
+              "offset": 30,
+              "opname": "RETURN_CONST"
+            }
+          ]
+        },
+        "Guard.__enter__": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "source + NULL",
+              "offset": 2,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 12,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 20,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "Guard.__exit__": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "audit + NULL",
+              "offset": 2,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "value",
+              "offset": 12,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 14,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 22,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 24,
+              "opname": "RETURN_CONST"
+            }
+          ]
+        },
+        "audit": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 2,
+              "opname": "RETURN_CONST"
+            }
+          ]
+        },
+        "bind": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "callback",
+              "offset": 0,
+              "opname": "MAKE_CELL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 2,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "callback",
+              "offset": 4,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 6,
+              "opname": "BUILD_TUPLE"
+            },
+            {
+              "arg": 1,
+              "argrepr": "<code object invoke at 0x7e944b7e5d10, file \"figure.py\", line 11>",
+              "offset": 8,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 10,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 8,
+              "argrepr": "closure",
+              "offset": 12,
+              "opname": "SET_FUNCTION_ATTRIBUTE"
+            },
+            {
+              "arg": 1,
+              "argrepr": "invoke",
+              "offset": 14,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "invoke",
+              "offset": 16,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 18,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "bind.invoke": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "COPY_FREE_VARS"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 2,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "callback",
+              "offset": 4,
+              "opname": "LOAD_DEREF"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 6,
+              "opname": "PUSH_NULL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "value",
+              "offset": 8,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 10,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 18,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "run": {
+          "exceptions": [
+            [
+              66,
+              96,
+              150,
+              1,
+              true
+            ],
+            [
+              116,
+              130,
+              150,
+              1,
+              true
+            ],
+            [
+              150,
+              170,
+              178,
+              3,
+              true
+            ]
+          ],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "bind + NULL",
+              "offset": 2,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "left",
+              "offset": 12,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 14,
+              "opname": "CALL"
+            },
+            {
+              "arg": 3,
+              "argrepr": "primary",
+              "offset": 22,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "bind + NULL",
+              "offset": 24,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "right",
+              "offset": 34,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 36,
+              "opname": "CALL"
+            },
+            {
+              "arg": 4,
+              "argrepr": "fallback",
+              "offset": 44,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 3,
+              "argrepr": "Guard + NULL",
+              "offset": 46,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 56,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 64,
+              "opname": "BEFORE_WITH"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 66,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "flag",
+              "offset": 68,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 70,
+              "opname": "TO_BOOL"
+            },
+            {
+              "arg": 17,
+              "argrepr": "to L1",
+              "offset": 78,
+              "opname": "POP_JUMP_IF_FALSE"
+            },
+            {
+              "arg": 3,
+              "argrepr": "primary",
+              "offset": 82,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 84,
+              "opname": "PUSH_NULL"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 86,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 88,
+              "opname": "CALL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 96,
+              "opname": "SWAP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 98,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 100,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 102,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 104,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 112,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 114,
+              "opname": "RETURN_VALUE"
+            },
+            {
+              "arg": 4,
+              "argrepr": "fallback",
+              "offset": 116,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 118,
+              "opname": "PUSH_NULL"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 120,
+              "opname": "LOAD_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 122,
+              "opname": "CALL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 130,
+              "opname": "SWAP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 132,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 134,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 136,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 138,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 146,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 148,
+              "opname": "RETURN_VALUE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 150,
+              "opname": "PUSH_EXC_INFO"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 152,
+              "opname": "WITH_EXCEPT_START"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 154,
+              "opname": "TO_BOOL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "to L2",
+              "offset": 162,
+              "opname": "POP_JUMP_IF_TRUE"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 166,
+              "opname": "RERAISE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 168,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 170,
+              "opname": "POP_EXCEPT"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 172,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 174,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 176,
+              "opname": "RETURN_CONST"
+            },
+            {
+              "arg": 3,
+              "argrepr": "",
+              "offset": 178,
+              "opname": "COPY"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 180,
+              "opname": "POP_EXCEPT"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 182,
+              "opname": "RERAISE"
+            }
+          ]
+        },
+        "source": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 2,
+              "opname": "RETURN_CONST"
+            }
+          ]
+        }
+      },
+      "harness_preserves_existing_instructions": true,
+      "interpreter_sha256": "83f0bb0040413268f297bcd02c9dd4bd97341700b022d7b09d62b1c2f9e773fc"
+    },
+    "3.14": {
+      "code": {
+        "Guard": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "__classdict__",
+              "offset": 0,
+              "opname": "MAKE_CELL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 2,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "__name__",
+              "offset": 4,
+              "opname": "LOAD_NAME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "__module__",
+              "offset": 6,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "'Guard'",
+              "offset": 8,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 2,
+              "argrepr": "__qualname__",
+              "offset": 10,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 4,
+              "argrepr": "",
+              "offset": 12,
+              "opname": "LOAD_SMALL_INT"
+            },
+            {
+              "arg": 3,
+              "argrepr": "__firstlineno__",
+              "offset": 14,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 16,
+              "opname": "LOAD_LOCALS"
+            },
+            {
+              "arg": 0,
+              "argrepr": "__classdict__",
+              "offset": 18,
+              "opname": "STORE_DEREF"
+            },
+            {
+              "arg": 1,
+              "argrepr": "<code object __enter__ at 0x7562812f85d0, file \"figure.py\", line 5>",
+              "offset": 20,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 22,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 4,
+              "argrepr": "__enter__",
+              "offset": 24,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 2,
+              "argrepr": "<code object __exit__ at 0x7562812f86c0, file \"figure.py\", line 7>",
+              "offset": 26,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 28,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 5,
+              "argrepr": "__exit__",
+              "offset": 30,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 3,
+              "argrepr": "()",
+              "offset": 32,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 6,
+              "argrepr": "__static_attributes__",
+              "offset": 34,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "__classdict__",
+              "offset": 36,
+              "opname": "LOAD_FAST_BORROW"
+            },
+            {
+              "arg": 7,
+              "argrepr": "__classdictcell__",
+              "offset": 38,
+              "opname": "STORE_NAME"
+            },
+            {
+              "arg": 4,
+              "argrepr": "None",
+              "offset": 40,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 42,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "Guard.__enter__": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "source + NULL",
+              "offset": 2,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 12,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 20,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "Guard.__exit__": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "audit + NULL",
+              "offset": 2,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "value",
+              "offset": 12,
+              "opname": "LOAD_FAST_BORROW"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 14,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 22,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 24,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 26,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "audit": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 2,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 4,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "bind": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "callback",
+              "offset": 0,
+              "opname": "MAKE_CELL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 2,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "callback",
+              "offset": 4,
+              "opname": "LOAD_FAST_BORROW"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 6,
+              "opname": "BUILD_TUPLE"
+            },
+            {
+              "arg": 0,
+              "argrepr": "<code object invoke at 0x7562812f87b0, file \"figure.py\", line 11>",
+              "offset": 8,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 10,
+              "opname": "MAKE_FUNCTION"
+            },
+            {
+              "arg": 8,
+              "argrepr": "closure",
+              "offset": 12,
+              "opname": "SET_FUNCTION_ATTRIBUTE"
+            },
+            {
+              "arg": 1,
+              "argrepr": "invoke",
+              "offset": 14,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "invoke",
+              "offset": 16,
+              "opname": "LOAD_FAST_BORROW"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 18,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "bind.invoke": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "COPY_FREE_VARS"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 2,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "callback",
+              "offset": 4,
+              "opname": "LOAD_DEREF"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 6,
+              "opname": "PUSH_NULL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "value",
+              "offset": 8,
+              "opname": "LOAD_FAST_BORROW"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 10,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 18,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        },
+        "run": {
+          "exceptions": [
+            [
+              82,
+              114,
+              172,
+              2,
+              true
+            ],
+            [
+              136,
+              150,
+              172,
+              2,
+              true
+            ],
+            [
+              172,
+              194,
+              206,
+              4,
+              true
+            ]
+          ],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 1,
+              "argrepr": "bind + NULL",
+              "offset": 2,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "left",
+              "offset": 12,
+              "opname": "LOAD_FAST_BORROW"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 14,
+              "opname": "CALL"
+            },
+            {
+              "arg": 3,
+              "argrepr": "primary",
+              "offset": 22,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 1,
+              "argrepr": "bind + NULL",
+              "offset": 24,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "right",
+              "offset": 34,
+              "opname": "LOAD_FAST_BORROW"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 36,
+              "opname": "CALL"
+            },
+            {
+              "arg": 4,
+              "argrepr": "fallback",
+              "offset": 44,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 3,
+              "argrepr": "Guard + NULL",
+              "offset": 46,
+              "opname": "LOAD_GLOBAL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 56,
+              "opname": "CALL"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 64,
+              "opname": "COPY"
+            },
+            {
+              "arg": 1,
+              "argrepr": "__exit__",
+              "offset": 66,
+              "opname": "LOAD_SPECIAL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 68,
+              "opname": "SWAP"
+            },
+            {
+              "arg": 3,
+              "argrepr": "",
+              "offset": 70,
+              "opname": "SWAP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "__enter__",
+              "offset": 72,
+              "opname": "LOAD_SPECIAL"
+            },
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 74,
+              "opname": "CALL"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 82,
+              "opname": "STORE_FAST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "flag",
+              "offset": 84,
+              "opname": "LOAD_FAST_BORROW"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 86,
+              "opname": "TO_BOOL"
+            },
+            {
+              "arg": 19,
+              "argrepr": "to L1",
+              "offset": 94,
+              "opname": "POP_JUMP_IF_FALSE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 98,
+              "opname": "NOT_TAKEN"
+            },
+            {
+              "arg": 3,
+              "argrepr": "primary",
+              "offset": 100,
+              "opname": "LOAD_FAST_BORROW"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 102,
+              "opname": "PUSH_NULL"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 104,
+              "opname": "LOAD_FAST_BORROW"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 106,
+              "opname": "CALL"
+            },
+            {
+              "arg": 3,
+              "argrepr": "",
+              "offset": 114,
+              "opname": "SWAP"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 116,
+              "opname": "SWAP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 118,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 120,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 122,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 3,
+              "argrepr": "",
+              "offset": 124,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 132,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 134,
+              "opname": "RETURN_VALUE"
+            },
+            {
+              "arg": 4,
+              "argrepr": "fallback",
+              "offset": 136,
+              "opname": "LOAD_FAST_BORROW"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 138,
+              "opname": "PUSH_NULL"
+            },
+            {
+              "arg": 5,
+              "argrepr": "value",
+              "offset": 140,
+              "opname": "LOAD_FAST_BORROW"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 142,
+              "opname": "CALL"
+            },
+            {
+              "arg": 3,
+              "argrepr": "",
+              "offset": 150,
+              "opname": "SWAP"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 152,
+              "opname": "SWAP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 154,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 156,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 158,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": 3,
+              "argrepr": "",
+              "offset": 160,
+              "opname": "CALL"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 168,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 170,
+              "opname": "RETURN_VALUE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 172,
+              "opname": "PUSH_EXC_INFO"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 174,
+              "opname": "WITH_EXCEPT_START"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 176,
+              "opname": "TO_BOOL"
+            },
+            {
+              "arg": 2,
+              "argrepr": "to L2",
+              "offset": 184,
+              "opname": "POP_JUMP_IF_TRUE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 188,
+              "opname": "NOT_TAKEN"
+            },
+            {
+              "arg": 2,
+              "argrepr": "",
+              "offset": 190,
+              "opname": "RERAISE"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 192,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 194,
+              "opname": "POP_EXCEPT"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 196,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 198,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 200,
+              "opname": "POP_TOP"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 202,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 204,
+              "opname": "RETURN_VALUE"
+            },
+            {
+              "arg": 3,
+              "argrepr": "",
+              "offset": 206,
+              "opname": "COPY"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 208,
+              "opname": "POP_EXCEPT"
+            },
+            {
+              "arg": 1,
+              "argrepr": "",
+              "offset": 210,
+              "opname": "RERAISE"
+            }
+          ]
+        },
+        "source": {
+          "exceptions": [],
+          "instructions": [
+            {
+              "arg": 0,
+              "argrepr": "",
+              "offset": 0,
+              "opname": "RESUME"
+            },
+            {
+              "arg": 0,
+              "argrepr": "None",
+              "offset": 2,
+              "opname": "LOAD_CONST"
+            },
+            {
+              "arg": null,
+              "argrepr": "",
+              "offset": 4,
+              "opname": "RETURN_VALUE"
+            }
+          ]
+        }
+      },
+      "harness_preserves_existing_instructions": true,
+      "interpreter_sha256": "05ae9305ae1a95eb8e17fe853223b03f81350a989c86b86797f53c0cc3c4f42b"
+    }
+  },
+  "scope": "Verification of the running example; no benchmark result or analyzer implementation change.",
+  "sources": {
+    "cpygraph/bytecode/adapters/python310/adapter.cpp": "5b1451fea5e2a27d25db77d1ab6e198d41295e9bdfdfef5417d620b877f0793b",
+    "cpygraph/bytecode/adapters/python312/adapter.cpp": "cf6c961c5500d28d16672d5540a28c559dc5f2c309577f09c29704ec15a8f023",
+    "cpygraph/bytecode/adapters/python314/adapter.cpp": "8e5ddd05c4c82dc0d0ac02fd8c67cec5bb7628bb05371d35122e78420741e32d",
+    "cpygraph/bytecode/semantic_ir.h": "31118e48fc6e965dba35fc299a660613aab3bc883a52a8c61700e4fa3b92fe70",
+    "cpygraph/package/call_graph.cpp": "cb511389d914100867bbd0732b9bd33c541d1d081cf1812f88ece86b1eae8450",
+    "tests/pygbench/case_analysis.cpp": "e7bbae19910be775c05df1248ec60599de1daa9364152ec7892bb712a92b7a31"
+  }
+}

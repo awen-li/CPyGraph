@@ -1,0 +1,27 @@
+{
+  "binary_sha256": "82f1bfcd140c7949f54bbbe4d680a1730ccbd6b7a59015e9c38429fc2715b57c",
+  "case": "real.agt-agent.c13615471a49",
+  "command": [
+    "/home/assl/git/CPyGraph/builds/cpython-3.13/pygbench_case_analysis",
+    "--dump-observations",
+    "--sensitivity",
+    "insensitive",
+    "/home/assl/git/CPyGraph/benchmarks/packages/cpython-3.11/agt-agent/0.25.0/source/.agent/nodes/__pycache__/timestamp.cpython-313.pyc",
+    "code:5",
+    "code:6"
+  ],
+  "input_sha256": "c13615471a491655cf4a0d7cb58c548ca20a076b9540f96a81762694cda3b11d",
+  "label_swap_checks": 22,
+  "outcome": "completed",
+  "resources": {
+    "cpu_seconds": 0.009541999999999967,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 1650688,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.013687620172277093
+  },
+  "returncode": 0,
+  "sample": "sample-02",
+  "unmapped_candidates": 0
+}

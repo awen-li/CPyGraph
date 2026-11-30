@@ -1,4 +1,5 @@
 #include "analysis/ddg/ddg_builder.h"
+#include "analysis/cfg/cfg_refiner.h"
 
 #include <algorithm>
 #include <array>
@@ -25,7 +26,45 @@ struct State {
     std::unordered_map<std::string, ValueSet> globals;
 };
 
-bool mergeSet(ValueSet& target, const ValueSet& source) {
+class PortRecorder {
+public:
+    void begin(DDGInstructionBoundary &boundary, bool exception_match) {
+        boundary_ = &boundary;
+        position_ = 0;
+        exception_match_ = exception_match;
+    }
+
+    void operand(const ValueSet &values, NodeId target, EdgeKind kind) {
+        auto &ports = boundary_->operands;
+        const auto position = position_++;
+        if (!boundary_->observed) {
+            ports.push_back(
+                {target, kind, exception_match_ && position == 0, {values.begin(), values.end()}});
+            return;
+        }
+        if (position >= ports.size() || ports[position].target != target ||
+            ports[position].kind != kind) {
+            boundary_->complete = false;
+            return;
+        }
+        auto &alternatives = ports[position].definitions;
+        for (auto value : values)
+            if (std::find(alternatives.begin(), alternatives.end(), value) == alternatives.end())
+                alternatives.push_back(value);
+    }
+
+    void finish() {
+        boundary_->complete &= position_ == boundary_->operands.size();
+        boundary_->observed = true;
+    }
+
+private:
+    DDGInstructionBoundary *boundary_{};
+    std::size_t position_{};
+    bool exception_match_{};
+};
+
+bool mergeSet(ValueSet &target, const ValueSet &source) {
     const auto old_size = target.size();
     target.insert(source.begin(), source.end());
     return target.size() != old_size;
@@ -123,10 +162,38 @@ NodeKind nodeKind(bytecode::SemanticOpcode opcode) {
     return NodeKind::Operation;
 }
 
-}  // namespace
+std::vector<DDGBranchBoundary>
+branchBoundaries(const cfg::ControlFlowGraph &cfg,
+                 const std::vector<DDGInstructionBoundary> &instructions) {
+    std::vector<DDGBranchBoundary> result;
+    for (const auto &block : cfg.blocks()) {
+        const auto index = block.instruction_indices.back();
+        if (cfg.program()[index].opcode != bytecode::SemanticOpcode::ConditionalBranch)
+            continue;
+        DDGBranchBoundary branch;
+        branch.instruction_index = index;
+        branch.block = block.id;
+        const auto &port = instructions[index];
+        branch.observed = port.observed;
+        branch.complete = port.complete && port.observed && !port.operands.empty() &&
+                          !port.operands.front().definitions.empty();
+        if (branch.complete)
+            branch.predicate_definitions = port.operands.front().definitions;
+        for (const auto &edge : cfg.outgoingEdges(block.id)) {
+            if (edge.kind == cfg::EdgeKind::BranchTrue)
+                branch.true_target = edge.target;
+            if (edge.kind == cfg::EdgeKind::BranchFalse)
+                branch.false_target = edge.target;
+        }
+        branch.complete &= branch.true_target != 0 && branch.false_target != 0;
+        result.push_back(std::move(branch));
+    }
+    return result;
+}
 
-DataDependencyGraph DDGBuilder::build(const cfg::ControlFlowGraph& cfg,
-                                      CodeObjectId code) const {
+} // namespace
+
+DataDependencyGraph DDGBuilder::build(const cfg::ControlFlowGraph &cfg, CodeObjectId code) const {
     return std::move(buildWithBoundaries(cfg, code, {}).graph);
 }
 
@@ -137,9 +204,11 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
     auto& graph = result.graph;
     if (cfg.blocks().empty()) return result;
     const auto& program = cfg.program();
+    const auto binding_failures = cfg::BindingAnalysis().mayFail(cfg, parameter_names);
     std::vector<NodeId> instruction_nodes;
     std::vector<NodeId> secondary_instruction_nodes(program.size(), 0U);
     std::vector<NodeId> implicit_constants(program.size(), 0);
+    std::vector<std::vector<NodeId>> stack_results(program.size());
     instruction_nodes.reserve(program.size());
     for (std::size_t index = 0; index < program.size(); ++index) {
         const auto& instruction = program[index];
@@ -174,6 +243,34 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
         if (instruction.implicit_constant)
             implicit_constants[instruction_nodes.size() - 1] =
                 graph.addNode(NodeKind::Constant, "implicit constant", instruction.offset, code);
+        DDGInstructionBoundary boundary;
+        boundary.instruction_index = index;
+        boundary.control_effect = binding_failures[index] || instruction.exception_match ||
+            instruction.exception_state_operation != bytecode::ExceptionStateOperation::None ||
+            instruction.opcode == O::Return || instruction.opcode == O::Raise ||
+            instruction.opcode == O::Suspend || instruction.opcode == O::Yield;
+        boundary.results.push_back({instruction_nodes.back(), DDGResultRole::Operation, false, 0});
+        if (secondary_instruction_nodes[index])
+            boundary.results.push_back({secondary_instruction_nodes[index], DDGResultRole::Secondary, false, 0});
+        if (implicit_constants[index])
+            boundary.results.push_back({implicit_constants[index], DDGResultRole::Constant, false, 0});
+        if (instruction.opcode == O::Generic || instruction.opcode == O::BuildCollection ||
+            instruction.opcode == O::UnpackCollection || instruction.opcode == O::Yield ||
+            instruction.opcode == O::Suspend)
+            for (std::uint32_t output = 0; instruction.stack_output_count > 1 &&
+                 output < instruction.stack_output_count; ++output) {
+                const auto node = graph.addNode(NodeKind::Operation,
+                    std::string(kOperationResultLabel) +
+                        std::to_string(instruction.stack_output_count - output - kStackOutputIndexBias),
+                    instruction.offset, code);
+                graph.addEdge(instruction_nodes.back(), node, EdgeKind::Result);
+                stack_results[index].push_back(node);
+                boundary.results.push_back({node, DDGResultRole::Stack, false, output});
+            }
+        if (instruction.exception_match && instruction.opcode != O::ConditionalBranch &&
+            instruction.stack_output_count != 0)
+            boundary.results.back().exception_match_predicate = true;
+        result.instruction_boundaries.push_back(std::move(boundary));
     }
 
     std::unordered_map<std::string, NodeId> local_inputs;
@@ -210,7 +307,9 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
     std::unordered_map<cfg::BlockId, std::vector<NodeId>> exception_inputs;
     std::unordered_map<cfg::BlockId, std::vector<NodeId>> protected_stack_inputs;
 
+    PortRecorder ports;
     const auto connect = [&](const ValueSet& values, NodeId target, EdgeKind kind) {
+        ports.operand(values, target, kind);
         for (const auto source : values) graph.addEdge(source, target, kind);
     };
     const auto record_call_boundary = [&result](
@@ -314,6 +413,7 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
         for (const auto index : cfg.block(block_id).instruction_indices) {
             const auto& instruction = program[index];
             const auto current = instruction_nodes[index];
+            ports.begin(result.instruction_boundaries[index], instruction.exception_match);
             using O = bytecode::SemanticOpcode;
             switch (instruction.opcode) {
                 case O::Nop:
@@ -336,6 +436,11 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
                                  instruction.offset, "generic peek");
                     requireStack(state, instruction.stack_input_count,
                                  instruction.offset, "generic input");
+                    if (instruction.protocol_operation == bytecode::PythonProtocolOperation::DeleteAttribute &&
+                        instruction.stack_input_count == 1)
+                        record_heap_access(index, block_id, current, DDGAccessKind::Delete,
+                                           DDGHeapLocationKind::Attribute, instruction.symbol,
+                                           state.stack.back(), {});
                     if (instruction.opcode == O::BuildCollection) {
                         std::vector<std::vector<NodeId>> elements;
                         elements.reserve(instruction.stack_input_count);
@@ -354,6 +459,17 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
                     }
                     for (std::uint32_t input = 0; input < instruction.stack_input_count; ++input)
                         connect(pop(state, instruction.offset), current, EdgeKind::Operand);
+                    if (instruction.mapping_update_depth != 0U) {
+                        requireStack(state, instruction.mapping_update_depth,
+                                     instruction.offset, "mapping update");
+                        auto& mapping = state.stack[
+                            state.stack.size() - instruction.mapping_update_depth];
+                        connect(mapping, current, EdgeKind::Operand);
+                        record_heap_access(
+                            index, block_id, current, DDGAccessKind::Store,
+                            DDGHeapLocationKind::Element, {}, mapping, {});
+                        mapping = {current};
+                    }
                     for (std::uint32_t output = 0;
                          output < instruction.stack_output_count; ++output) {
                         if (instruction.stack_output_count ==
@@ -361,16 +477,7 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
                             state.stack.push_back({current});
                             continue;
                         }
-                        const auto output_node = graph.addNode(
-                            NodeKind::Operation,
-                            std::string(kOperationResultLabel) +
-                                std::to_string(
-                                    instruction.stack_output_count - output -
-                                    kStackOutputIndexBias),
-                            instruction.offset, code);
-                        graph.addEdge(
-                            current, output_node, EdgeKind::Result);
-                        state.stack.push_back({output_node});
+                        state.stack.push_back({stack_results[index][output]});
                     }
                     break;
                 }
@@ -407,7 +514,11 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
                                 state.stack.end() - 1, state.stack.end());
                     break;
                 case O::LoadElement: {
-                    const auto key = pop(state, instruction.offset);
+                    auto key = pop(state, instruction.offset);
+                    if (instruction.stack_input_count == 3U) {
+                        const auto start = pop(state, instruction.offset);
+                        key.insert(start.begin(), start.end());
+                    }
                     const auto base = pop(state, instruction.offset);
                     connect(key, current, EdgeKind::Address);
                     connect(base, current, EdgeKind::Address);
@@ -418,7 +529,11 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
                     break;
                 }
                 case O::StoreElement: {
-                    const auto key = pop(state, instruction.offset);
+                    auto key = pop(state, instruction.offset);
+                    if (instruction.stack_input_count == 4U) {
+                        const auto start = pop(state, instruction.offset);
+                        key.insert(start.begin(), start.end());
+                    }
                     const auto base = pop(state, instruction.offset);
                     const auto value = pop(state, instruction.offset);
                     connect(key, current, EdgeKind::Address);
@@ -448,10 +563,15 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
                     collection = {current};
                     break;
                 }
-                case O::DeleteElement:
-                    for (std::uint32_t input = 0; input < 2; ++input)
-                        connect(pop(state, instruction.offset), current, EdgeKind::Operand);
+                case O::DeleteElement: {
+                    const auto key = pop(state, instruction.offset);
+                    const auto base = pop(state, instruction.offset);
+                    connect(key, current, EdgeKind::Operand);
+                    connect(base, current, EdgeKind::Operand);
+                    record_heap_access(index, block_id, current, DDGAccessKind::Delete,
+                                       DDGHeapLocationKind::Element, {}, base, key);
                     break;
+                }
                 case O::ImportModule:
                     for (std::uint32_t discarded = 0;
                          discarded < instruction.discarded_stack_values; ++discarded)
@@ -476,6 +596,17 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
                 case O::LoadLocal:
                 case O::LoadGlobal: {
                     const bool local = instruction.opcode == O::LoadLocal;
+                    // LOAD_FROM_DICT_OR_GLOBALS is normalized as a global
+                    // load with one stack input.  Consume and retain that
+                    // namespace dependency before producing the resolved
+                    // value.  Ordinary LOAD_GLOBAL has zero inputs and is
+                    // unchanged.
+                    requireStack(state, instruction.stack_input_count,
+                                 instruction.offset, "name-load input");
+                    for (std::uint32_t input = 0;
+                         input < instruction.stack_input_count; ++input)
+                        connect(pop(state, instruction.offset), current,
+                                EdgeKind::Operand);
                     auto& variables = local ? state.locals : state.globals;
                     const auto found = variables.find(instruction.symbol);
                     if (found == variables.end() || found->second.empty()) {
@@ -637,7 +768,10 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
                         const auto protocol_top = pop(state, instruction.offset);
                         const auto protocol_bottom = pop(
                             state, instruction.offset);
-                        if (protocol_top.empty()) {
+                        if (!instruction.call_protocol_roles) {
+                            connect(protocol_bottom, current, EdgeKind::Callee);
+                            connect(protocol_top, current, EdgeKind::Callee);
+                        } else if (protocol_top.empty()) {
                             connect(protocol_bottom, current,
                                     EdgeKind::Callee);
                         } else if (protocol_bottom.empty()) {
@@ -665,7 +799,7 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
                 }
                 case O::Return:
                     if (instruction.implicit_constant)
-                        graph.addEdge(implicit_constants[index], current, EdgeKind::ReturnValue);
+                        connect({implicit_constants[index]}, current, EdgeKind::ReturnValue);
                     else
                         connect(pop(state, instruction.offset), current, EdgeKind::ReturnValue);
                     if (std::find(result.return_values.begin(),
@@ -698,6 +832,7 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
                     throw std::runtime_error("unsupported semantic instruction at bytecode offset " +
                                              std::to_string(instruction.offset));
             }
+            ports.finish();
         }
         const auto& last = program[cfg.block(block_id).instruction_indices.back()];
         for (const auto& edge : cfg.outgoingEdges(block_id)) {
@@ -744,6 +879,16 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
             }
         }
     }
+    for (const auto& edge : cfg.edges()) {
+        const auto inputs = exception_inputs.find(edge.target);
+        if (edge.kind == cfg::EdgeKind::Exception && inputs != exception_inputs.end() &&
+            inputs->second.size() >= edge.exception_stack_items)
+            result.exception_boundaries.push_back({code,
+                cfg.block(edge.source).instruction_indices.back(),
+                cfg.block(edge.target).instruction_indices.front(),
+                {inputs->second.begin(), inputs->second.begin() + edge.exception_stack_items},
+                edge.stack_depth, edge.push_lasti});
+    }
     result.formal_parameters.reserve(parameter_names.size());
     for (const auto& parameter : parameter_names) {
         const auto input = local_inputs.find(parameter);
@@ -751,6 +896,7 @@ DDGBuildResult DDGBuilder::buildWithBoundaries(
             throw std::logic_error("DDG formal parameter input was not seeded");
         result.formal_parameters.push_back(input->second);
     }
+    result.branch_boundaries = branchBoundaries(cfg, result.instruction_boundaries);
     return result;
 }
 

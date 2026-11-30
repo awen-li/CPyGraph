@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/home/assl/git/CPyGraph/builds/dataset-callgraph/3.10/matched_cg",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-default-32/inputs/sqlparse",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-default-32/inputs/sqlparse/analysis-roots.txt"
+  ],
+  "exit_code": 0,
+  "project": "sqlparse",
+  "repetition": 3,
+  "resources": {
+    "cpu_seconds": 1.1369759999999993,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 52867072,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 1.1312500319909304
+  },
+  "tool": "cpygraph",
+  "valid_json": true
+}

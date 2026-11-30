@@ -1,0 +1,6 @@
+product,precision_mean_percent,precision_sd_percentage_points,recall_mean_percent,recall_sd_percentage_points
+pta,94.68405180964405,8.596804095599602,100.0,0.0
+cg,100.0,0.0,100.0,0.0
+cfg,100.0,0.0,100.0,0.0
+cdg,100.0,0.0,100.0,0.0
+ddg,100.0,0.0,100.0,0.0

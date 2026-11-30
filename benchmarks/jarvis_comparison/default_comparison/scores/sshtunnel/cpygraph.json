@@ -1,0 +1,2682 @@
+{
+  "fn": [
+    [
+      "sshtunnel",
+      "sshtunnel.SSHTunnelForwarder.__del__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._serve_forever_wrapper",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._serve_forever_wrapper",
+      "sshtunnel._ForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ]
+  ],
+  "fp": [
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._StreamForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+      "sshtunnel._StreamForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+      "sshtunnel._ForwardServer.local_host"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+      "sshtunnel._StreamForwardServer.local_host"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+      "sshtunnel._ForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+      "sshtunnel._StreamForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.stop",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.stop",
+      "sshtunnel._StreamForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+      "sshtunnel._ForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+      "sshtunnel._StreamForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+      "sshtunnel._StreamForwardServer.remote_address"
+    ]
+  ],
+  "predictions": [
+    [
+      "sshtunnel",
+      "sshtunnel._cli_main"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__del__",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__del__",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__enter__",
+      "sshtunnel.SSHTunnelForwarder.__exit__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__enter__",
+      "sshtunnel.SSHTunnelForwarder.start"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__exit__",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._consolidate_auth"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._consolidate_binds"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._get_binds"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._process_deprecated"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._read_ssh_config"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel._check_paramiko_handlers"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.check_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.check_host"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.check_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.create_logger"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__repr__",
+      "sshtunnel.SSHTunnelForwarder.__str__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__str__",
+      "sshtunnel._remove_none_values"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._ForwardServer.local_host"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._ForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._ForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._StreamForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._StreamForwardServer.local_host"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._StreamForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._StreamForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._connect_to_gateway",
+      "sshtunnel.SSHTunnelForwarder._get_transport"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._connect_to_gateway",
+      "sshtunnel.SSHTunnelForwarder._stop_transport"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._consolidate_auth",
+      "sshtunnel.SSHTunnelForwarder.get_keys"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._consolidate_auth",
+      "sshtunnel.SSHTunnelForwarder.read_private_key_file"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._create_tunnels",
+      "sshtunnel.SSHTunnelForwarder._connect_to_gateway"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._create_tunnels",
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._create_tunnels",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._get_binds",
+      "sshtunnel.check_addresses"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_handler_class"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server_class"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.SSHTunnelForwarder._make_stream_ssh_forward_server_class"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.SSHTunnelForwarder._raise"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel._ForwardServer.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel._StreamForwardServer.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._raise",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._serve_forever_wrapper",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel._ForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel._StreamForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel._StreamForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.check_tunnels",
+      "sshtunnel.SSHTunnelForwarder._check_tunnel"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.close",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.get_keys",
+      "sshtunnel.SSHTunnelForwarder.get_agent_keys"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.get_keys",
+      "sshtunnel.SSHTunnelForwarder.read_private_key_file"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_address",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_address",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_address",
+      "sshtunnel.SSHTunnelForwarder.local_bind_addresses"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+      "sshtunnel._StreamForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_host",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_host",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_host",
+      "sshtunnel.SSHTunnelForwarder.local_bind_hosts"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+      "sshtunnel._ForwardServer.local_host"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+      "sshtunnel._StreamForwardServer.local_host"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_port",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_port",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_port",
+      "sshtunnel.SSHTunnelForwarder.local_bind_ports"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+      "sshtunnel._ForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+      "sshtunnel._StreamForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_is_up",
+      "sshtunnel.SSHTunnelForwarder.check_tunnels"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_is_up",
+      "sshtunnel.check_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.restart",
+      "sshtunnel.SSHTunnelForwarder.start"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.restart",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder._check_tunnel"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder._create_tunnels"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder._raise"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel._ForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel._StreamForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.stop",
+      "sshtunnel.SSHTunnelForwarder._stop_transport"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.stop",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.stop",
+      "sshtunnel._StreamForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.stop",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+      "sshtunnel._ForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+      "sshtunnel._StreamForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+      "sshtunnel._StreamForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel._ForwardHandler.handle",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel._ForwardHandler.handle",
+      "sshtunnel._ForwardHandler._redirect"
+    ],
+    [
+      "sshtunnel._ForwardHandler.handle",
+      "sshtunnel.get_connection_id"
+    ],
+    [
+      "sshtunnel._ForwardServer.__init__",
+      "sshtunnel.create_logger"
+    ],
+    [
+      "sshtunnel._ForwardServer.handle_error",
+      "sshtunnel._ForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel._StreamForwardServer.__init__",
+      "sshtunnel.create_logger"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel.SSHTunnelForwarder.__enter__"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel.SSHTunnelForwarder.__exit__"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel._parse_arguments"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel._remove_none_values"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel.open_tunnel"
+    ],
+    [
+      "sshtunnel.check_address",
+      "sshtunnel.check_host"
+    ],
+    [
+      "sshtunnel.check_address",
+      "sshtunnel.check_port"
+    ],
+    [
+      "sshtunnel.check_addresses",
+      "sshtunnel.check_address"
+    ],
+    [
+      "sshtunnel.create_logger",
+      "sshtunnel._add_handler"
+    ],
+    [
+      "sshtunnel.create_logger",
+      "sshtunnel._check_paramiko_handlers"
+    ],
+    [
+      "sshtunnel.open_tunnel",
+      "sshtunnel.SSHTunnelForwarder.__init__"
+    ],
+    [
+      "sshtunnel.open_tunnel",
+      "sshtunnel.SSHTunnelForwarder._process_deprecated"
+    ],
+    [
+      "sshtunnel.open_tunnel",
+      "sshtunnel.create_logger"
+    ]
+  ],
+  "projection": [
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel",
+        "sshtunnel._cli_main"
+      ],
+      "raw": [
+        "sshtunnel",
+        "sshtunnel._cli_main"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__del__",
+        "sshtunnel.SSHTunnelForwarder.is_active"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__del__",
+        "sshtunnel.SSHTunnelForwarder.is_active"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__del__",
+        "sshtunnel.SSHTunnelForwarder.stop"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__del__",
+        "sshtunnel.SSHTunnelForwarder.stop"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__enter__",
+        "sshtunnel.SSHTunnelForwarder.__exit__"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__enter__",
+        "sshtunnel.SSHTunnelForwarder.__exit__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__enter__",
+        "sshtunnel.SSHTunnelForwarder.start"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__enter__",
+        "sshtunnel.SSHTunnelForwarder.start"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__exit__",
+        "sshtunnel.SSHTunnelForwarder.stop"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__exit__",
+        "sshtunnel.SSHTunnelForwarder.stop"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.SSHTunnelForwarder._consolidate_auth"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.SSHTunnelForwarder._consolidate_auth"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.SSHTunnelForwarder._consolidate_binds"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.SSHTunnelForwarder._consolidate_binds"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.SSHTunnelForwarder._get_binds"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.SSHTunnelForwarder._get_binds"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.SSHTunnelForwarder._process_deprecated"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.SSHTunnelForwarder._process_deprecated"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.SSHTunnelForwarder._read_ssh_config"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.SSHTunnelForwarder._read_ssh_config"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel._check_paramiko_handlers"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel._check_paramiko_handlers"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.check_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.check_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.check_host"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.check_host"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.check_port"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.check_port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.create_logger"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__init__",
+        "sshtunnel.create_logger"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__repr__",
+        "sshtunnel.SSHTunnelForwarder.__str__"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__repr__",
+        "sshtunnel.SSHTunnelForwarder.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.__str__",
+        "sshtunnel._remove_none_values"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.__str__",
+        "sshtunnel._remove_none_values"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._check_is_started",
+        "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._check_is_started",
+        "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._check_is_started",
+        "sshtunnel.SSHTunnelForwarder.is_active"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._check_is_started",
+        "sshtunnel.SSHTunnelForwarder.is_active"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._ForwardServer.local_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._ForwardServer.local_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._ForwardServer.local_host"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._ForwardServer.local_host"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._ForwardServer.local_port"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._ForwardServer.local_port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._ForwardServer.remote_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._ForwardServer.remote_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._StreamForwardServer.local_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._StreamForwardServer.local_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._StreamForwardServer.local_host"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._StreamForwardServer.local_host"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._StreamForwardServer.local_port"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._StreamForwardServer.local_port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._StreamForwardServer.remote_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._check_tunnel",
+        "sshtunnel._StreamForwardServer.remote_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._connect_to_gateway",
+        "sshtunnel.SSHTunnelForwarder._get_transport"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._connect_to_gateway",
+        "sshtunnel.SSHTunnelForwarder._get_transport"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._connect_to_gateway",
+        "sshtunnel.SSHTunnelForwarder._stop_transport"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._connect_to_gateway",
+        "sshtunnel.SSHTunnelForwarder._stop_transport"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._consolidate_auth",
+        "sshtunnel.SSHTunnelForwarder.get_keys"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._consolidate_auth",
+        "sshtunnel.SSHTunnelForwarder.get_keys"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._consolidate_auth",
+        "sshtunnel.SSHTunnelForwarder.read_private_key_file"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._consolidate_auth",
+        "sshtunnel.SSHTunnelForwarder.read_private_key_file"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._create_tunnels",
+        "sshtunnel.SSHTunnelForwarder._connect_to_gateway"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._create_tunnels",
+        "sshtunnel.SSHTunnelForwarder._connect_to_gateway"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._create_tunnels",
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._create_tunnels",
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._create_tunnels",
+        "sshtunnel.SSHTunnelForwarder.is_active"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._create_tunnels",
+        "sshtunnel.SSHTunnelForwarder.is_active"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._get_binds",
+        "sshtunnel.check_addresses"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._get_binds",
+        "sshtunnel.check_addresses"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_handler_class"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_handler_class"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server_class"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server_class"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel.SSHTunnelForwarder._make_stream_ssh_forward_server_class"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel.SSHTunnelForwarder._make_stream_ssh_forward_server_class"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel.SSHTunnelForwarder._raise"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel.SSHTunnelForwarder._raise"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel._ForwardServer.__init__"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel._ForwardServer.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel._StreamForwardServer.__init__"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel._StreamForwardServer.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel.address_to_str"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+        "sshtunnel.address_to_str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._raise",
+        "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._raise",
+        "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._serve_forever_wrapper",
+        "sshtunnel.address_to_str"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._serve_forever_wrapper",
+        "sshtunnel.address_to_str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel.SSHTunnelForwarder.is_active"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel.SSHTunnelForwarder.is_active"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel._ForwardServer.local_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel._ForwardServer.local_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel._ForwardServer.remote_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel._ForwardServer.remote_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel._StreamForwardServer.local_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel._StreamForwardServer.local_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel._StreamForwardServer.remote_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel._StreamForwardServer.remote_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel.address_to_str"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder._stop_transport",
+        "sshtunnel.address_to_str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.check_tunnels",
+        "sshtunnel.SSHTunnelForwarder._check_tunnel"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.check_tunnels",
+        "sshtunnel.SSHTunnelForwarder._check_tunnel"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.close",
+        "sshtunnel.SSHTunnelForwarder.stop"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.close",
+        "sshtunnel.SSHTunnelForwarder.stop"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.get_keys",
+        "sshtunnel.SSHTunnelForwarder.get_agent_keys"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.get_keys",
+        "sshtunnel.SSHTunnelForwarder.get_agent_keys"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.get_keys",
+        "sshtunnel.SSHTunnelForwarder.read_private_key_file"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.get_keys",
+        "sshtunnel.SSHTunnelForwarder.read_private_key_file"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_address",
+        "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_address",
+        "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_address",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_address",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_address",
+        "sshtunnel.SSHTunnelForwarder.local_bind_addresses"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_address",
+        "sshtunnel.SSHTunnelForwarder.local_bind_addresses"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+        "sshtunnel._ForwardServer.local_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+        "sshtunnel._ForwardServer.local_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+        "sshtunnel._StreamForwardServer.local_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+        "sshtunnel._StreamForwardServer.local_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_host",
+        "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_host",
+        "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_host",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_host",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_host",
+        "sshtunnel.SSHTunnelForwarder.local_bind_hosts"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_host",
+        "sshtunnel.SSHTunnelForwarder.local_bind_hosts"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+        "sshtunnel._ForwardServer.local_host"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+        "sshtunnel._ForwardServer.local_host"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+        "sshtunnel._StreamForwardServer.local_host"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+        "sshtunnel._StreamForwardServer.local_host"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_port",
+        "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_port",
+        "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_port",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_port",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_port",
+        "sshtunnel.SSHTunnelForwarder.local_bind_ports"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_port",
+        "sshtunnel.SSHTunnelForwarder.local_bind_ports"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+        "sshtunnel.SSHTunnelForwarder._check_is_started"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+        "sshtunnel._ForwardServer.local_port"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+        "sshtunnel._ForwardServer.local_port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+        "sshtunnel._StreamForwardServer.local_port"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+        "sshtunnel._StreamForwardServer.local_port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_is_up",
+        "sshtunnel.SSHTunnelForwarder.check_tunnels"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_is_up",
+        "sshtunnel.SSHTunnelForwarder.check_tunnels"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.local_is_up",
+        "sshtunnel.check_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.local_is_up",
+        "sshtunnel.check_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.restart",
+        "sshtunnel.SSHTunnelForwarder.start"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.restart",
+        "sshtunnel.SSHTunnelForwarder.start"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.restart",
+        "sshtunnel.SSHTunnelForwarder.stop"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.restart",
+        "sshtunnel.SSHTunnelForwarder.stop"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel.SSHTunnelForwarder._check_tunnel"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel.SSHTunnelForwarder._check_tunnel"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel.SSHTunnelForwarder._create_tunnels"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel.SSHTunnelForwarder._create_tunnels"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel.SSHTunnelForwarder._raise"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel.SSHTunnelForwarder._raise"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel.SSHTunnelForwarder.is_active"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel.SSHTunnelForwarder.is_active"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel._ForwardServer.local_port"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel._ForwardServer.local_port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel._StreamForwardServer.local_port"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel._StreamForwardServer.local_port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel.address_to_str"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.start",
+        "sshtunnel.address_to_str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.stop",
+        "sshtunnel.SSHTunnelForwarder._stop_transport"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.stop",
+        "sshtunnel.SSHTunnelForwarder._stop_transport"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.stop",
+        "sshtunnel._ForwardServer.local_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.stop",
+        "sshtunnel._ForwardServer.local_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.stop",
+        "sshtunnel._StreamForwardServer.local_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.stop",
+        "sshtunnel._StreamForwardServer.local_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.stop",
+        "sshtunnel.address_to_str"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.stop",
+        "sshtunnel.address_to_str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+        "sshtunnel._ForwardServer.local_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+        "sshtunnel._ForwardServer.local_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+        "sshtunnel._ForwardServer.remote_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+        "sshtunnel._ForwardServer.remote_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+        "sshtunnel._StreamForwardServer.local_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+        "sshtunnel._StreamForwardServer.local_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+        "sshtunnel._StreamForwardServer.remote_address"
+      ],
+      "raw": [
+        "sshtunnel.SSHTunnelForwarder.tunnel_bindings",
+        "sshtunnel._StreamForwardServer.remote_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel._ForwardHandler.handle",
+        "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+      ],
+      "raw": [
+        "sshtunnel._ForwardHandler.handle",
+        "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel._ForwardHandler.handle",
+        "sshtunnel._ForwardHandler._redirect"
+      ],
+      "raw": [
+        "sshtunnel._ForwardHandler.handle",
+        "sshtunnel._ForwardHandler._redirect"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel._ForwardHandler.handle",
+        "sshtunnel.get_connection_id"
+      ],
+      "raw": [
+        "sshtunnel._ForwardHandler.handle",
+        "sshtunnel.get_connection_id"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel._ForwardServer.__init__",
+        "sshtunnel.create_logger"
+      ],
+      "raw": [
+        "sshtunnel._ForwardServer.__init__",
+        "sshtunnel.create_logger"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel._ForwardServer.handle_error",
+        "sshtunnel._ForwardServer.remote_address"
+      ],
+      "raw": [
+        "sshtunnel._ForwardServer.handle_error",
+        "sshtunnel._ForwardServer.remote_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel._StreamForwardServer.__init__",
+        "sshtunnel.create_logger"
+      ],
+      "raw": [
+        "sshtunnel._StreamForwardServer.__init__",
+        "sshtunnel.create_logger"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel._cli_main",
+        "sshtunnel.SSHTunnelForwarder.__enter__"
+      ],
+      "raw": [
+        "sshtunnel._cli_main",
+        "sshtunnel.SSHTunnelForwarder.__enter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel._cli_main",
+        "sshtunnel.SSHTunnelForwarder.__exit__"
+      ],
+      "raw": [
+        "sshtunnel._cli_main",
+        "sshtunnel.SSHTunnelForwarder.__exit__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel._cli_main",
+        "sshtunnel._parse_arguments"
+      ],
+      "raw": [
+        "sshtunnel._cli_main",
+        "sshtunnel._parse_arguments"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel._cli_main",
+        "sshtunnel._remove_none_values"
+      ],
+      "raw": [
+        "sshtunnel._cli_main",
+        "sshtunnel._remove_none_values"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel._cli_main",
+        "sshtunnel.open_tunnel"
+      ],
+      "raw": [
+        "sshtunnel._cli_main",
+        "sshtunnel.open_tunnel"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.check_address",
+        "sshtunnel.check_host"
+      ],
+      "raw": [
+        "sshtunnel.check_address",
+        "sshtunnel.check_host"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.check_address",
+        "sshtunnel.check_port"
+      ],
+      "raw": [
+        "sshtunnel.check_address",
+        "sshtunnel.check_port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.check_addresses",
+        "sshtunnel.check_address"
+      ],
+      "raw": [
+        "sshtunnel.check_addresses",
+        "sshtunnel.check_address"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.create_logger",
+        "sshtunnel._add_handler"
+      ],
+      "raw": [
+        "sshtunnel.create_logger",
+        "sshtunnel._add_handler"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.create_logger",
+        "sshtunnel._check_paramiko_handlers"
+      ],
+      "raw": [
+        "sshtunnel.create_logger",
+        "sshtunnel._check_paramiko_handlers"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.open_tunnel",
+        "sshtunnel.SSHTunnelForwarder.__init__"
+      ],
+      "raw": [
+        "sshtunnel.open_tunnel",
+        "sshtunnel.SSHTunnelForwarder.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.open_tunnel",
+        "sshtunnel.SSHTunnelForwarder._process_deprecated"
+      ],
+      "raw": [
+        "sshtunnel.open_tunnel",
+        "sshtunnel.SSHTunnelForwarder._process_deprecated"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sshtunnel.open_tunnel",
+        "sshtunnel.create_logger"
+      ],
+      "raw": [
+        "sshtunnel.open_tunnel",
+        "sshtunnel.create_logger"
+      ]
+    }
+  ],
+  "reference": [
+    [
+      "sshtunnel",
+      "sshtunnel.SSHTunnelForwarder.__del__"
+    ],
+    [
+      "sshtunnel",
+      "sshtunnel._cli_main"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__del__",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__del__",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__enter__",
+      "sshtunnel.SSHTunnelForwarder.__exit__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__enter__",
+      "sshtunnel.SSHTunnelForwarder.start"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__exit__",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._consolidate_auth"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._consolidate_binds"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._get_binds"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._process_deprecated"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._read_ssh_config"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel._check_paramiko_handlers"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.check_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.check_host"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.check_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.create_logger"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__repr__",
+      "sshtunnel.SSHTunnelForwarder.__str__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__str__",
+      "sshtunnel._remove_none_values"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._ForwardServer.local_host"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._ForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._ForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._StreamForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._StreamForwardServer.local_host"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._StreamForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._connect_to_gateway",
+      "sshtunnel.SSHTunnelForwarder._get_transport"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._connect_to_gateway",
+      "sshtunnel.SSHTunnelForwarder._stop_transport"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._consolidate_auth",
+      "sshtunnel.SSHTunnelForwarder.get_keys"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._consolidate_auth",
+      "sshtunnel.SSHTunnelForwarder.read_private_key_file"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._create_tunnels",
+      "sshtunnel.SSHTunnelForwarder._connect_to_gateway"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._create_tunnels",
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._create_tunnels",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._get_binds",
+      "sshtunnel.check_addresses"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_handler_class"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server_class"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.SSHTunnelForwarder._make_stream_ssh_forward_server_class"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.SSHTunnelForwarder._raise"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel._ForwardServer.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel._StreamForwardServer.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._raise",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._serve_forever_wrapper",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._serve_forever_wrapper",
+      "sshtunnel._ForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._serve_forever_wrapper",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel._ForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel._StreamForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel._StreamForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.check_tunnels",
+      "sshtunnel.SSHTunnelForwarder._check_tunnel"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.close",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.get_keys",
+      "sshtunnel.SSHTunnelForwarder.get_agent_keys"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.get_keys",
+      "sshtunnel.SSHTunnelForwarder.read_private_key_file"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_address",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_address",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_address",
+      "sshtunnel.SSHTunnelForwarder.local_bind_addresses"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_host",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_host",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_host",
+      "sshtunnel.SSHTunnelForwarder.local_bind_hosts"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_port",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_port",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_port",
+      "sshtunnel.SSHTunnelForwarder.local_bind_ports"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_is_up",
+      "sshtunnel.SSHTunnelForwarder.check_tunnels"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_is_up",
+      "sshtunnel.check_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.restart",
+      "sshtunnel.SSHTunnelForwarder.start"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.restart",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder._check_tunnel"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder._create_tunnels"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder._raise"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel._ForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel._StreamForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.stop",
+      "sshtunnel.SSHTunnelForwarder._stop_transport"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.stop",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel._ForwardHandler.handle",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel._ForwardHandler.handle",
+      "sshtunnel._ForwardHandler._redirect"
+    ],
+    [
+      "sshtunnel._ForwardHandler.handle",
+      "sshtunnel.get_connection_id"
+    ],
+    [
+      "sshtunnel._ForwardServer.__init__",
+      "sshtunnel.create_logger"
+    ],
+    [
+      "sshtunnel._ForwardServer.handle_error",
+      "sshtunnel._ForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel._StreamForwardServer.__init__",
+      "sshtunnel.create_logger"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel.SSHTunnelForwarder.__enter__"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel.SSHTunnelForwarder.__exit__"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel._parse_arguments"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel._remove_none_values"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel.open_tunnel"
+    ],
+    [
+      "sshtunnel.check_address",
+      "sshtunnel.check_host"
+    ],
+    [
+      "sshtunnel.check_address",
+      "sshtunnel.check_port"
+    ],
+    [
+      "sshtunnel.check_addresses",
+      "sshtunnel.check_address"
+    ],
+    [
+      "sshtunnel.create_logger",
+      "sshtunnel._add_handler"
+    ],
+    [
+      "sshtunnel.create_logger",
+      "sshtunnel._check_paramiko_handlers"
+    ],
+    [
+      "sshtunnel.open_tunnel",
+      "sshtunnel.SSHTunnelForwarder.__init__"
+    ],
+    [
+      "sshtunnel.open_tunnel",
+      "sshtunnel.SSHTunnelForwarder._process_deprecated"
+    ],
+    [
+      "sshtunnel.open_tunnel",
+      "sshtunnel.create_logger"
+    ]
+  ],
+  "tp": [
+    [
+      "sshtunnel",
+      "sshtunnel._cli_main"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__del__",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__del__",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__enter__",
+      "sshtunnel.SSHTunnelForwarder.__exit__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__enter__",
+      "sshtunnel.SSHTunnelForwarder.start"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__exit__",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._consolidate_auth"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._consolidate_binds"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._get_binds"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._process_deprecated"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.SSHTunnelForwarder._read_ssh_config"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel._check_paramiko_handlers"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.check_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.check_host"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.check_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__init__",
+      "sshtunnel.create_logger"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__repr__",
+      "sshtunnel.SSHTunnelForwarder.__str__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.__str__",
+      "sshtunnel._remove_none_values"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_is_started",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._ForwardServer.local_host"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._ForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._ForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._StreamForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._StreamForwardServer.local_host"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._check_tunnel",
+      "sshtunnel._StreamForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._connect_to_gateway",
+      "sshtunnel.SSHTunnelForwarder._get_transport"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._connect_to_gateway",
+      "sshtunnel.SSHTunnelForwarder._stop_transport"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._consolidate_auth",
+      "sshtunnel.SSHTunnelForwarder.get_keys"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._consolidate_auth",
+      "sshtunnel.SSHTunnelForwarder.read_private_key_file"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._create_tunnels",
+      "sshtunnel.SSHTunnelForwarder._connect_to_gateway"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._create_tunnels",
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._create_tunnels",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._get_binds",
+      "sshtunnel.check_addresses"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_handler_class"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server_class"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.SSHTunnelForwarder._make_stream_ssh_forward_server_class"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.SSHTunnelForwarder._raise"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel._ForwardServer.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel._StreamForwardServer.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._make_ssh_forward_server",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._raise",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._serve_forever_wrapper",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel._ForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel._ForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel._StreamForwardServer.local_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel._StreamForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder._stop_transport",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.check_tunnels",
+      "sshtunnel.SSHTunnelForwarder._check_tunnel"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.close",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.get_keys",
+      "sshtunnel.SSHTunnelForwarder.get_agent_keys"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.get_keys",
+      "sshtunnel.SSHTunnelForwarder.read_private_key_file"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_address",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_address",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_address",
+      "sshtunnel.SSHTunnelForwarder.local_bind_addresses"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_addresses",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_host",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_host",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_host",
+      "sshtunnel.SSHTunnelForwarder.local_bind_hosts"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_hosts",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_port",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_port",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_port",
+      "sshtunnel.SSHTunnelForwarder.local_bind_ports"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_bind_ports",
+      "sshtunnel.SSHTunnelForwarder._check_is_started"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_is_up",
+      "sshtunnel.SSHTunnelForwarder.check_tunnels"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.local_is_up",
+      "sshtunnel.check_address"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.restart",
+      "sshtunnel.SSHTunnelForwarder.start"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.restart",
+      "sshtunnel.SSHTunnelForwarder.stop"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder._check_tunnel"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder._create_tunnels"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder._raise"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.SSHTunnelForwarder.is_active"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel._ForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel._StreamForwardServer.local_port"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.start",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.stop",
+      "sshtunnel.SSHTunnelForwarder._stop_transport"
+    ],
+    [
+      "sshtunnel.SSHTunnelForwarder.stop",
+      "sshtunnel.address_to_str"
+    ],
+    [
+      "sshtunnel._ForwardHandler.handle",
+      "sshtunnel.BaseSSHTunnelForwarderError.__init__"
+    ],
+    [
+      "sshtunnel._ForwardHandler.handle",
+      "sshtunnel._ForwardHandler._redirect"
+    ],
+    [
+      "sshtunnel._ForwardHandler.handle",
+      "sshtunnel.get_connection_id"
+    ],
+    [
+      "sshtunnel._ForwardServer.__init__",
+      "sshtunnel.create_logger"
+    ],
+    [
+      "sshtunnel._ForwardServer.handle_error",
+      "sshtunnel._ForwardServer.remote_address"
+    ],
+    [
+      "sshtunnel._StreamForwardServer.__init__",
+      "sshtunnel.create_logger"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel.SSHTunnelForwarder.__enter__"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel.SSHTunnelForwarder.__exit__"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel._parse_arguments"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel._remove_none_values"
+    ],
+    [
+      "sshtunnel._cli_main",
+      "sshtunnel.open_tunnel"
+    ],
+    [
+      "sshtunnel.check_address",
+      "sshtunnel.check_host"
+    ],
+    [
+      "sshtunnel.check_address",
+      "sshtunnel.check_port"
+    ],
+    [
+      "sshtunnel.check_addresses",
+      "sshtunnel.check_address"
+    ],
+    [
+      "sshtunnel.create_logger",
+      "sshtunnel._add_handler"
+    ],
+    [
+      "sshtunnel.create_logger",
+      "sshtunnel._check_paramiko_handlers"
+    ],
+    [
+      "sshtunnel.open_tunnel",
+      "sshtunnel.SSHTunnelForwarder.__init__"
+    ],
+    [
+      "sshtunnel.open_tunnel",
+      "sshtunnel.SSHTunnelForwarder._process_deprecated"
+    ],
+    [
+      "sshtunnel.open_tunnel",
+      "sshtunnel.create_logger"
+    ]
+  ]
+}

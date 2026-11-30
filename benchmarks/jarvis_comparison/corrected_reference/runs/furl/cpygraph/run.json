@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/home/assl/git/CPyGraph/builds/jarvis-diagnosis/local-field-overwrite/integrated/all_named_roots",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-attribute-receiver-isolation/inputs/furl",
+    "/home/assl/git/CPyGraph/experiments/results/jarvis-attribute-receiver-isolation/inputs/furl/analysis-roots.txt",
+    "--flow"
+  ],
+  "exit_code": 0,
+  "graph_sha256": "b948fe7ad7ad972894f84c37955a33b34f349b33f5f6700f36dafc9f026f3f09",
+  "normalized_predictions_match_archived_run": true,
+  "project": "furl",
+  "resources": {
+    "cpu_seconds": 0.18432399999999963,
+    "memory_limit_exceeded": false,
+    "peak_rss_bytes": 24535040,
+    "sample_interval_seconds": 0.01,
+    "timed_out": false,
+    "wall_seconds": 0.18757505109533668
+  },
+  "tool": "cpygraph"
+}

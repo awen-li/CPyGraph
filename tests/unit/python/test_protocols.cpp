@@ -133,9 +133,11 @@ int main() {
                                      std::uint8_t opcode,
                                      cpygraph::bytecode::PythonProtocolOperation operation,
                                      cpygraph::bytecode::PythonSpecialMethod method) {
+        cpygraph::bytecode::CodeMetadata operand_metadata;
+        operand_metadata.names = {"field"}; // DELETE_ATTR's operand indexes co_names.
         const auto lifted = adapter.lift(
             cpygraph::bytecode::RawInstruction{0U, opcode, 0U},
-            cpygraph::bytecode::CodeMetadata{});
+            operand_metadata);
         require(lifted.protocol_operation == operation &&
                     cpygraph::bytecode::containsPythonMethod(
                         lifted.protocol_methods, method),

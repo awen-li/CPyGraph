@@ -1739,8 +1739,11 @@ def run_case(executable: Path, case: dict[str, object],
 
 
 def query_observations(case: dict[str, object],
-                       raw: dict[str, object]) -> Iterable[dict[str, object]]:
-    view = CaseObservations(raw)
+                       raw: dict[str, object],
+                       view: CaseObservations | None = None
+                       ) -> Iterable[dict[str, object]]:
+    if view is None:
+        view = CaseObservations(raw)
     python_version = str(raw.get("python_version", "unknown"))
     components = case["components"]
     assert isinstance(components, dict)

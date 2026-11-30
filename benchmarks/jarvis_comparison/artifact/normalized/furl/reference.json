@@ -1,0 +1,4891 @@
+{
+  "audit": [
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl",
+        "<builtin>.dict"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl",
+        "<builtin>.globals"
+      ]
+    },
+    {
+      "callee_reason": "module_import_target",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl",
+        "furl.__version__"
+      ]
+    },
+    {
+      "callee_reason": "module_import_target",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl",
+        "furl.furl"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.common",
+        "<builtin>.object"
+      ]
+    },
+    {
+      "callee_reason": "module_import_target",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.common",
+        "furl.compat"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.common.callable_attr",
+        "<builtin>.callable"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.common.callable_attr",
+        "<builtin>.getattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.common.callable_attr",
+        "<builtin>.hasattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.common.is_iterable_but_not_string",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.common.is_iterable_but_not_string",
+        "furl.common.callable_attr"
+      ],
+      "raw": [
+        "furl.common.is_iterable_but_not_string",
+        "furl.common.callable_attr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.compat",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.compat",
+        "furl.compat.UnicodeMixin"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.compat.UnicodeMixin.__str__",
+        "furl.furl.furl.__unicode__"
+      ],
+      "raw": [
+        "furl.compat.UnicodeMixin.__str__",
+        "furl.furl.furl.__unicode__"
+      ]
+    },
+    {
+      "callee_reason": "module_import_target",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl",
+        "furl.common"
+      ]
+    },
+    {
+      "callee_reason": "module_import_target",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl",
+        "furl.compat"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl",
+        "furl.furl.Fragment"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl",
+        "furl.furl.FragmentCompositionInterface"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl",
+        "furl.furl.FragmentPathCompositionInterface"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl",
+        "furl.furl.Path"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl",
+        "furl.furl.PathCompositionInterface"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl",
+        "furl.furl.Query"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl",
+        "furl.furl.QueryCompositionInterface"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl",
+        "furl.furl.URLPathCompositionInterface"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl",
+        "furl.furl.furl"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl",
+        "furl.furl.static_vars"
+      ],
+      "raw": [
+        "furl.furl",
+        "furl.furl.static_vars"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl",
+        "furl.furl.static_vars.decorator"
+      ],
+      "raw": [
+        "furl.furl",
+        "furl.furl.static_vars.decorator"
+      ]
+    },
+    {
+      "callee_reason": "module_import_target",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl",
+        "furl.omdict1D"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "anonymous_or_implicit_function",
+      "canonical": null,
+      "raw": [
+        "furl.furl.<lambda1>",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Fragment.__bool__",
+        "<builtin>.bool"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Fragment.__eq__",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.__init__",
+        "furl.furl.Fragment.load"
+      ],
+      "raw": [
+        "furl.furl.Fragment.__init__",
+        "furl.furl.Fragment.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.__init__",
+        "furl.furl.FragmentPathCompositionInterface.__init__"
+      ],
+      "raw": [
+        "furl.furl.Fragment.__init__",
+        "furl.furl.FragmentPathCompositionInterface.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.__init__",
+        "furl.furl.QueryCompositionInterface.__init__"
+      ],
+      "raw": [
+        "furl.furl.Fragment.__init__",
+        "furl.furl.QueryCompositionInterface.__init__"
+      ]
+    },
+    {
+      "callee_reason": "unmapped_application_identity",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Fragment.__init__",
+        "furl.furl.__init__"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Fragment.__repr__",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.__setattr__",
+        "furl.furl.Fragment.__setattr__"
+      ],
+      "raw": [
+        "furl.furl.Fragment.__setattr__",
+        "furl.furl.Fragment.__setattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.__setattr__",
+        "furl.furl.PathCompositionInterface.__setattr__"
+      ],
+      "raw": [
+        "furl.furl.Fragment.__setattr__",
+        "furl.furl.PathCompositionInterface.__setattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.__setattr__",
+        "furl.furl.QueryCompositionInterface.__setattr__"
+      ],
+      "raw": [
+        "furl.furl.Fragment.__setattr__",
+        "furl.furl.QueryCompositionInterface.__setattr__"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Fragment.__str__",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.__str__",
+        "furl.furl.Path.__str__"
+      ],
+      "raw": [
+        "furl.furl.Fragment.__str__",
+        "furl.furl.Path.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.__str__",
+        "furl.furl.Query.__str__"
+      ],
+      "raw": [
+        "furl.furl.Fragment.__str__",
+        "furl.furl.Query.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.add",
+        "furl.furl.Path.add"
+      ],
+      "raw": [
+        "furl.furl.Fragment.add",
+        "furl.furl.Path.add"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.add",
+        "furl.furl.PathCompositionInterface.path"
+      ],
+      "raw": [
+        "furl.furl.Fragment.add",
+        "furl.furl.PathCompositionInterface.path"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.add",
+        "furl.furl.Query.add"
+      ],
+      "raw": [
+        "furl.furl.Fragment.add",
+        "furl.furl.Query.add"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.add",
+        "furl.furl.QueryCompositionInterface.query"
+      ],
+      "raw": [
+        "furl.furl.Fragment.add",
+        "furl.furl.QueryCompositionInterface.query"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Fragment.asdict",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.asdict",
+        "furl.furl.Fragment.__str__"
+      ],
+      "raw": [
+        "furl.furl.Fragment.asdict",
+        "furl.furl.Fragment.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.asdict",
+        "furl.furl.Path.asdict"
+      ],
+      "raw": [
+        "furl.furl.Fragment.asdict",
+        "furl.furl.Path.asdict"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.asdict",
+        "furl.furl.Query.asdict"
+      ],
+      "raw": [
+        "furl.furl.Fragment.asdict",
+        "furl.furl.Query.asdict"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Fragment.load",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Fragment.load",
+        "<str>.split"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.load",
+        "furl.furl.Path.load"
+      ],
+      "raw": [
+        "furl.furl.Fragment.load",
+        "furl.furl.Path.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.load",
+        "furl.furl.PathCompositionInterface.path"
+      ],
+      "raw": [
+        "furl.furl.Fragment.load",
+        "furl.furl.PathCompositionInterface.path"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.load",
+        "furl.furl.Query.load"
+      ],
+      "raw": [
+        "furl.furl.Fragment.load",
+        "furl.furl.Query.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.load",
+        "furl.furl.QueryCompositionInterface.query"
+      ],
+      "raw": [
+        "furl.furl.Fragment.load",
+        "furl.furl.QueryCompositionInterface.query"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Fragment.remove",
+        "furl.furl.Fragment.load"
+      ],
+      "raw": [
+        "furl.furl.Fragment.remove",
+        "furl.furl.Fragment.load"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "furl.furl.FragmentCompositionInterface",
+        "<builtin>.property"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.FragmentCompositionInterface.__init__",
+        "furl.furl.Fragment.__init__"
+      ],
+      "raw": [
+        "furl.furl.FragmentCompositionInterface.__init__",
+        "furl.furl.Fragment.__init__"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.FragmentCompositionInterface.fragmentstr",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.FragmentPathCompositionInterface.__init__",
+        "furl.furl.PathCompositionInterface.__init__"
+      ],
+      "raw": [
+        "furl.furl.FragmentPathCompositionInterface.__init__",
+        "furl.furl.PathCompositionInterface.__init__"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path",
+        "<builtin>.property"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.__bool__",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.__eq__",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.__init__",
+        "furl.furl.Path.load"
+      ],
+      "raw": [
+        "furl.furl.Path.__init__",
+        "furl.furl.Path.load"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.__repr__",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.__str__",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.__str__",
+        "<list>.insert"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.__str__",
+        "furl.furl.Path._path_from_segments"
+      ],
+      "raw": [
+        "furl.furl.Path.__str__",
+        "furl.furl.Path._path_from_segments"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.__str__",
+        "furl.furl.Path.isabsolute"
+      ],
+      "raw": [
+        "furl.furl.Path.__str__",
+        "furl.furl.Path.isabsolute"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.__truediv__",
+        "<map>.add"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.__truediv__",
+        "furl.furl.Path.add"
+      ],
+      "raw": [
+        "furl.furl.Path.__truediv__",
+        "furl.furl.Path.add"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path._path_from_segments",
+        "<str>.join"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path._path_from_segments",
+        "furl.furl.attemptstr"
+      ],
+      "raw": [
+        "furl.furl.Path._path_from_segments",
+        "furl.furl.attemptstr"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path._path_from_segments",
+        "furl.furl.utf8"
+      ],
+      "raw": [
+        "furl.furl.Path._path_from_segments",
+        "furl.furl.utf8"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path._segments_from_path",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path._segments_from_path",
+        "<list>.append"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path._segments_from_path",
+        "<list>.split"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path._segments_from_path",
+        "<str>.split"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path._segments_from_path",
+        "furl.furl.Path._path_from_segments"
+      ],
+      "raw": [
+        "furl.furl.Path._segments_from_path",
+        "furl.furl.Path._path_from_segments"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path._segments_from_path",
+        "furl.furl.is_valid_encoded_path_segment"
+      ],
+      "raw": [
+        "furl.furl.Path._segments_from_path",
+        "furl.furl.is_valid_encoded_path_segment"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path._segments_from_path",
+        "furl.furl.utf8"
+      ],
+      "raw": [
+        "furl.furl.Path._segments_from_path",
+        "furl.furl.utf8"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.add",
+        "<list>.insert"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.add",
+        "furl.common.is_iterable_but_not_string"
+      ],
+      "raw": [
+        "furl.furl.Path.add",
+        "furl.common.is_iterable_but_not_string"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.add",
+        "furl.furl.Path._segments_from_path"
+      ],
+      "raw": [
+        "furl.furl.Path.add",
+        "furl.furl.Path._segments_from_path"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.add",
+        "furl.furl.Path.isabsolute"
+      ],
+      "raw": [
+        "furl.furl.Path.add",
+        "furl.furl.Path.isabsolute"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.add",
+        "furl.furl.Path.load"
+      ],
+      "raw": [
+        "furl.furl.Path.add",
+        "furl.furl.Path.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.add",
+        "furl.furl.join_path_segments"
+      ],
+      "raw": [
+        "furl.furl.Path.add",
+        "furl.furl.join_path_segments"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.add",
+        "furl.furl.quacks_like_a_path_with_segments"
+      ],
+      "raw": [
+        "furl.furl.Path.add",
+        "furl.furl.quacks_like_a_path_with_segments"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.asdict",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.asdict",
+        "furl.furl.Path.__str__"
+      ],
+      "raw": [
+        "furl.furl.Path.asdict",
+        "furl.furl.Path.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.asdict",
+        "furl.furl.Path.isabsolute"
+      ],
+      "raw": [
+        "furl.furl.Path.asdict",
+        "furl.furl.Path.isabsolute"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.asdict",
+        "furl.furl.Path.isdir"
+      ],
+      "raw": [
+        "furl.furl.Path.asdict",
+        "furl.furl.Path.isdir"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.asdict",
+        "furl.furl.Path.isfile"
+      ],
+      "raw": [
+        "furl.furl.Path.asdict",
+        "furl.furl.Path.isfile"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.isabsolute",
+        "<builtin>.AttributeError"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.isabsolute",
+        "furl.furl.FragmentPathCompositionInterface._force_absolute"
+      ],
+      "raw": [
+        "furl.furl.Path.isabsolute",
+        "furl.furl.FragmentPathCompositionInterface._force_absolute"
+      ]
+    },
+    {
+      "callee_reason": "anonymous_or_implicit_function",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.isabsolute",
+        "furl.furl.Path.<lambda1>"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.isabsolute",
+        "furl.furl.PathCompositionInterface._force_absolute"
+      ],
+      "raw": [
+        "furl.furl.Path.isabsolute",
+        "furl.furl.PathCompositionInterface._force_absolute"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.isabsolute",
+        "furl.furl.URLPathCompositionInterface._force_absolute"
+      ],
+      "raw": [
+        "furl.furl.Path.isabsolute",
+        "furl.furl.URLPathCompositionInterface._force_absolute"
+      ]
+    },
+    {
+      "callee_reason": "unmapped_application_identity",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.isabsolute",
+        "furl.furl._force_absolute"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.isfile",
+        "furl.furl.Path.isdir"
+      ],
+      "raw": [
+        "furl.furl.Path.isfile",
+        "furl.furl.Path.isdir"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.load",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.load",
+        "<list>.pop"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.load",
+        "furl.common.is_iterable_but_not_string"
+      ],
+      "raw": [
+        "furl.furl.Path.load",
+        "furl.common.is_iterable_but_not_string"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.load",
+        "furl.furl.FragmentPathCompositionInterface._force_absolute"
+      ],
+      "raw": [
+        "furl.furl.Path.load",
+        "furl.furl.FragmentPathCompositionInterface._force_absolute"
+      ]
+    },
+    {
+      "callee_reason": "anonymous_or_implicit_function",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.load",
+        "furl.furl.Path.<lambda1>"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.load",
+        "furl.furl.Path._segments_from_path"
+      ],
+      "raw": [
+        "furl.furl.Path.load",
+        "furl.furl.Path._segments_from_path"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.load",
+        "furl.furl.Path.isabsolute"
+      ],
+      "raw": [
+        "furl.furl.Path.load",
+        "furl.furl.Path.isabsolute"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.load",
+        "furl.furl.PathCompositionInterface._force_absolute"
+      ],
+      "raw": [
+        "furl.furl.Path.load",
+        "furl.furl.PathCompositionInterface._force_absolute"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.load",
+        "furl.furl.URLPathCompositionInterface._force_absolute"
+      ],
+      "raw": [
+        "furl.furl.Path.load",
+        "furl.furl.URLPathCompositionInterface._force_absolute"
+      ]
+    },
+    {
+      "callee_reason": "unmapped_application_identity",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.load",
+        "furl.furl._force_absolute"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.load",
+        "furl.furl.quacks_like_a_path_with_segments"
+      ],
+      "raw": [
+        "furl.furl.Path.load",
+        "furl.furl.quacks_like_a_path_with_segments"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.normalize",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.normalize",
+        "<str>.lstrip"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Path.normalize",
+        "<str>.startswith"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.normalize",
+        "furl.furl.Path.__str__"
+      ],
+      "raw": [
+        "furl.furl.Path.normalize",
+        "furl.furl.Path.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.normalize",
+        "furl.furl.Path.isdir"
+      ],
+      "raw": [
+        "furl.furl.Path.normalize",
+        "furl.furl.Path.isdir"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.normalize",
+        "furl.furl.Path.load"
+      ],
+      "raw": [
+        "furl.furl.Path.normalize",
+        "furl.furl.Path.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.remove",
+        "furl.common.is_iterable_but_not_string"
+      ],
+      "raw": [
+        "furl.furl.Path.remove",
+        "furl.common.is_iterable_but_not_string"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.remove",
+        "furl.furl.Path._segments_from_path"
+      ],
+      "raw": [
+        "furl.furl.Path.remove",
+        "furl.furl.Path._segments_from_path"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.remove",
+        "furl.furl.Path.isabsolute"
+      ],
+      "raw": [
+        "furl.furl.Path.remove",
+        "furl.furl.Path.isabsolute"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.remove",
+        "furl.furl.Path.load"
+      ],
+      "raw": [
+        "furl.furl.Path.remove",
+        "furl.furl.Path.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.remove",
+        "furl.furl.remove_path_segments"
+      ],
+      "raw": [
+        "furl.furl.Path.remove",
+        "furl.furl.remove_path_segments"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Path.set",
+        "furl.furl.Path.load"
+      ],
+      "raw": [
+        "furl.furl.Path.set",
+        "furl.furl.Path.load"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "furl.furl.PathCompositionInterface",
+        "<builtin>.property"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.PathCompositionInterface.__init__",
+        "furl.furl.Path.__init__"
+      ],
+      "raw": [
+        "furl.furl.PathCompositionInterface.__init__",
+        "furl.furl.Path.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.PathCompositionInterface.__setattr__",
+        "furl.furl.Path.load"
+      ],
+      "raw": [
+        "furl.furl.PathCompositionInterface.__setattr__",
+        "furl.furl.Path.load"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.PathCompositionInterface.pathstr",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query",
+        "<builtin>.property"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query.__bool__",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query.__eq__",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.__init__",
+        "furl.furl.Query.load"
+      ],
+      "raw": [
+        "furl.furl.Query.__init__",
+        "furl.furl.Query.load"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query.__repr__",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.__str__",
+        "furl.furl.Query.encode"
+      ],
+      "raw": [
+        "furl.furl.Query.__str__",
+        "furl.furl.Query.encode"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query._extract_items_from_querystr",
+        "<list>.append"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query._extract_items_from_querystr",
+        "<list>.split"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query._extract_items_from_querystr",
+        "<str>.split"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query._extract_items_from_querystr",
+        "furl.furl.is_valid_encoded_query_key"
+      ],
+      "raw": [
+        "furl.furl.Query._extract_items_from_querystr",
+        "furl.furl.is_valid_encoded_query_key"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query._extract_items_from_querystr",
+        "furl.furl.is_valid_encoded_query_value"
+      ],
+      "raw": [
+        "furl.furl.Query._extract_items_from_querystr",
+        "furl.furl.is_valid_encoded_query_value"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query._extract_items_from_querystr",
+        "furl.furl.lget"
+      ],
+      "raw": [
+        "furl.furl.Query._extract_items_from_querystr",
+        "furl.furl.lget"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query._items",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query._items",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query._items",
+        "<list>.allitems"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query._items",
+        "<list>.iterallitems"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query._items",
+        "<list>.iteritems"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query._items",
+        "furl.common.callable_attr"
+      ],
+      "raw": [
+        "furl.furl.Query._items",
+        "furl.common.callable_attr"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query._items",
+        "furl.furl.Query._extract_items_from_querystr"
+      ],
+      "raw": [
+        "furl.furl.Query._items",
+        "furl.furl.Query._extract_items_from_querystr"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.add",
+        "furl.furl.Query._items"
+      ],
+      "raw": [
+        "furl.furl.Query.add",
+        "furl.furl.Query._items"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.add",
+        "furl.omdict1D.omdict1D.add"
+      ],
+      "raw": [
+        "furl.furl.Query.add",
+        "furl.omdict1D.omdict1D.add"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query.asdict",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.asdict",
+        "furl.furl.Query.__str__"
+      ],
+      "raw": [
+        "furl.furl.Query.asdict",
+        "furl.furl.Query.__str__"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query.encode",
+        "<list>.append"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.encode",
+        "furl.furl.attemptstr"
+      ],
+      "raw": [
+        "furl.furl.Query.encode",
+        "furl.furl.attemptstr"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.encode",
+        "furl.furl.create_quote_fn"
+      ],
+      "raw": [
+        "furl.furl.Query.encode",
+        "furl.furl.create_quote_fn"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.encode",
+        "furl.furl.create_quote_fn.quote_fn"
+      ],
+      "raw": [
+        "furl.furl.Query.encode",
+        "furl.furl.create_quote_fn.quote_fn"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.encode",
+        "furl.furl.utf8"
+      ],
+      "raw": [
+        "furl.furl.Query.encode",
+        "furl.furl.utf8"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.load",
+        "furl.furl.Query._items"
+      ],
+      "raw": [
+        "furl.furl.Query.load",
+        "furl.furl.Query._items"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.params",
+        "furl.furl.Query._items"
+      ],
+      "raw": [
+        "furl.furl.Query.params",
+        "furl.furl.Query._items"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.params",
+        "furl.omdict1D.omdict1D.add"
+      ],
+      "raw": [
+        "furl.furl.Query.params",
+        "furl.omdict1D.omdict1D.add"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.Query.remove",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.remove",
+        "furl.common.callable_attr"
+      ],
+      "raw": [
+        "furl.furl.Query.remove",
+        "furl.common.callable_attr"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.remove",
+        "furl.furl.Query._items"
+      ],
+      "raw": [
+        "furl.furl.Query.remove",
+        "furl.furl.Query._items"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.remove",
+        "furl.furl.Query.load"
+      ],
+      "raw": [
+        "furl.furl.Query.remove",
+        "furl.furl.Query.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.Query.remove",
+        "furl.furl.non_string_iterable"
+      ],
+      "raw": [
+        "furl.furl.Query.remove",
+        "furl.furl.non_string_iterable"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "furl.furl.QueryCompositionInterface",
+        "<builtin>.property"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.QueryCompositionInterface.__init__",
+        "furl.furl.Query.__init__"
+      ],
+      "raw": [
+        "furl.furl.QueryCompositionInterface.__init__",
+        "furl.furl.Query.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.QueryCompositionInterface.__setattr__",
+        "furl.furl.Query.load"
+      ],
+      "raw": [
+        "furl.furl.QueryCompositionInterface.__setattr__",
+        "furl.furl.Query.load"
+      ]
+    },
+    {
+      "callee_reason": "unmapped_application_identity",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.QueryCompositionInterface.args",
+        "furl.furl.params"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.QueryCompositionInterface.querystr",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.URLPathCompositionInterface.__init__",
+        "furl.furl.PathCompositionInterface.__init__"
+      ],
+      "raw": [
+        "furl.furl.URLPathCompositionInterface.__init__",
+        "furl.furl.PathCompositionInterface.__init__"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.URLPathCompositionInterface._force_absolute",
+        "<builtin>.bool"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.URLPathCompositionInterface._force_absolute",
+        "furl.furl.Path.__bool__"
+      ],
+      "raw": [
+        "furl.furl.URLPathCompositionInterface._force_absolute",
+        "furl.furl.Path.__bool__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.URLPathCompositionInterface._force_absolute",
+        "furl.furl.furl.netloc"
+      ],
+      "raw": [
+        "furl.furl.URLPathCompositionInterface._force_absolute",
+        "furl.furl.furl.netloc"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.attemptstr",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.create_quote_fn.quote_fn",
+        "<builtin>.set"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl",
+        "<builtin>.property"
+      ]
+    },
+    {
+      "callee_reason": "module_import_target",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl",
+        "furl.common"
+      ]
+    },
+    {
+      "callee_reason": "module_import_target",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl",
+        "furl.compat"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__init__",
+        "furl.furl.FragmentCompositionInterface.__init__"
+      ],
+      "raw": [
+        "furl.furl.furl.__init__",
+        "furl.furl.FragmentCompositionInterface.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__init__",
+        "furl.furl.QueryCompositionInterface.__init__"
+      ],
+      "raw": [
+        "furl.furl.furl.__init__",
+        "furl.furl.QueryCompositionInterface.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__init__",
+        "furl.furl.URLPathCompositionInterface.__init__"
+      ],
+      "raw": [
+        "furl.furl.furl.__init__",
+        "furl.furl.URLPathCompositionInterface.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__init__",
+        "furl.furl.furl.load"
+      ],
+      "raw": [
+        "furl.furl.furl.__init__",
+        "furl.furl.furl.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__init__",
+        "furl.furl.furl.set"
+      ],
+      "raw": [
+        "furl.furl.furl.__init__",
+        "furl.furl.furl.set"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.__repr__",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.FragmentCompositionInterface.__setattr__"
+      ],
+      "raw": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.FragmentCompositionInterface.__setattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.PathCompositionInterface.__setattr__"
+      ],
+      "raw": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.PathCompositionInterface.__setattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.QueryCompositionInterface.__setattr__"
+      ],
+      "raw": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.QueryCompositionInterface.__setattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.furl.host"
+      ],
+      "raw": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.furl.host"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.furl.netloc"
+      ],
+      "raw": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.furl.netloc"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.furl.port"
+      ],
+      "raw": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.furl.port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.furl.scheme"
+      ],
+      "raw": [
+        "furl.furl.furl.__setattr__",
+        "furl.furl.furl.scheme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__truediv__",
+        "furl.furl.furl.add"
+      ],
+      "raw": [
+        "furl.furl.furl.__truediv__",
+        "furl.furl.furl.add"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__truediv__",
+        "furl.furl.furl.copy"
+      ],
+      "raw": [
+        "furl.furl.furl.__truediv__",
+        "furl.furl.furl.copy"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.__unicode__",
+        "furl.furl.furl.tostr"
+      ],
+      "raw": [
+        "furl.furl.furl.__unicode__",
+        "furl.furl.furl.tostr"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.add",
+        "furl.furl.Fragment.add"
+      ],
+      "raw": [
+        "furl.furl.furl.add",
+        "furl.furl.Fragment.add"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.add",
+        "furl.furl.Path.add"
+      ],
+      "raw": [
+        "furl.furl.furl.add",
+        "furl.furl.Path.add"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.add",
+        "furl.furl.Query.add"
+      ],
+      "raw": [
+        "furl.furl.furl.add",
+        "furl.furl.Query.add"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.asdict",
+        "furl.furl.Fragment.asdict"
+      ],
+      "raw": [
+        "furl.furl.furl.asdict",
+        "furl.furl.Fragment.asdict"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.asdict",
+        "furl.furl.Path.asdict"
+      ],
+      "raw": [
+        "furl.furl.furl.asdict",
+        "furl.furl.Path.asdict"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.asdict",
+        "furl.furl.Query.asdict"
+      ],
+      "raw": [
+        "furl.furl.furl.asdict",
+        "furl.furl.Query.asdict"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.asdict",
+        "furl.furl.furl.host"
+      ],
+      "raw": [
+        "furl.furl.furl.asdict",
+        "furl.furl.furl.host"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.asdict",
+        "furl.furl.furl.netloc"
+      ],
+      "raw": [
+        "furl.furl.furl.asdict",
+        "furl.furl.furl.netloc"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.asdict",
+        "furl.furl.furl.origin"
+      ],
+      "raw": [
+        "furl.furl.furl.asdict",
+        "furl.furl.furl.origin"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.asdict",
+        "furl.furl.furl.port"
+      ],
+      "raw": [
+        "furl.furl.furl.asdict",
+        "furl.furl.furl.port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.asdict",
+        "furl.furl.furl.scheme"
+      ],
+      "raw": [
+        "furl.furl.furl.asdict",
+        "furl.furl.furl.scheme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.asdict",
+        "furl.furl.furl.url"
+      ],
+      "raw": [
+        "furl.furl.furl.asdict",
+        "furl.furl.furl.url"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.asdict",
+        "furl.furl.idna_encode"
+      ],
+      "raw": [
+        "furl.furl.furl.asdict",
+        "furl.furl.idna_encode"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.copy",
+        "furl.furl.furl.__init__"
+      ],
+      "raw": [
+        "furl.furl.furl.copy",
+        "furl.furl.furl.__init__"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.host",
+        "<builtin>.ValueError"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.host",
+        "furl.common.callable_attr"
+      ],
+      "raw": [
+        "furl.furl.furl.host",
+        "furl.common.callable_attr"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.host",
+        "furl.furl.furl.__setattr__"
+      ],
+      "raw": [
+        "furl.furl.furl.host",
+        "furl.furl.furl.__setattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.host",
+        "furl.furl.idna_decode"
+      ],
+      "raw": [
+        "furl.furl.furl.host",
+        "furl.furl.idna_decode"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.host",
+        "furl.furl.is_valid_host"
+      ],
+      "raw": [
+        "furl.furl.furl.host",
+        "furl.furl.is_valid_host"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.host",
+        "furl.furl.lget"
+      ],
+      "raw": [
+        "furl.furl.furl.host",
+        "furl.furl.lget"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.join",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.join",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.join",
+        "furl.furl.furl.load"
+      ],
+      "raw": [
+        "furl.furl.furl.join",
+        "furl.furl.furl.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.join",
+        "furl.furl.furl.url"
+      ],
+      "raw": [
+        "furl.furl.furl.join",
+        "furl.furl.furl.url"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.join",
+        "furl.furl.urljoin"
+      ],
+      "raw": [
+        "furl.furl.furl.join",
+        "furl.furl.urljoin"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.load",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.load",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.load",
+        "<map>.get"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.load",
+        "furl.compat.UnicodeMixin.__str__"
+      ],
+      "raw": [
+        "furl.furl.furl.load",
+        "furl.compat.UnicodeMixin.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.load",
+        "furl.furl.Fragment.load"
+      ],
+      "raw": [
+        "furl.furl.furl.load",
+        "furl.furl.Fragment.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.load",
+        "furl.furl.Path.load"
+      ],
+      "raw": [
+        "furl.furl.furl.load",
+        "furl.furl.Path.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.load",
+        "furl.furl.Query.load"
+      ],
+      "raw": [
+        "furl.furl.furl.load",
+        "furl.furl.Query.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.load",
+        "furl.furl.furl.__setattr__"
+      ],
+      "raw": [
+        "furl.furl.furl.load",
+        "furl.furl.furl.__setattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.load",
+        "furl.furl.furl.port"
+      ],
+      "raw": [
+        "furl.furl.furl.load",
+        "furl.furl.furl.port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.load",
+        "furl.furl.furl.scheme"
+      ],
+      "raw": [
+        "furl.furl.furl.load",
+        "furl.furl.furl.scheme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.load",
+        "furl.furl.urlsplit"
+      ],
+      "raw": [
+        "furl.furl.furl.load",
+        "furl.furl.urlsplit"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.netloc",
+        "<builtin>.ValueError"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.netloc",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.netloc",
+        "<map>.get"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.netloc",
+        "furl.furl.furl.__setattr__"
+      ],
+      "raw": [
+        "furl.furl.furl.netloc",
+        "furl.furl.furl.__setattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.netloc",
+        "furl.furl.furl.host"
+      ],
+      "raw": [
+        "furl.furl.furl.netloc",
+        "furl.furl.furl.host"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.netloc",
+        "furl.furl.furl.port"
+      ],
+      "raw": [
+        "furl.furl.furl.netloc",
+        "furl.furl.furl.port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.netloc",
+        "furl.furl.furl.scheme"
+      ],
+      "raw": [
+        "furl.furl.furl.netloc",
+        "furl.furl.furl.scheme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.netloc",
+        "furl.furl.idna_encode"
+      ],
+      "raw": [
+        "furl.furl.furl.netloc",
+        "furl.furl.idna_encode"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.netloc",
+        "furl.furl.utf8"
+      ],
+      "raw": [
+        "furl.furl.furl.netloc",
+        "furl.furl.utf8"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.origin",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.origin",
+        "<map>.get"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.origin",
+        "furl.furl.furl.host"
+      ],
+      "raw": [
+        "furl.furl.furl.origin",
+        "furl.furl.furl.host"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.origin",
+        "furl.furl.furl.port"
+      ],
+      "raw": [
+        "furl.furl.furl.origin",
+        "furl.furl.furl.port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.origin",
+        "furl.furl.furl.scheme"
+      ],
+      "raw": [
+        "furl.furl.furl.origin",
+        "furl.furl.furl.scheme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.origin",
+        "furl.furl.idna_encode"
+      ],
+      "raw": [
+        "furl.furl.furl.origin",
+        "furl.furl.idna_encode"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.port",
+        "<builtin>.ValueError"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.port",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.port",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.port",
+        "<map>.get"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.port",
+        "furl.furl.furl.__setattr__"
+      ],
+      "raw": [
+        "furl.furl.furl.port",
+        "furl.furl.furl.__setattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.port",
+        "furl.furl.furl.scheme"
+      ],
+      "raw": [
+        "furl.furl.furl.port",
+        "furl.furl.furl.scheme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.port",
+        "furl.furl.is_valid_port"
+      ],
+      "raw": [
+        "furl.furl.furl.port",
+        "furl.furl.is_valid_port"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.remove",
+        "furl.furl.Fragment.remove"
+      ],
+      "raw": [
+        "furl.furl.furl.remove",
+        "furl.furl.Fragment.remove"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.remove",
+        "furl.furl.Path.remove"
+      ],
+      "raw": [
+        "furl.furl.furl.remove",
+        "furl.furl.Path.remove"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.remove",
+        "furl.furl.Query.remove"
+      ],
+      "raw": [
+        "furl.furl.furl.remove",
+        "furl.furl.Query.remove"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.remove",
+        "furl.furl.furl.__setattr__"
+      ],
+      "raw": [
+        "furl.furl.furl.remove",
+        "furl.furl.furl.__setattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.scheme",
+        "furl.common.callable_attr"
+      ],
+      "raw": [
+        "furl.furl.furl.scheme",
+        "furl.common.callable_attr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.set",
+        "<builtin>.any"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.set",
+        "<builtin>.sum"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.set",
+        "furl.furl.Fragment.load"
+      ],
+      "raw": [
+        "furl.furl.furl.set",
+        "furl.furl.Fragment.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.set",
+        "furl.furl.Path.load"
+      ],
+      "raw": [
+        "furl.furl.furl.set",
+        "furl.furl.Path.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.set",
+        "furl.furl.Query.load"
+      ],
+      "raw": [
+        "furl.furl.furl.set",
+        "furl.furl.Query.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.set",
+        "furl.furl.furl.__setattr__"
+      ],
+      "raw": [
+        "furl.furl.furl.set",
+        "furl.furl.furl.__setattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.set",
+        "furl.furl.furl.load"
+      ],
+      "raw": [
+        "furl.furl.furl.set",
+        "furl.furl.furl.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.set",
+        "furl.furl.furl.set.present"
+      ],
+      "raw": [
+        "furl.furl.furl.set",
+        "furl.furl.furl.set.present"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.set",
+        "furl.furl.furl.url"
+      ],
+      "raw": [
+        "furl.furl.furl.set",
+        "furl.furl.furl.url"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.furl.tostr",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.tostr",
+        "furl.furl.Fragment.__str__"
+      ],
+      "raw": [
+        "furl.furl.furl.tostr",
+        "furl.furl.Fragment.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.tostr",
+        "furl.furl.Path.__str__"
+      ],
+      "raw": [
+        "furl.furl.furl.tostr",
+        "furl.furl.Path.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.tostr",
+        "furl.furl.Query.encode"
+      ],
+      "raw": [
+        "furl.furl.furl.tostr",
+        "furl.furl.Query.encode"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.tostr",
+        "furl.furl.furl.netloc"
+      ],
+      "raw": [
+        "furl.furl.furl.tostr",
+        "furl.furl.furl.netloc"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.tostr",
+        "furl.furl.furl.scheme"
+      ],
+      "raw": [
+        "furl.furl.furl.tostr",
+        "furl.furl.furl.scheme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.tostr",
+        "furl.furl.strip_scheme"
+      ],
+      "raw": [
+        "furl.furl.furl.tostr",
+        "furl.furl.strip_scheme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.url",
+        "furl.furl.furl.load"
+      ],
+      "raw": [
+        "furl.furl.furl.url",
+        "furl.furl.furl.load"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.furl.url",
+        "furl.furl.furl.tostr"
+      ],
+      "raw": [
+        "furl.furl.furl.url",
+        "furl.furl.furl.tostr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.get_scheme",
+        "<builtin>.max"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.get_scheme",
+        "<str>.split"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.get_scheme",
+        "<str>.startswith"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.get_scheme",
+        "furl.furl.is_valid_scheme"
+      ],
+      "raw": [
+        "furl.furl.get_scheme",
+        "furl.furl.is_valid_scheme"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.has_netloc",
+        "<str>.startswith"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.has_netloc",
+        "furl.furl.get_scheme"
+      ],
+      "raw": [
+        "furl.furl.has_netloc",
+        "furl.furl.get_scheme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.idna_decode",
+        "furl.common.callable_attr"
+      ],
+      "raw": [
+        "furl.furl.idna_decode",
+        "furl.common.callable_attr"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.idna_decode",
+        "furl.furl.utf8"
+      ],
+      "raw": [
+        "furl.furl.idna_decode",
+        "furl.furl.utf8"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.idna_encode",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.idna_encode",
+        "furl.common.callable_attr"
+      ],
+      "raw": [
+        "furl.furl.idna_encode",
+        "furl.common.callable_attr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.is_valid_port",
+        "<builtin>.int"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.is_valid_port",
+        "<builtin>.str"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.join_path_segments",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.join_path_segments",
+        "<list>.extend"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.join_path_segments",
+        "<list>.pop"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.non_string_iterable",
+        "<builtin>.isinstance"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.non_string_iterable",
+        "furl.common.callable_attr"
+      ],
+      "raw": [
+        "furl.furl.non_string_iterable",
+        "furl.common.callable_attr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.quacks_like_a_path_with_segments",
+        "<builtin>.hasattr"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.quacks_like_a_path_with_segments",
+        "furl.common.is_iterable_but_not_string"
+      ],
+      "raw": [
+        "furl.furl.quacks_like_a_path_with_segments",
+        "furl.common.is_iterable_but_not_string"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.remove_path_segments",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.remove_path_segments",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.remove_path_segments",
+        "<list>.append"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.remove_path_segments",
+        "<str>.append"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.set_scheme",
+        "furl.furl.strip_scheme"
+      ],
+      "raw": [
+        "furl.furl.set_scheme",
+        "furl.furl.strip_scheme"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.static_vars.decorator",
+        "<builtin>.setattr"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.strip_scheme",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.strip_scheme",
+        "<str>.startswith"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.strip_scheme",
+        "furl.furl.get_scheme"
+      ],
+      "raw": [
+        "furl.furl.strip_scheme",
+        "furl.furl.get_scheme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.urljoin",
+        "furl.furl.get_scheme"
+      ],
+      "raw": [
+        "furl.furl.urljoin",
+        "furl.furl.get_scheme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.urljoin",
+        "furl.furl.has_netloc"
+      ],
+      "raw": [
+        "furl.furl.urljoin",
+        "furl.furl.has_netloc"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.urljoin",
+        "furl.furl.set_scheme"
+      ],
+      "raw": [
+        "furl.furl.urljoin",
+        "furl.furl.set_scheme"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.furl.urlsplit",
+        "<str>.startswith"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.urlsplit",
+        "furl.furl.get_scheme"
+      ],
+      "raw": [
+        "furl.furl.urlsplit",
+        "furl.furl.get_scheme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.urlsplit",
+        "furl.furl.set_scheme"
+      ],
+      "raw": [
+        "furl.furl.urlsplit",
+        "furl.furl.set_scheme"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.furl.urlsplit",
+        "furl.furl.strip_scheme"
+      ],
+      "raw": [
+        "furl.furl.urlsplit",
+        "furl.furl.strip_scheme"
+      ]
+    },
+    {
+      "callee_reason": "module_import_target",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.omdict1D",
+        "furl.common"
+      ]
+    },
+    {
+      "callee_reason": "class_body",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.omdict1D",
+        "furl.omdict1D.omdict1D"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.omdict1D.omdict1D.__setitem__",
+        "furl.omdict1D.omdict1D._set"
+      ],
+      "raw": [
+        "furl.omdict1D.omdict1D.__setitem__",
+        "furl.omdict1D.omdict1D._set"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.omdict1D.omdict1D._bin_update_items",
+        "<builtin>.len"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.omdict1D.omdict1D._bin_update_items",
+        "furl.common.is_iterable_but_not_string"
+      ],
+      "raw": [
+        "furl.omdict1D.omdict1D._bin_update_items",
+        "furl.common.is_iterable_but_not_string"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.omdict1D.omdict1D._set",
+        "furl.common.is_iterable_but_not_string"
+      ],
+      "raw": [
+        "furl.omdict1D.omdict1D._set",
+        "furl.common.is_iterable_but_not_string"
+      ]
+    },
+    {
+      "callee_reason": "external_or_builtin",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "furl.omdict1D.omdict1D.add",
+        "<builtin>.list"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.omdict1D.omdict1D.add",
+        "furl.common.is_iterable_but_not_string"
+      ],
+      "raw": [
+        "furl.omdict1D.omdict1D.add",
+        "furl.common.is_iterable_but_not_string"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "furl.omdict1D.omdict1D.set",
+        "furl.omdict1D.omdict1D._set"
+      ],
+      "raw": [
+        "furl.omdict1D.omdict1D.set",
+        "furl.omdict1D.omdict1D._set"
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "furl.common.is_iterable_but_not_string",
+      "furl.common.callable_attr"
+    ],
+    [
+      "furl.compat.UnicodeMixin.__str__",
+      "furl.furl.furl.__unicode__"
+    ],
+    [
+      "furl.furl",
+      "furl.furl.static_vars"
+    ],
+    [
+      "furl.furl",
+      "furl.furl.static_vars.decorator"
+    ],
+    [
+      "furl.furl.Fragment.__init__",
+      "furl.furl.Fragment.load"
+    ],
+    [
+      "furl.furl.Fragment.__init__",
+      "furl.furl.FragmentPathCompositionInterface.__init__"
+    ],
+    [
+      "furl.furl.Fragment.__init__",
+      "furl.furl.QueryCompositionInterface.__init__"
+    ],
+    [
+      "furl.furl.Fragment.__setattr__",
+      "furl.furl.Fragment.__setattr__"
+    ],
+    [
+      "furl.furl.Fragment.__setattr__",
+      "furl.furl.PathCompositionInterface.__setattr__"
+    ],
+    [
+      "furl.furl.Fragment.__setattr__",
+      "furl.furl.QueryCompositionInterface.__setattr__"
+    ],
+    [
+      "furl.furl.Fragment.__str__",
+      "furl.furl.Path.__str__"
+    ],
+    [
+      "furl.furl.Fragment.__str__",
+      "furl.furl.Query.__str__"
+    ],
+    [
+      "furl.furl.Fragment.add",
+      "furl.furl.Path.add"
+    ],
+    [
+      "furl.furl.Fragment.add",
+      "furl.furl.PathCompositionInterface.path"
+    ],
+    [
+      "furl.furl.Fragment.add",
+      "furl.furl.Query.add"
+    ],
+    [
+      "furl.furl.Fragment.add",
+      "furl.furl.QueryCompositionInterface.query"
+    ],
+    [
+      "furl.furl.Fragment.asdict",
+      "furl.furl.Fragment.__str__"
+    ],
+    [
+      "furl.furl.Fragment.asdict",
+      "furl.furl.Path.asdict"
+    ],
+    [
+      "furl.furl.Fragment.asdict",
+      "furl.furl.Query.asdict"
+    ],
+    [
+      "furl.furl.Fragment.load",
+      "furl.furl.Path.load"
+    ],
+    [
+      "furl.furl.Fragment.load",
+      "furl.furl.PathCompositionInterface.path"
+    ],
+    [
+      "furl.furl.Fragment.load",
+      "furl.furl.Query.load"
+    ],
+    [
+      "furl.furl.Fragment.load",
+      "furl.furl.QueryCompositionInterface.query"
+    ],
+    [
+      "furl.furl.Fragment.remove",
+      "furl.furl.Fragment.load"
+    ],
+    [
+      "furl.furl.FragmentCompositionInterface.__init__",
+      "furl.furl.Fragment.__init__"
+    ],
+    [
+      "furl.furl.FragmentPathCompositionInterface.__init__",
+      "furl.furl.PathCompositionInterface.__init__"
+    ],
+    [
+      "furl.furl.Path.__init__",
+      "furl.furl.Path.load"
+    ],
+    [
+      "furl.furl.Path.__str__",
+      "furl.furl.Path._path_from_segments"
+    ],
+    [
+      "furl.furl.Path.__str__",
+      "furl.furl.Path.isabsolute"
+    ],
+    [
+      "furl.furl.Path.__truediv__",
+      "furl.furl.Path.add"
+    ],
+    [
+      "furl.furl.Path._path_from_segments",
+      "furl.furl.attemptstr"
+    ],
+    [
+      "furl.furl.Path._path_from_segments",
+      "furl.furl.utf8"
+    ],
+    [
+      "furl.furl.Path._segments_from_path",
+      "furl.furl.Path._path_from_segments"
+    ],
+    [
+      "furl.furl.Path._segments_from_path",
+      "furl.furl.is_valid_encoded_path_segment"
+    ],
+    [
+      "furl.furl.Path._segments_from_path",
+      "furl.furl.utf8"
+    ],
+    [
+      "furl.furl.Path.add",
+      "furl.common.is_iterable_but_not_string"
+    ],
+    [
+      "furl.furl.Path.add",
+      "furl.furl.Path._segments_from_path"
+    ],
+    [
+      "furl.furl.Path.add",
+      "furl.furl.Path.isabsolute"
+    ],
+    [
+      "furl.furl.Path.add",
+      "furl.furl.Path.load"
+    ],
+    [
+      "furl.furl.Path.add",
+      "furl.furl.join_path_segments"
+    ],
+    [
+      "furl.furl.Path.add",
+      "furl.furl.quacks_like_a_path_with_segments"
+    ],
+    [
+      "furl.furl.Path.asdict",
+      "furl.furl.Path.__str__"
+    ],
+    [
+      "furl.furl.Path.asdict",
+      "furl.furl.Path.isabsolute"
+    ],
+    [
+      "furl.furl.Path.asdict",
+      "furl.furl.Path.isdir"
+    ],
+    [
+      "furl.furl.Path.asdict",
+      "furl.furl.Path.isfile"
+    ],
+    [
+      "furl.furl.Path.isabsolute",
+      "furl.furl.FragmentPathCompositionInterface._force_absolute"
+    ],
+    [
+      "furl.furl.Path.isabsolute",
+      "furl.furl.PathCompositionInterface._force_absolute"
+    ],
+    [
+      "furl.furl.Path.isabsolute",
+      "furl.furl.URLPathCompositionInterface._force_absolute"
+    ],
+    [
+      "furl.furl.Path.isfile",
+      "furl.furl.Path.isdir"
+    ],
+    [
+      "furl.furl.Path.load",
+      "furl.common.is_iterable_but_not_string"
+    ],
+    [
+      "furl.furl.Path.load",
+      "furl.furl.FragmentPathCompositionInterface._force_absolute"
+    ],
+    [
+      "furl.furl.Path.load",
+      "furl.furl.Path._segments_from_path"
+    ],
+    [
+      "furl.furl.Path.load",
+      "furl.furl.Path.isabsolute"
+    ],
+    [
+      "furl.furl.Path.load",
+      "furl.furl.PathCompositionInterface._force_absolute"
+    ],
+    [
+      "furl.furl.Path.load",
+      "furl.furl.URLPathCompositionInterface._force_absolute"
+    ],
+    [
+      "furl.furl.Path.load",
+      "furl.furl.quacks_like_a_path_with_segments"
+    ],
+    [
+      "furl.furl.Path.normalize",
+      "furl.furl.Path.__str__"
+    ],
+    [
+      "furl.furl.Path.normalize",
+      "furl.furl.Path.isdir"
+    ],
+    [
+      "furl.furl.Path.normalize",
+      "furl.furl.Path.load"
+    ],
+    [
+      "furl.furl.Path.remove",
+      "furl.common.is_iterable_but_not_string"
+    ],
+    [
+      "furl.furl.Path.remove",
+      "furl.furl.Path._segments_from_path"
+    ],
+    [
+      "furl.furl.Path.remove",
+      "furl.furl.Path.isabsolute"
+    ],
+    [
+      "furl.furl.Path.remove",
+      "furl.furl.Path.load"
+    ],
+    [
+      "furl.furl.Path.remove",
+      "furl.furl.remove_path_segments"
+    ],
+    [
+      "furl.furl.Path.set",
+      "furl.furl.Path.load"
+    ],
+    [
+      "furl.furl.PathCompositionInterface.__init__",
+      "furl.furl.Path.__init__"
+    ],
+    [
+      "furl.furl.PathCompositionInterface.__setattr__",
+      "furl.furl.Path.load"
+    ],
+    [
+      "furl.furl.Query.__init__",
+      "furl.furl.Query.load"
+    ],
+    [
+      "furl.furl.Query.__str__",
+      "furl.furl.Query.encode"
+    ],
+    [
+      "furl.furl.Query._extract_items_from_querystr",
+      "furl.furl.is_valid_encoded_query_key"
+    ],
+    [
+      "furl.furl.Query._extract_items_from_querystr",
+      "furl.furl.is_valid_encoded_query_value"
+    ],
+    [
+      "furl.furl.Query._extract_items_from_querystr",
+      "furl.furl.lget"
+    ],
+    [
+      "furl.furl.Query._items",
+      "furl.common.callable_attr"
+    ],
+    [
+      "furl.furl.Query._items",
+      "furl.furl.Query._extract_items_from_querystr"
+    ],
+    [
+      "furl.furl.Query.add",
+      "furl.furl.Query._items"
+    ],
+    [
+      "furl.furl.Query.add",
+      "furl.omdict1D.omdict1D.add"
+    ],
+    [
+      "furl.furl.Query.asdict",
+      "furl.furl.Query.__str__"
+    ],
+    [
+      "furl.furl.Query.encode",
+      "furl.furl.attemptstr"
+    ],
+    [
+      "furl.furl.Query.encode",
+      "furl.furl.create_quote_fn"
+    ],
+    [
+      "furl.furl.Query.encode",
+      "furl.furl.create_quote_fn.quote_fn"
+    ],
+    [
+      "furl.furl.Query.encode",
+      "furl.furl.utf8"
+    ],
+    [
+      "furl.furl.Query.load",
+      "furl.furl.Query._items"
+    ],
+    [
+      "furl.furl.Query.params",
+      "furl.furl.Query._items"
+    ],
+    [
+      "furl.furl.Query.params",
+      "furl.omdict1D.omdict1D.add"
+    ],
+    [
+      "furl.furl.Query.remove",
+      "furl.common.callable_attr"
+    ],
+    [
+      "furl.furl.Query.remove",
+      "furl.furl.Query._items"
+    ],
+    [
+      "furl.furl.Query.remove",
+      "furl.furl.Query.load"
+    ],
+    [
+      "furl.furl.Query.remove",
+      "furl.furl.non_string_iterable"
+    ],
+    [
+      "furl.furl.QueryCompositionInterface.__init__",
+      "furl.furl.Query.__init__"
+    ],
+    [
+      "furl.furl.QueryCompositionInterface.__setattr__",
+      "furl.furl.Query.load"
+    ],
+    [
+      "furl.furl.URLPathCompositionInterface.__init__",
+      "furl.furl.PathCompositionInterface.__init__"
+    ],
+    [
+      "furl.furl.URLPathCompositionInterface._force_absolute",
+      "furl.furl.Path.__bool__"
+    ],
+    [
+      "furl.furl.URLPathCompositionInterface._force_absolute",
+      "furl.furl.furl.netloc"
+    ],
+    [
+      "furl.furl.furl.__init__",
+      "furl.furl.FragmentCompositionInterface.__init__"
+    ],
+    [
+      "furl.furl.furl.__init__",
+      "furl.furl.QueryCompositionInterface.__init__"
+    ],
+    [
+      "furl.furl.furl.__init__",
+      "furl.furl.URLPathCompositionInterface.__init__"
+    ],
+    [
+      "furl.furl.furl.__init__",
+      "furl.furl.furl.load"
+    ],
+    [
+      "furl.furl.furl.__init__",
+      "furl.furl.furl.set"
+    ],
+    [
+      "furl.furl.furl.__setattr__",
+      "furl.furl.FragmentCompositionInterface.__setattr__"
+    ],
+    [
+      "furl.furl.furl.__setattr__",
+      "furl.furl.PathCompositionInterface.__setattr__"
+    ],
+    [
+      "furl.furl.furl.__setattr__",
+      "furl.furl.QueryCompositionInterface.__setattr__"
+    ],
+    [
+      "furl.furl.furl.__setattr__",
+      "furl.furl.furl.host"
+    ],
+    [
+      "furl.furl.furl.__setattr__",
+      "furl.furl.furl.netloc"
+    ],
+    [
+      "furl.furl.furl.__setattr__",
+      "furl.furl.furl.port"
+    ],
+    [
+      "furl.furl.furl.__setattr__",
+      "furl.furl.furl.scheme"
+    ],
+    [
+      "furl.furl.furl.__truediv__",
+      "furl.furl.furl.add"
+    ],
+    [
+      "furl.furl.furl.__truediv__",
+      "furl.furl.furl.copy"
+    ],
+    [
+      "furl.furl.furl.__unicode__",
+      "furl.furl.furl.tostr"
+    ],
+    [
+      "furl.furl.furl.add",
+      "furl.furl.Fragment.add"
+    ],
+    [
+      "furl.furl.furl.add",
+      "furl.furl.Path.add"
+    ],
+    [
+      "furl.furl.furl.add",
+      "furl.furl.Query.add"
+    ],
+    [
+      "furl.furl.furl.asdict",
+      "furl.furl.Fragment.asdict"
+    ],
+    [
+      "furl.furl.furl.asdict",
+      "furl.furl.Path.asdict"
+    ],
+    [
+      "furl.furl.furl.asdict",
+      "furl.furl.Query.asdict"
+    ],
+    [
+      "furl.furl.furl.asdict",
+      "furl.furl.furl.host"
+    ],
+    [
+      "furl.furl.furl.asdict",
+      "furl.furl.furl.netloc"
+    ],
+    [
+      "furl.furl.furl.asdict",
+      "furl.furl.furl.origin"
+    ],
+    [
+      "furl.furl.furl.asdict",
+      "furl.furl.furl.port"
+    ],
+    [
+      "furl.furl.furl.asdict",
+      "furl.furl.furl.scheme"
+    ],
+    [
+      "furl.furl.furl.asdict",
+      "furl.furl.furl.url"
+    ],
+    [
+      "furl.furl.furl.asdict",
+      "furl.furl.idna_encode"
+    ],
+    [
+      "furl.furl.furl.copy",
+      "furl.furl.furl.__init__"
+    ],
+    [
+      "furl.furl.furl.host",
+      "furl.common.callable_attr"
+    ],
+    [
+      "furl.furl.furl.host",
+      "furl.furl.furl.__setattr__"
+    ],
+    [
+      "furl.furl.furl.host",
+      "furl.furl.idna_decode"
+    ],
+    [
+      "furl.furl.furl.host",
+      "furl.furl.is_valid_host"
+    ],
+    [
+      "furl.furl.furl.host",
+      "furl.furl.lget"
+    ],
+    [
+      "furl.furl.furl.join",
+      "furl.furl.furl.load"
+    ],
+    [
+      "furl.furl.furl.join",
+      "furl.furl.furl.url"
+    ],
+    [
+      "furl.furl.furl.join",
+      "furl.furl.urljoin"
+    ],
+    [
+      "furl.furl.furl.load",
+      "furl.compat.UnicodeMixin.__str__"
+    ],
+    [
+      "furl.furl.furl.load",
+      "furl.furl.Fragment.load"
+    ],
+    [
+      "furl.furl.furl.load",
+      "furl.furl.Path.load"
+    ],
+    [
+      "furl.furl.furl.load",
+      "furl.furl.Query.load"
+    ],
+    [
+      "furl.furl.furl.load",
+      "furl.furl.furl.__setattr__"
+    ],
+    [
+      "furl.furl.furl.load",
+      "furl.furl.furl.port"
+    ],
+    [
+      "furl.furl.furl.load",
+      "furl.furl.furl.scheme"
+    ],
+    [
+      "furl.furl.furl.load",
+      "furl.furl.urlsplit"
+    ],
+    [
+      "furl.furl.furl.netloc",
+      "furl.furl.furl.__setattr__"
+    ],
+    [
+      "furl.furl.furl.netloc",
+      "furl.furl.furl.host"
+    ],
+    [
+      "furl.furl.furl.netloc",
+      "furl.furl.furl.port"
+    ],
+    [
+      "furl.furl.furl.netloc",
+      "furl.furl.furl.scheme"
+    ],
+    [
+      "furl.furl.furl.netloc",
+      "furl.furl.idna_encode"
+    ],
+    [
+      "furl.furl.furl.netloc",
+      "furl.furl.utf8"
+    ],
+    [
+      "furl.furl.furl.origin",
+      "furl.furl.furl.host"
+    ],
+    [
+      "furl.furl.furl.origin",
+      "furl.furl.furl.port"
+    ],
+    [
+      "furl.furl.furl.origin",
+      "furl.furl.furl.scheme"
+    ],
+    [
+      "furl.furl.furl.origin",
+      "furl.furl.idna_encode"
+    ],
+    [
+      "furl.furl.furl.port",
+      "furl.furl.furl.__setattr__"
+    ],
+    [
+      "furl.furl.furl.port",
+      "furl.furl.furl.scheme"
+    ],
+    [
+      "furl.furl.furl.port",
+      "furl.furl.is_valid_port"
+    ],
+    [
+      "furl.furl.furl.remove",
+      "furl.furl.Fragment.remove"
+    ],
+    [
+      "furl.furl.furl.remove",
+      "furl.furl.Path.remove"
+    ],
+    [
+      "furl.furl.furl.remove",
+      "furl.furl.Query.remove"
+    ],
+    [
+      "furl.furl.furl.remove",
+      "furl.furl.furl.__setattr__"
+    ],
+    [
+      "furl.furl.furl.scheme",
+      "furl.common.callable_attr"
+    ],
+    [
+      "furl.furl.furl.set",
+      "furl.furl.Fragment.load"
+    ],
+    [
+      "furl.furl.furl.set",
+      "furl.furl.Path.load"
+    ],
+    [
+      "furl.furl.furl.set",
+      "furl.furl.Query.load"
+    ],
+    [
+      "furl.furl.furl.set",
+      "furl.furl.furl.__setattr__"
+    ],
+    [
+      "furl.furl.furl.set",
+      "furl.furl.furl.load"
+    ],
+    [
+      "furl.furl.furl.set",
+      "furl.furl.furl.set.present"
+    ],
+    [
+      "furl.furl.furl.set",
+      "furl.furl.furl.url"
+    ],
+    [
+      "furl.furl.furl.tostr",
+      "furl.furl.Fragment.__str__"
+    ],
+    [
+      "furl.furl.furl.tostr",
+      "furl.furl.Path.__str__"
+    ],
+    [
+      "furl.furl.furl.tostr",
+      "furl.furl.Query.encode"
+    ],
+    [
+      "furl.furl.furl.tostr",
+      "furl.furl.furl.netloc"
+    ],
+    [
+      "furl.furl.furl.tostr",
+      "furl.furl.furl.scheme"
+    ],
+    [
+      "furl.furl.furl.tostr",
+      "furl.furl.strip_scheme"
+    ],
+    [
+      "furl.furl.furl.url",
+      "furl.furl.furl.load"
+    ],
+    [
+      "furl.furl.furl.url",
+      "furl.furl.furl.tostr"
+    ],
+    [
+      "furl.furl.get_scheme",
+      "furl.furl.is_valid_scheme"
+    ],
+    [
+      "furl.furl.has_netloc",
+      "furl.furl.get_scheme"
+    ],
+    [
+      "furl.furl.idna_decode",
+      "furl.common.callable_attr"
+    ],
+    [
+      "furl.furl.idna_decode",
+      "furl.furl.utf8"
+    ],
+    [
+      "furl.furl.idna_encode",
+      "furl.common.callable_attr"
+    ],
+    [
+      "furl.furl.non_string_iterable",
+      "furl.common.callable_attr"
+    ],
+    [
+      "furl.furl.quacks_like_a_path_with_segments",
+      "furl.common.is_iterable_but_not_string"
+    ],
+    [
+      "furl.furl.set_scheme",
+      "furl.furl.strip_scheme"
+    ],
+    [
+      "furl.furl.strip_scheme",
+      "furl.furl.get_scheme"
+    ],
+    [
+      "furl.furl.urljoin",
+      "furl.furl.get_scheme"
+    ],
+    [
+      "furl.furl.urljoin",
+      "furl.furl.has_netloc"
+    ],
+    [
+      "furl.furl.urljoin",
+      "furl.furl.set_scheme"
+    ],
+    [
+      "furl.furl.urlsplit",
+      "furl.furl.get_scheme"
+    ],
+    [
+      "furl.furl.urlsplit",
+      "furl.furl.set_scheme"
+    ],
+    [
+      "furl.furl.urlsplit",
+      "furl.furl.strip_scheme"
+    ],
+    [
+      "furl.omdict1D.omdict1D.__setitem__",
+      "furl.omdict1D.omdict1D._set"
+    ],
+    [
+      "furl.omdict1D.omdict1D._bin_update_items",
+      "furl.common.is_iterable_but_not_string"
+    ],
+    [
+      "furl.omdict1D.omdict1D._set",
+      "furl.common.is_iterable_but_not_string"
+    ],
+    [
+      "furl.omdict1D.omdict1D.add",
+      "furl.common.is_iterable_but_not_string"
+    ],
+    [
+      "furl.omdict1D.omdict1D.set",
+      "furl.omdict1D.omdict1D._set"
+    ]
+  ],
+  "symbols": {
+    "furl": {
+      "file": "furl/__init__.py",
+      "kind": "module",
+      "line": 1
+    },
+    "furl.__version__": {
+      "file": "furl/__version__.py",
+      "kind": "module",
+      "line": 1
+    },
+    "furl.common": {
+      "file": "furl/common.py",
+      "kind": "module",
+      "line": 1
+    },
+    "furl.common.callable_attr": {
+      "file": "furl/common.py",
+      "kind": "function",
+      "line": 19
+    },
+    "furl.common.is_iterable_but_not_string": {
+      "file": "furl/common.py",
+      "kind": "function",
+      "line": 23
+    },
+    "furl.compat": {
+      "file": "furl/compat.py",
+      "kind": "module",
+      "line": 1
+    },
+    "furl.compat.UnicodeMixin": {
+      "file": "furl/compat.py",
+      "kind": "class",
+      "line": 28
+    },
+    "furl.compat.UnicodeMixin.__str__": {
+      "file": "furl/compat.py",
+      "kind": "function",
+      "line": 36
+    },
+    "furl.furl": {
+      "file": "furl/furl.py",
+      "kind": "module",
+      "line": 1
+    },
+    "furl.furl.Fragment": {
+      "file": "furl/furl.py",
+      "kind": "class",
+      "line": 1174
+    },
+    "furl.furl.Fragment.__bool__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1279
+    },
+    "furl.furl.Fragment.__eq__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1268
+    },
+    "furl.furl.Fragment.__init__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1193
+    },
+    "furl.furl.Fragment.__ne__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1271
+    },
+    "furl.furl.Fragment.__repr__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1297
+    },
+    "furl.furl.Fragment.__setattr__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1274
+    },
+    "furl.furl.Fragment.__str__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1283
+    },
+    "furl.furl.Fragment.add": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1232
+    },
+    "furl.furl.Fragment.asdict": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1260
+    },
+    "furl.furl.Fragment.load": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1201
+    },
+    "furl.furl.Fragment.remove": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1250
+    },
+    "furl.furl.Fragment.set": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1240
+    },
+    "furl.furl.FragmentCompositionInterface": {
+      "file": "furl/furl.py",
+      "kind": "class",
+      "line": 1302
+    },
+    "furl.furl.FragmentCompositionInterface.__init__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1309
+    },
+    "furl.furl.FragmentCompositionInterface.__setattr__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1325
+    },
+    "furl.furl.FragmentCompositionInterface.fragment": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1313
+    },
+    "furl.furl.FragmentCompositionInterface.fragmentstr": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1317
+    },
+    "furl.furl.FragmentPathCompositionInterface": {
+      "file": "furl/furl.py",
+      "kind": "class",
+      "line": 783
+    },
+    "furl.furl.FragmentPathCompositionInterface.__init__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 793
+    },
+    "furl.furl.FragmentPathCompositionInterface._force_absolute": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 796
+    },
+    "furl.furl.Path": {
+      "file": "furl/furl.py",
+      "kind": "class",
+      "line": 450
+    },
+    "furl.furl.Path.__bool__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 641
+    },
+    "furl.furl.Path.__eq__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 635
+    },
+    "furl.furl.Path.__init__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 491
+    },
+    "furl.furl.Path.__ne__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 638
+    },
+    "furl.furl.Path.__repr__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 654
+    },
+    "furl.furl.Path.__str__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 645
+    },
+    "furl.furl.Path.__truediv__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 631
+    },
+    "furl.furl.Path._path_from_segments": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 690
+    },
+    "furl.furl.Path._segments_from_path": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 657
+    },
+    "furl.furl.Path.add": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 528
+    },
+    "furl.furl.Path.asdict": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 586
+    },
+    "furl.furl.Path.isabsolute": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 602
+    },
+    "furl.furl.Path.isdir": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 614
+    },
+    "furl.furl.Path.isfile": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 624
+    },
+    "furl.furl.Path.load": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 500
+    },
+    "furl.furl.Path.normalize": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 572
+    },
+    "furl.furl.Path.remove": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 559
+    },
+    "furl.furl.Path.set": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 555
+    },
+    "furl.furl.PathCompositionInterface": {
+      "file": "furl/furl.py",
+      "kind": "class",
+      "line": 704
+    },
+    "furl.furl.PathCompositionInterface.__init__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 710
+    },
+    "furl.furl.PathCompositionInterface.__setattr__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 740
+    },
+    "furl.furl.PathCompositionInterface._force_absolute": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 734
+    },
+    "furl.furl.PathCompositionInterface.path": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 721
+    },
+    "furl.furl.PathCompositionInterface.pathstr": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 725
+    },
+    "furl.furl.Query": {
+      "file": "furl/furl.py",
+      "kind": "class",
+      "line": 800
+    },
+    "furl.furl.Query.__bool__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1046
+    },
+    "furl.furl.Query.__eq__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1040
+    },
+    "furl.furl.Query.__init__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 903
+    },
+    "furl.furl.Query.__ne__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1043
+    },
+    "furl.furl.Query.__repr__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1053
+    },
+    "furl.furl.Query.__str__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1050
+    },
+    "furl.furl.Query._extract_items_from_querystr": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1104
+    },
+    "furl.furl.Query._items": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1056
+    },
+    "furl.furl.Query.add": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 915
+    },
+    "furl.furl.Query.asdict": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1034
+    },
+    "furl.furl.Query.encode": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 975
+    },
+    "furl.furl.Query.load": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 910
+    },
+    "furl.furl.Query.params": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 968
+    },
+    "furl.furl.Query.remove": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 939
+    },
+    "furl.furl.Query.set": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 920
+    },
+    "furl.furl.QueryCompositionInterface": {
+      "file": "furl/furl.py",
+      "kind": "class",
+      "line": 1134
+    },
+    "furl.furl.QueryCompositionInterface.__init__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1140
+    },
+    "furl.furl.QueryCompositionInterface.__setattr__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1163
+    },
+    "furl.furl.QueryCompositionInterface.args": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1157
+    },
+    "furl.furl.QueryCompositionInterface.query": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1144
+    },
+    "furl.furl.QueryCompositionInterface.querystr": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1148
+    },
+    "furl.furl.URLPathCompositionInterface": {
+      "file": "furl/furl.py",
+      "kind": "class",
+      "line": 755
+    },
+    "furl.furl.URLPathCompositionInterface.__init__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 775
+    },
+    "furl.furl.URLPathCompositionInterface._force_absolute": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 778
+    },
+    "furl.furl.attemptstr": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 99
+    },
+    "furl.furl.create_quote_fn": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 146
+    },
+    "furl.furl.create_quote_fn.quote_fn": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 147
+    },
+    "furl.furl.furl": {
+      "file": "furl/furl.py",
+      "kind": "class",
+      "line": 1336
+    },
+    "furl.furl.furl.__eq__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1875
+    },
+    "furl.furl.furl.__init__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1366
+    },
+    "furl.furl.furl.__ne__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1881
+    },
+    "furl.furl.furl.__repr__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1893
+    },
+    "furl.furl.furl.__setattr__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1884
+    },
+    "furl.furl.furl.__truediv__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1872
+    },
+    "furl.furl.furl.__unicode__": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1890
+    },
+    "furl.furl.furl.add": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1573
+    },
+    "furl.furl.furl.asdict": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1856
+    },
+    "furl.furl.furl.copy": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1853
+    },
+    "furl.furl.furl.host": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1432
+    },
+    "furl.furl.furl.join": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1845
+    },
+    "furl.furl.furl.load": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1388
+    },
+    "furl.furl.furl.netloc": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1495
+    },
+    "furl.furl.furl.origin": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1550
+    },
+    "furl.furl.furl.port": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1462
+    },
+    "furl.furl.furl.remove": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1754
+    },
+    "furl.furl.furl.scheme": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1422
+    },
+    "furl.furl.furl.set": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1622
+    },
+    "furl.furl.furl.set.present": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1684
+    },
+    "furl.furl.furl.tostr": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1821
+    },
+    "furl.furl.furl.url": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 1570
+    },
+    "furl.furl.get_scheme": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 244
+    },
+    "furl.furl.has_netloc": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 279
+    },
+    "furl.furl.idna_decode": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 125
+    },
+    "furl.furl.idna_encode": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 119
+    },
+    "furl.furl.is_valid_encoded_path_segment": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 210
+    },
+    "furl.furl.is_valid_encoded_query_key": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 216
+    },
+    "furl.furl.is_valid_encoded_query_value": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 222
+    },
+    "furl.furl.is_valid_host": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 232
+    },
+    "furl.furl.is_valid_port": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 131
+    },
+    "furl.furl.is_valid_scheme": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 227
+    },
+    "furl.furl.join_path_segments": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 363
+    },
+    "furl.furl.lget": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 92
+    },
+    "furl.furl.non_string_iterable": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 113
+    },
+    "furl.furl.quacks_like_a_path_with_segments": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 444
+    },
+    "furl.furl.remove_path_segments": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 401
+    },
+    "furl.furl.set_scheme": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 270
+    },
+    "furl.furl.static_vars": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 138
+    },
+    "furl.furl.static_vars.decorator": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 139
+    },
+    "furl.furl.strip_scheme": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 262
+    },
+    "furl.furl.urljoin": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 327
+    },
+    "furl.furl.urlsplit": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 284
+    },
+    "furl.furl.utf8": {
+      "file": "furl/furl.py",
+      "kind": "function",
+      "line": 106
+    },
+    "furl.omdict1D": {
+      "file": "furl/omdict1D.py",
+      "kind": "module",
+      "line": 1
+    },
+    "furl.omdict1D.omdict1D": {
+      "file": "furl/omdict1D.py",
+      "kind": "class",
+      "line": 18
+    },
+    "furl.omdict1D.omdict1D.__setitem__": {
+      "file": "furl/omdict1D.py",
+      "kind": "function",
+      "line": 65
+    },
+    "furl.omdict1D.omdict1D._bin_update_items": {
+      "file": "furl/omdict1D.py",
+      "kind": "function",
+      "line": 68
+    },
+    "furl.omdict1D.omdict1D._set": {
+      "file": "furl/omdict1D.py",
+      "kind": "function",
+      "line": 107
+    },
+    "furl.omdict1D.omdict1D.add": {
+      "file": "furl/omdict1D.py",
+      "kind": "function",
+      "line": 49
+    },
+    "furl.omdict1D.omdict1D.set": {
+      "file": "furl/omdict1D.py",
+      "kind": "function",
+      "line": 62
+    }
+  }
+}

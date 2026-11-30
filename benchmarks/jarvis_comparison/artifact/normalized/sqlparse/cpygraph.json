@@ -1,0 +1,6764 @@
+{
+  "audit": [
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.__main__",
+        "sqlparse.cli.main"
+      ],
+      "raw": [
+        "sqlparse.__main__",
+        "sqlparse.cli.main"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.cli.main",
+        "sqlparse.cli._error"
+      ],
+      "raw": [
+        "sqlparse.cli.main",
+        "sqlparse.cli._error"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.cli.main",
+        "sqlparse.cli.create_parser"
+      ],
+      "raw": [
+        "sqlparse.cli.main",
+        "sqlparse.cli.create_parser"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.cli.main",
+        "sqlparse.format"
+      ],
+      "raw": [
+        "sqlparse.cli.main",
+        "sqlparse.format"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.cli.main",
+        "sqlparse.formatter.validate_options"
+      ],
+      "raw": [
+        "sqlparse.cli.main",
+        "sqlparse.formatter.validate_options"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.filter_stack.FilterStack.run",
+        "sqlparse.engine.grouping.group"
+      ],
+      "raw": [
+        "sqlparse.engine.filter_stack.FilterStack.run",
+        "sqlparse.engine.grouping.group"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.filter_stack.FilterStack.run",
+        "sqlparse.engine.statement_splitter.StatementSplitter.__init__"
+      ],
+      "raw": [
+        "sqlparse.engine.filter_stack.FilterStack.run",
+        "sqlparse.engine.statement_splitter.StatementSplitter.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.filter_stack.FilterStack.run",
+        "sqlparse.engine.statement_splitter.StatementSplitter.process"
+      ],
+      "raw": [
+        "sqlparse.engine.filter_stack.FilterStack.run",
+        "sqlparse.engine.statement_splitter.StatementSplitter.process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.filter_stack.FilterStack.run",
+        "sqlparse.filters.others.SerializerUnicode.process"
+      ],
+      "raw": [
+        "sqlparse.engine.filter_stack.FilterStack.run",
+        "sqlparse.filters.others.SerializerUnicode.process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.filter_stack.FilterStack.run",
+        "sqlparse.lexer.tokenize"
+      ],
+      "raw": [
+        "sqlparse.engine.filter_stack.FilterStack.run",
+        "sqlparse.lexer.tokenize"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.filter_stack.FilterStack.run",
+        "sqlparse.sql.TokenList.__iter__"
+      ],
+      "raw": [
+        "sqlparse.engine.filter_stack.FilterStack.run",
+        "sqlparse.sql.TokenList.__iter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping",
+        "sqlparse.utils.recurse"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping",
+        "sqlparse.utils.recurse"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping",
+        "sqlparse.utils.recurse.wrap"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping",
+        "sqlparse.utils.recurse.wrap"
+      ]
+    },
+    {
+      "callee_reason": "anonymous_or_implicit_function",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.<lambda1>"
+      ]
+    },
+    {
+      "callee_reason": "anonymous_or_implicit_function",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.<lambda2>"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping._group"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping._group"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_arrays.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_arrays.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_arrays.post"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_arrays.post"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_arrays.valid_next"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_arrays.valid_next"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_arrays.valid_prev"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_arrays.valid_prev"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_as.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_as.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_as.post"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_as.post"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_as.valid_next"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_as.valid_next"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_as.valid_prev"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_as.valid_prev"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_assignment.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_assignment.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_assignment.post"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_assignment.post"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_assignment.valid"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_assignment.valid"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_comparison.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_comparison.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_comparison.post"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_comparison.post"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_comparison.valid"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_comparison.valid"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_identifier_list.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_identifier_list.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_identifier_list.post"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_identifier_list.post"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_identifier_list.valid"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_identifier_list.valid"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_operator.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_operator.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_operator.post"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_operator.post"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_operator.valid"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_operator.valid"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_period.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_period.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_period.post"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_period.post"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_period.valid_next"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_period.valid_next"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_period.valid_prev"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_period.valid_prev"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typecasts.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typecasts.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typecasts.post"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typecasts.post"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typecasts.valid"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typecasts.valid"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typed_literal.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typed_literal.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typed_literal.match_to_extend"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typed_literal.match_to_extend"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typed_literal.post"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typed_literal.post"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typed_literal.valid_final"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typed_literal.valid_final"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typed_literal.valid_next"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typed_literal.valid_next"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typed_literal.valid_prev"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_typed_literal.valid_prev"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_tzcasts.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_tzcasts.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_tzcasts.post"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_tzcasts.post"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_tzcasts.valid_next"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_tzcasts.valid_next"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_tzcasts.valid_prev"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.engine.grouping.group_tzcasts.valid_prev"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.sql.TokenList.group_tokens"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.sql.TokenList.group_tokens"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.sql.TokenList.token_next"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group",
+        "sqlparse.sql.TokenList.token_next"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group_matching",
+        "sqlparse.engine.grouping._group_matching"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group_matching",
+        "sqlparse.engine.grouping._group_matching"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping._group_matching",
+        "sqlparse.sql.TokenList.group_tokens"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping._group_matching",
+        "sqlparse.sql.TokenList.group_tokens"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.align_comments",
+        "sqlparse.sql.TokenList.group_tokens"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.align_comments",
+        "sqlparse.sql.TokenList.group_tokens"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.align_comments",
+        "sqlparse.sql.TokenList.token_next_by"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.align_comments",
+        "sqlparse.sql.TokenList.token_next_by"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.align_comments",
+        "sqlparse.sql.TokenList.token_prev"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.align_comments",
+        "sqlparse.sql.TokenList.token_prev"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_arrays"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_arrays"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_as"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_as"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_assignment"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_assignment"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_begin"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_begin"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_brackets"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_brackets"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_case"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_case"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_comparison"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_comparison"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_for"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_for"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_identifier_list"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_identifier_list"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_if"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_if"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_operator"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_operator"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_order"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_order"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_parenthesis"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_parenthesis"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_period"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_period"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_typecasts"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_typecasts"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_typed_literal"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_typed_literal"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_tzcasts"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_tzcasts"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_values"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.engine.grouping.group_values"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.utils.recurse.wrap.wrapped_f"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group",
+        "sqlparse.utils.recurse.wrap.wrapped_f"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_aliased",
+        "sqlparse.sql.TokenList.group_tokens"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_aliased",
+        "sqlparse.sql.TokenList.group_tokens"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_aliased",
+        "sqlparse.sql.TokenList.token_next"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_aliased",
+        "sqlparse.sql.TokenList.token_next"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_aliased",
+        "sqlparse.sql.TokenList.token_next_by"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_aliased",
+        "sqlparse.sql.TokenList.token_next_by"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_arrays",
+        "sqlparse.engine.grouping._group"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_arrays",
+        "sqlparse.engine.grouping._group"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_arrays",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_arrays",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_arrays.valid_prev",
+        "sqlparse.utils.imt"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_arrays.valid_prev",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_as",
+        "sqlparse.engine.grouping._group"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_as",
+        "sqlparse.engine.grouping._group"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_as.valid_next",
+        "sqlparse.utils.imt"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_as.valid_next",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_assignment",
+        "sqlparse.engine.grouping._group"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_assignment",
+        "sqlparse.engine.grouping._group"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_assignment.post",
+        "sqlparse.sql.TokenList.token_next_by"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_assignment.post",
+        "sqlparse.sql.TokenList.token_next_by"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_assignment.valid",
+        "sqlparse.tokens._TokenType.__contains__"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_assignment.valid",
+        "sqlparse.tokens._TokenType.__contains__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_begin",
+        "sqlparse.engine.grouping._group_matching"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_begin",
+        "sqlparse.engine.grouping._group_matching"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_brackets",
+        "sqlparse.engine.grouping._group_matching"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_brackets",
+        "sqlparse.engine.grouping._group_matching"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_case",
+        "sqlparse.engine.grouping._group_matching"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_case",
+        "sqlparse.engine.grouping._group_matching"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_comments",
+        "sqlparse.sql.TokenList.group_tokens"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_comments",
+        "sqlparse.sql.TokenList.group_tokens"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_comments",
+        "sqlparse.sql.TokenList.token_next_by"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_comments",
+        "sqlparse.sql.TokenList.token_next_by"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_comments",
+        "sqlparse.sql.TokenList.token_not_matching"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_comments",
+        "sqlparse.sql.TokenList.token_not_matching"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_comments",
+        "sqlparse.sql.TokenList.token_prev"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_comments",
+        "sqlparse.sql.TokenList.token_prev"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "anonymous_or_implicit_function",
+      "canonical": null,
+      "raw": [
+        "sqlparse.engine.grouping.group_comments.<lambda1>",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_comparison",
+        "sqlparse.engine.grouping._group"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_comparison",
+        "sqlparse.engine.grouping._group"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_comparison.match",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_comparison.match",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_comparison.valid",
+        "sqlparse.utils.imt"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_comparison.valid",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_for",
+        "sqlparse.engine.grouping._group_matching"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_for",
+        "sqlparse.engine.grouping._group_matching"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_functions",
+        "sqlparse.sql.TokenList.group_tokens"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_functions",
+        "sqlparse.sql.TokenList.group_tokens"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_functions",
+        "sqlparse.sql.TokenList.token_next"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_functions",
+        "sqlparse.sql.TokenList.token_next"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_functions",
+        "sqlparse.sql.TokenList.token_next_by"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_functions",
+        "sqlparse.sql.TokenList.token_next_by"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_identifier",
+        "sqlparse.sql.TokenList.group_tokens"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_identifier",
+        "sqlparse.sql.TokenList.group_tokens"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_identifier",
+        "sqlparse.sql.TokenList.token_next_by"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_identifier",
+        "sqlparse.sql.TokenList.token_next_by"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_identifier",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_identifier",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_identifier_list",
+        "sqlparse.engine.grouping._group"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_identifier_list",
+        "sqlparse.engine.grouping._group"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_identifier_list.valid",
+        "sqlparse.utils.imt"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_identifier_list.valid",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_if",
+        "sqlparse.engine.grouping._group_matching"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_if",
+        "sqlparse.engine.grouping._group_matching"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_operator",
+        "sqlparse.engine.grouping._group"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_operator",
+        "sqlparse.engine.grouping._group"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_operator.match",
+        "sqlparse.utils.imt"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_operator.match",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_operator.valid",
+        "sqlparse.sql.Token.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_operator.valid",
+        "sqlparse.sql.Token.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_operator.valid",
+        "sqlparse.utils.imt"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_operator.valid",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_order",
+        "sqlparse.sql.TokenList.group_tokens"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_order",
+        "sqlparse.sql.TokenList.group_tokens"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_order",
+        "sqlparse.sql.TokenList.token_next_by"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_order",
+        "sqlparse.sql.TokenList.token_next_by"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_order",
+        "sqlparse.sql.TokenList.token_prev"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_order",
+        "sqlparse.sql.TokenList.token_prev"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_order",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_order",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_order",
+        "sqlparse.utils.imt"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_order",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_parenthesis",
+        "sqlparse.engine.grouping._group_matching"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_parenthesis",
+        "sqlparse.engine.grouping._group_matching"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_period",
+        "sqlparse.engine.grouping._group"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_period",
+        "sqlparse.engine.grouping._group"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_period.post",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_period.post",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_period.post",
+        "sqlparse.utils.imt"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_period.post",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_period.valid_prev",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_period.valid_prev",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_period.valid_prev",
+        "sqlparse.utils.imt"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_period.valid_prev",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_typecasts",
+        "sqlparse.engine.grouping._group"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_typecasts",
+        "sqlparse.engine.grouping._group"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_typed_literal",
+        "sqlparse.engine.grouping._group"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_typed_literal",
+        "sqlparse.engine.grouping._group"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_typed_literal.match",
+        "sqlparse.utils.imt"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_typed_literal.match",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_typed_literal.valid_final",
+        "sqlparse.sql.Token.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_typed_literal.valid_final",
+        "sqlparse.sql.Token.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_typed_literal.valid_next",
+        "sqlparse.sql.Token.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_typed_literal.valid_next",
+        "sqlparse.sql.Token.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_tzcasts",
+        "sqlparse.engine.grouping._group"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_tzcasts",
+        "sqlparse.engine.grouping._group"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_tzcasts.match",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_tzcasts.match",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_tzcasts.valid_next",
+        "sqlparse.sql.Token.match"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_tzcasts.valid_next",
+        "sqlparse.sql.Token.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_values",
+        "sqlparse.sql.TokenList.group_tokens"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_values",
+        "sqlparse.sql.TokenList.group_tokens"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_values",
+        "sqlparse.sql.TokenList.token_next"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_values",
+        "sqlparse.sql.TokenList.token_next"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_values",
+        "sqlparse.sql.TokenList.token_next_by"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_values",
+        "sqlparse.sql.TokenList.token_next_by"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_where",
+        "sqlparse.sql.TokenList._groupable_tokens"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_where",
+        "sqlparse.sql.TokenList._groupable_tokens"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_where",
+        "sqlparse.sql.TokenList.group_tokens"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_where",
+        "sqlparse.sql.TokenList.group_tokens"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_where",
+        "sqlparse.sql.TokenList.token_index"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_where",
+        "sqlparse.sql.TokenList.token_index"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.grouping.group_where",
+        "sqlparse.sql.TokenList.token_next_by"
+      ],
+      "raw": [
+        "sqlparse.engine.grouping.group_where",
+        "sqlparse.sql.TokenList.token_next_by"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.__init__",
+        "sqlparse.engine.statement_splitter.StatementSplitter._reset"
+      ],
+      "raw": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.__init__",
+        "sqlparse.engine.statement_splitter.StatementSplitter._reset"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel",
+        "sqlparse.tokens._TokenType.__contains__"
+      ],
+      "raw": [
+        "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel",
+        "sqlparse.tokens._TokenType.__contains__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.process",
+        "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel"
+      ],
+      "raw": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.process",
+        "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.process",
+        "sqlparse.engine.statement_splitter.StatementSplitter._reset"
+      ],
+      "raw": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.process",
+        "sqlparse.engine.statement_splitter.StatementSplitter._reset"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.process",
+        "sqlparse.sql.Token.__init__"
+      ],
+      "raw": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.process",
+        "sqlparse.sql.Token.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.process",
+        "sqlparse.sql.TokenList.__init__"
+      ],
+      "raw": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.process",
+        "sqlparse.sql.TokenList.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.process",
+        "sqlparse.sql.TokenList.__iter__"
+      ],
+      "raw": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.process",
+        "sqlparse.sql.TokenList.__iter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.process",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.engine.statement_splitter.StatementSplitter.process",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._next_token",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._next_token"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._next_token",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._next_token"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+        "sqlparse.sql.Token.__init__"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+        "sqlparse.sql.Token.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_identifierlist",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_identifierlist",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_identifierlist",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_identifierlist",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_statement",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_statement",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_statement",
+        "sqlparse.sql.TokenList.__init__"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_statement",
+        "sqlparse.sql.TokenList.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._next_token"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._next_token"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl",
+        "sqlparse.sql.Token.__init__"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl",
+        "sqlparse.sql.Token.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.process",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process"
+      ],
+      "raw": [
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.process",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter._process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.SerializerUnicode.process",
+        "sqlparse.utils.split_unquoted_newlines"
+      ],
+      "raw": [
+        "sqlparse.filters.others.SerializerUnicode.process",
+        "sqlparse.utils.split_unquoted_newlines"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.SpacesAroundOperatorsFilter._process",
+        "sqlparse.sql.Token.__init__"
+      ],
+      "raw": [
+        "sqlparse.filters.others.SpacesAroundOperatorsFilter._process",
+        "sqlparse.sql.Token.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.SpacesAroundOperatorsFilter.process",
+        "sqlparse.filters.others.SpacesAroundOperatorsFilter._process"
+      ],
+      "raw": [
+        "sqlparse.filters.others.SpacesAroundOperatorsFilter.process",
+        "sqlparse.filters.others.SpacesAroundOperatorsFilter._process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.SpacesAroundOperatorsFilter.process",
+        "sqlparse.filters.others.SpacesAroundOperatorsFilter.process"
+      ],
+      "raw": [
+        "sqlparse.filters.others.SpacesAroundOperatorsFilter.process",
+        "sqlparse.filters.others.SpacesAroundOperatorsFilter.process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.StripCommentsFilter._process",
+        "sqlparse.filters.others.StripCommentsFilter._process._get_insert_token"
+      ],
+      "raw": [
+        "sqlparse.filters.others.StripCommentsFilter._process",
+        "sqlparse.filters.others.StripCommentsFilter._process._get_insert_token"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.StripCommentsFilter._process",
+        "sqlparse.filters.others.StripCommentsFilter._process.get_next_comment"
+      ],
+      "raw": [
+        "sqlparse.filters.others.StripCommentsFilter._process",
+        "sqlparse.filters.others.StripCommentsFilter._process.get_next_comment"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.StripCommentsFilter._process._get_insert_token",
+        "sqlparse.sql.Token.__init__"
+      ],
+      "raw": [
+        "sqlparse.filters.others.StripCommentsFilter._process._get_insert_token",
+        "sqlparse.sql.Token.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.StripCommentsFilter._process._get_insert_token",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.filters.others.StripCommentsFilter._process._get_insert_token",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.StripCommentsFilter.process",
+        "sqlparse.filters.others.StripCommentsFilter._process"
+      ],
+      "raw": [
+        "sqlparse.filters.others.StripCommentsFilter.process",
+        "sqlparse.filters.others.StripCommentsFilter._process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.StripCommentsFilter.process",
+        "sqlparse.filters.others.StripCommentsFilter.process"
+      ],
+      "raw": [
+        "sqlparse.filters.others.StripCommentsFilter.process",
+        "sqlparse.filters.others.StripCommentsFilter.process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.StripWhitespaceFilter._stripws_identifierlist",
+        "sqlparse.filters.others.StripWhitespaceFilter._stripws_default"
+      ],
+      "raw": [
+        "sqlparse.filters.others.StripWhitespaceFilter._stripws_identifierlist",
+        "sqlparse.filters.others.StripWhitespaceFilter._stripws_default"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.StripWhitespaceFilter._stripws_parenthesis",
+        "sqlparse.filters.others.StripWhitespaceFilter._stripws_default"
+      ],
+      "raw": [
+        "sqlparse.filters.others.StripWhitespaceFilter._stripws_parenthesis",
+        "sqlparse.filters.others.StripWhitespaceFilter._stripws_default"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.StripWhitespaceFilter.process",
+        "sqlparse.filters.others.StripWhitespaceFilter._stripws"
+      ],
+      "raw": [
+        "sqlparse.filters.others.StripWhitespaceFilter.process",
+        "sqlparse.filters.others.StripWhitespaceFilter._stripws"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.others.StripWhitespaceFilter.process",
+        "sqlparse.filters.others.StripWhitespaceFilter.process"
+      ],
+      "raw": [
+        "sqlparse.filters.others.StripWhitespaceFilter.process",
+        "sqlparse.filters.others.StripWhitespaceFilter.process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.output.OutputFilter.process",
+        "sqlparse.filters.output.OutputFilter._process"
+      ],
+      "raw": [
+        "sqlparse.filters.output.OutputFilter.process",
+        "sqlparse.filters.output.OutputFilter._process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.output.OutputPHPFilter._process",
+        "sqlparse.sql.Token.__init__"
+      ],
+      "raw": [
+        "sqlparse.filters.output.OutputPHPFilter._process",
+        "sqlparse.sql.Token.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.output.OutputPythonFilter._process",
+        "sqlparse.sql.Token.__init__"
+      ],
+      "raw": [
+        "sqlparse.filters.output.OutputPythonFilter._process",
+        "sqlparse.sql.Token.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._get_offset",
+        "sqlparse.filters.reindent.ReindentFilter._flatten_up_to_token"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._get_offset",
+        "sqlparse.filters.reindent.ReindentFilter._flatten_up_to_token"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._get_offset",
+        "sqlparse.filters.reindent.ReindentFilter.leading_ws"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._get_offset",
+        "sqlparse.filters.reindent.ReindentFilter.leading_ws"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._next_token",
+        "sqlparse.filters.reindent.ReindentFilter._next_token"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._next_token",
+        "sqlparse.filters.reindent.ReindentFilter._next_token"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_case",
+        "sqlparse.filters.reindent.ReindentFilter._get_offset"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_case",
+        "sqlparse.filters.reindent.ReindentFilter._get_offset"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_case",
+        "sqlparse.filters.reindent.ReindentFilter._process_default"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_case",
+        "sqlparse.filters.reindent.ReindentFilter._process_default"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_case",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_case",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_default",
+        "sqlparse.filters.reindent.ReindentFilter._process"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_default",
+        "sqlparse.filters.reindent.ReindentFilter._process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_default",
+        "sqlparse.filters.reindent.ReindentFilter._split_kwds"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_default",
+        "sqlparse.filters.reindent.ReindentFilter._split_kwds"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_default",
+        "sqlparse.filters.reindent.ReindentFilter._split_statements"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_default",
+        "sqlparse.filters.reindent.ReindentFilter._split_statements"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_function",
+        "sqlparse.filters.reindent.ReindentFilter._process_default"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_function",
+        "sqlparse.filters.reindent.ReindentFilter._process_default"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+        "sqlparse.filters.reindent.ReindentFilter._get_offset"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+        "sqlparse.filters.reindent.ReindentFilter._get_offset"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+        "sqlparse.filters.reindent.ReindentFilter._process_default"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+        "sqlparse.filters.reindent.ReindentFilter._process_default"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+        "sqlparse.sql.Token.__init__"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+        "sqlparse.sql.Token.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+        "sqlparse.filters.reindent.ReindentFilter._get_offset"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+        "sqlparse.filters.reindent.ReindentFilter._get_offset"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+        "sqlparse.filters.reindent.ReindentFilter._process_default"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+        "sqlparse.filters.reindent.ReindentFilter._process_default"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_values",
+        "sqlparse.filters.reindent.ReindentFilter._get_offset"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_values",
+        "sqlparse.filters.reindent.ReindentFilter._get_offset"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_values",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_values",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_where",
+        "sqlparse.filters.reindent.ReindentFilter._process_default"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_where",
+        "sqlparse.filters.reindent.ReindentFilter._process_default"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._process_where",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._process_where",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._split_kwds",
+        "sqlparse.filters.reindent.ReindentFilter._next_token"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._split_kwds",
+        "sqlparse.filters.reindent.ReindentFilter._next_token"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._split_kwds",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._split_kwds",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._split_statements",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._split_statements",
+        "sqlparse.filters.reindent.ReindentFilter.nl"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter._split_statements",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter._split_statements",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter.nl",
+        "sqlparse.filters.reindent.ReindentFilter.leading_ws"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter.nl",
+        "sqlparse.filters.reindent.ReindentFilter.leading_ws"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter.nl",
+        "sqlparse.sql.Token.__init__"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter.nl",
+        "sqlparse.sql.Token.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter.process",
+        "sqlparse.filters.reindent.ReindentFilter._process"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter.process",
+        "sqlparse.filters.reindent.ReindentFilter._process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.reindent.ReindentFilter.process",
+        "sqlparse.sql.Token.__init__"
+      ],
+      "raw": [
+        "sqlparse.filters.reindent.ReindentFilter.process",
+        "sqlparse.sql.Token.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.right_margin.RightMarginFilter._process",
+        "sqlparse.filters.right_margin.RightMarginFilter._process"
+      ],
+      "raw": [
+        "sqlparse.filters.right_margin.RightMarginFilter._process",
+        "sqlparse.filters.right_margin.RightMarginFilter._process"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.right_margin.RightMarginFilter._process",
+        "sqlparse.sql.Token.__init__"
+      ],
+      "raw": [
+        "sqlparse.filters.right_margin.RightMarginFilter._process",
+        "sqlparse.sql.Token.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.right_margin.RightMarginFilter._process",
+        "sqlparse.sql.Token.__str__"
+      ],
+      "raw": [
+        "sqlparse.filters.right_margin.RightMarginFilter._process",
+        "sqlparse.sql.Token.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "sqlparse.filters.tokens.IdentifierCaseFilter",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.filters.tokens.TruncateStringFilter.process",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.filters.tokens.TruncateStringFilter.process",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.format",
+        "sqlparse.engine.filter_stack.FilterStack.__init__"
+      ],
+      "raw": [
+        "sqlparse.format",
+        "sqlparse.engine.filter_stack.FilterStack.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.format",
+        "sqlparse.engine.filter_stack.FilterStack.run"
+      ],
+      "raw": [
+        "sqlparse.format",
+        "sqlparse.engine.filter_stack.FilterStack.run"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.format",
+        "sqlparse.formatter.build_filter_stack"
+      ],
+      "raw": [
+        "sqlparse.format",
+        "sqlparse.formatter.build_filter_stack"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.format",
+        "sqlparse.formatter.validate_options"
+      ],
+      "raw": [
+        "sqlparse.format",
+        "sqlparse.formatter.validate_options"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.engine.filter_stack.FilterStack.enable_grouping"
+      ],
+      "raw": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.engine.filter_stack.FilterStack.enable_grouping"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.__init__"
+      ],
+      "raw": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.filters.aligned_indent.AlignedIndentFilter.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.filters.output.OutputFilter.__init__"
+      ],
+      "raw": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.filters.output.OutputFilter.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.filters.reindent.ReindentFilter.__init__"
+      ],
+      "raw": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.filters.reindent.ReindentFilter.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.filters.right_margin.RightMarginFilter.__init__"
+      ],
+      "raw": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.filters.right_margin.RightMarginFilter.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.filters.tokens.TruncateStringFilter.__init__"
+      ],
+      "raw": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.filters.tokens.TruncateStringFilter.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.filters.tokens._CaseFilter.__init__"
+      ],
+      "raw": [
+        "sqlparse.formatter.build_filter_stack",
+        "sqlparse.filters.tokens._CaseFilter.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.keywords",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.keywords",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.lexer.Lexer.get_tokens",
+        "sqlparse.utils.consume"
+      ],
+      "raw": [
+        "sqlparse.lexer.Lexer.get_tokens",
+        "sqlparse.utils.consume"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.lexer.tokenize",
+        "sqlparse.lexer.Lexer.get_tokens"
+      ],
+      "raw": [
+        "sqlparse.lexer.tokenize",
+        "sqlparse.lexer.Lexer.get_tokens"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.parse",
+        "sqlparse.parsestream"
+      ],
+      "raw": [
+        "sqlparse.parse",
+        "sqlparse.parsestream"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.parsestream",
+        "sqlparse.engine.filter_stack.FilterStack.__init__"
+      ],
+      "raw": [
+        "sqlparse.parsestream",
+        "sqlparse.engine.filter_stack.FilterStack.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.parsestream",
+        "sqlparse.engine.filter_stack.FilterStack.enable_grouping"
+      ],
+      "raw": [
+        "sqlparse.parsestream",
+        "sqlparse.engine.filter_stack.FilterStack.enable_grouping"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.parsestream",
+        "sqlparse.engine.filter_stack.FilterStack.run"
+      ],
+      "raw": [
+        "sqlparse.parsestream",
+        "sqlparse.engine.filter_stack.FilterStack.run"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.split",
+        "sqlparse.engine.filter_stack.FilterStack.__init__"
+      ],
+      "raw": [
+        "sqlparse.split",
+        "sqlparse.engine.filter_stack.FilterStack.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.split",
+        "sqlparse.engine.filter_stack.FilterStack.run"
+      ],
+      "raw": [
+        "sqlparse.split",
+        "sqlparse.engine.filter_stack.FilterStack.run"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.split",
+        "sqlparse.sql.TokenList.__iter__"
+      ],
+      "raw": [
+        "sqlparse.split",
+        "sqlparse.sql.TokenList.__iter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.split",
+        "sqlparse.sql.TokenList.__str__"
+      ],
+      "raw": [
+        "sqlparse.split",
+        "sqlparse.sql.TokenList.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Case.get_cases",
+        "sqlparse.sql.Token.match"
+      ],
+      "raw": [
+        "sqlparse.sql.Case.get_cases",
+        "sqlparse.sql.Token.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Case.get_cases",
+        "sqlparse.tokens._TokenType.__contains__"
+      ],
+      "raw": [
+        "sqlparse.sql.Case.get_cases",
+        "sqlparse.tokens._TokenType.__contains__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Comment.is_multiline",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.sql.Comment.is_multiline",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Function.get_parameters",
+        "sqlparse.utils.imt"
+      ],
+      "raw": [
+        "sqlparse.sql.Function.get_parameters",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Identifier.get_ordering",
+        "sqlparse.sql.TokenList.token_next_by"
+      ],
+      "raw": [
+        "sqlparse.sql.Identifier.get_ordering",
+        "sqlparse.sql.TokenList.token_next_by"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Identifier.get_ordering",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.sql.Identifier.get_ordering",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Identifier.get_typecast",
+        "sqlparse.sql.TokenList.token_next"
+      ],
+      "raw": [
+        "sqlparse.sql.Identifier.get_typecast",
+        "sqlparse.sql.TokenList.token_next"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Identifier.get_typecast",
+        "sqlparse.sql.TokenList.token_next_by"
+      ],
+      "raw": [
+        "sqlparse.sql.Identifier.get_typecast",
+        "sqlparse.sql.TokenList.token_next_by"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Identifier.is_wildcard",
+        "sqlparse.sql.TokenList.token_next_by"
+      ],
+      "raw": [
+        "sqlparse.sql.Identifier.is_wildcard",
+        "sqlparse.sql.TokenList.token_next_by"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.IdentifierList.get_identifiers",
+        "sqlparse.sql.Token.match"
+      ],
+      "raw": [
+        "sqlparse.sql.IdentifierList.get_identifiers",
+        "sqlparse.sql.Token.match"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Statement.get_type",
+        "sqlparse.sql.TokenList.token_first"
+      ],
+      "raw": [
+        "sqlparse.sql.Statement.get_type",
+        "sqlparse.sql.TokenList.token_first"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Statement.get_type",
+        "sqlparse.sql.TokenList.token_index"
+      ],
+      "raw": [
+        "sqlparse.sql.Statement.get_type",
+        "sqlparse.sql.TokenList.token_index"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Statement.get_type",
+        "sqlparse.sql.TokenList.token_next"
+      ],
+      "raw": [
+        "sqlparse.sql.Statement.get_type",
+        "sqlparse.sql.TokenList.token_next"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Statement.get_type",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.sql.Statement.get_type",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Token.__init__",
+        "sqlparse.tokens._TokenType.__contains__"
+      ],
+      "raw": [
+        "sqlparse.sql.Token.__init__",
+        "sqlparse.tokens._TokenType.__contains__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Token.__repr__",
+        "sqlparse.sql.Token._get_repr_name"
+      ],
+      "raw": [
+        "sqlparse.sql.Token.__repr__",
+        "sqlparse.sql.Token._get_repr_name"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Token.__repr__",
+        "sqlparse.sql.Token._get_repr_value"
+      ],
+      "raw": [
+        "sqlparse.sql.Token.__repr__",
+        "sqlparse.sql.Token._get_repr_value"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Token._get_repr_value",
+        "sqlparse.sql.Token.__str__"
+      ],
+      "raw": [
+        "sqlparse.sql.Token._get_repr_value",
+        "sqlparse.sql.Token.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.Token.match",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.sql.Token.match",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.__init__",
+        "sqlparse.sql.Token.__init__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.__init__",
+        "sqlparse.sql.Token.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.__init__",
+        "sqlparse.sql.TokenList.__iter__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.__init__",
+        "sqlparse.sql.TokenList.__iter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.__init__",
+        "sqlparse.sql.TokenList.__str__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.__init__",
+        "sqlparse.sql.TokenList.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.__init__",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.__init__",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.__iter__",
+        "sqlparse.sql.TokenList.__iter__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.__iter__",
+        "sqlparse.sql.TokenList.__iter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.__str__",
+        "sqlparse.sql.TokenList.__iter__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.__str__",
+        "sqlparse.sql.TokenList.__iter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.__str__",
+        "sqlparse.sql.TokenList.flatten"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.__str__",
+        "sqlparse.sql.TokenList.flatten"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList._get_first_name",
+        "sqlparse.sql.NameAliasMixin.get_real_name"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList._get_first_name",
+        "sqlparse.sql.NameAliasMixin.get_real_name"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList._get_first_name",
+        "sqlparse.sql.TokenList.__iter__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList._get_first_name",
+        "sqlparse.sql.TokenList.__iter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList._get_first_name",
+        "sqlparse.sql.TokenList.get_name"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList._get_first_name",
+        "sqlparse.sql.TokenList.get_name"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList._get_first_name",
+        "sqlparse.sql.TokenList.get_real_name"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList._get_first_name",
+        "sqlparse.sql.TokenList.get_real_name"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList._get_first_name",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList._get_first_name",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList._get_first_name",
+        "sqlparse.utils.remove_quotes"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList._get_first_name",
+        "sqlparse.utils.remove_quotes"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList._pprint_tree",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList._pprint_tree",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "anonymous_or_implicit_function",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "sqlparse.sql.TokenList._token_matching",
+        "sqlparse.engine.grouping.group_comments.<lambda1>"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList._token_matching",
+        "sqlparse.sql.TokenList.token_first.matcher"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList._token_matching",
+        "sqlparse.sql.TokenList.token_first.matcher"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList._token_matching",
+        "sqlparse.sql.TokenList.token_next.matcher"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList._token_matching",
+        "sqlparse.sql.TokenList.token_next.matcher"
+      ]
+    },
+    {
+      "callee_reason": "anonymous_or_implicit_function",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "sqlparse.sql.TokenList._token_matching",
+        "sqlparse.sql.TokenList.token_next_by.<lambda1>"
+      ]
+    },
+    {
+      "callee_reason": "anonymous_or_implicit_function",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "sqlparse.sql.TokenList._token_matching",
+        "sqlparse.sql.TokenList.token_not_matching.<listcomp>.<lambda1>"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.flatten",
+        "sqlparse.sql.TokenList.__iter__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.flatten",
+        "sqlparse.sql.TokenList.__iter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.flatten",
+        "sqlparse.sql.TokenList.flatten"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.flatten",
+        "sqlparse.sql.TokenList.flatten"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.get_name",
+        "sqlparse.sql.TokenList.get_alias"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.get_name",
+        "sqlparse.sql.TokenList.get_alias"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.get_name",
+        "sqlparse.sql.TokenList.get_real_name"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.get_name",
+        "sqlparse.sql.TokenList.get_real_name"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.get_parent_name",
+        "sqlparse.sql.TokenList.token_next_by"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.get_parent_name",
+        "sqlparse.sql.TokenList.token_next_by"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.get_parent_name",
+        "sqlparse.sql.TokenList.token_prev"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.get_parent_name",
+        "sqlparse.sql.TokenList.token_prev"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.get_parent_name",
+        "sqlparse.utils.remove_quotes"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.get_parent_name",
+        "sqlparse.utils.remove_quotes"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.get_sublists",
+        "sqlparse.sql.TokenList.__iter__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.get_sublists",
+        "sqlparse.sql.TokenList.__iter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.get_token_at_offset",
+        "sqlparse.sql.TokenList.__iter__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.get_token_at_offset",
+        "sqlparse.sql.TokenList.__iter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.get_token_at_offset",
+        "sqlparse.sql.TokenList.flatten"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.get_token_at_offset",
+        "sqlparse.sql.TokenList.flatten"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.group_tokens",
+        "sqlparse.sql.TokenList.__init__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.group_tokens",
+        "sqlparse.sql.TokenList.__init__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.group_tokens",
+        "sqlparse.sql.TokenList.__iter__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.group_tokens",
+        "sqlparse.sql.TokenList.__iter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.group_tokens",
+        "sqlparse.sql.TokenList.__str__"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.group_tokens",
+        "sqlparse.sql.TokenList.__str__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.has_alias",
+        "sqlparse.sql.TokenList.get_alias"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.has_alias",
+        "sqlparse.sql.TokenList.get_alias"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.insert_after",
+        "sqlparse.sql.TokenList.token_index"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.insert_after",
+        "sqlparse.sql.TokenList.token_index"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.insert_after",
+        "sqlparse.sql.TokenList.token_next"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.insert_after",
+        "sqlparse.sql.TokenList.token_next"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.insert_before",
+        "sqlparse.sql.TokenList.token_index"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.insert_before",
+        "sqlparse.sql.TokenList.token_index"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.token_first",
+        "sqlparse.sql.TokenList._token_matching"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.token_first",
+        "sqlparse.sql.TokenList._token_matching"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.token_first.matcher",
+        "sqlparse.utils.imt"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.token_first.matcher",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.token_index",
+        "sqlparse.sql.TokenList.token_index"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.token_index",
+        "sqlparse.sql.TokenList.token_index"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.token_matching",
+        "sqlparse.sql.TokenList._token_matching"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.token_matching",
+        "sqlparse.sql.TokenList._token_matching"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.token_next",
+        "sqlparse.sql.TokenList._token_matching"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.token_next",
+        "sqlparse.sql.TokenList._token_matching"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.token_next.matcher",
+        "sqlparse.utils.imt"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.token_next.matcher",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.token_next_by",
+        "sqlparse.sql.TokenList._token_matching"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.token_next_by",
+        "sqlparse.sql.TokenList._token_matching"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "anonymous_or_implicit_function",
+      "canonical": null,
+      "raw": [
+        "sqlparse.sql.TokenList.token_next_by.<lambda1>",
+        "sqlparse.utils.imt"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.token_not_matching",
+        "sqlparse.sql.TokenList._token_matching"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.token_not_matching",
+        "sqlparse.sql.TokenList._token_matching"
+      ]
+    },
+    {
+      "callee_reason": "anonymous_or_implicit_function",
+      "caller_reason": "included",
+      "canonical": null,
+      "raw": [
+        "sqlparse.sql.TokenList.token_not_matching",
+        "sqlparse.sql.TokenList.token_not_matching.<listcomp>.<lambda1>"
+      ]
+    },
+    {
+      "callee_reason": "anonymous_or_implicit_function",
+      "caller_reason": "anonymous_or_implicit_function",
+      "canonical": null,
+      "raw": [
+        "sqlparse.sql.TokenList.token_not_matching.<listcomp>.<lambda1>",
+        "sqlparse.engine.grouping.group_comments.<lambda1>"
+      ]
+    },
+    {
+      "callee_reason": "anonymous_or_implicit_function",
+      "caller_reason": "anonymous_or_implicit_function",
+      "canonical": null,
+      "raw": [
+        "sqlparse.sql.TokenList.token_not_matching.<listcomp>.<lambda1>",
+        "sqlparse.sql.TokenList.token_not_matching.<listcomp>.<lambda1>"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.sql.TokenList.token_prev",
+        "sqlparse.sql.TokenList.token_next"
+      ],
+      "raw": [
+        "sqlparse.sql.TokenList.token_prev",
+        "sqlparse.sql.TokenList.token_next"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "class_body",
+      "canonical": null,
+      "raw": [
+        "sqlparse.sql.TypedLiteral",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.tokens",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ],
+      "raw": [
+        "sqlparse.tokens",
+        "sqlparse.tokens._TokenType.__getattr__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.utils.imt",
+        "sqlparse.sql.TokenList.__iter__"
+      ],
+      "raw": [
+        "sqlparse.utils.imt",
+        "sqlparse.sql.TokenList.__iter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.engine.grouping.align_comments"
+      ],
+      "raw": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.engine.grouping.align_comments"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.engine.grouping.group_aliased"
+      ],
+      "raw": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.engine.grouping.group_aliased"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.engine.grouping.group_comments"
+      ],
+      "raw": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.engine.grouping.group_comments"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.engine.grouping.group_functions"
+      ],
+      "raw": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.engine.grouping.group_functions"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.engine.grouping.group_identifier"
+      ],
+      "raw": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.engine.grouping.group_identifier"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.engine.grouping.group_where"
+      ],
+      "raw": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.engine.grouping.group_where"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.sql.TokenList.__iter__"
+      ],
+      "raw": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.sql.TokenList.__iter__"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.sql.TokenList.get_sublists"
+      ],
+      "raw": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.sql.TokenList.get_sublists"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.utils.recurse.wrap.wrapped_f"
+      ],
+      "raw": [
+        "sqlparse.utils.recurse.wrap.wrapped_f",
+        "sqlparse.utils.recurse.wrap.wrapped_f"
+      ]
+    },
+    {
+      "callee_reason": "included",
+      "caller_reason": "included",
+      "canonical": [
+        "sqlparse.utils.split_unquoted_newlines",
+        "sqlparse.sql.TokenList.__str__"
+      ],
+      "raw": [
+        "sqlparse.utils.split_unquoted_newlines",
+        "sqlparse.sql.TokenList.__str__"
+      ]
+    }
+  ],
+  "fn": [
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.process"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter.process"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.filters.others.StripCommentsFilter.process"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.filters.others.StripWhitespaceFilter.process"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.filters.output.OutputFilter.process"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.filters.reindent.ReindentFilter.process"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.filters.right_margin.RightMarginFilter.process"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.engine.grouping._group_matching",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group_matching",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_assignment.match",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.engine.grouping.group_identifier_list.match",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.engine.grouping.group_period.match",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.engine.grouping.group_typecasts.match",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._next_token",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_identifierlist"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_statement"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+      "sqlparse.sql.Case.get_cases"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+      "sqlparse.sql.TokenList.insert_after"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+      "sqlparse.sql.TokenList.insert_before"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default",
+      "sqlparse.sql.TokenList.get_sublists"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default",
+      "sqlparse.sql.TokenList.token_index"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default",
+      "sqlparse.sql.TokenList.token_prev"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default",
+      "sqlparse.utils.offset"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_identifierlist",
+      "sqlparse.sql.IdentifierList.get_identifiers"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+      "sqlparse.sql.TokenList.insert_after"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+      "sqlparse.sql.TokenList.insert_before"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+      "sqlparse.utils.indent"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds",
+      "sqlparse.sql.TokenList.insert_before"
+    ],
+    [
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter._process",
+      "sqlparse.sql.TokenList.insert_after"
+    ],
+    [
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter._process",
+      "sqlparse.sql.TokenList.insert_before"
+    ],
+    [
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter._process",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter._process",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter._process",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter._process",
+      "sqlparse.sql.TokenList.token_prev"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter._process.get_next_comment",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws",
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws_identifierlist"
+    ],
+    [
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws",
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws_parenthesis"
+    ],
+    [
+      "sqlparse.filters.output.OutputFilter.process",
+      "sqlparse.sql.TokenList.__str__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._flatten_up_to_token",
+      "sqlparse.sql.TokenList.flatten"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._get_offset",
+      "sqlparse.sql.Token.__str__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._next_token",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process",
+      "sqlparse.filters.reindent.ReindentFilter._process_case"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process",
+      "sqlparse.filters.reindent.ReindentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process",
+      "sqlparse.filters.reindent.ReindentFilter._process_function"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process",
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process",
+      "sqlparse.filters.reindent.ReindentFilter._process_parenthesis"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process",
+      "sqlparse.filters.reindent.ReindentFilter._process_values"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process",
+      "sqlparse.filters.reindent.ReindentFilter._process_where"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_case",
+      "sqlparse.sql.Case.get_cases"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_case",
+      "sqlparse.sql.Token.flatten"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_case",
+      "sqlparse.sql.TokenList.__getitem__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_case",
+      "sqlparse.sql.TokenList.flatten"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_case",
+      "sqlparse.sql.TokenList.insert_before"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_case",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_case",
+      "sqlparse.utils.offset"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_default",
+      "sqlparse.sql.TokenList.get_sublists"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_function",
+      "sqlparse.sql.TokenList.__getitem__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.sql.IdentifierList.get_identifiers"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.sql.Token.flatten"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.sql.Token.within"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.sql.TokenList.flatten"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.sql.TokenList.insert_after"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.sql.TokenList.insert_before"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.sql.TokenList.token_index"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.sql.TokenList.token_prev"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.utils.indent"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.utils.offset"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+      "sqlparse.utils.indent"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+      "sqlparse.utils.offset"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_values",
+      "sqlparse.sql.TokenList.insert_after"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_values",
+      "sqlparse.sql.TokenList.insert_before"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_values",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_where",
+      "sqlparse.sql.TokenList.insert_before"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_where",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_where",
+      "sqlparse.utils.indent"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_kwds",
+      "sqlparse.sql.Token.__str__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_kwds",
+      "sqlparse.sql.TokenList.__str__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_kwds",
+      "sqlparse.sql.TokenList.insert_before"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_kwds",
+      "sqlparse.sql.TokenList.token_prev"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_statements",
+      "sqlparse.sql.TokenList.insert_before"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_statements",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_statements",
+      "sqlparse.sql.TokenList.token_prev"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter.process",
+      "sqlparse.sql.TokenList.__str__"
+    ],
+    [
+      "sqlparse.parse",
+      "sqlparse.engine.filter_stack.FilterStack.run"
+    ],
+    [
+      "sqlparse.sql.NameAliasMixin.get_alias",
+      "sqlparse.sql.TokenList._get_first_name"
+    ],
+    [
+      "sqlparse.sql.NameAliasMixin.get_alias",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.sql.NameAliasMixin.get_real_name",
+      "sqlparse.sql.TokenList._get_first_name"
+    ],
+    [
+      "sqlparse.sql.NameAliasMixin.get_real_name",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.sql.Token.__repr__",
+      "sqlparse.sql.TokenList._get_repr_name"
+    ],
+    [
+      "sqlparse.sql.Token._get_repr_name",
+      "sqlparse.tokens._TokenType.__repr__"
+    ],
+    [
+      "sqlparse.sql.Token._get_repr_value",
+      "sqlparse.sql.TokenList.__str__"
+    ],
+    [
+      "sqlparse.sql.TokenList._pprint_tree",
+      "sqlparse.sql.Token._get_repr_name"
+    ],
+    [
+      "sqlparse.sql.TokenList._pprint_tree",
+      "sqlparse.sql.Token._get_repr_value"
+    ],
+    [
+      "sqlparse.sql.TokenList._pprint_tree",
+      "sqlparse.sql.TokenList._get_repr_name"
+    ],
+    [
+      "sqlparse.sql.TokenList._pprint_tree",
+      "sqlparse.sql.TokenList._pprint_tree"
+    ],
+    [
+      "sqlparse.sql.TokenList.flatten",
+      "sqlparse.filters.output.OutputPHPFilter._process"
+    ],
+    [
+      "sqlparse.sql.TokenList.flatten",
+      "sqlparse.filters.output.OutputPythonFilter._process"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_name",
+      "sqlparse.sql.NameAliasMixin.get_alias"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_name",
+      "sqlparse.sql.NameAliasMixin.get_real_name"
+    ],
+    [
+      "sqlparse.sql.TokenList.has_alias",
+      "sqlparse.sql.NameAliasMixin.get_alias"
+    ]
+  ],
+  "fp": [
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.filters.others.SerializerUnicode.process"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.engine.grouping",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_arrays"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_as"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_assignment"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_begin"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_brackets"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_case"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_comparison"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_for"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_identifier_list"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_if"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_operator"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_order"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_parenthesis"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_period"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_typecasts"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_typed_literal"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_tzcasts"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_values"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.utils.recurse.wrap.wrapped_f"
+    ],
+    [
+      "sqlparse.engine.grouping.group_arrays",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_assignment.valid",
+      "sqlparse.tokens._TokenType.__contains__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comparison.match",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_identifier",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_order",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_period.post",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_period.valid_prev",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_tzcasts.match",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_where",
+      "sqlparse.sql.TokenList._groupable_tokens"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel",
+      "sqlparse.tokens._TokenType.__contains__"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.process",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.process",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter._process._get_insert_token",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._get_offset",
+      "sqlparse.filters.reindent.ReindentFilter.leading_ws"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_statements",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter.nl",
+      "sqlparse.filters.reindent.ReindentFilter.leading_ws"
+    ],
+    [
+      "sqlparse.filters.right_margin.RightMarginFilter._process",
+      "sqlparse.sql.Token.__str__"
+    ],
+    [
+      "sqlparse.filters.tokens.TruncateStringFilter.process",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.filters.tokens._CaseFilter.__init__"
+    ],
+    [
+      "sqlparse.split",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.split",
+      "sqlparse.sql.TokenList.__str__"
+    ],
+    [
+      "sqlparse.sql.Comment.is_multiline",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.Identifier.get_ordering",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.Statement.get_type",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.Token.match",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__init__",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__init__",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__iter__",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__str__",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList._get_first_name",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList._get_first_name",
+      "sqlparse.sql.TokenList.get_real_name"
+    ],
+    [
+      "sqlparse.sql.TokenList._get_first_name",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.TokenList._pprint_tree",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.TokenList.flatten",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_sublists",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_token_at_offset",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList.group_tokens",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.utils.imt",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.sql.TokenList.__iter__"
+    ]
+  ],
+  "predictions": [
+    [
+      "sqlparse.__main__",
+      "sqlparse.cli.main"
+    ],
+    [
+      "sqlparse.cli.main",
+      "sqlparse.cli._error"
+    ],
+    [
+      "sqlparse.cli.main",
+      "sqlparse.cli.create_parser"
+    ],
+    [
+      "sqlparse.cli.main",
+      "sqlparse.format"
+    ],
+    [
+      "sqlparse.cli.main",
+      "sqlparse.formatter.validate_options"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.engine.grouping.group"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.engine.statement_splitter.StatementSplitter.__init__"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.engine.statement_splitter.StatementSplitter.process"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.filters.others.SerializerUnicode.process"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.lexer.tokenize"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.engine.grouping",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping",
+      "sqlparse.utils.recurse"
+    ],
+    [
+      "sqlparse.engine.grouping",
+      "sqlparse.utils.recurse.wrap"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_arrays.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_arrays.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_arrays.valid_next"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_arrays.valid_prev"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_as.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_as.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_as.valid_next"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_as.valid_prev"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_assignment.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_assignment.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_assignment.valid"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_comparison.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_comparison.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_comparison.valid"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_identifier_list.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_identifier_list.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_identifier_list.valid"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_operator.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_operator.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_operator.valid"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_period.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_period.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_period.valid_next"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_period.valid_prev"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typecasts.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typecasts.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typecasts.valid"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typed_literal.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typed_literal.match_to_extend"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typed_literal.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typed_literal.valid_final"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typed_literal.valid_next"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typed_literal.valid_prev"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_tzcasts.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_tzcasts.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_tzcasts.valid_next"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_tzcasts.valid_prev"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.engine.grouping._group_matching",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping._group_matching",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.align_comments",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.align_comments",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.align_comments",
+      "sqlparse.sql.TokenList.token_prev"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_arrays"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_as"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_assignment"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_begin"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_brackets"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_case"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_comparison"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_for"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_identifier_list"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_if"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_operator"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_order"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_parenthesis"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_period"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_typecasts"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_typed_literal"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_tzcasts"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.engine.grouping.group_values"
+    ],
+    [
+      "sqlparse.engine.grouping.group",
+      "sqlparse.utils.recurse.wrap.wrapped_f"
+    ],
+    [
+      "sqlparse.engine.grouping.group_aliased",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_aliased",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.engine.grouping.group_aliased",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_arrays",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_arrays",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_arrays.valid_prev",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_as",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_as.valid_next",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_assignment",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_assignment.post",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_assignment.valid",
+      "sqlparse.tokens._TokenType.__contains__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_begin",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_brackets",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_case",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comments",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comments",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comments",
+      "sqlparse.sql.TokenList.token_not_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comments",
+      "sqlparse.sql.TokenList.token_prev"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comparison",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comparison.match",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comparison.valid",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_for",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_functions",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_functions",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.engine.grouping.group_functions",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_identifier",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_identifier",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_identifier",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_identifier_list",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_identifier_list.valid",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_if",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_operator",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_operator.match",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_operator.valid",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.engine.grouping.group_operator.valid",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_order",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_order",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_order",
+      "sqlparse.sql.TokenList.token_prev"
+    ],
+    [
+      "sqlparse.engine.grouping.group_order",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_order",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_parenthesis",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_period",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_period.post",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_period.post",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_period.valid_prev",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_period.valid_prev",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_typecasts",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_typed_literal",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_typed_literal.match",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_typed_literal.valid_final",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.engine.grouping.group_typed_literal.valid_next",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.engine.grouping.group_tzcasts",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_tzcasts.match",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.grouping.group_tzcasts.valid_next",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.engine.grouping.group_values",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_values",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.engine.grouping.group_values",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_where",
+      "sqlparse.sql.TokenList._groupable_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_where",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_where",
+      "sqlparse.sql.TokenList.token_index"
+    ],
+    [
+      "sqlparse.engine.grouping.group_where",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.__init__",
+      "sqlparse.engine.statement_splitter.StatementSplitter._reset"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel",
+      "sqlparse.tokens._TokenType.__contains__"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.process",
+      "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.process",
+      "sqlparse.engine.statement_splitter.StatementSplitter._reset"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.process",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.process",
+      "sqlparse.sql.TokenList.__init__"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.process",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.process",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._next_token",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._next_token"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_identifierlist",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_identifierlist",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_statement",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_statement",
+      "sqlparse.sql.TokenList.__init__"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._next_token"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.process",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process"
+    ],
+    [
+      "sqlparse.filters.others.SerializerUnicode.process",
+      "sqlparse.utils.split_unquoted_newlines"
+    ],
+    [
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter._process",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter.process",
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter._process"
+    ],
+    [
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter.process",
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter.process"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter._process",
+      "sqlparse.filters.others.StripCommentsFilter._process._get_insert_token"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter._process",
+      "sqlparse.filters.others.StripCommentsFilter._process.get_next_comment"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter._process._get_insert_token",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter._process._get_insert_token",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter.process",
+      "sqlparse.filters.others.StripCommentsFilter._process"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter.process",
+      "sqlparse.filters.others.StripCommentsFilter.process"
+    ],
+    [
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws_identifierlist",
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws_default"
+    ],
+    [
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws_parenthesis",
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws_default"
+    ],
+    [
+      "sqlparse.filters.others.StripWhitespaceFilter.process",
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws"
+    ],
+    [
+      "sqlparse.filters.others.StripWhitespaceFilter.process",
+      "sqlparse.filters.others.StripWhitespaceFilter.process"
+    ],
+    [
+      "sqlparse.filters.output.OutputFilter.process",
+      "sqlparse.filters.output.OutputFilter._process"
+    ],
+    [
+      "sqlparse.filters.output.OutputPHPFilter._process",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.output.OutputPythonFilter._process",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._get_offset",
+      "sqlparse.filters.reindent.ReindentFilter._flatten_up_to_token"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._get_offset",
+      "sqlparse.filters.reindent.ReindentFilter.leading_ws"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._next_token",
+      "sqlparse.filters.reindent.ReindentFilter._next_token"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_case",
+      "sqlparse.filters.reindent.ReindentFilter._get_offset"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_case",
+      "sqlparse.filters.reindent.ReindentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_case",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_default",
+      "sqlparse.filters.reindent.ReindentFilter._process"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_default",
+      "sqlparse.filters.reindent.ReindentFilter._split_kwds"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_default",
+      "sqlparse.filters.reindent.ReindentFilter._split_statements"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_function",
+      "sqlparse.filters.reindent.ReindentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.filters.reindent.ReindentFilter._get_offset"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.filters.reindent.ReindentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+      "sqlparse.filters.reindent.ReindentFilter._get_offset"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+      "sqlparse.filters.reindent.ReindentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_values",
+      "sqlparse.filters.reindent.ReindentFilter._get_offset"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_values",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_where",
+      "sqlparse.filters.reindent.ReindentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_where",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_kwds",
+      "sqlparse.filters.reindent.ReindentFilter._next_token"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_kwds",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_statements",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_statements",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter.nl",
+      "sqlparse.filters.reindent.ReindentFilter.leading_ws"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter.nl",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter.process",
+      "sqlparse.filters.reindent.ReindentFilter._process"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter.process",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.right_margin.RightMarginFilter._process",
+      "sqlparse.filters.right_margin.RightMarginFilter._process"
+    ],
+    [
+      "sqlparse.filters.right_margin.RightMarginFilter._process",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.right_margin.RightMarginFilter._process",
+      "sqlparse.sql.Token.__str__"
+    ],
+    [
+      "sqlparse.filters.tokens.TruncateStringFilter.process",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.format",
+      "sqlparse.engine.filter_stack.FilterStack.__init__"
+    ],
+    [
+      "sqlparse.format",
+      "sqlparse.engine.filter_stack.FilterStack.run"
+    ],
+    [
+      "sqlparse.format",
+      "sqlparse.formatter.build_filter_stack"
+    ],
+    [
+      "sqlparse.format",
+      "sqlparse.formatter.validate_options"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.engine.filter_stack.FilterStack.enable_grouping"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.__init__"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.filters.output.OutputFilter.__init__"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.filters.reindent.ReindentFilter.__init__"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.filters.right_margin.RightMarginFilter.__init__"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.filters.tokens.TruncateStringFilter.__init__"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.filters.tokens._CaseFilter.__init__"
+    ],
+    [
+      "sqlparse.keywords",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.lexer.Lexer.get_tokens",
+      "sqlparse.utils.consume"
+    ],
+    [
+      "sqlparse.lexer.tokenize",
+      "sqlparse.lexer.Lexer.get_tokens"
+    ],
+    [
+      "sqlparse.parse",
+      "sqlparse.parsestream"
+    ],
+    [
+      "sqlparse.parsestream",
+      "sqlparse.engine.filter_stack.FilterStack.__init__"
+    ],
+    [
+      "sqlparse.parsestream",
+      "sqlparse.engine.filter_stack.FilterStack.enable_grouping"
+    ],
+    [
+      "sqlparse.parsestream",
+      "sqlparse.engine.filter_stack.FilterStack.run"
+    ],
+    [
+      "sqlparse.split",
+      "sqlparse.engine.filter_stack.FilterStack.__init__"
+    ],
+    [
+      "sqlparse.split",
+      "sqlparse.engine.filter_stack.FilterStack.run"
+    ],
+    [
+      "sqlparse.split",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.split",
+      "sqlparse.sql.TokenList.__str__"
+    ],
+    [
+      "sqlparse.sql.Case.get_cases",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.sql.Case.get_cases",
+      "sqlparse.tokens._TokenType.__contains__"
+    ],
+    [
+      "sqlparse.sql.Comment.is_multiline",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.Function.get_parameters",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.sql.Identifier.get_ordering",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.sql.Identifier.get_ordering",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.Identifier.get_typecast",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.sql.Identifier.get_typecast",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.sql.Identifier.is_wildcard",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.sql.IdentifierList.get_identifiers",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.sql.Statement.get_type",
+      "sqlparse.sql.TokenList.token_first"
+    ],
+    [
+      "sqlparse.sql.Statement.get_type",
+      "sqlparse.sql.TokenList.token_index"
+    ],
+    [
+      "sqlparse.sql.Statement.get_type",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.sql.Statement.get_type",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.Token.__init__",
+      "sqlparse.tokens._TokenType.__contains__"
+    ],
+    [
+      "sqlparse.sql.Token.__repr__",
+      "sqlparse.sql.Token._get_repr_name"
+    ],
+    [
+      "sqlparse.sql.Token.__repr__",
+      "sqlparse.sql.Token._get_repr_value"
+    ],
+    [
+      "sqlparse.sql.Token._get_repr_value",
+      "sqlparse.sql.Token.__str__"
+    ],
+    [
+      "sqlparse.sql.Token.match",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__init__",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__init__",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__init__",
+      "sqlparse.sql.TokenList.__str__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__init__",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__iter__",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__str__",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__str__",
+      "sqlparse.sql.TokenList.flatten"
+    ],
+    [
+      "sqlparse.sql.TokenList._get_first_name",
+      "sqlparse.sql.NameAliasMixin.get_real_name"
+    ],
+    [
+      "sqlparse.sql.TokenList._get_first_name",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList._get_first_name",
+      "sqlparse.sql.TokenList.get_name"
+    ],
+    [
+      "sqlparse.sql.TokenList._get_first_name",
+      "sqlparse.sql.TokenList.get_real_name"
+    ],
+    [
+      "sqlparse.sql.TokenList._get_first_name",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.TokenList._get_first_name",
+      "sqlparse.utils.remove_quotes"
+    ],
+    [
+      "sqlparse.sql.TokenList._pprint_tree",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.sql.TokenList._token_matching",
+      "sqlparse.sql.TokenList.token_first.matcher"
+    ],
+    [
+      "sqlparse.sql.TokenList._token_matching",
+      "sqlparse.sql.TokenList.token_next.matcher"
+    ],
+    [
+      "sqlparse.sql.TokenList.flatten",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList.flatten",
+      "sqlparse.sql.TokenList.flatten"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_name",
+      "sqlparse.sql.TokenList.get_alias"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_name",
+      "sqlparse.sql.TokenList.get_real_name"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_parent_name",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_parent_name",
+      "sqlparse.sql.TokenList.token_prev"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_parent_name",
+      "sqlparse.utils.remove_quotes"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_sublists",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_token_at_offset",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_token_at_offset",
+      "sqlparse.sql.TokenList.flatten"
+    ],
+    [
+      "sqlparse.sql.TokenList.group_tokens",
+      "sqlparse.sql.TokenList.__init__"
+    ],
+    [
+      "sqlparse.sql.TokenList.group_tokens",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.sql.TokenList.group_tokens",
+      "sqlparse.sql.TokenList.__str__"
+    ],
+    [
+      "sqlparse.sql.TokenList.has_alias",
+      "sqlparse.sql.TokenList.get_alias"
+    ],
+    [
+      "sqlparse.sql.TokenList.insert_after",
+      "sqlparse.sql.TokenList.token_index"
+    ],
+    [
+      "sqlparse.sql.TokenList.insert_after",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.sql.TokenList.insert_before",
+      "sqlparse.sql.TokenList.token_index"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_first",
+      "sqlparse.sql.TokenList._token_matching"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_first.matcher",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_index",
+      "sqlparse.sql.TokenList.token_index"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_matching",
+      "sqlparse.sql.TokenList._token_matching"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_next",
+      "sqlparse.sql.TokenList._token_matching"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_next.matcher",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_next_by",
+      "sqlparse.sql.TokenList._token_matching"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_not_matching",
+      "sqlparse.sql.TokenList._token_matching"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_prev",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.tokens",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.utils.imt",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.engine.grouping.align_comments"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.engine.grouping.group_aliased"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.engine.grouping.group_comments"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.engine.grouping.group_functions"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.engine.grouping.group_identifier"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.engine.grouping.group_where"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.sql.TokenList.__iter__"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.sql.TokenList.get_sublists"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.utils.recurse.wrap.wrapped_f"
+    ],
+    [
+      "sqlparse.utils.split_unquoted_newlines",
+      "sqlparse.sql.TokenList.__str__"
+    ]
+  ],
+  "tp": [
+    [
+      "sqlparse.__main__",
+      "sqlparse.cli.main"
+    ],
+    [
+      "sqlparse.cli.main",
+      "sqlparse.cli._error"
+    ],
+    [
+      "sqlparse.cli.main",
+      "sqlparse.cli.create_parser"
+    ],
+    [
+      "sqlparse.cli.main",
+      "sqlparse.format"
+    ],
+    [
+      "sqlparse.cli.main",
+      "sqlparse.formatter.validate_options"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.engine.grouping.group"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.engine.statement_splitter.StatementSplitter.__init__"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.engine.statement_splitter.StatementSplitter.process"
+    ],
+    [
+      "sqlparse.engine.filter_stack.FilterStack.run",
+      "sqlparse.lexer.tokenize"
+    ],
+    [
+      "sqlparse.engine.grouping",
+      "sqlparse.utils.recurse"
+    ],
+    [
+      "sqlparse.engine.grouping",
+      "sqlparse.utils.recurse.wrap"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_arrays.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_arrays.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_arrays.valid_next"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_arrays.valid_prev"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_as.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_as.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_as.valid_next"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_as.valid_prev"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_assignment.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_assignment.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_assignment.valid"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_comparison.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_comparison.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_comparison.valid"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_identifier_list.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_identifier_list.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_identifier_list.valid"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_operator.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_operator.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_operator.valid"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_period.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_period.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_period.valid_next"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_period.valid_prev"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typecasts.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typecasts.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typecasts.valid"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typed_literal.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typed_literal.match_to_extend"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typed_literal.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typed_literal.valid_final"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typed_literal.valid_next"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_typed_literal.valid_prev"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_tzcasts.match"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_tzcasts.post"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_tzcasts.valid_next"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.engine.grouping.group_tzcasts.valid_prev"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping._group",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.engine.grouping._group_matching",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping._group_matching",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.align_comments",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.align_comments",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.align_comments",
+      "sqlparse.sql.TokenList.token_prev"
+    ],
+    [
+      "sqlparse.engine.grouping.group_aliased",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_aliased",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.engine.grouping.group_aliased",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_arrays",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_arrays.valid_prev",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_as",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_as.valid_next",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_assignment",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_assignment.post",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_begin",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_brackets",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_case",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comments",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comments",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comments",
+      "sqlparse.sql.TokenList.token_not_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comments",
+      "sqlparse.sql.TokenList.token_prev"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comparison",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_comparison.valid",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_for",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_functions",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_functions",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.engine.grouping.group_functions",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_identifier",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_identifier",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_identifier_list",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_identifier_list.valid",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_if",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_operator",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_operator.match",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_operator.valid",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.engine.grouping.group_operator.valid",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_order",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_order",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_order",
+      "sqlparse.sql.TokenList.token_prev"
+    ],
+    [
+      "sqlparse.engine.grouping.group_order",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_parenthesis",
+      "sqlparse.engine.grouping._group_matching"
+    ],
+    [
+      "sqlparse.engine.grouping.group_period",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_period.post",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_period.valid_prev",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_typecasts",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_typed_literal",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_typed_literal.match",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.engine.grouping.group_typed_literal.valid_final",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.engine.grouping.group_typed_literal.valid_next",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.engine.grouping.group_tzcasts",
+      "sqlparse.engine.grouping._group"
+    ],
+    [
+      "sqlparse.engine.grouping.group_tzcasts.valid_next",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.engine.grouping.group_values",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_values",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.engine.grouping.group_values",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.grouping.group_where",
+      "sqlparse.sql.TokenList.group_tokens"
+    ],
+    [
+      "sqlparse.engine.grouping.group_where",
+      "sqlparse.sql.TokenList.token_index"
+    ],
+    [
+      "sqlparse.engine.grouping.group_where",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.__init__",
+      "sqlparse.engine.statement_splitter.StatementSplitter._reset"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.process",
+      "sqlparse.engine.statement_splitter.StatementSplitter._change_splitlevel"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.process",
+      "sqlparse.engine.statement_splitter.StatementSplitter._reset"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.process",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.engine.statement_splitter.StatementSplitter.process",
+      "sqlparse.sql.TokenList.__init__"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._next_token",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._next_token"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_case",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_identifierlist",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_identifierlist",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_parenthesis",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_statement",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process_statement",
+      "sqlparse.sql.TokenList.__init__"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._next_token"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._split_kwds",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.nl",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.process",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter._process"
+    ],
+    [
+      "sqlparse.filters.others.SerializerUnicode.process",
+      "sqlparse.utils.split_unquoted_newlines"
+    ],
+    [
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter._process",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter.process",
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter._process"
+    ],
+    [
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter.process",
+      "sqlparse.filters.others.SpacesAroundOperatorsFilter.process"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter._process",
+      "sqlparse.filters.others.StripCommentsFilter._process._get_insert_token"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter._process",
+      "sqlparse.filters.others.StripCommentsFilter._process.get_next_comment"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter._process._get_insert_token",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter.process",
+      "sqlparse.filters.others.StripCommentsFilter._process"
+    ],
+    [
+      "sqlparse.filters.others.StripCommentsFilter.process",
+      "sqlparse.filters.others.StripCommentsFilter.process"
+    ],
+    [
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws_identifierlist",
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws_default"
+    ],
+    [
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws_parenthesis",
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws_default"
+    ],
+    [
+      "sqlparse.filters.others.StripWhitespaceFilter.process",
+      "sqlparse.filters.others.StripWhitespaceFilter._stripws"
+    ],
+    [
+      "sqlparse.filters.others.StripWhitespaceFilter.process",
+      "sqlparse.filters.others.StripWhitespaceFilter.process"
+    ],
+    [
+      "sqlparse.filters.output.OutputFilter.process",
+      "sqlparse.filters.output.OutputFilter._process"
+    ],
+    [
+      "sqlparse.filters.output.OutputPHPFilter._process",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.output.OutputPythonFilter._process",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._get_offset",
+      "sqlparse.filters.reindent.ReindentFilter._flatten_up_to_token"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._next_token",
+      "sqlparse.filters.reindent.ReindentFilter._next_token"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_case",
+      "sqlparse.filters.reindent.ReindentFilter._get_offset"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_case",
+      "sqlparse.filters.reindent.ReindentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_case",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_default",
+      "sqlparse.filters.reindent.ReindentFilter._process"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_default",
+      "sqlparse.filters.reindent.ReindentFilter._split_kwds"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_default",
+      "sqlparse.filters.reindent.ReindentFilter._split_statements"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_function",
+      "sqlparse.filters.reindent.ReindentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.filters.reindent.ReindentFilter._get_offset"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.filters.reindent.ReindentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_identifierlist",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+      "sqlparse.filters.reindent.ReindentFilter._get_offset"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+      "sqlparse.filters.reindent.ReindentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_parenthesis",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_values",
+      "sqlparse.filters.reindent.ReindentFilter._get_offset"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_values",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_where",
+      "sqlparse.filters.reindent.ReindentFilter._process_default"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._process_where",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_kwds",
+      "sqlparse.filters.reindent.ReindentFilter._next_token"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_kwds",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter._split_statements",
+      "sqlparse.filters.reindent.ReindentFilter.nl"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter.nl",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter.process",
+      "sqlparse.filters.reindent.ReindentFilter._process"
+    ],
+    [
+      "sqlparse.filters.reindent.ReindentFilter.process",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.filters.right_margin.RightMarginFilter._process",
+      "sqlparse.filters.right_margin.RightMarginFilter._process"
+    ],
+    [
+      "sqlparse.filters.right_margin.RightMarginFilter._process",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.format",
+      "sqlparse.engine.filter_stack.FilterStack.__init__"
+    ],
+    [
+      "sqlparse.format",
+      "sqlparse.engine.filter_stack.FilterStack.run"
+    ],
+    [
+      "sqlparse.format",
+      "sqlparse.formatter.build_filter_stack"
+    ],
+    [
+      "sqlparse.format",
+      "sqlparse.formatter.validate_options"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.engine.filter_stack.FilterStack.enable_grouping"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.filters.aligned_indent.AlignedIndentFilter.__init__"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.filters.output.OutputFilter.__init__"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.filters.reindent.ReindentFilter.__init__"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.filters.right_margin.RightMarginFilter.__init__"
+    ],
+    [
+      "sqlparse.formatter.build_filter_stack",
+      "sqlparse.filters.tokens.TruncateStringFilter.__init__"
+    ],
+    [
+      "sqlparse.keywords",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.lexer.Lexer.get_tokens",
+      "sqlparse.utils.consume"
+    ],
+    [
+      "sqlparse.lexer.tokenize",
+      "sqlparse.lexer.Lexer.get_tokens"
+    ],
+    [
+      "sqlparse.parse",
+      "sqlparse.parsestream"
+    ],
+    [
+      "sqlparse.parsestream",
+      "sqlparse.engine.filter_stack.FilterStack.__init__"
+    ],
+    [
+      "sqlparse.parsestream",
+      "sqlparse.engine.filter_stack.FilterStack.enable_grouping"
+    ],
+    [
+      "sqlparse.parsestream",
+      "sqlparse.engine.filter_stack.FilterStack.run"
+    ],
+    [
+      "sqlparse.split",
+      "sqlparse.engine.filter_stack.FilterStack.__init__"
+    ],
+    [
+      "sqlparse.split",
+      "sqlparse.engine.filter_stack.FilterStack.run"
+    ],
+    [
+      "sqlparse.sql.Case.get_cases",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.sql.Case.get_cases",
+      "sqlparse.tokens._TokenType.__contains__"
+    ],
+    [
+      "sqlparse.sql.Function.get_parameters",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.sql.Identifier.get_ordering",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.sql.Identifier.get_typecast",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.sql.Identifier.get_typecast",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.sql.Identifier.is_wildcard",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.sql.IdentifierList.get_identifiers",
+      "sqlparse.sql.Token.match"
+    ],
+    [
+      "sqlparse.sql.Statement.get_type",
+      "sqlparse.sql.TokenList.token_first"
+    ],
+    [
+      "sqlparse.sql.Statement.get_type",
+      "sqlparse.sql.TokenList.token_index"
+    ],
+    [
+      "sqlparse.sql.Statement.get_type",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.sql.Token.__init__",
+      "sqlparse.tokens._TokenType.__contains__"
+    ],
+    [
+      "sqlparse.sql.Token.__repr__",
+      "sqlparse.sql.Token._get_repr_name"
+    ],
+    [
+      "sqlparse.sql.Token.__repr__",
+      "sqlparse.sql.Token._get_repr_value"
+    ],
+    [
+      "sqlparse.sql.Token._get_repr_value",
+      "sqlparse.sql.Token.__str__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__init__",
+      "sqlparse.sql.Token.__init__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__init__",
+      "sqlparse.sql.TokenList.__str__"
+    ],
+    [
+      "sqlparse.sql.TokenList.__str__",
+      "sqlparse.sql.TokenList.flatten"
+    ],
+    [
+      "sqlparse.sql.TokenList._get_first_name",
+      "sqlparse.sql.NameAliasMixin.get_real_name"
+    ],
+    [
+      "sqlparse.sql.TokenList._get_first_name",
+      "sqlparse.sql.TokenList.get_name"
+    ],
+    [
+      "sqlparse.sql.TokenList._get_first_name",
+      "sqlparse.utils.remove_quotes"
+    ],
+    [
+      "sqlparse.sql.TokenList._token_matching",
+      "sqlparse.sql.TokenList.token_first.matcher"
+    ],
+    [
+      "sqlparse.sql.TokenList._token_matching",
+      "sqlparse.sql.TokenList.token_next.matcher"
+    ],
+    [
+      "sqlparse.sql.TokenList.flatten",
+      "sqlparse.sql.TokenList.flatten"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_name",
+      "sqlparse.sql.TokenList.get_alias"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_name",
+      "sqlparse.sql.TokenList.get_real_name"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_parent_name",
+      "sqlparse.sql.TokenList.token_next_by"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_parent_name",
+      "sqlparse.sql.TokenList.token_prev"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_parent_name",
+      "sqlparse.utils.remove_quotes"
+    ],
+    [
+      "sqlparse.sql.TokenList.get_token_at_offset",
+      "sqlparse.sql.TokenList.flatten"
+    ],
+    [
+      "sqlparse.sql.TokenList.group_tokens",
+      "sqlparse.sql.TokenList.__init__"
+    ],
+    [
+      "sqlparse.sql.TokenList.group_tokens",
+      "sqlparse.sql.TokenList.__str__"
+    ],
+    [
+      "sqlparse.sql.TokenList.has_alias",
+      "sqlparse.sql.TokenList.get_alias"
+    ],
+    [
+      "sqlparse.sql.TokenList.insert_after",
+      "sqlparse.sql.TokenList.token_index"
+    ],
+    [
+      "sqlparse.sql.TokenList.insert_after",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.sql.TokenList.insert_before",
+      "sqlparse.sql.TokenList.token_index"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_first",
+      "sqlparse.sql.TokenList._token_matching"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_first.matcher",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_index",
+      "sqlparse.sql.TokenList.token_index"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_matching",
+      "sqlparse.sql.TokenList._token_matching"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_next",
+      "sqlparse.sql.TokenList._token_matching"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_next.matcher",
+      "sqlparse.utils.imt"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_next_by",
+      "sqlparse.sql.TokenList._token_matching"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_not_matching",
+      "sqlparse.sql.TokenList._token_matching"
+    ],
+    [
+      "sqlparse.sql.TokenList.token_prev",
+      "sqlparse.sql.TokenList.token_next"
+    ],
+    [
+      "sqlparse.tokens",
+      "sqlparse.tokens._TokenType.__getattr__"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.engine.grouping.align_comments"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.engine.grouping.group_aliased"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.engine.grouping.group_comments"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.engine.grouping.group_functions"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.engine.grouping.group_identifier"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.engine.grouping.group_where"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.sql.TokenList.get_sublists"
+    ],
+    [
+      "sqlparse.utils.recurse.wrap.wrapped_f",
+      "sqlparse.utils.recurse.wrap.wrapped_f"
+    ],
+    [
+      "sqlparse.utils.split_unquoted_newlines",
+      "sqlparse.sql.TokenList.__str__"
+    ]
+  ]
+}

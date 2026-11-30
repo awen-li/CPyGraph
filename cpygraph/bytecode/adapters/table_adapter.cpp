@@ -180,9 +180,17 @@ SemanticInstruction TableDrivenCPythonAdapter::lift(const RawInstruction& instru
     const auto& semantics = found->second;
     result.opcode = semantics.opcode;
     result.lexical_access = semantics.lexical_access;
+    result.namespace_local = semantics.namespace_local;
     result.jump_on_true = semantics.jump_on_true;
+    result.branch_predicate = semantics.branch_predicate;
     result.implicit_constant = semantics.implicit_constant;
     result.positional_collection = semantics.positional_collection;
+    result.collection_kind = semantics.collection_kind;
+    result.constant_key_map =
+        semantics.stack_effect == StackEffect::ConstKeyMapToOne;
+    result.mutable_sequence = semantics.mutable_sequence;
+    result.slice_creation = semantics.slice_creation;
+    result.collection_copy = semantics.collection_copy;
     result.setup_annotations = semantics.setup_annotations;
     const auto position_index = instruction.offset / kCodeUnitSize;
     if (position_index < metadata.source_positions.size())
@@ -249,6 +257,16 @@ SemanticInstruction TableDrivenCPythonAdapter::lift(const RawInstruction& instru
     result.stack_peek_count = semantics.stack_peeks;
     result.fresh_result = semantics.fresh_result;
     result.provenance_preserving = semantics.provenance_preserving;
+    result.exception_match = semantics.exception_match;
+    result.exception_group_match = semantics.exception_group_match;
+    result.reraises_active_exception =
+        semantics.reraises_active_exception ||
+        (semantics.opcode == SemanticOpcode::Raise &&
+         semantics.stack_effect == StackEffect::RaiseArguments && instruction.argument == 0);
+    result.exception_state_operation = semantics.exception_state_operation;
+    result.mapping_update_depth = semantics.mapping_update ? instruction.argument : 0U;
+    result.mapping_reject_duplicates = semantics.mapping_reject_duplicates;
+    result.string_build = semantics.string_build;
     result.protocol_operation = semantics.protocol_operation;
     result.protocol_methods = semantics.protocol_methods;
     if (features_.binary_op_opcode &&
@@ -285,6 +303,12 @@ SemanticInstruction TableDrivenCPythonAdapter::lift(const RawInstruction& instru
         instruction.opcode == *features_.import_star_intrinsic_opcode &&
         instruction.argument == features_.import_star_intrinsic_operand)
         result.protocol_operation = PythonProtocolOperation::Import;
+    if (features_.import_star_intrinsic_opcode && features_.collection_copy_intrinsic_operand &&
+        instruction.opcode == *features_.import_star_intrinsic_opcode &&
+        instruction.argument == *features_.collection_copy_intrinsic_operand) {
+        result.collection_copy = true;
+        result.fresh_result = true;
+    }
     if (result.opcode == SemanticOpcode::ConditionalBranch)
         conditionalStack(result, 1, 0, 1, 0);
     switch (semantics.stack_effect) {
@@ -317,8 +341,15 @@ SemanticInstruction TableDrivenCPythonAdapter::lift(const RawInstruction& instru
                                         (instruction.argument >> 8U) + 1U;
             break;
         case StackEffect::FormatValue:
-            result.stack_input_count = 1U + ((instruction.argument & 0x04U) != 0U);
+        case StackEffect::ConvertValue:
+            result.stack_input_count = 1U + (semantics.stack_effect == StackEffect::FormatValue &&
+                                             (instruction.argument & 0x04U) != 0U);
             result.stack_output_count = 1;
+            // !s converts with str; !r and !a call repr. Formatting the
+            // resulting native string does not dispatch on the original object.
+            if ((instruction.argument & 0x03U) != 0U)
+                result.protocol_methods = pythonMethod((instruction.argument & 0x03U) == 1U
+                    ? PythonSpecialMethod::Str : PythonSpecialMethod::Repr);
             break;
         case StackEffect::CallFunctionEx:
             result.stack_input_count = 2U + (instruction.argument & 1U);
@@ -346,6 +377,19 @@ SemanticInstruction TableDrivenCPythonAdapter::lift(const RawInstruction& instru
         result.operand < metadata.constant_string_tuples.size())
         result.constant_string_tuple =
             metadata.constant_string_tuples[result.operand];
+    if ((result.opcode == SemanticOpcode::LoadConst ||
+         result.implicit_constant) &&
+        result.operand < metadata.constant_tuple_sizes.size())
+        result.constant_tuple_size =
+            metadata.constant_tuple_sizes[result.operand];
+    if ((result.opcode == SemanticOpcode::LoadConst ||
+         result.implicit_constant) &&
+        result.operand < metadata.constant_tuple_strings.size())
+        result.constant_tuple_strings =
+            metadata.constant_tuple_strings[result.operand];
+    if ((result.opcode == SemanticOpcode::LoadConst || result.implicit_constant) &&
+        result.operand < metadata.constant_tuple_values.size())
+        result.constant_tuple_values = metadata.constant_tuple_values[result.operand];
 
     const auto has_opcode = [&](const std::vector<std::uint8_t>& opcodes) {
         return std::find(opcodes.begin(), opcodes.end(), instruction.opcode) != opcodes.end();

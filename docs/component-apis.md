@@ -26,6 +26,12 @@ definitions of the same class method; it intentionally replaces the earlier
 target before fixed-point construction.
 Unresolved call targets use interned numeric group IDs with enum/bit-mask
 descriptors, preserving protocol identities without strings in nodes or edges.
+`CallableBodySummary::unchanged_return_parameter` optionally records a formal
+parameter returned unchanged on every normal exit. The package analyzer proves
+this from native semantic instructions, excluding reassignment, captured cells,
+variadic packing, and suspension. The PTA stitcher then connects each caller's
+actual argument directly to its result while retaining body activation and side
+effects. An omitted argument keeps the ordinary return flow for defaults.
 Package graph results expose `SoundnessCoverage`: `ConcreteOnly` means the
 materialized relation is complete, `TypedUnresolved` restricts uncertainty to
 a semantic feature, and `ConservativeTop` means every relation in the
@@ -76,6 +82,13 @@ key/value alternation and positional collections retain element order. Clients
 can therefore anchor callable, structured-metadata, and module-qualified
 attribute models without reconstructing bytecode stack behavior.
 
+Attribute stores use `python::selectAttributeStoreMethods` for dispatch order.
+Normal assignment and `setattr` invoke a custom `__setattr__` before a property
+or descriptor setter. Explicit `object.__setattr__` bypasses the override and
+performs descriptor dispatch at the delegation site. A callee set containing
+both native setters retains both paths. The same selection governs property
+setters and user-defined `__set__` descriptors.
+
 Inspect `cg.points_to_coverage`, `cg.call_graph_coverage`, `cfgs.coverage`,
 `cdgs.coverage`, and `ddg.coverage` before treating materialized edges as a
 complete may-result.
@@ -94,6 +107,39 @@ See `adapter-extension.md` for the minimal version-adapter contract and opcode
 macro generation policy. See `python-semantics.md` for implicit Python
 protocol coverage and its soundness fallback.
 
+## Instruction operand and result ports
+
+`DDGBuilder::buildWithBoundaries` and `PackageDataDependencyGraphResult` expose
+`instruction_boundaries`. Each boundary identifies an instruction within the
+code object named by its first result node. Package exports remap operand
+definitions, operand targets and result definitions into the package graph.
+Instruction indexes alone are not unique across code objects.
+
+Operand ports retain the DDG transfer's consumption order, relation kind,
+target definition and reaching alternatives. Generic operations record peeks
+before popped inputs, both top first; function construction records its code
+operand before metadata inputs. Repeated uses of one definition occupy separate
+ports. Alternatives within a port form a set and have no semantic ordering.
+The existing call and collection boundaries keep their argument/element order.
+This is a DDG boundary, not a complete stack snapshot: stack permutations reuse
+existing definitions and need not create operand edges.
+
+The first result has role `Operation`, which identifies the instruction's DDG
+node and does not necessarily mean a value was pushed. `Secondary` identifies
+the second packed binding, `Constant` an implicit literal, and `Stack` a distinct
+result of a multi-output operation. Stack positions are zero-based push order
+from bottom to top, so unpacked element order is reversed. Other roles use
+position zero. Result nodes are allocated once and reused across fixed-point
+visits, including loop back edges.
+
+Consumers must check both `observed` and `complete` before relying on operand
+shape. An unreachable instruction has result identities but no observed inputs;
+a shape change across visits makes the boundary incomplete. These flags describe
+the DDG port export, not Python runtime or points-to precision. Available result
+identities do not certify instruction reachability. Rebuild dependent libraries
+when updating these C++ result structures; existing prebuilt binaries are not
+ABI-compatible with the added fields.
+
 ## PTA-first graph construction
 
 Package graph requests run through `package::OnTheFlyCallGraphAnalyzer`. Module
@@ -103,11 +149,17 @@ reachable. Each edge stitches actual arguments, formal parameters, and return
 values, then resumes the incremental PTA solver. Construction stops only when
 both points-to facts and call edges reach a fixed point.
 
-Andersen points-to sets retain at most 16 concrete alternatives after they
-contain the symbolic unknown object. The unknown object is lattice top, so
-this widening bounds redundant concrete witnesses without dropping possible
-runtime values. Direct `AndersenPointerAnalysis` clients may choose another
-positive bound through its constructor.
+Andersen uses a positive concrete-alternative budget (32 by default).
+When a points-to set contains an unknown object and already exceeds this
+budget, additional concrete objects are not inserted. Existing facts remain;
+sets without an unknown object are not bounded. The constructor configures
+this budget, not worklist scheduling. This restores the earlier solver policy;
+it does not guarantee retention of every concrete call target.
+
+Internal analysis relations, such as the class-instance association, use
+`internInternalField`. They accept only their explicit internal facts. Python
+summary-field writes and writes through unknown receivers cannot alter these
+relations; Python-visible fields retain their conservative heap effects.
 
 Nested functions remain independent code objects. Their ordered free-variable
 slots bind to numeric cell objects stored on each concrete closure object.
@@ -129,6 +181,10 @@ Every existing package graph entry point accepts an optional final
 
 `Flow` preserves reaching local definitions by program point; globals and
 heap fields retain conservative weak-update behavior across calls.
+A same-block read of an ordinary instance field can use the latest store
+through the same unchanged local receiver. This forwarding stops at calls,
+ambiguous stores, or receiver reassignment and excludes inherited classes,
+descriptors, and attribute hooks. It does not delete shared heap facts.
 `Context` clones PTA constraints using a bounded two-site call string. `Path` partitions
 acyclic conditional branches and implies `Flow`; cyclic branches are widened
 to preserve termination. `maximum_path_variants` limits exponential

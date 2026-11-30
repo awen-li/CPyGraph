@@ -1,0 +1,18 @@
+{
+  "files": {
+    "corrections.json": "2330c2dfde9186194d6f08682625e9b715a4791de02d86d3365c287f34f5dad5",
+    "evidence/bpytop-color-dispatch.json": "f4db13fdda1737688541449d8315492f29bb2043e41badf78230d008b09f28f6",
+    "evidence/rich-wrapper.json": "6fa91847915393582999670967cf7d278234c2564f20583bd62b0150252b90c9",
+    "evidence/static-negative-checks.json": "6f7ef35c17b6771ca81e22ee85cb0e4e963786151f1ec831ba26f40a5f218928",
+    "labels/TextRank4ZH.json": "3d434fb4787f77a1f212034e6e3c5f36e3039458b20a48227a85d3a257607474",
+    "labels/bpytop.json": "9259f89c796d9653bd98fd683ff35606de121bc19da1bfc373640876f56c1d27",
+    "labels/furl.json": "16388105e9000e28cfec4447c1a282612fd8cb65cbe56b5b938bd6f575c579d9",
+    "labels/rich-cli.json": "a698037233d89e466f5e242e6775044e11b1a073e48b98d961fe608753970ee2",
+    "labels/sqlparse.json": "04d092df98d6e4fe4fbd76ca0fbe2dd53429e56f91d19f10a66a1fe646a0e786",
+    "labels/sshtunnel.json": "31b4bc3fb290d0fdec83c6904938fe9d42eb3f59967dddfd31b30bd1418dbbe8",
+    "report.json": "6f504a70f9fe3a4956455a08d7da040e4ad5de9cf7e14748d6f5216ec3b9feff",
+    "review.html": "1062220fc7f826963fa1d2fe16485136c7554a18093f07e8570fdec30209c732"
+  },
+  "script_sha256": "92670c99e3ae3514db7ecb8d201a723db2377f954bb5bec598376ee601f6ea70",
+  "validation_manifest_sha256": "6a865995b16539a7893d4111b1a7f2b2b7215d6c0465c95b6ca60027eb445ce7"
+}

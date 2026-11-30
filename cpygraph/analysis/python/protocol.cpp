@@ -30,7 +30,7 @@ ProtocolDispatch builtinProtocolDispatch(std::string_view name) noexcept {
     if (name == "exec")
         return {P::DynamicCall, {}, bytecode::PythonExternalCallee::Exec};
     if (name == "bool")
-        return {P::DynamicProtocol,
+        return {P::Truth,
                 pythonMethod(M::Bool) | pythonMethod(M::Len)};
     if (name == "float") return {P::DynamicProtocol, pythonMethod(M::Float)};
     if (name == "format") return {P::DynamicProtocol, pythonMethod(M::Format)};
@@ -50,6 +50,7 @@ ProtocolDispatch builtinProtocolDispatch(std::string_view name) noexcept {
     if (name == "reversed")
         return {P::Iteration, pythonMethod(M::Reversed)};
     if (name == "str") return {P::DynamicProtocol, pythonMethod(M::Str)};
+    if (name == "repr") return {P::DynamicProtocol, pythonMethod(M::Repr)};
     return {P::DynamicCall, {}};
 }
 

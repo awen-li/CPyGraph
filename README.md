@@ -16,6 +16,8 @@ points-to, and data-dependence graphs.
   function-level flow, context, and path sensitivity;
 - on-the-fly PTA and call-graph (CG) construction;
 - data-dependence graph (DDG) construction;
+- DDG instruction ports with exception-class operands and match-predicate
+  results, plus generic branch bindings to typed CFG outcomes;
 - package compilation, loading, and analysis;
 - default per-phase wall-time, CPU-time, and process-RSS profiling;
 - DOT generation with rectangular graph nodes;
@@ -147,14 +149,14 @@ Create the reusable CPython environments and version-specific builds with:
 ./scripts/build_cpython_matrix.sh
 ```
 
-Use `experiments/run.py` to launch the complete corpus campaign. The default
+Use `experiments/rq4/run.py` to launch the complete corpus campaign. The default
 RQ4 campaign contains one full-pipeline CPyGraph run for each package. With an
 explicit `--tool`, the same entry point runs one package and writes analyzer
 output plus an end-to-end wall-time, CPU-time, and aggregate process-tree peak
 RSS record.
 
 After materializing `benchmarks/package-list.json`, launch the deterministic
-single-run corpus experiment with `python3 experiments/run.py`. It selects
+single-run corpus experiment with `python3 experiments/rq4/run.py`. It selects
 the matching CPython 3.10--3.14 CPyGraph build automatically and schedules
 exactly 2,500 CPyGraph runs.
 
@@ -287,27 +289,31 @@ Include `cpygraph/api.h` for the complete public API or an individual
 
 ## Evaluation drivers
 
-RQ1 is the complete PYGBench evaluation. RQ2 repeats it with every CPython
-adapter and additionally writes canonical per-query semantic-consistency and
-adapter-size measurements. RQ3 uses controlled compile-time ablations, and RQ4
-uses the frozen package campaign:
+Scripts are organized under `experiments/rq1/` through `experiments/rq5/`.
+The [experiment index](experiments/README.md) links each question to its
+prerequisites, commands, and generated results. RQ1 covers PYGBench, sampled
+native bytecode, and external CG comparisons. RQ2 measures cross-version
+accuracy and consistency; RQ3 evaluates sensitivity and controlled ablations;
+RQ4 measures package efficiency; RQ5 analyzes bundled bytecode directly.
+
+The principal runners are:
 
 ```bash
-python3 PYGBench/run.py evaluate \
+python3 experiments/rq1/run.py \
   --executable build/pygbench_case_analysis \
-  --output-dir experiments/results/pygbench/cpython-3.10
-python3 experiments/run_cross_version.py
+  --output experiments/results/rq1/pygbench
+python3 experiments/rq2/run.py
 ./scripts/build_ablation_matrix.sh
-python3 experiments/run_ablations.py
-python3 experiments/run.py
+python3 experiments/rq3/run_ablations.py
+python3 experiments/rq4/run.py
+python3 experiments/rq5/run.py
 ```
 
 The RQ3 matrix changes one mechanism per build: field modeling, bound-method
 binding, exception-flow construction, or interprocedural DDG stitching. PTA
-sensitivity policies are measured on the unablated build. Version-specific
-normalization is evaluated directly in RQ2 because removing the matching
-adapter makes native bytecode undecodable rather than yielding a meaningful
-analysis ablation.
+sensitivity policies are measured on the unablated build. RQ3 also includes
+paired call-layout and closure-attribute controls that preserve decoding,
+stack effects, and CFG structure; see [RQ3](experiments/rq3/README.md).
 
 ## Repository layout
 

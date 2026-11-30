@@ -2,6 +2,7 @@
 #include "api/visualization.h"
 
 #include <filesystem>
+#include <charconv>
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
@@ -136,6 +137,32 @@ std::vector<cpygraph::CodeObjectId> resolveEntryPoints(
     std::vector<cpygraph::CodeObjectId> result;
     for (const auto name : entry_names) {
         if (name == kModuleEntry) continue;
+        if (case_path.extension() == ".pyc" && name.substr(0, 5) == "code:") {
+            auto path = name.substr(5);
+            cpygraph::CodeObjectId code{};
+            for (const auto& candidate : package.codeObjects())
+                if (candidate.parent == 0U) {
+                    if (code != 0U) throw std::runtime_error("native input has multiple module roots");
+                    code = candidate.id;
+                }
+            if (code == 0U || path.empty()) throw std::invalid_argument("invalid native entry selector");
+            while (!path.empty()) {
+                const auto separator = path.find('/');
+                const auto part = path.substr(0, separator);
+                std::size_t index{};
+                const auto parsed = std::from_chars(part.data(), part.data() + part.size(), index);
+                const auto& constants = package.codeObject(code).constant_code_objects;
+                if (parsed.ec != std::errc{} || parsed.ptr != part.data() + part.size() ||
+                    index >= constants.size() || constants[index] == 0U)
+                    throw std::invalid_argument("invalid native code constant path: " + std::string(name));
+                code = constants[index];
+                if (separator == std::string_view::npos) break;
+                path.remove_prefix(separator + 1U);
+                if (path.empty()) throw std::invalid_argument("trailing native code path separator");
+            }
+            result.push_back(code);
+            continue;
+        }
         cpygraph::CodeObjectId found{};
         for (const auto& code : package.codeObjects()) {
             if (code.name != name || code.parent == 0U ||
@@ -161,9 +188,12 @@ int analyze(const std::filesystem::path& case_path,
             bool dump_observations,
             AnalysisPolicy policy,
             const std::filesystem::path& dot_directory) {
-    const auto compiled = cpygraph::package::PackageCompiler().compile(
-        analysisInput(case_path));
-    const auto loaded = cpygraph::package::PackageLoader().load(compiled);
+    const auto loaded = [&]() {
+        if (case_path.extension() == ".pyc")
+            return cpygraph::package::PackageLoader().loadBytecode(case_path);
+        const auto compiled = cpygraph::package::PackageCompiler().compile(analysisInput(case_path));
+        return cpygraph::package::PackageLoader().load(compiled);
+    }();
     const auto package = cpygraph::package::PackageAnalyzer().analyze(loaded);
     const auto entry_points = resolveEntryPoints(package, case_path, entry_names);
     const auto sensitivity = sensitivityConfiguration(
@@ -265,6 +295,12 @@ int analyze(const std::filesystem::path& case_path,
                 jsonString(std::cout, code.local_names[index]);
             }
             std::cout << ']';
+            std::cout << ",\"constant_code_objects\":[";
+            for (std::size_t index = 0; index < code.constant_code_objects.size(); ++index) {
+                if (index != 0U) std::cout << ',';
+                std::cout << code.constant_code_objects[index];
+            }
+            std::cout << ']';
             std::cout << ",\"instructions\":[";
             bool first_instruction = true;
             const auto& program = code.cfg.program();
@@ -275,6 +311,15 @@ int analyze(const std::filesystem::path& case_path,
                 std::cout << "{\"index\":" << index
                           << ",\"offset\":" << instruction.offset
                           << ",\"opcode\":" << static_cast<unsigned int>(instruction.opcode)
+                          << ",\"operand\":" << instruction.operand
+                          << ",\"stack_inputs\":" << instruction.stack_input_count
+                          << ",\"stack_outputs\":" << instruction.stack_output_count
+                          << ",\"stack_peeks\":" << instruction.stack_peek_count
+                          << ",\"jump_inputs\":" << instruction.jump_stack_input_count
+                          << ",\"jump_outputs\":" << instruction.jump_stack_output_count
+                          << ",\"call_protocol_inputs\":" << instruction.call_protocol_input_count
+                          << ",\"call_protocol_roles\":" << instruction.call_protocol_roles
+                          << ",\"function_attribute_flags\":" << instruction.function_attribute_flags
                           << ",\"symbol\":";
                 jsonString(std::cout, instruction.symbol);
                 std::cout << ",\"secondary_symbol\":";
@@ -493,7 +538,8 @@ int main(int argc, char** argv) {
                      "selective-context|selective-path|selective-all|"
                      "selective-entry|complete] "
                      "[--dot-directory DIR] "
-                     "<case.py|package/__init__.py> [entry ...]\n";
+                     "<case.py|package/__init__.py|artifact.pyc> [entry ...]\n"
+                     "Native entries use code:<co_consts index>/<nested index>.\n";
         return kUsageExitCode;
     }
     try {

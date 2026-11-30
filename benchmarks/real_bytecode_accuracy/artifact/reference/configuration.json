@@ -1,0 +1,15 @@
+{
+  "analyzer_predictions_seen": true,
+  "author_review": "complete",
+  "branch_predicate": "None-check outcomes use operand is None; ordinary tests use operand truth",
+  "builder_sha256": "879a3ba5a274bc1960c60376e81d4bc9f9b8d4c38169191f9e41efd3eb5fbd53",
+  "expanded_rules_sha256": "1782d93ff061d9304b22717cd3f180242929ca6eb2160df83ae71ff003a760ee",
+  "memory_gib": 16,
+  "path_nodes_bound": 8,
+  "policy": "insensitive",
+  "reviewed_oracle_sha256": "3b28cca47b5e355b3eb8fb4f77beb3fb4e2dbbe6b036dfb5bf9e453f3eb8d456",
+  "selection_sha256": "c50219afadbf1da54551ad4ffacc5dcc8fbff9cf0e82d6480e1a5ebc3f5ce5f2",
+  "source_oracle_sha256": "69a1aac85f4cf89dcc49d4cd7857d74ef4670ec3fbda69789778f2f3e6889752",
+  "supplemental_sha256": "e30b2ed3d6070013254f2dc3610c96c66227fae86d38f353b93dab01962d4820",
+  "timeout_seconds": 300
+}

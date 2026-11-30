@@ -133,7 +133,7 @@ FieldId AndersenPointerAnalysis::internField(std::string_view field) {
     static_cast<void>(field);
     return FieldId{};
 #else
-    return field_names_.intern(std::string(field));
+    return field_names_.intern("P" + std::string(field));
 #endif
 }
 
@@ -146,6 +146,14 @@ FieldId AndersenPointerAnalysis::internIndexField(std::int64_t index) {
     return field;
 }
 
+FieldId AndersenPointerAnalysis::internInternalField(std::string_view name) {
+    // Domain tags keep analyzer metadata separate even from an identically
+    // named Python attribute. They are not part of the displayed field name.
+    const auto field = field_names_.intern("I" + std::string(name));
+    internal_fields_.insert(field);
+    return field;
+}
+
 void AndersenPointerAnalysis::bindFieldKey(ObjectId object, FieldId field) {
     if (object == 0U || object == unknownObject())
         throw std::invalid_argument("PTA field-key object id is reserved");
@@ -154,11 +162,12 @@ void AndersenPointerAnalysis::bindFieldKey(ObjectId object, FieldId field) {
 }
 
 std::string_view AndersenPointerAnalysis::debugField(FieldId field) const noexcept {
-    return field_names_.lookup(field);
+    const auto name = field_names_.lookup(field);
+    return name.empty() ? name : name.substr(1);
 }
 
 FieldId AndersenPointerAnalysis::findField(std::string_view field) const {
-    return field_names_.find(field);
+    return field_names_.find("P" + std::string(field));
 }
 
 void AndersenPointerAnalysis::addFieldAddress(ObjectId base, FieldId field,
@@ -201,6 +210,17 @@ void AndersenPointerAnalysis::addKeyedFieldLoad(NodeId base, NodeId key,
         if (keyed_load_fields_[index].insert(field).second)
             addFieldLoad(base, field, target);
     }
+}
+
+void AndersenPointerAnalysis::addKeyedElementLoad(NodeId base, NodeId key,
+                                                  NodeId target) {
+    addKeyedFieldLoad(base, key, target);
+    keyed_field_loads_.back().element_only = true;
+}
+
+FieldId AndersenPointerAnalysis::fieldKey(ObjectId object) const noexcept {
+    const auto found = fields_by_key_object_.find(object);
+    return found == fields_by_key_object_.end() ? FieldId{0U} : found->second;
 }
 
 void AndersenPointerAnalysis::addFieldStore(NodeId source, NodeId base, FieldId field) {
@@ -246,8 +266,9 @@ void AndersenPointerAnalysis::registerContentLoad(ObjectId base, NodeId target) 
 
 void AndersenPointerAnalysis::registerFieldLoad(ObjectId base,
                                                 const FieldConstraint& load) {
+    const bool internal = internal_fields_.count(load.field) != 0U;
     if (base == unknownObject()) {
-        addValueFact(load.target, unknownObject());
+        if (!internal) addValueFact(load.target, unknownObject());
         return;
     }
     bool inserted = false;
@@ -257,6 +278,12 @@ void AndersenPointerAnalysis::registerFieldLoad(ObjectId base,
         inserted = exact_field_targets_[{base, load.field}].insert(load.target).second;
     }
     if (!inserted) return;
+    if (internal) {
+        const auto facts = fields_.find({base, load.field});
+        if (facts != fields_.end())
+            for (const auto object : facts->second) addValueFact(load.target, object);
+        return;
+    }
     if (load.field == 0)
         all_any_field_targets_.insert(load.target);
     else
@@ -272,7 +299,8 @@ void AndersenPointerAnalysis::registerFieldLoad(ObjectId base,
         if (load.field == 0) {
             const auto names = fields_by_base_.find(candidate);
             if (names != fields_by_base_.end())
-                for (const auto field : names->second) propagate(candidate, field);
+                for (const auto field : names->second)
+                    if (internal_fields_.count(field) == 0U) propagate(candidate, field);
         } else {
             propagate(candidate, load.field);
             propagate(candidate, FieldId{0});
@@ -410,6 +438,13 @@ void AndersenPointerAnalysis::solve() {
                 for (const auto target : targets)
                     addValueFact(target, fact.object);
             };
+            if (internal_fields_.count(fact.location.field) != 0U) {
+                if (fact.location.base != unknownObject()) {
+                    const auto exact = exact_field_targets_.find(fact.location);
+                    if (exact != exact_field_targets_.end()) propagate(exact->second);
+                }
+                continue;
+            }
             if (fact.location.base == unknownObject() && fact.location.field == 0) {
                 propagate(all_field_targets_);
             } else if (fact.location.base == unknownObject()) {
@@ -442,7 +477,10 @@ void AndersenPointerAnalysis::solve() {
             const auto keys = points_to_.find(load.key);
             if (keys == points_to_.end() || keys->second.empty()) continue;
             keyed_load_fields_[index].insert(FieldId{0U});
-            addFieldLoad(load.base, FieldId{0U}, load.target);
+            if (load.element_only)
+                addLoad(load.base, load.target);
+            else
+                addFieldLoad(load.base, FieldId{0U}, load.target);
         }
         if (indexed_copies_ == copies_.size() &&
             indexed_loads_ == loads_.size() &&
